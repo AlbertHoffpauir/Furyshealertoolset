@@ -74,7 +74,7 @@ Pass and you get a Healer Qualification Card with a code anyone with the addon c
 ## Good to know
 
 - The game doesn't tell addons who took your synergies, so the summary counts the synergies you gave, not who took them.
-- A few things read English names and skill text, so they work best with the English game client: the group buff grid columns, the Major Force line, and which skills count as heals over time, buffs, debuffs and synergies.
+- A few things read English names and skill text, so they work best with the English game client: the group buff grid columns, the Major Force line, the Spell Power Cure and Maligalig's Maelstrom trackers, and which skills count as heals over time, buffs, debuffs and synergies.
 - If you have an addon that does the same job as one of these boxes, turn one of them off so they don't conflict.
 
 ## Languages

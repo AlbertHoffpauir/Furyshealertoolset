@@ -60,6 +60,7 @@ local function NewRow(sk, key, name, kind, dur, icon)
 end
 
 local function Link(sk, id, row)
+    row.fromSkill = true   -- a slotted skill gives it (a set's limit no longer applies)
     local list = sk.byAbility[id]
     if not list then
         list = {}

@@ -43,12 +43,13 @@ local endListeners = {}
 
 local function Clean(name) return zo_strformat("<<1>>", name) end
 
-function FI.Current() return F, sk end
+-- The skill scan only while a fight runs; between fights Alerts and Resources rescan on their own.
+function FI.Current() return F, F and sk or nil end
 function FI.OnEnd(fn) endListeners[#endListeners + 1] = fn end
 
 -- The enemy to read your debuffs on: the first living boss, or a hostile enemy under the crosshair.
 local BOSS_TAGS = {}
-for i = 1, MAX_BOSSES do BOSS_TAGS[i] = "boss" .. i end
+for i = 1, BOSS_RANK_ITERATION_END do BOSS_TAGS[i] = "boss" .. i end
 function HT.TargetUnit()
     for _, tag in ipairs(BOSS_TAGS) do
         if DoesUnitExist(tag) and not IsUnitDead(tag) then return tag end
@@ -68,7 +69,8 @@ function FI.Rows(fight, skills)
     if not fight or not skills or fight.samples == 0 then return list end
     for _, row in ipairs(skills.rows) do
         local share = (fight.up[row.key] or 0) / fight.samples
-        local limit = skills.limits[row.name]
+        -- A set's "once every N seconds" limit only when no slotted skill also gives this effect.
+        local limit = not row.fromSkill and skills.limits[row.name] or nil
         if limit then share = math.min(1, share / (limit.dur / limit.cd)) end
         list[#list + 1] = { key = row.key, name = row.name, kind = row.kind, pct = share, limited = limit ~= nil }
     end
@@ -175,12 +177,15 @@ local function Sample()
         list[#list + 1] = { t = now, hp = max > 0 and cur / max or 0 }
         while #list > 0 and now - list[1].t > KEEP_MS do table.remove(list, 1) end
     end
+    local mainMax, mainShare = -1, 1
     for _, power in ipairs({ POWERTYPE_MAGICKA, POWERTYPE_STAMINA }) do
         local cur, max = GetUnitPower("player", power)
         local share = max > 0 and cur / max or 1
         if share < F.low[power] then F.low[power] = share end
-        if share <= DRY then F.dryMs = F.dryMs + TICK end
+        if max > mainMax then mainMax, mainShare = max, share end
     end
+    -- Time dry counts your main resource only (the bigger pool, as the test does).
+    if mainShare <= DRY then F.dryMs = F.dryMs + TICK end
     if not F.boss then
         for _, tag in ipairs(BOSS_TAGS) do
             if DoesUnitExist(tag) then
@@ -267,10 +272,21 @@ end
 function FI.EndNow()
     outToken = outToken + 1
     Finish()
+    -- Still fighting (the test passed mid-fight): the boxes start a fresh fight right away.
+    if listening and IsUnitInCombat("player") then Start() end
 end
 
+-- Bars or gear changed mid-fight: a new scan, keeping the timers of rows that are still there.
 local function Rescan()
-    if F then sk = HT.Skills.Scan() end
+    if not F then return end
+    local old = sk
+    sk = HT.Skills.Scan()
+    if old then
+        for _, row in ipairs(sk.rows) do
+            local before = old.byKey[row.key]
+            if before then row.untilMs = before.untilMs end
+        end
+    end
 end
 
 local function Listen(on)

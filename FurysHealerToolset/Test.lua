@@ -141,7 +141,7 @@ local function ShowText(title, hint, text, selectable)
         boxBg:SetAnchor(TOPLEFT, hintLabel, BOTTOMLEFT, 0, 8)
         boxBg:SetAnchor(BOTTOMRIGHT, win, BOTTOMRIGHT, -20, -60)
         local box = WINDOW_MANAGER:CreateControlFromVirtual(NAME .. "TextBox", boxBg, "ZO_DefaultEditMultiLineForBackdrop")
-        box:SetFont(T.FONT_BODY)
+        box:SetFont(T.Font(T.FONT_BODY))
         box:SetMultiLine(true)
         box:SetNewLineEnabled(true)
         box:SetMaxInputChars(4000)
@@ -169,12 +169,11 @@ end
 ------------------------------------------------------------------------------
 local function ShowHud(at)
     if not hud then
+        -- The top-level window follows the HUD scenes (not over the map, inventory or settings);
+        -- hud.inner is what shows while a test runs.
         hud = WINDOW_MANAGER:CreateTopLevelWindow(NAME .. "Hud")
         hud:SetDimensions(250, 84)
-        hud:SetMouseEnabled(true)
-        hud:SetMovable(true)
         hud:SetClampedToScreen(true)
-        T.SoftBack(hud)
         local pos = SV().testBoxPos
         if pos then
             hud:SetAnchor(TOPLEFT, GuiRoot, TOPLEFT, pos.x, pos.y)
@@ -184,27 +183,39 @@ local function ShowHud(at)
         hud:SetHandler("OnMoveStop", function(self)
             SV().testBoxPos = { x = self:GetLeft(), y = self:GetTop() }
         end)
-        hud.label = HT.Label(NAME .. "HudText", hud, 18, T.VIOLET, TEXT_ALIGN_CENTER)
+        hud.inner = WINDOW_MANAGER:CreateControl(NAME .. "HudInner", hud, CT_CONTROL)
+        hud.inner:SetAnchorFill(hud)
+        hud.inner:SetHidden(true)
+        T.SoftBack(hud.inner)
+        hud.label = HT.Label(NAME .. "HudText", hud.inner, 18, T.VIOLET, TEXT_ALIGN_CENTER)
         hud.label:SetDimensions(234, 24)
-        hud.label:SetAnchor(TOP, hud, TOP, 0, 8)
-        hud.stop = T.Button(NAME .. "HudStop", hud, GetString(FURYSHEALERTOOLSET_STOP_TEST), function() Q.Cancel() end,
+        hud.label:SetAnchor(TOP, hud.inner, TOP, 0, 8)
+        hud.stop = T.Button(NAME .. "HudStop", hud.inner, GetString(FURYSHEALERTOOLSET_STOP_TEST), function() Q.Cancel() end,
             GetString(FURYSHEALERTOOLSET_STOP_TEST_TIP), "danger")
         hud.stop:SetDimensions(170, 30)
-        hud.stop:SetAnchor(BOTTOM, hud, BOTTOM, 0, -10)
+        hud.stop:SetAnchor(BOTTOM, hud.inner, BOTTOM, 0, -10)
+        local fragment = ZO_HUDFadeSceneFragment:New(hud)
+        HUD_SCENE:AddFragment(fragment)
+        HUD_UI_SCENE:AddFragment(fragment)
     end
     if at then
         hud.label:SetText(string.format(GetString(FURYSHEALERTOOLSET_TEST_CLOCK), Clock(at)))
     else
         hud.label:SetText(GetString(FURYSHEALERTOOLSET_HIT_THE_DUMMY))
     end
-    if hud:IsHidden() then
-        hud:SetHidden(false)
-        T.OnTop(hud)
+    if hud.inner:IsHidden() then
+        hud.inner:SetHidden(false)
+        hud:SetMouseEnabled(true)
+        hud:SetMovable(true)
     end
 end
 
 local function HideHud()
-    if hud then hud:SetHidden(true) end
+    if hud then
+        hud.inner:SetHidden(true)
+        hud:SetMouseEnabled(false)
+        hud:SetMovable(false)
+    end
 end
 
 ------------------------------------------------------------------------------
