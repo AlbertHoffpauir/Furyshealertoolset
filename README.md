@@ -1,2 +1,86 @@
-# Furyshealertoolset
-Fury's Healer Toolset
+# Fury's Healer Toolset
+
+**AI disclosure:** This addon's code was written with the assistance of an AI coding assistant (Claude by Anthropic), working from my designs and instructions. I test every release in game on my own characters before it goes up, and I maintain it. Please report any problem in the comments.
+
+**What needs you, what you keep up, who has your buffs, and how your fights went. In one place.**
+
+Healing in ESO means watching a lot of things at once, and the tools for it are spread over many places. This addon puts what a healer watches into a few small boxes you can move, gives you a summary after each fight, and has a 10 minute Healer test with a card you can share.
+
+It is made for healers who are starting out, and it keeps helping as you grow into dungeons and trials.
+
+## What you need
+
+You need these free libraries. In Minion, search for each one and install it.
+
+- [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (version 43 or newer). It makes the settings page.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.19.09 or newer). It holds the look, pop-ups and settings windows that all Fury addons share.
+- [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 or newer), by votan, Sharlikran and Dack. LibFury needs it.
+
+The addon is made for keyboard and mouse. It is not built or tested for gamepad mode.
+
+## Your first five minutes
+
+1. Install the addon and the libraries, then start the game.
+2. Type `/fheal` in chat and press Enter. **Start here** opens.
+3. Click the gear to open the settings. In the first box, **Where are you as a healer?**, pick **Starting out**, **Dungeons** or **Trials**. The right boxes turn on.
+4. Click **Move my boxes** and drag each box where you like it. Click **Done** or press Esc.
+5. Go heal something.
+
+## The three steps
+
+- **Starting out**: alerts, a warning for heavy hits on you, what you keep up (heals over time first), your resources, and the fight summary with its death review.
+- **Dungeons**: all of that, plus the group buff grid.
+- **Trials**: all of that, plus heavy-hit warnings for group members, so you can heal ahead of the hit.
+
+A step only turns things on. You can still turn any box on or off by hand.
+
+## The boxes
+
+**Alerts.** What needs you right now, most urgent first: heavy hits coming, low health (you, the tank, then the others), harmful effects you can cleanse, dead group members, running dry, a buff about to drop, and how many are out of your heal range. Heavy-hit warnings name the attack and count down. They never tell you what to do. Block, dodge or walk out is your call.
+
+**What you keep up.** How much of the fight each thing you give was up: heals over time, buffs for the group, debuffs on the boss, synergies and set effects. They are read from your bars and gear, so there is nothing to set up. A synergy counts as up for 20 seconds after each cast, because each player can take a synergy once every 20 seconds.
+
+Overheal trackers, each with its own switch: Ink-Scribe's Verve (Arcanist), Spell Power Cure, Maligalig's Maelstrom and Enlivening Overflow.
+
+**Group buffs.** One row per group member, one column per buff. Green is from you, blue is covered by someone else, red is missing. Pick the columns in the settings. It works in every zone.
+
+**Resources.** Your magicka, stamina and ultimate as bars. With a War Horn slotted: whether it is ready, and when someone else's Major Force is already up.
+
+## Fight summary
+
+Type `/fheal fight`. Your last 10 fights: casts per minute, early recasts, healing done and overheal, what you kept up, the synergies you gave, and your resources.
+
+The death review shows, for each death, the last 5 seconds of that player's health and your heals on them, and whether they were in your heal range.
+
+Healing done is shown so you can compare your own fights. It is never graded.
+
+## The Healer test
+
+A 10 minute test on a dummy in your house. Target Centurion, Robust Refabricated is the one made for it: a veteran dungeon dummy with no buffs. The levels are counted like Tank Toolset's Qualification Card.
+
+- **Basic**: steady casting (40 or more casts a minute, 50 to 60 is the aim), never fully dry, and a heal over time up 80% of the time.
+- **Advanced**: Basic, and 3 of your buffs, debuffs, synergies or set effects up 50% or more of the time they could be up.
+- **Expert**: Basic, and 5 of them up 80% or more.
+
+Pass and you get a Healer Qualification Card with a code anyone with the addon can check (`/fheal verify CODE @account`), and a **Copy for Discord** button.
+
+## Commands
+
+- `/fheal` opens Start here.
+- `/fheal settings`, `/fheal fight`, `/fheal test`, `/fheal card`, `/fheal move`.
+- `/fheal skills` prints what the addon read from your bars and gear.
+- `/fheal help` lists them all.
+
+## Good to know
+
+- The game doesn't tell addons who took your synergies, so the summary counts the synergies you gave, not who took them.
+- A few things read English names and skill text, so they work best with the English game client: the group buff grid columns, the Major Force line, and which skills count as heals over time, buffs, debuffs and synergies.
+- If you have an addon that does the same job as one of these boxes, turn one of them off so they don't conflict.
+
+## Languages
+
+English, Deutsch, Français, Español, Русский, 日本語 and 简体中文.
+
+## License
+
+See [LICENSE](FurysHealerToolset/LICENSE).
