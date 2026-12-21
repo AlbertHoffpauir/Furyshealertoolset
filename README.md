@@ -64,9 +64,9 @@ A 10 minute test on a dummy in your house. Target Centurion, Robust Refabricated
 
 Pass and you get a Healer Qualification Card with a code anyone with the addon can check (`/fheal verify CODE @account`), and a **Copy for Discord** button.
 
-## Commands
-
 Each box, and the fight summary, has **Only when my group role is Healer**, so it stays quiet when you play damage or tank.
+
+## Commands
 
 - `/fheal` opens Start here.
 - `/fheal guide` opens one page on what each part does.
