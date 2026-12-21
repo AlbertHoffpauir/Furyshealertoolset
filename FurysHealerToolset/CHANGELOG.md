@@ -1,5 +1,8 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.20.05
+- **Start here is now a walkthrough in its own window**: one part per step (where you are as a healer, alerts, heavy hits, what you keep up, overheal, group buffs, horn, fight summary, placing your boxes, the Healer test), with the real switches in it. Nothing sends you to the settings. The old one-page explanation is "What each part does" (last step, or /fheal guide).
+
 ## 2026.12.20.04
 - The Resources box is now the Horn box: magicka, stamina and ultimate bars removed (the game already shows them). It shows your War Horn and someone else's Major Force, and hides when neither applies.
 

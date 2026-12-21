@@ -21,9 +21,9 @@ The addon is made for keyboard and mouse. It is not built or tested for gamepad 
 ## Your first five minutes
 
 1. Install the addon and the libraries, then start the game.
-2. Type `/fheal` in chat and press Enter. **Start here** opens.
-3. Click the gear to open the settings. In the first box, **Where are you as a healer?**, pick **Starting out**, **Dungeons** or **Trials**. The right boxes turn on.
-4. Click **Move my boxes** and drag each box where you like it. Click **Done** or press Esc.
+2. Type `/fheal` in chat and press Enter. **Start here** opens: a walkthrough in its own window, one part per step, with the real switches in it.
+3. On **Where are you as a healer?**, pick **Starting out**, **Dungeons** or **Trials**, or turn on each part yourself in the steps after it.
+4. On **Place your boxes**, click **Move my boxes** and drag each box where you like it. Click **Done** or press Esc, and the walkthrough comes back.
 5. Go heal something.
 
 ## The three steps
@@ -42,7 +42,7 @@ A step only turns things on. You can still turn any box on or off by hand.
 
 Overheal trackers, each with its own switch: Ink-Scribe's Verve (Arcanist), Spell Power Cure, Maligalig's Maelstrom and Enlivening Overflow.
 
-**Group buffs.** One row per group member, one column per buff. Green is from you, blue is covered by someone else, red is missing. Pick the columns in the settings. It works in every zone.
+**Group buffs.** One row per group member, one column per buff. Green is from you, blue is covered by someone else, red is missing. Pick the columns in Start here. It works in every zone.
 
 **Horn.** With a War Horn slotted: whether it is ready, and when someone else's Major Force is already up. No magicka, stamina or ultimate bars, since the game already shows them.
 
@@ -67,6 +67,7 @@ Pass and you get a Healer Qualification Card with a code anyone with the addon c
 ## Commands
 
 - `/fheal` opens Start here.
+- `/fheal guide` opens one page on what each part does.
 - `/fheal settings`, `/fheal fight`, `/fheal test`, `/fheal card`, `/fheal move`.
 - `/fheal skills` prints what the addon read from your bars and gear.
 - `/fheal help` lists them all.

@@ -4,25 +4,30 @@
 local HT = FurysHealerToolset
 
 local panel
+-- Every switch and slider by its saved field, so Start here (Walkthrough.lua) shows the same ones.
+local walkOptions = {}
+function HT.WalkOption(field) return walkOptions[field] end
 
 local function Switch(field, name, tooltip, disabled)
-    return { type = "checkbox", name = name, tooltip = tooltip,
+    walkOptions[field] = { type = "checkbox", name = name, tooltip = tooltip,
              getFunc = function() return HT.SV()[field] end,
              setFunc = function(value)
                  HT.SV()[field] = value
                  HT.RefreshAll()
              end,
              default = HT.defaults[field], disabled = disabled }
+    return walkOptions[field]
 end
 
 local function Slider(field, name, tooltip, low, high, step, disabled)
-    return { type = "slider", name = name, tooltip = tooltip, min = low, max = high, step = step,
+    walkOptions[field] = { type = "slider", name = name, tooltip = tooltip, min = low, max = high, step = step,
              getFunc = function() return HT.SV()[field] end,
              setFunc = function(value)
                  HT.SV()[field] = value
                  HT.RefreshAll()
              end,
              default = HT.defaults[field], disabled = disabled }
+    return walkOptions[field]
 end
 
 local function Box(name, tip, groups, state, fixed)
@@ -68,6 +73,7 @@ function HT.InitSettings()
             end,
             default = buff.on == true, disabled = Off("gridOn") }
     end
+    HT.gridColOptions = gridCols
 
     local steps = { type = "description", text = GetString(FURYSHEALERTOOLSET_STEPS_INTRO) }
     local options = {
@@ -183,6 +189,6 @@ function HT.InitSettings()
 end
 
 function HT.OpenSettings()
-    HT.HideStart()
+    HT.HideGuide()
     LibAddonMenu2:OpenToPanel(panel)
 end

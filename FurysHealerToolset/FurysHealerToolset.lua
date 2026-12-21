@@ -17,7 +17,7 @@ local HT = FurysHealerToolset
 
 HT.name    = "FurysHealerToolset"
 HT.title   = "Fury's Healer Toolset"
-HT.version = "2026.12.20.04"
+HT.version = "2026.12.20.05"
 
 local defaults = {
     welcomed = false,
@@ -304,7 +304,8 @@ function HT.PickStep(index)
 end
 
 ------------------------------------------------------------------------------
--- Start here: one page on how the addon works (LibFury T.StartPage).
+-- What each part does: one page on how the addon works (LibFury T.StartPage), /fheal guide.
+-- Start here itself is the walkthrough in Walkthrough.lua.
 ------------------------------------------------------------------------------
 local START_SECTIONS = {
     { title = GetString(FURYSHEALERTOOLSET_GUIDE_1_TITLE), lines = {
@@ -326,7 +327,7 @@ local START_SECTIONS = {
 }
 
 local startReady = false
-function HT.ShowStart()
+function HT.ShowGuide()
     local win = FurysHealerToolset_StartHere
     local T = HT.Theme
     T.StartPage(win, GetString(FURYSHEALERTOOLSET_GUIDE_INTRO), START_SECTIONS)
@@ -338,7 +339,7 @@ function HT.ShowStart()
     end
 end
 
-function HT.HideStart()
+function HT.HideGuide()
     SCENE_MANAGER:HideTopLevel(FurysHealerToolset_StartHere)
 end
 
@@ -347,7 +348,7 @@ end
 ------------------------------------------------------------------------------
 local function Help()
     HT.Msg(string.format(GetString(FURYSHEALERTOOLSET_HELP_TITLE), HT.title, HT.version))
-    for _, id in ipairs({ FURYSHEALERTOOLSET_HELP_GUIDE, FURYSHEALERTOOLSET_HELP_SETTINGS, FURYSHEALERTOOLSET_HELP_FIGHT,
+    for _, id in ipairs({ FURYSHEALERTOOLSET_HELP_GUIDE, FURYSHEALERTOOLSET_HELP_PAGE, FURYSHEALERTOOLSET_HELP_SETTINGS, FURYSHEALERTOOLSET_HELP_FIGHT,
         FURYSHEALERTOOLSET_HELP_TEST, FURYSHEALERTOOLSET_HELP_CARD, FURYSHEALERTOOLSET_HELP_VERIFY,
         FURYSHEALERTOOLSET_HELP_MOVE, FURYSHEALERTOOLSET_HELP_SKILLS, FURYSHEALERTOOLSET_HELP_DEBUG }) do
         HT.Msg(GetString(id))
@@ -359,8 +360,10 @@ local function Slash(args)
     local cmd = zo_strlower(first or "")
     if cmd == "verify" then
         HT.Test.Verify(rest)
-    elseif cmd == "" or cmd == "guide" or cmd == "start" then
+    elseif cmd == "" or cmd == "start" then
         HT.ShowStart()
+    elseif cmd == "guide" then
+        HT.ShowGuide()
     elseif cmd == "settings" then
         HT.OpenSettings()
     elseif cmd == "fight" or cmd == "summary" then
