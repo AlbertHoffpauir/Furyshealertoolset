@@ -19,7 +19,7 @@ ESO のヒーラーは多くのことを同時に見ていなければならず�
 次の無料ライブラリが必要です。Minion でそれぞれを検索してインストールしてください。
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (バージョン43以降)。設定ページを作ります。
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.04以降)。すべての Fury アドオンが共有する見た目、ポップアップ、設定ウィンドウが入っています。
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.05以降)。すべての Fury アドオンが共有する見た目、ポップアップ、設定ウィンドウが入っています。
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6以降)。作者は votan、Sharlikran、Dack。LibFury が使います。
 
 このアドオンはキーボードとマウス用です。ゲームパッドモード向けには作られておらず、テストもしていません。

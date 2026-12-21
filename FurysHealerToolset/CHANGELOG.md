@@ -1,5 +1,8 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.21.07
+- The main window opens without a stutter the first time: it is made ahead of time while you stand idle after login. Needs LibFury 2026.12.21.05.
+
 ## 2026.12.21.06
 - Lighter when not in a fight: Group alerts, Resources, Enemy debuffs and the window's "What you give" list now share one reading of your bars, gear and passives, and read them again only when one of those changed. Before, Group alerts and Resources each read everything every 10 seconds (about 7 ms each time, measured with ESO Profiler).
 

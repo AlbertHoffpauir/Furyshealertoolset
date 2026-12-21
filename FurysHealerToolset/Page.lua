@@ -229,6 +229,10 @@ function HT.PageTab(key)
     ZO_Scroll_ResetToTop(win:GetNamedChild("Body"))
 end
 
+-- 2026.12.21.07 (ESO Profiler: the first open took about 0.1 s): the window is made ahead of time,
+-- once you stand idle after login (LibFury.Prebuild). It stays hidden until you open it.
+LibFury.Prebuild({ function() if not win then Build() end end })
+
 function HT.ShowPage()
     if not win then Build() end
     HT.ShowWindow(win)
