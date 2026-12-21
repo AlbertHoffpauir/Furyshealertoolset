@@ -90,6 +90,7 @@ local defaults = {
     summaryBossOnly = true,
     summaryHealerOnly = false,  -- keep fights only while your group role is Healer
     summaryMinSeconds = 20,
+    encounterLog = false,       -- turn the game's encounter log on in group dungeons and trials
     fights = {},                -- newest first, up to 10
 
     -- Test
@@ -446,6 +447,34 @@ local function Slash(args)
         Help()
     end
 end
+
+------------------------------------------------------------------------------
+-- Encounter log: with the switch on, the game's encounter log turns on in group dungeons and
+-- trials (for players who upload their logs) and back off when you leave, if this turned it on.
+------------------------------------------------------------------------------
+local loggedByUs = false
+local function EncounterLog()
+    if not sv.encounterLog then return end
+    local instance = IsUnitInDungeon("player") or IsPlayerInRaid()
+    if instance and not IsEncounterLogEnabled() then
+        SetEncounterLogEnabled(true)
+        loggedByUs = true
+        HT.Msg(GetString(FURYSHEALERTOOLSET_ENCLOG_ON))
+    elseif not instance and loggedByUs then
+        SetEncounterLogEnabled(false)
+        loggedByUs = false
+        HT.Msg(GetString(FURYSHEALERTOOLSET_ENCLOG_OFF))
+    end
+end
+
+-- Listen for zone changes only while the switch is on.
+HT.OnRefresh(function()
+    if sv.encounterLog then
+        EVENT_MANAGER:RegisterForEvent(HT.name .. "Log", EVENT_PLAYER_ACTIVATED, EncounterLog)
+    else
+        EVENT_MANAGER:UnregisterForEvent(HT.name .. "Log", EVENT_PLAYER_ACTIVATED)
+    end
+end)
 
 ------------------------------------------------------------------------------
 -- Start-up

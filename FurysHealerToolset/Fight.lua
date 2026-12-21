@@ -25,6 +25,9 @@ local UPTIME_EVERY = 3      -- uptime is read every 3rd sample (600 ms)
 local OUT_GRACE = 3000      -- out of combat this long ends the fight
 local REVIEW_MS = 5000      -- a death review looks back this far
 local KEEP_MS = 6000        -- health and heals are kept this long
+local WINDOW_MS = 5000      -- report: raw healing and activity in 5 second windows
+local FULL = 0.99           -- report: main resource counts as full at 99%
+local MAX_SKILLS = 12       -- report: skills listed in healing by skill
 local DRY = 0.02
 local MAX_FIGHTS = 10
 local VERVE_TOTAL = 100000  -- Ink-Scribe's Verve: heal or overheal this much for a Crux (Albert 2026-12-20, in game)
@@ -102,12 +105,18 @@ local function Overheal(o, now, target, overflow, direct, amount)
     end
 end
 
-local function OnHeal(_, result, isError, _, _, _, _, _, targetName, _, hitValue, _, _, _, _, _, _, overflow)
+local function OnHeal(_, result, isError, abilityName, _, _, _, _, targetName, _, hitValue, _, _, _, _, _, _, overflow)
     if isError or not F then return end
     overflow = overflow or 0
     local now = GetFrameTimeMilliseconds()
     F.healing = F.healing + hitValue
     F.overheal = F.overheal + overflow
+    -- Report: raw healing (overheal included) by skill and by 5 second window.
+    local raw = hitValue + overflow
+    local skill = zo_strformat(SI_ABILITY_NAME, abilityName)
+    F.rawBy[skill] = (F.rawBy[skill] or 0) + raw
+    local window = math.floor((now - F.startMs) / WINDOW_MS) + 1
+    F.rawWin[window] = (F.rawWin[window] or 0) + raw
     local target = Clean(targetName)
     local list = F.heals[target]
     if not list then
@@ -130,6 +139,16 @@ local function OnSlotUsed(_, slot)
     if F.lightAt > F.castAt then F.woven = F.woven + 1 end
     F.castAt = now
     F.casts = F.casts + 1
+    -- Report: casts and the longest gap between two casts, by skill; windows with a cast.
+    local name = zo_strformat(SI_ABILITY_NAME, GetAbilityName(id))
+    local by = F.castBy[name]
+    if not by then
+        by = { n = 0, at = now, gap = 0 }
+        F.castBy[name] = by
+    end
+    if by.n > 0 and now - by.at > by.gap then by.gap = now - by.at end
+    by.n, by.at = by.n + 1, now
+    F.activeWin[math.floor((now - F.startMs) / WINDOW_MS) + 1] = true
     if HT.Skills.Cast(sk, id, now) then F.early = F.early + 1 end
     for _, row in ipairs(sk.byAbility[id] or {}) do
         if row.kind == "synergy" then F.syn[row.name] = (F.syn[row.name] or 0) + 1 end
@@ -168,6 +187,39 @@ local function OnDeath(_, tag, isDead)
     F.deaths[#F.deaths + 1] = d
 end
 
+-- Report: your group buffs (the Group buffs box's columns) on each member, boss time only.
+local function Members()
+    local cols = {}
+    for _, buff in ipairs(HT.GRID_BUFFS) do
+        if HT.GridColOn(buff) then cols[#cols + 1] = HT.EffectName(buff.name) end
+    end
+    if #cols == 0 then return end
+    F.cols = cols
+    for _, tag in ipairs(HT.GroupTags()) do
+        local who = HT.Who(tag)
+        local m = F.members[who]
+        if not m then
+            m = { samples = 0, far = 0, has = {}, mine = {} }
+            F.members[who] = m
+        end
+        m.samples = m.samples + 1
+        if tag ~= "player" and not IsUnitInGroupSupportRange(tag) then
+            m.far = m.far + 1
+        else
+            local has = {}
+            for index = 1, GetNumBuffs(tag) do
+                local name, _, _, _, _, _, _, _, _, _, _, _, byMe = GetUnitBuffInfo(tag, index)
+                name = zo_strformat(SI_ABILITY_NAME, name)
+                if byMe then has[name] = "me" elseif not has[name] then has[name] = "other" end
+            end
+            for _, col in ipairs(cols) do
+                if has[col] then m.has[col] = (m.has[col] or 0) + 1 end
+                if has[col] == "me" then m.mine[col] = (m.mine[col] or 0) + 1 end
+            end
+        end
+    end
+end
+
 local function Sample()
     if not F then return end
     local now = GetFrameTimeMilliseconds()
@@ -192,6 +244,8 @@ local function Sample()
     end
     -- Time dry counts your main resource only (the bigger pool, as the test does).
     if mainShare <= DRY then F.dryMs = F.dryMs + TICK end
+    if mainShare >= FULL then F.fullMs = F.fullMs + TICK end
+    if GetActiveHotbarCategory() == HOTBAR_CATEGORY_BACKUP then F.backTicks = F.backTicks + 1 end
     if not F.boss then
         for _, tag in ipairs(BOSS_TAGS) do
             if DoesUnitExist(tag) then
@@ -203,6 +257,7 @@ local function Sample()
     if F.ticks % UPTIME_EVERY == 0 then
         local up = HT.Skills.Up(sk, now, HT.TargetUnit())
         F.nowUp = up                  -- what is up right now (the lapse warning reads it)
+        if DoesUnitExist("boss1") then Members() end
         F.samples = F.samples + 1
         for key in pairs(up) do F.up[key] = (F.up[key] or 0) + 1 end
     end
@@ -217,7 +272,8 @@ local function Start()
     F = {
         startMs = now, time = os.time(), zone = zo_strformat("<<1>>", GetUnitZone("player")),
         casts = 0, woven = 0, lightAt = 0, castAt = 0, early = 0, healing = 0, overheal = 0, syn = {}, heals = {}, health = {}, deaths = {},
-        ticks = 0, samples = 0, up = {}, dryMs = 0,
+        ticks = 0, samples = 0, up = {}, dryMs = 0, fullMs = 0, backTicks = 0,
+        rawBy = {}, rawWin = {}, castBy = {}, activeWin = {}, members = {},
         low = { [POWERTYPE_MAGICKA] = 1, [POWERTYPE_STAMINA] = 1 },
         oh = { verve = 0, crux = 0, cure = 0, cureAt = {}, flow = 0, flowAt = {}, mael = 0, maelAt = -MAELSTROM_CD },
     }
@@ -235,6 +291,41 @@ local function Record(fight, skills, ms)
         deaths[#deaths + 1] = { who = d.who, at = d.at, lines = d.lines, healAgo = d.healAgo, inRange = d.inRange }
     end
     local total = fight.healing + fight.overheal
+    -- Report numbers.
+    local windows = math.max(1, math.ceil(ms / WINDOW_MS))
+    local active, dips, dipMs = 0, 0, 0
+    local perWindow = total / windows
+    for w = 1, windows do
+        if fight.activeWin[w] then active = active + 1 end
+        -- A dip: a whole window under half your average raw healing.
+        if w < windows and (fight.rawWin[w] or 0) < perWindow / 2 then
+            dips = dips + 1
+            dipMs = dipMs + WINDOW_MS
+        end
+    end
+    local bySkill = {}
+    for name, raw in pairs(fight.rawBy) do
+        local by = fight.castBy[name]
+        bySkill[#bySkill + 1] = { name = name, share = total > 0 and raw / total or 0, casts = by and by.n or 0, gap = by and by.gap or 0 }
+    end
+    for name, by in pairs(fight.castBy) do
+        if not fight.rawBy[name] then bySkill[#bySkill + 1] = { name = name, share = 0, casts = by.n, gap = by.gap } end
+    end
+    table.sort(bySkill, function(a, b)
+        if a.share ~= b.share then return a.share > b.share end
+        return a.name < b.name
+    end)
+    while #bySkill > MAX_SKILLS do table.remove(bySkill) end
+    local members = {}
+    for who, m in pairs(fight.members) do
+        local buffs = {}
+        for _, col in ipairs(fight.cols or {}) do
+            buffs[#buffs + 1] = { name = col, pct = m.samples > 0 and (m.has[col] or 0) / m.samples or 0,
+                                  mine = m.samples > 0 and (m.mine[col] or 0) / m.samples or 0 }
+        end
+        members[#members + 1] = { who = who, far = m.samples > 0 and m.far / m.samples or 0, buffs = buffs }
+    end
+    table.sort(members, function(a, b) return a.who < b.who end)
     return {
         time = fight.time, zone = fight.zone, boss = fight.boss, ms = ms,
         casts = fight.casts, woven = fight.woven, cpm = minutes > 0 and fight.casts / minutes or 0, early = fight.early,
@@ -243,6 +334,9 @@ local function Record(fight, skills, ms)
         rows = FI.Rows(fight, skills), syn = syn, deaths = deaths,
         lowMag = fight.low[POWERTYPE_MAGICKA], lowStam = fight.low[POWERTYPE_STAMINA], dryMs = fight.dryMs,
         crux = fight.oh.crux, cure = fight.oh.cure, mael = fight.oh.mael, flow = fight.oh.flow,
+        rawHps = ms > 0 and total * 1000 / ms or 0, active = active / windows, dips = dips, dipMs = dipMs,
+        fullMs = fight.fullMs, back = fight.ticks > 0 and fight.backTicks / fight.ticks or 0,
+        skills = bySkill, members = members,
     }
 end
 

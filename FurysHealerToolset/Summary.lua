@@ -65,6 +65,15 @@ Fill = function()
     L.Add(string.format(GetString(FURYSHEALERTOOLSET_EARLY_LINE), f.early))
     L.Add(string.format(GetString(FURYSHEALERTOOLSET_HEALING_LINE), HT.Theme.Short(f.healing), HT.Theme.Short(f.hps)))
     L.Add(string.format(GetString(FURYSHEALERTOOLSET_OVERHEAL_LINE), Pct(f.overPct)))
+    if f.skills then
+        -- Report (2026.12.20.13): raw healing, activity, weaving, back bar.
+        L.Add(string.format(GetString(FURYSHEALERTOOLSET_REP_RAW), HT.Theme.Short(f.rawHps)))
+        L.Add(string.format(GetString(FURYSHEALERTOOLSET_REP_ACTIVE), Pct(f.active)))
+        if f.dips > 0 then L.Add(string.format(GetString(FURYSHEALERTOOLSET_REP_DIPS), f.dips, Seconds(f.dipMs)), "warn") end
+        L.Add(string.format(GetString(FURYSHEALERTOOLSET_REP_WOVEN), Pct(f.casts > 0 and f.woven / f.casts or 0)))
+        L.Add(string.format(GetString(FURYSHEALERTOOLSET_REP_BACK), Pct(f.back)))
+        L.Add(GetString(FURYSHEALERTOOLSET_REP_DEPENDS), "sub")
+    end
 
     L.Add(string.format(GetString(FURYSHEALERTOOLSET_DEATHS_N), #f.deaths), "title")
     for _, d in ipairs(f.deaths) do
@@ -91,6 +100,26 @@ Fill = function()
             r.pct >= 0.8 and "good" or (r.pct < 0.5 and "warn" or nil))
     end
 
+    if f.skills and #f.skills > 0 then
+        L.Add(GetString(FURYSHEALERTOOLSET_REP_BY_SKILL), "title")
+        for _, k in ipairs(f.skills) do
+            L.Add(string.format(GetString(FURYSHEALERTOOLSET_REP_SKILL_LINE), k.name, k.casts, Pct(k.share),
+                k.casts > 1 and Seconds(k.gap) or "-"))
+        end
+    end
+
+    if f.members and #f.members > 0 then
+        L.Add(GetString(FURYSHEALERTOOLSET_REP_MEMBERS), "title")
+        for _, m in ipairs(f.members) do
+            local parts = {}
+            for _, b in ipairs(m.buffs) do
+                parts[#parts + 1] = string.format(GetString(FURYSHEALERTOOLSET_REP_MEMBER_BUFF), b.name, Pct(b.pct), Pct(b.mine))
+            end
+            L.Add(m.who .. ": " .. table.concat(parts, "; "), nil)
+            if m.far >= 0.2 then L.Add(string.format(GetString(FURYSHEALERTOOLSET_REP_FAR), m.who, Pct(m.far)), "warn") end
+        end
+    end
+
     L.Add(GetString(FURYSHEALERTOOLSET_SYNERGIES_YOU_GAVE), "title")
     if #f.syn == 0 then L.Add(GetString(FURYSHEALERTOOLSET_NO_SYNERGIES), "sub") end
     for _, s in ipairs(f.syn) do
@@ -110,6 +139,7 @@ Fill = function()
     L.Add(GetString(FURYSHEALERTOOLSET_RESOURCES), "title")
     L.Add(string.format(GetString(FURYSHEALERTOOLSET_LOWEST_LINE), Pct(f.lowMag), Pct(f.lowStam)))
     L.Add(string.format(GetString(FURYSHEALERTOOLSET_DRY_LINE), Seconds(f.dryMs)))
+    if f.fullMs then L.Add(string.format(GetString(FURYSHEALERTOOLSET_REP_FULL), Seconds(f.fullMs))) end
     L.Done()
 end
 
