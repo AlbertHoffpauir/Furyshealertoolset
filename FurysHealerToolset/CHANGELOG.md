@@ -1,5 +1,8 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.21.04
+- **Before the pull** tile in Fury's Command Center (shared with Tank Toolset through LibFury): food or drink, mundus, empty skill and champion slots, only while you queue or are grouped in a dungeon or trial. Needs LibFury 2026.12.21.03.
+
 ## 2026.12.21.03
 - Full code review, fixes: Healer test can't start in the middle of a fight or adopt a fight from before you pressed Start; Set timers no longer leak a global name; Enemy debuffs rereads your bars every 10 seconds at most; the Setup check page reads your skills once per 10 seconds instead of on every redraw; More facts are only gathered while the Fight summary is on; the alpha and walkthrough pop-ups stay answered across characters.
 

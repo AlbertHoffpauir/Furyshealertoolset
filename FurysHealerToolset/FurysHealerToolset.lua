@@ -17,7 +17,7 @@ local HT = FurysHealerToolset
 
 HT.name    = "FurysHealerToolset"
 HT.title   = "Fury's Healer Toolset"
-HT.version = "2026.12.21.03"
+HT.version = "2026.12.21.04"
 
 local defaults = {
     welcomed = false,
@@ -507,6 +507,10 @@ end)
 local function OnPlayerActivated()
     EVENT_MANAGER:UnregisterForEvent(HT.name, EVENT_PLAYER_ACTIVATED)
     HT.Theme.Welcome(sv, "welcomed", GetString(FURYSHEALERTOOLSET_WELCOME))
+    -- 2026.12.21.04 (Command Center review B1): the "Before the pull" tile in Fury's Command Center
+    -- (an optional addon), shared with Tank Toolset through LibFury: food, mundus, empty skill and
+    -- champion slots, only while you queue or are grouped in a dungeon or trial.
+    if FurysCommandCenter then LibFury.Ready:Tile(FurysCommandCenter, HT.Theme.MENU_NAME) end
 end
 
 local function OnAddOnLoaded(_, name)
