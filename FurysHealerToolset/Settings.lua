@@ -79,7 +79,7 @@ function HT.InitSettings()
     local options = {
         { type = "description", text = GetString(FURYSHEALERTOOLSET_SETTINGS_INTRO) },
         { type = "button", name = GetString(FURYSHEALERTOOLSET_START_HERE), width = "half",
-          tooltip = GetString(FURYSHEALERTOOLSET_START_HERE_TIP), func = function() HT.ShowStart() end },
+          tooltip = GetString(FURYSHEALERTOOLSET_START_HERE_TIP), func = function() HT.ShowWalkthrough() end },
         { type = "button", name = GetString(FURYSHEALERTOOLSET_MOVE_BOXES), width = "half",
           tooltip = GetString(FURYSHEALERTOOLSET_MOVE_BOXES_TIP), func = function() HT.Theme.StartMoving(HT.OpenSettings) end },
         { type = "button", name = GetString(FURYSHEALERTOOLSET_FIGHT_SUMMARY), width = "half",

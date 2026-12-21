@@ -17,10 +17,11 @@ local HT = FurysHealerToolset
 
 HT.name    = "FurysHealerToolset"
 HT.title   = "Fury's Healer Toolset"
-HT.version = "2026.12.20.06"
+HT.version = "2026.12.20.07"
 
 local defaults = {
     welcomed = false,
+    walkthroughPending = true,  -- Start here opens over the window the first time it opens
     moving = false,             -- the boxes can be dragged (never saved on: see OnAddOnLoaded)
     namesAs = "account",        -- players by "account" (@name) or "character"
 
@@ -320,10 +321,11 @@ function HT.PickStep(index)
 end
 
 ------------------------------------------------------------------------------
--- What each part does: one page on how the addon works (LibFury T.StartPage), /fheal guide.
+-- What each part does: one page on how the addon works (LibFury T.StartPage), /fheal guide. The same
+-- sections are the Overview of the Healer Toolset window.
 -- Start here itself is the walkthrough in Walkthrough.lua.
 ------------------------------------------------------------------------------
-local START_SECTIONS = {
+HT.START_SECTIONS = {
     { title = GetString(FURYSHEALERTOOLSET_GUIDE_1_TITLE), lines = {
         GetString(FURYSHEALERTOOLSET_GUIDE_1_A), GetString(FURYSHEALERTOOLSET_GUIDE_1_B), GetString(FURYSHEALERTOOLSET_GUIDE_1_C) } },
     { title = GetString(FURYSHEALERTOOLSET_GUIDE_2_TITLE), lines = {
@@ -346,13 +348,21 @@ local startReady = false
 function HT.ShowGuide()
     local win = FurysHealerToolset_StartHere
     local T = HT.Theme
-    T.StartPage(win, GetString(FURYSHEALERTOOLSET_GUIDE_INTRO), START_SECTIONS)
+    T.StartPage(win, GetString(FURYSHEALERTOOLSET_GUIDE_INTRO), HT.START_SECTIONS)
     if not startReady then
         startReady = true
         T.SetTitle(win, HT.title, HT.version)
         local gear = T.Gear(win, win:GetNamedChild("Close"), HT.OpenSettings, GetString(FURYSHEALERTOOLSET_SETTINGS_TIP))
         T.TitleIcons(win, gear)
     end
+end
+
+-- The Healer Toolset window (/fheal, the Command Center icon): the healer page (Page.lua), like
+-- Tank Toolset's tank page. The first time it opens, the Start here walkthrough opens over it.
+function HT.ShowStart()
+    HT.HideGuide()
+    HT.ShowPage()
+    if HT.SV().walkthroughPending then HT.ShowWalkthrough() end
 end
 
 function HT.HideGuide()
@@ -364,7 +374,7 @@ end
 ------------------------------------------------------------------------------
 local function Help()
     HT.Msg(string.format(GetString(FURYSHEALERTOOLSET_HELP_TITLE), HT.title, HT.version))
-    for _, id in ipairs({ FURYSHEALERTOOLSET_HELP_GUIDE, FURYSHEALERTOOLSET_HELP_PAGE, FURYSHEALERTOOLSET_HELP_SETTINGS, FURYSHEALERTOOLSET_HELP_FIGHT,
+    for _, id in ipairs({ FURYSHEALERTOOLSET_HELP_MAIN, FURYSHEALERTOOLSET_HELP_GUIDE, FURYSHEALERTOOLSET_HELP_PAGE, FURYSHEALERTOOLSET_HELP_SETTINGS, FURYSHEALERTOOLSET_HELP_FIGHT,
         FURYSHEALERTOOLSET_HELP_TEST, FURYSHEALERTOOLSET_HELP_CARD, FURYSHEALERTOOLSET_HELP_VERIFY,
         FURYSHEALERTOOLSET_HELP_MOVE, FURYSHEALERTOOLSET_HELP_SKILLS, FURYSHEALERTOOLSET_HELP_DEBUG }) do
         HT.Msg(GetString(id))
@@ -376,8 +386,10 @@ local function Slash(args)
     local cmd = zo_strlower(first or "")
     if cmd == "verify" then
         HT.Test.Verify(rest)
-    elseif cmd == "" or cmd == "start" then
+    elseif cmd == "" then
         HT.ShowStart()
+    elseif cmd == "start" then
+        HT.ShowWalkthrough()
     elseif cmd == "guide" then
         HT.ShowGuide()
     elseif cmd == "settings" then

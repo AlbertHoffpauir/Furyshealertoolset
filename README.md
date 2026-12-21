@@ -21,7 +21,7 @@ The addon is made for keyboard and mouse. It is not built or tested for gamepad 
 ## Your first five minutes
 
 1. Install the addon and the libraries, then start the game.
-2. Type `/fheal` in chat and press Enter. **Start here** opens: a walkthrough in its own window, one part per step, with the real switches in it.
+2. Type `/fheal` in chat and press Enter (or click the Healer Toolset icon in the Command Center). The Healer Toolset window opens, and the first time **Start here** opens over it: a walkthrough in its own window, one part per step, with the real switches in it.
 3. On **Where are you as a healer?**, pick **Starting out**, **Dungeons** or **Trials**, or turn on each part yourself in the steps after it.
 4. On **Place your boxes**, click **Move my boxes** and drag each box where you like it. Click **Done** or press Esc, and the walkthrough comes back.
 5. Go heal something.
@@ -68,7 +68,8 @@ Each box, and the fight summary, has **Only when my group role is Healer**, so i
 
 ## Commands
 
-- `/fheal` opens Start here.
+- `/fheal` opens the Healer Toolset window: your role and stats, what your bars and gear give, which parts are on, your last fight and your last Healer card.
+- `/fheal start` opens Start here.
 - `/fheal guide` opens one page on what each part does.
 - `/fheal settings`, `/fheal fight`, `/fheal test`, `/fheal card`, `/fheal move`.
 - `/fheal skills` prints what the addon read from your bars and gear.

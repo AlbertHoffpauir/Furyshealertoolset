@@ -1,4 +1,5 @@
--- Fury's Healer Toolset - Start here: a walkthrough in its own window (LibFury T.SettingsWindow
+-- Fury's Healer Toolset - Start here: a walkthrough (2026.12.20.07: opens over the Healer Toolset
+-- window the first time it opens, and from its Start here button; /fheal start) in its own window (LibFury T.SettingsWindow
 -- with steps), one part per step, with the real switches in it. Nothing sends you to the settings:
 -- every choice is made right here. The one-page explanation is still there as "What each part
 -- does" (last step, and /fheal guide).
@@ -175,7 +176,8 @@ local function StepDone()
         } }
 end
 
-function HT.ShowStart()
+function HT.ShowWalkthrough()
+    HT.SV().walkthroughPending = nil
     HT.HideGuide()
     if not walk then
         walk = HT.Theme.SettingsWindow(nil, {
