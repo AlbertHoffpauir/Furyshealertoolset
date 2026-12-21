@@ -18,7 +18,11 @@ local function O(field, suggested)
     local source = HT.WalkOption(field)
     local option = {}
     for key, value in pairs(source) do option[key] = value end
-    option.suggested = suggested
+    if suggested then
+        option.suggested = true
+    elseif HT.InAStep(field) then
+        option.suggested = function() return HT.StepSuggests(field) end
+    end
     return option
 end
 

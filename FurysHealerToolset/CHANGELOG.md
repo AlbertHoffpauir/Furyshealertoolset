@@ -1,5 +1,11 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.21.10
+- **"Where are you as a healer?" no longer turns anything on.** Picking a step now only marks that step's switches with (suggested) in Start here, and every switch is your own click. Switches you already turned on stay as they are.
+- Start here's first page no longer says "Nothing is turned on yet" when things are on.
+- `/fheal options` and `/fheal config` open the settings, as in every Fury addon. Needs LibFury 2026.12.21.11.
+- Fix: the window's title bar showed version 2026.12.21.08 in build .09.
+
 ## 2026.12.21.09
 - One shape for all Fury role toolsets. The Healer Toolset window now has five tabs: Overview, Setup check, Fights, Test, Learn. The fight summary is the Fights tab (same content, Older and Newer at the bottom) and the Healer test is the Test tab. They no longer open as windows of their own.
 - "Fight summary" is now called "Fights" everywhere. /fheal fights opens it (/fheal fight still works).
