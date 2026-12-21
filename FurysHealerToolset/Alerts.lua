@@ -92,11 +92,10 @@ end
 local function Harmful(tag)
     local list = {}
     local now = GetFrameTimeSeconds()
-    for index = 1, GetNumBuffs(tag) do
-        local name, started, ends, _, _, _, _, effectType, _, statusType = GetUnitBuffInfo(tag, index)
-        if effectType == BUFF_EFFECT_TYPE_DEBUFF and statusType ~= STATUS_EFFECT_TYPE_NONE
-            and ends > started and ends - now >= 2 then
-            list[#list + 1] = zo_strformat(SI_ABILITY_NAME, name)
+    for _, e in ipairs(LibFury.Fight.Buffs(tag)) do
+        if e.effectType == BUFF_EFFECT_TYPE_DEBUFF and e.statusType ~= STATUS_EFFECT_TYPE_NONE
+            and e.ending > e.started and e.ending - now >= 2 then
+            list[#list + 1] = e.name
         end
     end
     return list
@@ -232,10 +231,9 @@ local function Refresh()
     if wantHeavy ~= heavyOn then
         heavyOn = wantHeavy
         if wantHeavy then
-            EVENT_MANAGER:RegisterForEvent(NAME .. "Begin", EVENT_COMBAT_EVENT, OnBegin)
-            EVENT_MANAGER:AddFilterForEvent(NAME .. "Begin", EVENT_COMBAT_EVENT, REGISTER_FILTER_COMBAT_RESULT, ACTION_RESULT_BEGIN)
+            LibFury.Fight.On(NAME, "castBegin", function(...) OnBegin(nil, ...) end)
         else
-            EVENT_MANAGER:UnregisterForEvent(NAME .. "Begin", EVENT_COMBAT_EVENT)
+            LibFury.Fight.Off(NAME, "castBegin")
             heavy = {}
         end
     end

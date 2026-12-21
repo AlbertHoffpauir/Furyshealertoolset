@@ -1,5 +1,10 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.21.01
+- **Learn: what healing guides agree on.** The outcomes guides share (heal ahead of the damage, renew on time, keep your effects up, reach everyone, never run dry, keep people alive first, and more), each with where the addon shows it. Where guides disagree (skills, gear, champion stars) the addon takes no side.
+- **More facts (information only)**, a new switch in the Fight summary box: burst heal share, first up after the pull, Off Balance and your weapon enchants on the enemy, players reached per cast, your magicka when group health dropped fast, ultimate, and the healing-done effects on you at your biggest heals. Never judged, never part of the Healer test.
+- **Shared fight reader.** Fight events and buff reads now come through LibFury, so when another Fury toolset reads the same facts the game sends them once. Needs LibFury 2026.12.21.01 and a full game restart.
+
 ## 2026.12.20.13
 - **One place for healing (single pane of glass).** The Healer Toolset window has tabs: Overview, **Setup check** and **Learn**. Outcomes, not recipes: nothing names a skill, set or champion star you should use.
 - **Setup check**: kinds of healing on your bars, what your setup gives the group, the buffs in your Group buffs box that nothing of yours gives, your numbers, what your slotted champion stars do for the heals on your bars, ready to go (food, mundus, gear, weapon charge, empty slots, unspent points), and what only works from one bar. Check again and Copy as text.

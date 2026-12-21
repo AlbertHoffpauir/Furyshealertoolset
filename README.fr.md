@@ -19,7 +19,7 @@ Il est fait pour les soigneurs qui débutent, et il continue d'aider quand vous 
 Il vous faut ces bibliothèques gratuites. Dans Minion, cherchez chacune et installez-la.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (version 43 ou plus récente). Elle crée la page des réglages.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.20.04 ou plus récente). Elle contient l'apparence, les fenêtres contextuelles et les fenêtres de réglages communes à tous les addons Fury.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.01 ou plus récente). Elle contient l'apparence, les fenêtres contextuelles et les fenêtres de réglages communes à tous les addons Fury.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 ou plus récente), par votan, Sharlikran et Dack. LibFury en a besoin.
 
 L'addon est fait pour le clavier et la souris. Il n'est ni conçu ni testé pour le mode manette.

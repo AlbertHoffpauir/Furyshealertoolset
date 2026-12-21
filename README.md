@@ -17,7 +17,7 @@ It is made for healers who are starting out, and it keeps helping as you grow in
 You need these free libraries. In Minion, search for each one and install it.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (version 43 or newer). It makes the settings page.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.20.04 or newer). It holds the look, pop-ups and settings windows that all Fury addons share.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.01 or newer). It holds the look, pop-ups and settings windows that all Fury addons share.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 or newer), by votan, Sharlikran and Dack. LibFury needs it.
 
 The addon is made for keyboard and mouse. It is not built or tested for gamepad mode.
@@ -44,7 +44,7 @@ Three tabs. Nothing in them tells you which skill, set or champion star to use: 
 
 - **Overview**: your role and stats, what your bars, class passives and gear give, which parts are on, your last fight and your last Healer card.
 - **Setup check**: the kinds of healing on your bars (burst, over time, ground, damage shield, more than one player, single target), what your setup gives the group, the buffs in your Group buffs box that nothing of yours gives, your numbers, what your slotted champion stars do for the heals on your bars (checked and shown, never recommended, as in Tank Toolset), whether you are ready (food, mundus, gear, weapon charge, empty slots, unspent points), and set bonuses or effects that only work from one bar. **Copy as text** for asking advice.
-- **Learn**: the growth path from Starting out to Trials, and short Why cards behind the numbers.
+- **Learn**: what healing guides agree on (the outcomes, with where the addon shows each one), the growth path from Starting out to Trials, and short Why cards behind the numbers.
 
 ## The boxes
 
@@ -65,6 +65,8 @@ Overheal trackers, each with its own switch: Ink-Scribe's Verve (Arcanist), Spel
 ## Fight summary
 
 Type `/fheal fight`. Your last 10 fights: casts per minute, early recasts, healing done and overheal, raw healing per second (overheal included), active time, dips under half your average, how many skills had a light attack before them, time on your back bar, healing by skill with each skill's longest gap, your group buffs on each player during the boss, what you kept up, the synergies you gave, and your resources (lowest, time dry, time full). Every number depends on the fight: none of them is a pass mark.
+
+**More facts (information only)** adds, for players who want them: the share of your casts that were burst heals, how long after the pull each of your effects first went up, Off Balance and your weapon enchants on the enemy, players reached per cast for your group buffs, your magicka when group health dropped fast, ultimate gained and cast, and the healing-done effects on you at your biggest heals. None of it is judged or counted in the Healer test.
 
 **Encounter log in dungeons and trials** turns the game's encounter log on when you enter a group dungeon or trial, and off when you leave, for players who upload their logs.
 

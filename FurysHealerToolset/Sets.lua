@@ -115,6 +115,14 @@ local function Update()
     b.Show(#worn > 0 and (not SV().setsCombatOnly or IsUnitInCombat("player")) and HT.RoleOk("setsHealerOnly"))
 end
 
+-- Through LibFury's shared fight reader (one game event for every Fury addon that reads it).
+local FEEDS = {
+    worn = function() dirty = true end,
+    bars = function() dirty = true end,
+    playerHit = function(...) OnCombat(nil, ...) end,
+    playerEffect = function(...) OnEffect(nil, ...) end,
+}
+
 local function Refresh()
     local want = SV().setsOn == true
     if want and not b then Build() end
@@ -124,20 +132,11 @@ local function Refresh()
         dirty = true
         EVENT_MANAGER:RegisterForUpdate(NAME, TICK, Update)
         -- Gear or bars changed: read them again on the next tick.
-        EVENT_MANAGER:RegisterForEvent(NAME, EVENT_INVENTORY_SINGLE_SLOT_UPDATE, function() dirty = true end)
-        EVENT_MANAGER:AddFilterForEvent(NAME, EVENT_INVENTORY_SINGLE_SLOT_UPDATE, REGISTER_FILTER_BAG_ID, BAG_WORN)
-        EVENT_MANAGER:RegisterForEvent(NAME, EVENT_ACTION_SLOTS_ALL_HOTBARS_UPDATED, function() dirty = true end)
-        EVENT_MANAGER:RegisterForEvent(NAME, EVENT_COMBAT_EVENT, OnCombat)
-        EVENT_MANAGER:AddFilterForEvent(NAME, EVENT_COMBAT_EVENT, REGISTER_FILTER_SOURCE_COMBAT_UNIT_TYPE, COMBAT_UNIT_TYPE_PLAYER)
-        EVENT_MANAGER:RegisterForEvent(NAME, EVENT_EFFECT_CHANGED, OnEffect)
-        EVENT_MANAGER:AddFilterForEvent(NAME, EVENT_EFFECT_CHANGED, REGISTER_FILTER_UNIT_TAG, "player")
+        for feed, fn in pairs(FEEDS) do LibFury.Fight.On(NAME, feed, fn) end
     elseif not want and looping then
         looping = false
         EVENT_MANAGER:UnregisterForUpdate(NAME)
-        EVENT_MANAGER:UnregisterForEvent(NAME, EVENT_COMBAT_EVENT)
-        EVENT_MANAGER:UnregisterForEvent(NAME, EVENT_EFFECT_CHANGED)
-        EVENT_MANAGER:UnregisterForEvent(NAME, EVENT_INVENTORY_SINGLE_SLOT_UPDATE)
-        EVENT_MANAGER:UnregisterForEvent(NAME, EVENT_ACTION_SLOTS_ALL_HOTBARS_UPDATED)
+        for feed in pairs(FEEDS) do LibFury.Fight.Off(NAME, feed) end
     end
     if b then
         if want then Update() else b.Show(false) end

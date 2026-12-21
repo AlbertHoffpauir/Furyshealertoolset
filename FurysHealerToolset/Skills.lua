@@ -419,9 +419,8 @@ end
 
 -- Your effects on a unit: name -> ends (game seconds).
 local function Mine(tag, into)
-    for index = 1, GetNumBuffs(tag) do
-        local name, _, ends, _, _, _, _, _, _, _, _, _, byMe = GetUnitBuffInfo(tag, index)
-        if byMe then into[zo_strformat(SI_ABILITY_NAME, name)] = ends end
+    for _, e in ipairs(LibFury.Fight.Buffs(tag)) do
+        if e.byMe then into[e.name] = e.ending end
     end
 end
 

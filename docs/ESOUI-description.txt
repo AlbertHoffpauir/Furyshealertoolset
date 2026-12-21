@@ -28,7 +28,7 @@ Everything starts turned off. Nothing shows until you turn it on.
 You need three small libraries. They are free, and the addon won't load without them. In Minion, search for each one and install it.
 [LIST]
 [*][URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (version 43 or newer). It makes the settings page.
-[*][URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.20.04 or newer). It holds the look, pop-ups and settings windows that all Fury addons share.
+[*][URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.21.01 or newer). It holds the look, pop-ups and settings windows that all Fury addons share.
 [*][URL="https://www.esoui.com/downloads/info2125-LibAsync.html"]LibAsync[/URL] (3.1.6 or newer), by votan, Sharlikran and Dack. LibFury needs it.
 [/LIST]
 The addon is made for keyboard and mouse. It is not built or tested for gamepad mode.
@@ -55,7 +55,7 @@ Type [FONT="Courier New"][B]/fheal[/B][/FONT]. This works right away, with nothi
 [LIST]
 [*][B]Overview[/B]: your role and step, your stats, what your bars, class passives and gear give, which parts are on, your last fight and your last Healer card.
 [*][B]Setup check[/B]: the kinds of healing on your bars (burst, over time, ground, damage shield, more than one player, single target), what your setup gives the group, the buffs in your Group buffs box that nothing of yours gives, your numbers, what your slotted champion stars do for the heals on your bars (checked and shown, never recommended), whether you are ready (food, mundus, gear, weapon charge, empty slots, unspent points), and what only works from one bar. [B]Copy as text[/B] for asking advice.
-[*][B]Learn[/B]: the growth path from Starting out to Trials, and short Why cards behind the numbers.
+[*][B]Learn[/B]: what healing guides agree on (the outcomes, with where the addon shows each one), the growth path from Starting out to Trials, and short Why cards behind the numbers.
 [*][B]Start here[/B], the settings gear and [B]Healer test[/B] in the title bar.
 [/LIST]
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Alerts[/B][/COLOR][/FONT][/SIZE]
@@ -88,6 +88,8 @@ A line for each set you wear whose bonus has a cooldown: ready, or the seconds u
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Fight summary[/B][/COLOR][/FONT][/SIZE]
 Type [FONT="Courier New"][B]/fheal fight[/B][/FONT]. Your last 10 fights: casts per minute, early recasts, healing done and overheal, raw healing per second (overheal included), active time, dips under half your average, how many skills had a light attack before them, time on your back bar, healing by skill with each skill's longest gap, your group buffs on each player during the boss, what you kept up, the synergies you gave, and your resources (lowest, time dry, time full). Every number depends on the fight: none of them is a pass mark.
+
+[B]More facts (information only)[/B] adds, for players who want them: the share of your casts that were burst heals, how long after the pull each of your effects first went up, Off Balance and your weapon enchants on the enemy, players reached per cast for your group buffs, your magicka when group health dropped fast, ultimate gained and cast, and the healing-done effects on you at your biggest heals. None of it is judged or counted in the Healer test.
 
 [B]Encounter log in dungeons and trials[/B] turns the game's encounter log on when you enter a group dungeon or trial, and off when you leave, for players who upload their logs.
 

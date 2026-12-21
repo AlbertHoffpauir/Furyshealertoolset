@@ -61,9 +61,8 @@ end
 local function Read(tag, own, now)
     local list, seen = {}, {}
     local known = Named()
-    for index = 1, GetNumBuffs(tag) do
-        local name, _, ends, _, _, _, _, effectType, _, _, _, _, byMe = GetUnitBuffInfo(tag, index)
-        name = zo_strformat(SI_ABILITY_NAME, name)
+    for _, e in ipairs(LibFury.Fight.Buffs(tag)) do
+        local name, ends, effectType, byMe = e.name, e.ending, e.effectType, e.byMe
         if effectType == BUFF_EFFECT_TYPE_DEBUFF and (known[name] or byMe) then
             local entry = seen[name]
             local left = ends - now
@@ -143,11 +142,11 @@ local function Refresh()
         looping = true
         skills = nil
         EVENT_MANAGER:RegisterForUpdate(NAME, TICK, Update)
-        EVENT_MANAGER:RegisterForEvent(NAME, EVENT_ACTION_SLOTS_ALL_HOTBARS_UPDATED, function() skills = nil end)
+        LibFury.Fight.On(NAME, "bars", function() skills = nil end)
     elseif not want and looping then
         looping = false
         EVENT_MANAGER:UnregisterForUpdate(NAME)
-        EVENT_MANAGER:UnregisterForEvent(NAME, EVENT_ACTION_SLOTS_ALL_HOTBARS_UPDATED)
+        LibFury.Fight.Off(NAME, "bars")
     end
     if b then
         if want then Update() else b.Show(false) end

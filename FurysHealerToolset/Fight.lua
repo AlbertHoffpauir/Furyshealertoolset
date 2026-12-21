@@ -26,7 +26,6 @@ HT.Fight = FI
 local NAME = "FurysHealerToolset_Fight"
 local TICK = 200            -- ms between samples
 local UPTIME_EVERY = 3      -- uptime is read every 3rd sample (600 ms)
-local OUT_GRACE = 3000      -- out of combat this long ends the fight
 local REVIEW_MS = 5000      -- a death review looks back this far
 local KEEP_MS = 6000        -- health and heals are kept this long
 local WINDOW_MS = 5000      -- report: raw healing and activity in 5 second windows
@@ -47,14 +46,12 @@ local TOP_HEALS = 5         -- More facts: your biggest heals
 local MENDING = { "Major Mending", "Minor Mending" }
 local ENCHANT_SLOTS = { EQUIP_SLOT_MAIN_HAND, EQUIP_SLOT_OFF_HAND, EQUIP_SLOT_BACKUP_MAIN, EQUIP_SLOT_BACKUP_OFF }
 
-local HEALS = { ACTION_RESULT_HEAL, ACTION_RESULT_CRITICAL_HEAL, ACTION_RESULT_HOT_TICK, ACTION_RESULT_HOT_TICK_CRITICAL }
 local DIRECT = { [ACTION_RESULT_HEAL] = true, [ACTION_RESULT_CRITICAL_HEAL] = true }
 
 local listening = false
 local Spike, ReadTarget, Extra
 local F           -- the fight now (nil out of a fight)
 local sk          -- what your skills and sets give (Skills.Scan), read at the fight's start
-local outToken = 0
 local endListeners = {}
 
 local function Clean(name) return zo_strformat("<<1>>", name) end
@@ -149,9 +146,8 @@ local function OnHeal(_, result, isError, abilityName, _, _, _, _, targetName, _
         local top = F.x.top
         if #top < TOP_HEALS or raw > top[#top].v then
             local on = {}
-            for index = 1, GetNumBuffs("player") do
-                local name = zo_strformat(SI_ABILITY_NAME, (GetUnitBuffInfo("player", index)))
-                if F.x.mending[name] then on[name] = true end
+            for _, e in ipairs(LibFury.Fight.Buffs("player")) do
+                if F.x.mending[e.name] then on[e.name] = true end
             end
             top[#top + 1] = { v = raw, on = on }
             table.sort(top, function(a, b) return a.v > b.v end)
@@ -248,9 +244,8 @@ local function Members()
             m.far = m.far + 1
         else
             local has = {}
-            for index = 1, GetNumBuffs(tag) do
-                local name, _, _, _, _, _, _, _, _, _, _, _, byMe = GetUnitBuffInfo(tag, index)
-                name = zo_strformat(SI_ABILITY_NAME, name)
+            for _, e in ipairs(LibFury.Fight.Buffs(tag)) do
+                local name, byMe = e.name, e.byMe
                 if byMe then has[name] = "me" elseif not has[name] then has[name] = "other" end
             end
             for _, col in ipairs(cols) do
@@ -281,8 +276,8 @@ ReadTarget = function(x, at, target)
     x.targetSamples = x.targetSamples + 1
     local ob, obMine = false, false
     local seen = {}
-    for index = 1, GetNumBuffs(target) do
-        local name, _, _, _, _, _, _, _, _, _, abilityId, _, byMe = GetUnitBuffInfo(target, index)
+    for _, e in ipairs(LibFury.Fight.Buffs(target)) do
+        local name, abilityId, byMe = e.raw, e.id, e.byMe
         local norm = Norm(name)
         if abilityId == OFF_BALANCE_ID or norm == x.obName or norm == "off balance" then
             ob = true
@@ -526,12 +521,12 @@ local function Record(fight, skills, ms)
     }
 end
 
-local function Finish(grace)
+local function Finish(endMs)
     if not F then return end
     EVENT_MANAGER:UnregisterForUpdate(NAME)
     local fight, skills = F, sk
     F = nil
-    local ms = GetFrameTimeMilliseconds() - fight.startMs - (grace or 0)
+    local ms = (endMs or GetFrameTimeMilliseconds()) - fight.startMs
     if ms < 3000 then return end
     local record = Record(fight, skills, ms)
     local sv = HT.SV()
@@ -544,21 +539,17 @@ local function Finish(grace)
     for _, fn in ipairs(endListeners) do fn(record, fight, skills) end
 end
 
-local function OnCombat(_, inCombat)
-    outToken = outToken + 1
-    if inCombat then
+-- LibFury's fight bounds: "start", or "end" 3 seconds after you left combat (leftAt).
+local function OnFight(kind, _, leftAt)
+    if kind == "start" then
         if not F then Start() end
-        return
+    else
+        Finish(leftAt)
     end
-    local token = outToken
-    zo_callLater(function()
-        if token == outToken and not IsUnitInCombat("player") then Finish(OUT_GRACE) end
-    end, OUT_GRACE)
 end
 
 -- For the test: end the fight now (its record goes to the listeners).
 function FI.EndNow()
-    outToken = outToken + 1
     Finish()
     -- Still fighting (the test passed mid-fight): the boxes start a fresh fight right away.
     if listening and IsUnitInCombat("player") then Start() end
@@ -577,47 +568,42 @@ local function Rescan()
     end
 end
 
+-- The game's events come through LibFury's shared fight reader: when Tank Toolset or another Fury
+-- addon reads the same feed, the game sends it once for both.
+local LFF = LibFury.Fight
+local FEEDS = {
+    fight = OnFight,
+    slotUsed = function(slot) OnSlotUsed(nil, slot) end,
+    death = function(tag, isDead) OnDeath(nil, tag, isDead) end,
+    bars = Rescan,
+    playerHeal = function(...) OnHeal(nil, ...) end,
+}
+local EXTRA_FEEDS = {
+    groupEffect = function(...) OnGroupEffect(nil, ...) end,
+    ultimate = function(...) OnUltimate(nil, ...) end,
+}
+
 local function Listen(on)
     if on == listening then return end
     listening = on
+    for feed, fn in pairs(FEEDS) do
+        if on then LFF.On(NAME, feed, fn) else LFF.Off(NAME, feed) end
+    end
     if on then
-        EVENT_MANAGER:RegisterForEvent(NAME, EVENT_PLAYER_COMBAT_STATE, OnCombat)
-        EVENT_MANAGER:RegisterForEvent(NAME, EVENT_ACTION_SLOT_ABILITY_USED, OnSlotUsed)
-        EVENT_MANAGER:RegisterForEvent(NAME, EVENT_UNIT_DEATH_STATE_CHANGED, OnDeath)
-        EVENT_MANAGER:RegisterForEvent(NAME, EVENT_ACTION_SLOTS_ALL_HOTBARS_UPDATED, Rescan)
-        for i, result in ipairs(HEALS) do
-            local name = NAME .. "Heal" .. i
-            EVENT_MANAGER:RegisterForEvent(name, EVENT_COMBAT_EVENT, OnHeal)
-            EVENT_MANAGER:AddFilterForEvent(name, EVENT_COMBAT_EVENT, REGISTER_FILTER_COMBAT_RESULT, result,
-                REGISTER_FILTER_SOURCE_COMBAT_UNIT_TYPE, COMBAT_UNIT_TYPE_PLAYER)
-        end
-        if IsUnitInCombat("player") and not F then Start() end
+        if LFF.InFight() and not F then Start() end
     else
-        EVENT_MANAGER:UnregisterForEvent(NAME, EVENT_PLAYER_COMBAT_STATE)
-        EVENT_MANAGER:UnregisterForEvent(NAME, EVENT_ACTION_SLOT_ABILITY_USED)
-        EVENT_MANAGER:UnregisterForEvent(NAME, EVENT_UNIT_DEATH_STATE_CHANGED)
-        EVENT_MANAGER:UnregisterForEvent(NAME, EVENT_ACTION_SLOTS_ALL_HOTBARS_UPDATED)
-        for i in ipairs(HEALS) do EVENT_MANAGER:UnregisterForEvent(NAME .. "Heal" .. i, EVENT_COMBAT_EVENT) end
         EVENT_MANAGER:UnregisterForUpdate(NAME)
         F, sk = nil, nil
-        outToken = outToken + 1
     end
 end
 
--- More facts needs two more events, only while its switch and the fight reader are on.
+-- More facts needs two more feeds, only while its switch and the fight reader are on.
 local extraOn = false
 local function ListenExtra(on)
     if on == extraOn then return end
     extraOn = on
-    if on then
-        EVENT_MANAGER:RegisterForEvent(NAME .. "Reach", EVENT_EFFECT_CHANGED, OnGroupEffect)
-        EVENT_MANAGER:AddFilterForEvent(NAME .. "Reach", EVENT_EFFECT_CHANGED, REGISTER_FILTER_UNIT_TAG_PREFIX, "group")
-        EVENT_MANAGER:RegisterForEvent(NAME .. "Ult", EVENT_POWER_UPDATE, OnUltimate)
-        EVENT_MANAGER:AddFilterForEvent(NAME .. "Ult", EVENT_POWER_UPDATE, REGISTER_FILTER_UNIT_TAG, "player",
-            REGISTER_FILTER_POWER_TYPE, POWERTYPE_ULTIMATE)
-    else
-        EVENT_MANAGER:UnregisterForEvent(NAME .. "Reach", EVENT_EFFECT_CHANGED)
-        EVENT_MANAGER:UnregisterForEvent(NAME .. "Ult", EVENT_POWER_UPDATE)
+    for feed, fn in pairs(EXTRA_FEEDS) do
+        if on then LFF.On(NAME, feed, fn) else LFF.Off(NAME, feed) end
     end
 end
 

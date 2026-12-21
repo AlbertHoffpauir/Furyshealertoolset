@@ -317,8 +317,7 @@ function Q.Start()
     run = {}
     HT.Fight.Refresh()
     EVENT_MANAGER:RegisterForUpdate(NAME, TICK, Tick)
-    EVENT_MANAGER:RegisterForEvent(NAME, EVENT_UNIT_DEATH_STATE_CHANGED, OnDeath)
-    EVENT_MANAGER:AddFilterForEvent(NAME, EVENT_UNIT_DEATH_STATE_CHANGED, REGISTER_FILTER_UNIT_TAG, "player")
+    LibFury.Fight.On(NAME, "death", function(tag, isDead) OnDeath(nil, tag, isDead) end)
     Say(GetString(FURYSHEALERTOOLSET_TEST_STARTED))
     ShowHud(nil)
     if testWin then SCENE_MANAGER:HideTopLevel(testWin) end
@@ -328,7 +327,7 @@ Stop = function()
     if not run then return end
     run = nil
     EVENT_MANAGER:UnregisterForUpdate(NAME)
-    EVENT_MANAGER:UnregisterForEvent(NAME, EVENT_UNIT_DEATH_STATE_CHANGED)
+    LibFury.Fight.Off(NAME, "death")
     HideHud()
     HT.Fight.Refresh()
 end

@@ -83,9 +83,8 @@ end
 -- name -> "me" or "other" for one unit's effects, and name -> when it ends (game seconds).
 local function Has(tag)
     local has, ends = {}, {}
-    for index = 1, GetNumBuffs(tag) do
-        local name, _, ending, _, _, _, _, _, _, _, _, _, byMe = GetUnitBuffInfo(tag, index)
-        name = zo_strformat(SI_ABILITY_NAME, name)
+    for _, e in ipairs(LibFury.Fight.Buffs(tag)) do
+        local name, ending, byMe = e.name, e.ending, e.byMe
         if byMe then has[name] = "me" elseif not has[name] then has[name] = "other" end
         if not ends[name] or ending > ends[name] then ends[name] = ending end
     end
