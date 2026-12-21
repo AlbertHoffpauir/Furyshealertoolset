@@ -62,7 +62,17 @@ local function Fill()
     -- Your stats
     L.Add(GetString(FURYSHEALERTOOLSET_PAGE_STATS), "title")
     for _, stat in ipairs(STATS) do
-        L.Add(string.format(line, zo_strformat("<<1>>", GetString("SI_DERIVEDSTATS", stat)), T.Num(GetPlayerStat(stat))))
+        local name = zo_strformat("<<1>>", GetString("SI_DERIVEDSTATS", stat))
+        if stat == STAT_HEALING_DONE then
+            -- The plain stat reads 0; the character sheet's Healing Done is an advanced stat (a percent).
+            -- Left out when this game version doesn't have it.
+            if ADVANCED_STAT_DISPLAY_TYPE_HEALING_DONE then
+                local _, _, percent = GetAdvancedStatValue(ADVANCED_STAT_DISPLAY_TYPE_HEALING_DONE)
+                L.Add(string.format(line, name, zo_strformat(SI_STAT_VALUE_PERCENT, percent)))
+            end
+        else
+            L.Add(string.format(line, name, T.Num(GetPlayerStat(stat))))
+        end
     end
 
     -- What you give
@@ -134,7 +144,7 @@ end
 
 local function Build()
     local T = HT.Theme
-    win = HT.NewWindow(NAME, 680, 760, HT.title, 64)
+    win = HT.NewWindow(NAME, 780, 760, HT.title, 64)
     local title = win:GetNamedChild("Title")
     T.SetTitle(win, HT.title, HT.version)
     local close = win:GetNamedChild("Close")

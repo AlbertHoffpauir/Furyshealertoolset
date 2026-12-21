@@ -1,5 +1,9 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.20.09
+- Healer Toolset window: wider, so Start here and Healer test no longer overlap in the title bar.
+- Healing Done in Your stats now shows the character sheet's percent (it read 0).
+
 ## 2026.12.20.08
 - **Heavy-hit sound picker**: choose which game sound plays with heavy-hit warnings, with a Test button to hear it (Alerts box and Start here).
 
