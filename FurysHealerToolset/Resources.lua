@@ -42,7 +42,7 @@ local function OthersForce()
     local now = GetFrameTimeSeconds()
     for index = 1, GetNumBuffs("player") do
         local name, _, ends, _, _, _, _, _, _, _, _, _, byMe = GetUnitBuffInfo("player", index)
-        if not byMe and zo_strformat(SI_ABILITY_NAME, name) == "Major Force" and ends > now then return ends - now end
+        if not byMe and zo_strformat(SI_ABILITY_NAME, name) == HT.EffectName("Major Force") and ends > now then return ends - now end
     end
     return nil
 end

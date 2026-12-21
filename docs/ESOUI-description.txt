@@ -10,7 +10,7 @@
 
 [CENTER][SIZE="6"][FONT="Georgia"][COLOR="#A08CFF"][B]Fury's Healer Toolset[/B][/COLOR][/FONT][/SIZE]
 [SIZE="3"][COLOR="#5CC2FF"][I]What needs you, what you keep up, who has your buffs, and how your fights went. In one place.[/I][/COLOR][/SIZE][/CENTER]
-[CENTER][SIZE="2"][COLOR="#B4B0D8"]Languages (follows your game client): English, Deutsch, Fran&#231;ais, Espa&#241;ol, &#1056;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;, &#26085;&#26412;&#35486;, &#31616;&#20307;&#20013;&#25991;[/COLOR][/SIZE][/CENTER]
+[CENTER][SIZE="2"][COLOR="#B4B0D8"]Languages (follows your game client). README in each language: [URL="https://github.com/AlbertHoffpauir/Furyshealertoolset/blob/main/README.md"]English[/URL] | [URL="https://github.com/AlbertHoffpauir/Furyshealertoolset/blob/main/README.de.md"]Deutsch[/URL] | [URL="https://github.com/AlbertHoffpauir/Furyshealertoolset/blob/main/README.fr.md"]Fran&#231;ais[/URL] | [URL="https://github.com/AlbertHoffpauir/Furyshealertoolset/blob/main/README.es.md"]Espa&#241;ol[/URL] | [URL="https://github.com/AlbertHoffpauir/Furyshealertoolset/blob/main/README.ru.md"]&#1056;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;[/URL] | [URL="https://github.com/AlbertHoffpauir/Furyshealertoolset/blob/main/README.jp.md"]&#26085;&#26412;&#35486;[/URL] | [URL="https://github.com/AlbertHoffpauir/Furyshealertoolset/blob/main/README.zh.md"]&#31616;&#20307;&#20013;&#25991;[/URL][/COLOR][/SIZE][/CENTER]
 
 [QUOTE][SIZE="3"][COLOR="#FFB347"][B]Alpha test[/B][/COLOR][/SIZE]
 This addon is still under development. It needs real feedback from healers to firm it up.
@@ -106,13 +106,13 @@ Press Esc, click [B]Settings[/B], click [B]Addons[/B], then click [B]Fury's Heal
 [*][FONT="Courier New"][B]/fheal start[/B][/FONT] opens Start here.
 [*][FONT="Courier New"][B]/fheal guide[/B][/FONT] opens one page on what each part does.
 [*][FONT="Courier New"][B]/fheal settings[/B][/FONT], [FONT="Courier New"][B]/fheal fight[/B][/FONT], [FONT="Courier New"][B]/fheal test[/B][/FONT], [FONT="Courier New"][B]/fheal card[/B][/FONT], [FONT="Courier New"][B]/fheal move[/B][/FONT].
-[*][FONT="Courier New"][B]/fheal skills[/B][/FONT] prints what the addon read from your bars and gear.
+[*][FONT="Courier New"][B]/fheal skills[/B][/FONT] prints what the addon read from your bars and gear. [FONT="Courier New"][B]/fheal ids[/B][/FONT] checks the effect ids against their English names (on an English game client).
 [*][FONT="Courier New"][B]/fheal help[/B][/FONT] lists them all. [FONT="Courier New"][B]/furyheal[/B][/FONT] does the same, in case another addon uses [FONT="Courier New"][B]/fheal[/B][/FONT].
 [/LIST]
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Good to know[/B][/COLOR][/FONT][/SIZE]
 [LIST]
 [*]The game doesn't tell addons who took your synergies, so the summary counts the synergies you gave, not who took them.
-[*]A few things read English names and skill text, so they work best with the English game client: the group buff grid columns, the Major Force line, the Spell Power Cure and Maligalig's Maelstrom trackers, and which skills count as heals over time, buffs, debuffs and synergies.
+[*]Skills, buffs and sets are read in your game client's own language. Outside English this is new, so if a skill of yours is missing from What you keep up, please say so in the comments.
 [*]If you have an addon that does the same job as one of these boxes, turn one of them off so they don't conflict.
 [/LIST]
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Optional: Fury's Command Center[/B][/COLOR][/FONT][/SIZE]

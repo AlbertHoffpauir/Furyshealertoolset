@@ -1,8 +1,12 @@
 # Fury's Healer Toolset
 
+**English** | [Deutsch](README.de.md) | [Français](README.fr.md) | [Español](README.es.md) | [Русский](README.ru.md) | [日本語](README.jp.md) | [简体中文](README.zh.md)
+
 **AI disclosure:** This addon's code was written with the assistance of an AI coding assistant (Claude by Anthropic), working from my designs and instructions. I test every release in game on my own characters before it goes up, and I maintain it. Please report any problem in the comments.
 
 **What needs you, what you keep up, who has your buffs, and how your fights went. In one place.**
+
+> **Alpha test.** This addon is still under development. It needs real feedback from healers to firm it up. If something is wrong, missing or gets in your way, please tell me in the [comments](https://www.esoui.com/downloads/info5265-FurysHealerToolset.html#comments).
 
 Healing in ESO means watching a lot of things at once, and the tools for it are spread over many places. This addon puts what a healer watches into a few small boxes you can move, gives you a summary after each fight, and has a 10 minute Healer test with a card you can share.
 
@@ -73,17 +77,18 @@ Each box, and the fight summary, has **Only when my group role is Healer**, so i
 - `/fheal guide` opens one page on what each part does.
 - `/fheal settings`, `/fheal fight`, `/fheal test`, `/fheal card`, `/fheal move`.
 - `/fheal skills` prints what the addon read from your bars and gear.
+- `/fheal ids` checks the effect ids against their English names (on an English game client).
 - `/fheal help` lists them all.
 
 ## Good to know
 
 - The game doesn't tell addons who took your synergies, so the summary counts the synergies you gave, not who took them.
-- A few things read English names and skill text, so they work best with the English game client: the group buff grid columns, the Major Force line, the Spell Power Cure and Maligalig's Maelstrom trackers, and which skills count as heals over time, buffs, debuffs and synergies.
+- Skills, buffs and sets are read in your game client's own language. Outside English this is new, so if a skill of yours is missing from What you keep up, please say so in the comments.
 - If you have an addon that does the same job as one of these boxes, turn one of them off so they don't conflict.
 
 ## Languages
 
-English, Deutsch, Français, Español, Русский, 日本語 and 简体中文.
+The addon follows your game client: English, Deutsch, Français, Español, Русский, 日本語 and 简体中文. This README in each language: [English](README.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Español](README.es.md) | [Русский](README.ru.md) | [日本語](README.jp.md) | [简体中文](README.zh.md)
 
 ## License
 

@@ -86,8 +86,8 @@ function HT.InitSettings()
 
     local gridCols = {}
     for _, buff in ipairs(HT.GRID_BUFFS) do
-        gridCols[#gridCols + 1] = { type = "checkbox", name = buff.name,
-            tooltip = string.format(GetString(FURYSHEALERTOOLSET_GRID_COL_TIP), buff.name),
+        gridCols[#gridCols + 1] = { type = "checkbox", name = HT.EffectName(buff.name),
+            tooltip = string.format(GetString(FURYSHEALERTOOLSET_GRID_COL_TIP), HT.EffectName(buff.name)),
             getFunc = function() return HT.GridColOn(buff) end,
             setFunc = function(value)
                 HT.SV().gridCols[buff.name] = value
@@ -155,8 +155,8 @@ function HT.InitSettings()
             { heading = GetString(FURYSHEALERTOOLSET_KEEP_OVERHEAL),
               { type = "description", text = GetString(FURYSHEALERTOOLSET_OVERHEAL_INTRO) },
               Switch("ohVerve", GetString(FURYSHEALERTOOLSET_VERVE), GetString(FURYSHEALERTOOLSET_VERVE_TIP), keepOff),
-              Switch("ohCure", GetString(FURYSHEALERTOOLSET_SET_SPELL_POWER_CURE), GetString(FURYSHEALERTOOLSET_CURE_TIP), keepOff),
-              Switch("ohMaelstrom", GetString(FURYSHEALERTOOLSET_SET_MALIGALIG), GetString(FURYSHEALERTOOLSET_MAELSTROM_TIP), keepOff),
+              Switch("ohCure", HT.SetName(HT.SET_SPELL_POWER_CURE), GetString(FURYSHEALERTOOLSET_CURE_TIP), keepOff),
+              Switch("ohMaelstrom", HT.SetName(HT.SET_MALIGALIG), GetString(FURYSHEALERTOOLSET_MAELSTROM_TIP), keepOff),
               Switch("ohOverflow", GetString(FURYSHEALERTOOLSET_OVERFLOW), GetString(FURYSHEALERTOOLSET_OVERFLOW_TIP), keepOff) },
             { heading = GetString(FURYSHEALERTOOLSET_WHEN_IT_SHOWS),
               Switch("keepCombatOnly", GetString(FURYSHEALERTOOLSET_COMBAT_ONLY), GetString(FURYSHEALERTOOLSET_KEEP_COMBAT_ONLY_TIP), keepOff),

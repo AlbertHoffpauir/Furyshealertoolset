@@ -17,7 +17,7 @@ local HT = FurysHealerToolset
 
 HT.name    = "FurysHealerToolset"
 HT.title   = "Fury's Healer Toolset"
-HT.version = "2026.12.20.10"
+HT.version = "2026.12.20.11"
 
 local defaults = {
     welcomed = false,
@@ -373,7 +373,7 @@ end
 
 -- Alpha test (Albert): once, before Start here, a short note that the addon is still being built
 -- and asks healers for feedback, with a button to the comments. Start here follows either way.
-HT.COMMENTS_URL = "https://github.com/AlbertHoffpauir/Furyshealertoolset/issues"
+HT.COMMENTS_URL = "https://www.esoui.com/downloads/info5265-FurysHealerToolset.html#comments"
 function HT.ShowAlpha()
     HT.SV().alphaPending = nil
     local function Next()
@@ -395,7 +395,7 @@ local function Help()
     HT.Msg(string.format(GetString(FURYSHEALERTOOLSET_HELP_TITLE), HT.title, HT.version))
     for _, id in ipairs({ FURYSHEALERTOOLSET_HELP_MAIN, FURYSHEALERTOOLSET_HELP_GUIDE, FURYSHEALERTOOLSET_HELP_PAGE, FURYSHEALERTOOLSET_HELP_SETTINGS, FURYSHEALERTOOLSET_HELP_FIGHT,
         FURYSHEALERTOOLSET_HELP_TEST, FURYSHEALERTOOLSET_HELP_CARD, FURYSHEALERTOOLSET_HELP_VERIFY,
-        FURYSHEALERTOOLSET_HELP_MOVE, FURYSHEALERTOOLSET_HELP_SKILLS, FURYSHEALERTOOLSET_HELP_DEBUG }) do
+        FURYSHEALERTOOLSET_HELP_MOVE, FURYSHEALERTOOLSET_HELP_SKILLS, FURYSHEALERTOOLSET_HELP_IDS, FURYSHEALERTOOLSET_HELP_DEBUG }) do
         HT.Msg(GetString(id))
     end
 end
@@ -423,6 +423,8 @@ local function Slash(args)
         if HT.Theme.IsMoving() then HT.Theme.StopMoving() else HT.Theme.StartMoving() end
     elseif cmd == "skills" then
         HT.PrintSkills()
+    elseif cmd == "ids" then
+        HT.CheckEffectIds()
     elseif cmd == "debug" then
         HT.ToggleDebug()
     else

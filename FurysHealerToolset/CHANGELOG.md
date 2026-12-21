@@ -1,5 +1,9 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.20.11
+- **Every game language**: What you keep up, the group buff grid, the Horn box's Major Force line and the Spell Power Cure and Maligalig's Maelstrom trackers now read your game client's own names, so they work in German, French, Spanish, Russian, Japanese and Chinese, not only English.
+- The Alpha test note's button opens the comments on the ESOUI page.
+
 ## 2026.12.20.10
 - **Alpha test note**: the first time the Healer Toolset window opens, a short note says the addon is still under development and asks healers for feedback, with a button to the comments. Start here follows.
 

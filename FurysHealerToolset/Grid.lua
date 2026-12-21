@@ -14,7 +14,8 @@ local TICK = 500
 local MAX_MEMBERS = 12
 local ROW_H, NAME_W, COL_W, PAD, HEAD_H = 20, 120, 40, 6, 20
 
--- English effect names (the game's buff names), with a short header each.
+-- English effect names (also the saved key), with a short header each. Matched by the name the
+-- game client gives (HT.EffectName, from the ability ids in Skills.lua).
 HT.GRID_BUFFS = {
     { name = "Major Courage", short = FURYSHEALERTOOLSET_GRID_MAJ_COURAGE, on = true },
     { name = "Minor Courage", short = FURYSHEALERTOOLSET_GRID_MIN_COURAGE, on = true },
@@ -52,7 +53,7 @@ local function Build()
         head:SetDimensions(COL_W, HEAD_H)
         head:SetText(GetString(buff.short))
         head:SetMouseEnabled(true)
-        T.Tip(head, buff.name)
+        T.Tip(head, HT.EffectName(buff.name))
         heads[c] = head
     end
     for r = 1, MAX_MEMBERS do
@@ -123,7 +124,7 @@ local function Update()
                 cell:ClearAnchors()
                 cell:SetAnchor(TOPLEFT, b.box, TOPLEFT, PAD + NAME_W + (i - 1) * COL_W + (COL_W - 12) / 2,
                     PAD + HEAD_H + (r - 1) * ROW_H + 4)
-                local state = has[HT.GRID_BUFFS[c].name]
+                local state = has[HT.EffectName(HT.GRID_BUFFS[c].name)]
                 if dead or not near then
                     T.Paint(cell, T.MUTED)
                     cell:SetAlpha(0.4)
