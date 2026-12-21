@@ -25,7 +25,7 @@ Todo empieza desactivado. No aparece nada hasta que lo activas.
 Necesitas estas bibliotecas gratuitas. En Minion, busca cada una e instálala.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (versión 43 o más reciente). Crea la página de ajustes.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.16 o más reciente). Contiene el aspecto, las ventanas emergentes y las ventanas de ajustes que comparten todos los addons de Fury.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.17 o más reciente). Contiene el aspecto, las ventanas emergentes y las ventanas de ajustes que comparten todos los addons de Fury.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 o más reciente), de votan, Sharlikran y Dack. LibFury la necesita.
 
 El addon está hecho para teclado y ratón. No está hecho ni probado para el modo mando.
@@ -141,6 +141,10 @@ Haz clic en la pestaña **Examen**, o escribe `/fheal test`. Tienes que estar en
 Si apruebas, recibes una Tarjeta de Cualificación de sanador con un código que cualquiera con el addon puede comprobar (`/fheal verify CODE @account`), y un botón **Copiar para Discord**.
 
 Tus 10 tarjetas más recientes se guardan en **Mis tarjetas**. El código detecta una tarjeta editada. La prueba real es el registro de encuentros de ese combate.
+
+**Página 2 y Conservar.** **Página 2** en una tarjeta muestra todo lo que registró el combate de prueba: lanzamientos, muertes, lo que mantuviste activo, cada habilidad, cada miembro del grupo y los recursos. Las tarjetas obtenidas antes de 2026.12.21.13 no tienen página 2. **Conservar** guarda una tarjeta: hasta 5 tarjetas conservadas se quedan además de las 10 más recientes. Una tarjeta también muestra la configuración de Armory Toolset con la que se obtuvo.
+
+**Tus tarjetas en cada rol.** Con otro conjunto de rol de Fury instalado, la pestaña Prueba muestra la tarjeta más reciente de cada rol con su nivel, fecha y comando de verificación.
 
 ## Comandos y teclas
 

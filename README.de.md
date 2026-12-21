@@ -25,7 +25,7 @@ Alles ist am Anfang ausgeschaltet. Nichts erscheint, bis du es einschaltest.
 Du brauchst diese kostenlosen Bibliotheken. Suche in Minion nach jeder einzelnen und installiere sie.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (Version 43 oder neuer). Sie erstellt die Einstellungsseite.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.16 oder neuer). Sie enthält den Look, die Pop-ups und Einstellungsfenster, die alle Fury-Addons teilen.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.17 oder neuer). Sie enthält den Look, die Pop-ups und Einstellungsfenster, die alle Fury-Addons teilen.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 oder neuer), von votan, Sharlikran und Dack. LibFury braucht sie.
 
 Das Addon ist für Tastatur und Maus gemacht. Für den Gamepad-Modus ist es weder gebaut noch getestet.
@@ -141,6 +141,10 @@ Klicke auf den Reiter **Test**, oder gib `/fheal test` ein. Du musst in einem Ha
 Bestehst du, bekommst du eine Heiler-Qualifikationskarte mit einem Code, den jeder mit dem Addon prüfen kann (`/fheal verify CODE @account`), und einem Knopf **Für Discord kopieren**.
 
 Deine 10 neuesten Karten bleiben unter **Meine Karten** erhalten. Der Code erkennt eine bearbeitete Karte. Der echte Beweis ist das Begegnungsprotokoll dieses Kampfes.
+
+**Seite 2 und Behalten.** **Seite 2** auf einer Karte zeigt alles, was der Testkampf aufgezeichnet hat: Wirken, Tode, was du aufrechterhalten hast, jede Fähigkeit, jedes Gruppenmitglied und Ressourcen. Karten von vor 2026.12.21.13 haben keine Seite 2. **Behalten** hebt eine Karte auf: Bis zu 5 behaltene Karten bleiben zusätzlich zu den 10 neuesten. Eine Karte zeigt auch den Armory-Toolset-Build, mit dem sie verdient wurde.
+
+**Deine Karten in jeder Rolle.** Ist ein weiteres Rollen-Toolset von Fury installiert, listet der Reiter Test die neueste Karte jeder Rolle mit Stufe, Datum und Prüfbefehl.
 
 ## Befehle und Tasten
 

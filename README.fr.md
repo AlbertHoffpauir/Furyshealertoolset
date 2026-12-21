@@ -25,7 +25,7 @@ Tout est désactivé au départ. Rien ne s'affiche tant que vous ne l'activez pa
 Il vous faut ces bibliothèques gratuites. Dans Minion, cherchez chacune et installez-la.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (version 43 ou plus récente). Elle crée la page des réglages.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.16 ou plus récente). Elle contient l'apparence, les fenêtres contextuelles et les fenêtres de réglages communes à tous les addons Fury.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.17 ou plus récente). Elle contient l'apparence, les fenêtres contextuelles et les fenêtres de réglages communes à tous les addons Fury.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 ou plus récente), par votan, Sharlikran et Dack. LibFury en a besoin.
 
 L'addon est fait pour le clavier et la souris. Il n'est ni conçu ni testé pour le mode manette.
@@ -141,6 +141,10 @@ Cliquez sur l'onglet **Test**, ou tapez `/fheal test`. Vous devez être dans une
 Si vous réussissez, vous obtenez une carte de qualification de soigneur avec un code que toute personne ayant l'addon peut vérifier (`/fheal verify CODE @account`), et un bouton **Copier pour Discord**.
 
 Vos 10 cartes les plus récentes sont gardées sous **Mes cartes**. Le code repère une carte modifiée. La vraie preuve est le journal de rencontre de ce combat.
+
+**Page 2 et Garder.** **Page 2** sur une carte montre tout ce que le combat de test a enregistré : incantations, morts, ce que vous avez maintenu, chaque compétence, chaque membre du groupe et les ressources. Les cartes obtenues avant 2026.12.21.13 n'ont pas de page 2. **Garder** conserve une carte : jusqu'à 5 cartes gardées restent en plus des 10 plus récentes. Une carte montre aussi le build Armory Toolset avec lequel elle a été obtenue.
+
+**Vos cartes dans chaque rôle.** Si une autre boîte à outils de rôle de Fury est installée, l'onglet Test liste la carte la plus récente de chaque rôle avec son niveau, sa date et sa commande de vérification.
 
 ## Commandes et touches
 

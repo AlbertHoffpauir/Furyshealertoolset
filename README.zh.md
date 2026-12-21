@@ -25,7 +25,7 @@
 你需要这些免费的库。在 Minion 中逐个搜索并安装。
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html)（43 或更新版本）。它生成设置页面。
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html)（2026.12.21.16 或更新版本）。它包含所有 Fury 插件共用的外观、弹窗和设置窗口。
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html)（2026.12.21.17 或更新版本）。它包含所有 Fury 插件共用的外观、弹窗和设置窗口。
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html)（3.1.6 或更新版本），作者 votan、Sharlikran 和 Dack。LibFury 需要它。
 
 本插件为键盘和鼠标设计，没有为手柄模式制作或测试。
@@ -141,6 +141,10 @@
 通过后你会得到一张治疗资格卡，带有一个任何装了本插件的人都能核对的代码（`/fheal verify CODE @account`），以及一个 **复制到 Discord** 按钮。
 
 你最新的 10 张卡会保留在 **我的卡** 里。代码能识别被改动过的卡。真正的凭证是那场战斗的战斗日志。
+
+**第 2 页与保留。** 卡片上的 **第 2 页** 显示测试战斗记录的全部内容：施法、死亡、你维持的效果、每个技能、每位队员以及资源。2026.12.21.13 之前获得的卡片没有第 2 页。**保留** 可保存一张卡片：除了最新的 10 张外，最多再保留 5 张。卡片还会显示获得时所用的 Armory Toolset 配置。
+
+**你在各职责的卡。** 如果还安装了另一个 Fury 职责工具集，“测试”标签页会列出每个职责的最新卡片，附带等级、日期和验证命令。
 
 ## 命令和按键
 

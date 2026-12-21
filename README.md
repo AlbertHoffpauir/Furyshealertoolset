@@ -23,7 +23,7 @@ Everything starts turned off. Nothing shows until you turn it on.
 You need these free libraries. In Minion, search for each one and install it.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (version 43 or newer). It makes the settings page.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.16 or newer). It holds the look, pop-ups and settings windows that all Fury addons share.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.17 or newer). It holds the look, pop-ups and settings windows that all Fury addons share.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 or newer), by votan, Sharlikran and Dack. LibFury needs it.
 
 The addon is made for keyboard and mouse. It is not built or tested for gamepad mode.
@@ -139,6 +139,10 @@ Click the **Test** tab, or type `/fheal test`. You must be in a house, alone (no
 Pass and you get a Healer Qualification Card with a code anyone with the addon can check (`/fheal verify CODE @account`), and a **Copy for Discord** button.
 
 Your 10 newest cards are kept under **My cards**. The code catches an edited card. The encounter log of that fight is the real proof.
+
+**Page 2 and Keep.** **Page 2** on a card shows everything the test fight recorded: casting, deaths, what you kept up, each skill, each group member and resources. Cards earned before 2026.12.21.13 have no page 2. **Keep** holds a card: up to 5 kept cards stay on top of the 10 newest. A card also shows the Armory Toolset build it was earned with.
+
+**Your cards in every role.** With another of Fury's role toolsets installed, the Test tab lists the newest card of each role with its level, date and check command.
 
 ## Commands and keys
 
