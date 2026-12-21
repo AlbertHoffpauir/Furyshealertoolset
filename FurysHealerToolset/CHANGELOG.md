@@ -1,5 +1,8 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.21.15
+- The jump icons to your other Fury addons now show in the title bar of the Healer Toolset window.
+
 ## 2026.12.21.14
 - Start here: the Healer Toolset window no longer shows through behind the options.
 - Enemy debuffs and Set timers are now the same boxes in every Fury role toolset; with more than one installed, each shows once (the toolset of your group role first).

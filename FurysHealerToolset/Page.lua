@@ -246,8 +246,10 @@ local function Build()
     tabButtons = { overview = { summary, cards, move }, setup = { again, copy },
         fights = { win.prev, win.next, win.count }, test = { win.start, testCards }, learn = {} }
 
-    win:SetHandler("OnEffectivelyShown", function() HT.PageTab(tab); StartLoop() end)
-    win:SetHandler("OnEffectivelyHidden", StopLoop)
+    -- 2026.12.21.15: under a name of their own. Without a name these replaced the handler that
+    -- T.TitleIcons (above) uses to draw the jump icons, so the title bar never got them.
+    win:SetHandler("OnEffectivelyShown", function() HT.PageTab(tab); StartLoop() end, NAME)
+    win:SetHandler("OnEffectivelyHidden", StopLoop, NAME)
     -- 2026.12.21.11: with another Fury role toolset installed, a row of role tabs on top.
     LibFury.Roles.Row(T, win, "healer")
 end
