@@ -1,5 +1,9 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.21.08
+- Encounter log switch: the log is turned on once when you enter a group dungeon or trial. If you turn it off yourself inside, it stays off until you leave. Before, it was turned on again every time a setting changed and after every loading screen.
+- Heavy attack alerts: when the game gives no name for the group member being attacked, the alert says "coming at a group member" instead of leaving the name blank, and the same attack on two players gives two alerts.
+
 ## 2026.12.21.07
 - The main window opens without a stutter the first time: it is made ahead of time while you stand idle after login. Needs LibFury 2026.12.21.05.
 

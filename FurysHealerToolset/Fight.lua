@@ -135,14 +135,18 @@ local function OnHeal(_, result, isError, abilityName, _, _, _, _, targetName, _
     if skill ~= "" then F.rawBy[skill] = (F.rawBy[skill] or 0) + raw end
     local window = math.floor((now - F.startMs) / WINDOW_MS) + 1
     F.rawWin[window] = (F.rawWin[window] or 0) + raw
+    -- Kept by name ("Name^Mx" made plain, the same way Review reads the group's names); a heal
+    -- with no target name (2026.12.21.08) still counts, but its list is kept for no one
     local target = Clean(targetName)
-    local list = F.heals[target]
-    if not list then
-        list = {}
-        F.heals[target] = list
+    if target ~= "" then
+        local list = F.heals[target]
+        if not list then
+            list = {}
+            F.heals[target] = list
+        end
+        list[#list + 1] = { t = now, v = hitValue }
+        while #list > 0 and now - list[1].t > KEEP_MS do table.remove(list, 1) end
     end
-    list[#list + 1] = { t = now, v = hitValue }
-    while #list > 0 and now - list[1].t > KEEP_MS do table.remove(list, 1) end
     Overheal(F.oh, now, target, overflow, DIRECT[result] == true, hitValue + overflow)
     if F.x then
         local top = F.x.top

@@ -526,5 +526,6 @@ FURYSHEALERTOOLSET_WHY_BARS_TITLE = "Barra principal y secundaria",
 FURYSHEALERTOOLSET_WHY_BARS = "Un bonus de conjunto que necesita tus armas solo cuenta con esa barra activa, y algunas pasivas solo funcionan en la barra activa. Los efectos ya lanzados siguen tras el cambio. La revisión lista lo que depende de la barra.",
 FURYSHEALERTOOLSET_WHY_RHYTHM_TITLE = "Ritmo de lanzamiento",
 FURYSHEALERTOOLSET_WHY_RHYTHM = "Las habilidades por minuto muestran lo constante que juegas; un ataque ligero entre habilidades es rendimiento extra gratis. Ambos dependen del combate: moverse, esquivar y esperar los bajan, y está bien.",
+FURYSHEALERTOOLSET_HEAVY_ON_GROUP = "<<1>> va hacia un miembro del grupo",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

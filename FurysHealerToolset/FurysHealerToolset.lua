@@ -17,7 +17,7 @@ local HT = FurysHealerToolset
 
 HT.name    = "FurysHealerToolset"
 HT.title   = "Fury's Healer Toolset"
-HT.version = "2026.12.21.07"
+HT.version = "2026.12.21.08"
 
 local defaults = {
     welcomed = false,
@@ -476,27 +476,41 @@ local function LogOff()
     end
 end
 
+-- 2026.12.21.08: the log is turned on once per dungeon or trial you enter (the zone is
+-- remembered), so turning it off yourself inside sticks until you leave; it was turned on again on
+-- every settings refresh and every loading screen.
+local logListening, logZone = nil, nil   -- nil: the first refresh always acts
 local function EncounterLog()
     if not sv.encounterLog then return end
     -- A group dungeon (it has a difficulty) or a trial; not delves or public dungeons.
     local instance = GetCurrentZoneDungeonDifficulty() ~= DUNGEON_DIFFICULTY_NONE or IsPlayerInRaid()
-    if instance and not IsEncounterLogEnabled() then
-        SetEncounterLogEnabled(true)
-        sv.logByUs = true
-        HT.Msg(GetString(FURYSHEALERTOOLSET_ENCLOG_ON))
-    elseif not instance then
+    if instance then
+        local zone = GetZoneId(GetUnitZoneIndex("player"))
+        if zone == logZone then return end
+        logZone = zone
+        if not IsEncounterLogEnabled() then
+            SetEncounterLogEnabled(true)
+            sv.logByUs = true
+            HT.Msg(GetString(FURYSHEALERTOOLSET_ENCLOG_ON))
+        end
+    else
+        logZone = nil
         LogOff()
     end
 end
 
 -- Listen for zone changes only while the switch is on; turning it on acts right away, turning it
--- off turns the log back off if this turned it on.
+-- off turns the log back off if this turned it on. Only when the switch changes, not on every refresh.
 HT.OnRefresh(function()
-    if sv.encounterLog then
+    local on = sv.encounterLog == true
+    if on == logListening then return end
+    logListening = on
+    if on then
         EVENT_MANAGER:RegisterForEvent(HT.name .. "Log", EVENT_PLAYER_ACTIVATED, EncounterLog)
         EncounterLog()
     else
         EVENT_MANAGER:UnregisterForEvent(HT.name .. "Log", EVENT_PLAYER_ACTIVATED)
+        logZone = nil
         LogOff()
     end
 end)

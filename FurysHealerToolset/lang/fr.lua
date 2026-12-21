@@ -526,5 +526,6 @@ FURYSHEALERTOOLSET_WHY_BARS_TITLE = "Barre principale et barre secondaire",
 FURYSHEALERTOOLSET_WHY_BARS = "Un bonus d'ensemble qui demande vos armes ne compte que quand cette barre est active, et certains passifs ne marchent que pour la barre active. Les effets déjà lancés continuent après un changement. La vérification liste ce qui dépend de la barre.",
 FURYSHEALERTOOLSET_WHY_RHYTHM_TITLE = "Rythme de lancement",
 FURYSHEALERTOOLSET_WHY_RHYTHM = "Les compétences par minute montrent la régularité de votre jeu ; une attaque légère entre deux compétences est un bonus gratuit. Les deux dépendent du combat : bouger, esquiver et attendre les font baisser, et c'est normal.",
+FURYSHEALERTOOLSET_HEAVY_ON_GROUP = "<<1>> arrive sur un membre du groupe",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

@@ -530,5 +530,6 @@ FURYSHEALERTOOLSET_WHY_BARS_TITLE = "Front bar and back bar",
 FURYSHEALERTOOLSET_WHY_BARS = "A set bonus that needs your weapons counts only while that bar is out, and some passives work only for the bar you are on. Effects you already cast keep running after a swap. Setup check lists what in your setup depends on the bar.",
 FURYSHEALERTOOLSET_WHY_RHYTHM_TITLE = "Casting rhythm",
 FURYSHEALERTOOLSET_WHY_RHYTHM = "Skills per minute shows how steadily you play; a light attack between skills is free extra output. Both depend on the fight: moving, dodging and waiting for a mechanic all lower them, and that is fine.",
+FURYSHEALERTOOLSET_HEAVY_ON_GROUP = "<<1>> coming at a group member",
 }
 for id, text in pairs(strings) do ZO_CreateStringId(id, text) end

@@ -64,7 +64,7 @@ local function WhoByName(name)
     return name
 end
 
-local function OnBegin(_, _, isError, abilityName, _, _, _, sourceType, targetName, targetType, hitValue, _, _, _, _, _, abilityId)
+local function OnBegin(_, _, isError, abilityName, _, _, _, sourceType, targetName, targetType, hitValue, _, _, _, _, targetUnitId, abilityId)
     if isError or hitValue < SV().heavyMinMs or hitValue > HEAVY_MAX then return end
     if sourceType == COMBAT_UNIT_TYPE_PLAYER or sourceType == COMBAT_UNIT_TYPE_PLAYER_PET
         or sourceType == COMBAT_UNIT_TYPE_GROUP or sourceType == COMBAT_UNIT_TYPE_PLAYER_COMPANION then return end
@@ -72,8 +72,11 @@ local function OnBegin(_, _, isError, abilityName, _, _, _, sourceType, targetNa
     if isSelf and not SV().heavySelf then return end
     if not isSelf and (targetType ~= COMBAT_UNIT_TYPE_GROUP or not SV().heavyGroup) then return end
     local now = GetFrameTimeMilliseconds()
+    -- 2026.12.21.08: the name comes as "Name^Mx" (zo_strformat drops the ending, like WhoByName
+    -- does for the group's names) and can be empty; the same attack is told apart by the target's
+    -- unit id, which the event always fills
     local target = zo_strformat("<<1>>", targetName)
-    local key = abilityId .. ":" .. target
+    local key = abilityId .. ":" .. targetUnitId
     for _, h in ipairs(heavy) do
         if h.key == key and h.endsAt > now then return end
     end
@@ -81,6 +84,8 @@ local function OnBegin(_, _, isError, abilityName, _, _, _, sourceType, targetNa
     local text
     if isSelf then
         text = string.format(GetString(FURYSHEALERTOOLSET_HEAVY_ON_YOU), attack)
+    elseif target == "" then
+        text = zo_strformat(GetString(FURYSHEALERTOOLSET_HEAVY_ON_GROUP), attack)
     else
         text = string.format(GetString(FURYSHEALERTOOLSET_HEAVY_ON_OTHER), attack, WhoByName(target))
     end

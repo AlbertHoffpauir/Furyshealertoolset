@@ -526,5 +526,6 @@ FURYSHEALERTOOLSET_WHY_BARS_TITLE = "Vordere und hintere Leiste",
 FURYSHEALERTOOLSET_WHY_BARS = "Ein Set-Bonus, der deine Waffen braucht, zählt nur, solange diese Leiste aktiv ist, und manche Passiven wirken nur für die aktive Leiste. Bereits gewirkte Effekte laufen nach dem Wechsel weiter. Der Aufbau-Check listet, was in deinem Aufbau von der Leiste abhängt.",
 FURYSHEALERTOOLSET_WHY_RHYTHM_TITLE = "Wirkrhythmus",
 FURYSHEALERTOOLSET_WHY_RHYTHM = "Fähigkeiten pro Minute zeigen, wie gleichmäßig du spielst; eine leichte Attacke zwischen Fähigkeiten ist kostenlose Extraleistung. Beides hängt vom Kampf ab: Laufen, Ausweichen und Warten senken die Werte, und das ist in Ordnung.",
+FURYSHEALERTOOLSET_HEAVY_ON_GROUP = "<<1>> kommt auf ein Gruppenmitglied",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

@@ -526,5 +526,6 @@ FURYSHEALERTOOLSET_WHY_BARS_TITLE = "フロントバーとバックバー",
 FURYSHEALERTOOLSET_WHY_BARS = "武器が必要なセットボーナスはそのバーを出している間だけ有効で、パッシブの一部は使っているバーにしか効きません。すでに発動した効果は切り替え後も続きます。構成チェックにバー次第のものが一覧されます。",
 FURYSHEALERTOOLSET_WHY_RHYTHM_TITLE = "詠唱のリズム",
 FURYSHEALERTOOLSET_WHY_RHYTHM = "毎分のスキル数はプレイの安定度を示し、スキルの間の弱攻撃は無料の上乗せです。どちらも戦闘次第で、移動、回避、待ちで下がりますが、それで構いません。",
+FURYSHEALERTOOLSET_HEAVY_ON_GROUP = "<<1>> がグループメンバーに来る",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

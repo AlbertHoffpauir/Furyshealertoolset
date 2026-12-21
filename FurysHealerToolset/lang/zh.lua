@@ -526,5 +526,6 @@ FURYSHEALERTOOLSET_WHY_BARS_TITLE = "前排和后排技能栏",
 FURYSHEALERTOOLSET_WHY_BARS = "需要武器的套装加成只在该技能栏启用时生效，部分被动也只对当前技能栏有效。已施放的效果在切换后继续生效。配置检查会列出你配置中取决于技能栏的部分。",
 FURYSHEALERTOOLSET_WHY_RHYTHM_TITLE = "施放节奏",
 FURYSHEALERTOOLSET_WHY_RHYTHM = "每分钟技能数显示你打得是否稳定；技能之间的轻攻击是免费的额外输出。两者都取决于战斗：移动、闪避和等待都会让它们降低，这很正常。",
+FURYSHEALERTOOLSET_HEAVY_ON_GROUP = "<<1>> 冲一名队友而来",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end
