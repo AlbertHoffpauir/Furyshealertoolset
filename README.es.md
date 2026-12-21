@@ -25,7 +25,7 @@ Todo empieza desactivado. No aparece nada hasta que lo activas.
 Necesitas estas bibliotecas gratuitas. En Minion, busca cada una e instálala.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (versión 43 o más reciente). Crea la página de ajustes.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.17 o más reciente). Contiene el aspecto, las ventanas emergentes y las ventanas de ajustes que comparten todos los addons de Fury.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.22 o más reciente). Contiene el aspecto, las ventanas emergentes y las ventanas de ajustes que comparten todos los addons de Fury.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 o más reciente), de votan, Sharlikran y Dack. LibFury la necesita.
 
 El addon está hecho para teclado y ratón. No está hecho ni probado para el modo mando.
@@ -93,6 +93,8 @@ Escribe `/fheal`. Funciona enseguida, sin nada activado. Cinco pestañas. Nada e
 ![La pestaña Aprender](docs/images/learn.png)
 
 **Con más de un conjunto de rol.** Si usas dos o más de los Tank, Healer y DPS Toolsets de Fury, una fila de pestañas de rol (Tanque, Sanador, DPS) aparece sobre la ventana y cambia entre ellos. Al lado, **Seguir mi rol de grupo** hace que cada opción "solo cuando soy ..." siga el rol que elegiste para tu grupo.
+
+**Junto a los otros conjuntos de rol.** **Desventajas en enemigos** y **Temporizadores de conjunto** son los mismos cuadros en todos los conjuntos de rol de Fury. Con varios instalados, cada cuadro aparece una sola vez, primero el del conjunto de tu rol de grupo. El aviso de un golpe fuerte sobre ti se queda en silencio mientras el aviso de combate de Tank Toolset está activo. Las tarjetas de más de un rol comparten un solo código, que lee el comando de verificación de cualquier conjunto de rol. **Comparar equipo**, en la pestaña de revisión, guarda tus números y luego muestra qué subió o bajó al cambiar de equipo.
 
 ## Los cuadros
 

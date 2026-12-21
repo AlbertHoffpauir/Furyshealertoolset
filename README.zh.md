@@ -25,7 +25,7 @@
 你需要这些免费的库。在 Minion 中逐个搜索并安装。
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html)（43 或更新版本）。它生成设置页面。
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html)（2026.12.21.17 或更新版本）。它包含所有 Fury 插件共用的外观、弹窗和设置窗口。
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html)（2026.12.21.22 或更新版本）。它包含所有 Fury 插件共用的外观、弹窗和设置窗口。
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html)（3.1.6 或更新版本），作者 votan、Sharlikran 和 Dack。LibFury 需要它。
 
 本插件为键盘和鼠标设计，没有为手柄模式制作或测试。
@@ -93,6 +93,8 @@
 ![“学习”标签页](docs/images/learn.png)
 
 **同时使用多个职责工具集时。** 如果你使用 Fury 的 Tank、Healer、DPS Toolset 中的两个或更多，窗口上方会出现一排职责标签（坦克、治疗、DPS），用来在它们之间切换。旁边的 **跟随我的队伍职责** 会让每个“仅当我是……时”开关都跟随你在队伍中选择的职责。
+
+**与其他职责工具集一起使用。** **敌人减益** 和 **套装计时** 在每个 Fury 职责工具集中都是相同的框。安装多个时，每个框只显示一次，优先显示你队伍职责对应的工具集。当 Tank Toolset 的战斗警告开启时，针对你的重击警告保持静音。在多个职责中获得的卡片共用一个验证码，任何职责工具集的验证命令都能读取。设置检查标签页中的 **对比装备** 会保存你的数值，换装后显示哪些上升、哪些下降。
 
 ## 各个框
 

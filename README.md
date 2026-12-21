@@ -23,7 +23,7 @@ Everything starts turned off. Nothing shows until you turn it on.
 You need these free libraries. In Minion, search for each one and install it.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (version 43 or newer). It makes the settings page.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.17 or newer). It holds the look, pop-ups and settings windows that all Fury addons share.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.22 or newer). It holds the look, pop-ups and settings windows that all Fury addons share.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 or newer), by votan, Sharlikran and Dack. LibFury needs it.
 
 The addon is made for keyboard and mouse. It is not built or tested for gamepad mode.
@@ -91,6 +91,8 @@ Type `/fheal`. It works right away, with nothing turned on. Five tabs. Nothing i
 ![The Learn tab](docs/images/learn.png)
 
 **With more than one role toolset.** If you use two or more of Fury's Tank, Healer and DPS Toolsets, a row of role tabs (Tank, Healer, DPS) sits above the window and switches between them. Next to it, **Follow my group role** makes every "only when I am a ..." switch follow the role you picked for your group.
+
+**Working with the other role toolsets.** **Enemy debuffs** and **Set timers** are the same boxes in every Fury role toolset. With several installed, each box shows once, from the toolset of your group role first. The warning for a heavy hit on you stays quiet while Tank Toolset's combat warning is on. Cards earned in more than one role share one check code, which any role toolset's verify command reads. **Compare gear** on the Setup check tab saves your numbers, then shows what went up or down after you change gear.
 
 ## The boxes
 
