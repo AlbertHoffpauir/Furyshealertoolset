@@ -33,7 +33,7 @@ end
 local function Skills(now)
     local _, current = HT.Fight.Current()
     if current then return current end
-    if not skills or now - skillsAt > 10000 then skills, skillsAt = HT.Skills.Scan(), now end
+    if not skills or now - skillsAt > 10000 then skills, skillsAt = HT.Skills.Cached(), now end
     return skills
 end
 

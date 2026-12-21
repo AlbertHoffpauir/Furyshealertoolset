@@ -76,7 +76,7 @@ local function FillOverview(L, line)
     -- out of a fight the bars are read again every 10 s, not on every one-second refresh
     local nowMs = GetFrameTimeMilliseconds()
     if not current and (not HT.pageScan or nowMs - HT.pageScanAt > 10000) then
-        HT.pageScan, HT.pageScanAt = HT.Skills.Scan(), nowMs
+        HT.pageScan, HT.pageScanAt = HT.Skills.Cached(), nowMs
     end
     local sk = current or HT.pageScan
     if #sk.rows == 0 then L.Add(GetString(FURYSHEALERTOOLSET_NOTHING_FOUND_ON_BARS), "sub") end

@@ -56,7 +56,7 @@ local function Skills()
     if current then return current end
     -- read again every 10 s: swapping one skill sends no "all bars" event
     local now = GetFrameTimeMilliseconds()
-    if not skills or now - skillsAt > 10000 then skills, skillsAt = HT.Skills.Scan(), now end
+    if not skills or now - skillsAt > 10000 then skills, skillsAt = HT.Skills.Cached(), now end
     return skills
 end
 

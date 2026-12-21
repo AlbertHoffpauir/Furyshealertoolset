@@ -385,6 +385,28 @@ function S.Scan()
     return sk
 end
 
+-- 2026.12.21.06 (profiler: Alerts and Resources each ran the full 7 ms Scan every 10 s):
+-- one shared copy for read-only users, read again only when bars, worn gear or skill points
+-- changed. Fight start still takes its own fresh Scan (S.Cast writes to it).
+local cache, cacheSig = nil, nil
+local sigParts = {}
+function S.Cached()
+    local n = 0
+    for _, bar in ipairs(BARS) do
+        for slot = LibFury.FIRST_SKILL_SLOT, LibFury.ULT_SLOT do
+            n = n + 1; sigParts[n] = GetSlotBoundId(slot, bar)
+        end
+    end
+    for slot = 0, GetBagSize(BAG_WORN) - 1 do
+        n = n + 1; sigParts[n] = GetItemId(BAG_WORN, slot)
+    end
+    n = n + 1; sigParts[n] = GetAvailableSkillPoints()
+    for i = #sigParts, n + 1, -1 do sigParts[i] = nil end
+    local sig = table.concat(sigParts, ",")
+    if not cache or sig ~= cacheSig then cache, cacheSig = S.Scan(), sig end
+    return cache
+end
+
 -- Wears at least `pieces` of the set `name`.
 function S.Wears(sk, name, pieces)
     return (sk.worn[name] or 0) >= pieces
