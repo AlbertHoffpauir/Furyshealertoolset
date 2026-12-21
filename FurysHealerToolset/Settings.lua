@@ -171,6 +171,8 @@ function HT.InitSettings()
               Slider("alertsScale", GetString(FURYSHEALERTOOLSET_SIZE), GetString(FURYSHEALERTOOLSET_SIZE_TIP), 50, 150, 5, alertsOff) },
         }, "alertsOn"),
 
+        Box(GetString(LIBFURY_W_CHARACTERS), GetString(LIBFURY_CHAR_BOX_TIP), { HT.chars.Controls() }),
+
         Box(GetString(FURYSHEALERTOOLSET_KEEP_TITLE), GetString(FURYSHEALERTOOLSET_KEEP_TIP), {
             { heading = GetString(FURYSHEALERTOOLSET_WHAT_IT_SHOWS),
               Switch("keepOn", GetString(FURYSHEALERTOOLSET_SHOW_KEEP), GetString(FURYSHEALERTOOLSET_SHOW_KEEP_TIP)),
