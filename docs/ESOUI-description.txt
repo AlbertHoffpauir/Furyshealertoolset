@@ -1,0 +1,141 @@
+[QUOTE][B]AI disclosure:[/B] This addon's code was written with the assistance of an AI coding assistant (Claude by Anthropic), working from my designs and instructions. I test every release in game on my own characters before it goes up, and I maintain it. Please report any problem in the comments.
+
+[COLOR="#A08CFF"][B]Credits[/B][/COLOR]
+[LIST]
+[*][COLOR="#B4B0D8"]Settings page uses [B]LibAddonMenu-2.0[/B] by Seerah and sirinsidiator.[/COLOR]
+[*][COLOR="#B4B0D8"]License: PolyForm Noncommercial 1.0.0. Free to use and share; selling it needs a separate license from the author.[/COLOR]
+[/LIST][/QUOTE]
+
+[CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [URL="https://www.esoui.com/downloads/info5106.html"]Account Sync[/URL]   |   [URL="https://www.esoui.com/downloads/info5236-FurysArmory.html"]Armory Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Tracker[/URL]   |   [URL="https://www.esoui.com/downloads/info5131.html"]Command Center[/URL]   |   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [COLOR="#A08CFF"][B]Healer Toolset[/B][/COLOR]   |   [URL="https://www.esoui.com/downloads/info5099.html"]Inventory Ledger[/URL]   |   [URL="https://www.esoui.com/downloads/info5115.html"]Quality of Life[/URL]   |   [URL="https://www.esoui.com/downloads/info5134.html"]Tank Toolset[/URL][/SIZE][/CENTER]
+
+[CENTER][SIZE="6"][FONT="Georgia"][COLOR="#A08CFF"][B]Fury's Healer Toolset[/B][/COLOR][/FONT][/SIZE]
+[SIZE="3"][COLOR="#5CC2FF"][I]What needs you, what you keep up, who has your buffs, and how your fights went. In one place.[/I][/COLOR][/SIZE][/CENTER]
+[CENTER][SIZE="2"][COLOR="#B4B0D8"]Languages (follows your game client): English, Deutsch, Fran&#231;ais, Espa&#241;ol, &#1056;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;, &#26085;&#26412;&#35486;, &#31616;&#20307;&#20013;&#25991;[/COLOR][/SIZE][/CENTER]
+
+[QUOTE][SIZE="3"][COLOR="#FFB347"][B]Alpha test[/B][/COLOR][/SIZE]
+This addon is still under development. It needs real feedback from healers to firm it up.
+
+If something is wrong, missing or gets in your way, please tell me in the comments. What you would change, what you never look at, and what you wish it showed are all welcome.[/QUOTE]
+
+Healing in ESO means watching a lot of things at once, and the tools for it are spread over many places. This addon puts what a healer watches into a few small boxes you can move, gives you a summary after each fight, and has a 10 minute Healer test with a card you can share.
+
+It is made for healers who are starting out, and it keeps helping as you grow into dungeons and trials.
+
+Everything starts turned off. Nothing shows until you turn it on.
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]What you need[/B][/COLOR][/FONT][/SIZE]
+You need three small libraries. They are free, and the addon won't load without them. In Minion, search for each one and install it.
+[LIST]
+[*][URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (version 43 or newer). It makes the settings page.
+[*][URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.20.04 or newer). It holds the look, pop-ups and settings windows that all Fury addons share.
+[*][URL="https://www.esoui.com/downloads/info2125-LibAsync.html"]LibAsync[/URL] (3.1.6 or newer), by votan, Sharlikran and Dack. LibFury needs it.
+[/LIST]
+The addon is made for keyboard and mouse. It is not built or tested for gamepad mode.
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Your first five minutes[/B][/COLOR][/FONT][/SIZE]
+[LIST=1]
+[*]Install the addon and the libraries, then start the game.
+[*]Type [FONT="Courier New"][B]/fheal[/B][/FONT] in chat and press Enter, or click the Healer Toolset icon in the Command Center. The Healer Toolset window opens.
+[*]The first time, [B]Start here[/B] opens over it: a walkthrough in its own window, one part per step, with the real switches in it.
+[*]On [B]Where are you as a healer?[/B], pick [B]Starting out[/B], [B]Dungeons[/B] or [B]Trials[/B], or turn on each part yourself in the steps after it.
+[*]On [B]Place your boxes[/B], click [B]Move my boxes[/B] and drag each box where you like it. Click [B]Done[/B] or press Esc.
+[*]Go heal something.
+[/LIST]
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]The three steps[/B][/COLOR][/FONT][/SIZE]
+[LIST]
+[*][B]Starting out[/B]: alerts, a warning for heavy hits on you, what you keep up (heals over time first), the horn, and the fight summary with its death review.
+[*][B]Dungeons[/B]: all of that, plus the group buff grid.
+[*][B]Trials[/B]: all of that, plus heavy-hit warnings for group members, so you can heal ahead of the hit.
+[/LIST]
+A step only turns things on. You can still turn any box on or off by hand.
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]The Healer Toolset window[/B][/COLOR][/FONT][/SIZE]
+Type [FONT="Courier New"][B]/fheal[/B][/FONT]. This works right away, with nothing turned on.
+[LIST]
+[*]Your group role and your step.
+[*]Your stats: max magicka and stamina, their recovery, spell damage and healing done.
+[*]What your bars and gear give right now: heals over time, buffs, debuffs, synergies and set effects.
+[*]Which parts are on, your last fight, and your last Healer card.
+[*][B]Start here[/B], the settings gear and [B]Healer test[/B] in the title bar. [B]Fight summary[/B], [B]My cards[/B] and [B]Move my boxes[/B] at the bottom.
+[/LIST]
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Alerts[/B][/COLOR][/FONT][/SIZE]
+What needs you right now, most urgent first:
+[LIST]
+[*][B]Heavy hits coming[/B], on you or (with the Trials step) on group members. They name the attack and count down. A sound can play with each one: pick any of the game's sounds, and click [B]Test[/B] to hear it.
+[*][B]Low health[/B]: you, the tank, then the others, each with its own limit.
+[*][B]Harmful effects you can cleanse[/B], dead group members, running dry, a buff about to drop, and how many are out of your heal range.
+[/LIST]
+Alerts never tell you what to do. Block, dodge or walk out is your call.
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]What you keep up[/B][/COLOR][/FONT][/SIZE]
+How much of the fight each thing you give was up: heals over time, buffs for the group, debuffs on the boss, synergies and set effects. They are read from your bars and gear, so there is nothing to set up. A synergy counts as up for 20 seconds after each cast, because each player can take a synergy once every 20 seconds.
+
+Overheal trackers, each with its own switch: Ink-Scribe's Verve (Arcanist), Spell Power Cure, Maligalig's Maelstrom and Enlivening Overflow.
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Group buffs[/B][/COLOR][/FONT][/SIZE]
+One row per group member, one column per buff. Green is from you, blue is covered by someone else, red is missing. Pick the columns in Start here. It works in every zone.
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Horn[/B][/COLOR][/FONT][/SIZE]
+With a War Horn slotted: whether it is ready, and when someone else's Major Force is already up. No magicka, stamina or ultimate bars, since the game already shows them. The box hides when there is nothing to show.
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Fight summary[/B][/COLOR][/FONT][/SIZE]
+Type [FONT="Courier New"][B]/fheal fight[/B][/FONT]. Your last 10 fights: casts per minute, early recasts, healing done and overheal, what you kept up, the synergies you gave, and your resources.
+
+The death review shows, for each death, the last 5 seconds of that player's health and your heals on them, and whether they were in your heal range.
+
+Healing done is shown so you can compare your own fights. It is never graded.
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]The Healer test[/B][/COLOR][/FONT][/SIZE]
+A 10 minute test on a dummy in your house. Target Centurion, Robust Refabricated is the one made for it: a veteran dungeon dummy with no buffs. The levels are counted like Tank Toolset's Qualification Card.
+[LIST]
+[*][B]Basic[/B]: steady casting (40 or more casts a minute, 50 to 60 is the aim), never fully dry, and a heal over time up 80% of the time.
+[*][B]Advanced[/B]: Basic, and 3 of your buffs, debuffs, synergies or set effects up 50% or more of the time they could be up.
+[*][B]Expert[/B]: Basic, and 5 of them up 80% or more.
+[/LIST]
+Pass and you get a [B]Healer Qualification Card[/B] with a [B]Copy for Discord[/B] button. Anyone with the addon can check a card with [FONT="Courier New"][B]/fheal verify CODE @account[/B][/FONT]. The code catches an edited card. The encounter log of that fight is the real proof.
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Only when you heal[/B][/COLOR][/FONT][/SIZE]
+Each box, and the fight summary, has [B]Only when my group role is Healer[/B], so it stays quiet when you play damage or tank.
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Where the settings are[/B][/COLOR][/FONT][/SIZE]
+Press Esc, click [B]Settings[/B], click [B]Addons[/B], then click [B]Fury's Healer Toolset[/B]. Or click the gear in the Healer Toolset window, or type [FONT="Courier New"][B]/fheal settings[/B][/FONT]. Each part has its own box. Click the box name to open it.
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Commands[/B][/COLOR][/FONT][/SIZE]
+[LIST]
+[*][FONT="Courier New"][B]/fheal[/B][/FONT] opens the Healer Toolset window.
+[*][FONT="Courier New"][B]/fheal start[/B][/FONT] opens Start here.
+[*][FONT="Courier New"][B]/fheal guide[/B][/FONT] opens one page on what each part does.
+[*][FONT="Courier New"][B]/fheal settings[/B][/FONT], [FONT="Courier New"][B]/fheal fight[/B][/FONT], [FONT="Courier New"][B]/fheal test[/B][/FONT], [FONT="Courier New"][B]/fheal card[/B][/FONT], [FONT="Courier New"][B]/fheal move[/B][/FONT].
+[*][FONT="Courier New"][B]/fheal skills[/B][/FONT] prints what the addon read from your bars and gear.
+[*][FONT="Courier New"][B]/fheal help[/B][/FONT] lists them all. [FONT="Courier New"][B]/furyheal[/B][/FONT] does the same, in case another addon uses [FONT="Courier New"][B]/fheal[/B][/FONT].
+[/LIST]
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Good to know[/B][/COLOR][/FONT][/SIZE]
+[LIST]
+[*]The game doesn't tell addons who took your synergies, so the summary counts the synergies you gave, not who took them.
+[*]A few things read English names and skill text, so they work best with the English game client: the group buff grid columns, the Major Force line, the Spell Power Cure and Maligalig's Maelstrom trackers, and which skills count as heals over time, buffs, debuffs and synergies.
+[*]If you have an addon that does the same job as one of these boxes, turn one of them off so they don't conflict.
+[/LIST]
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Optional: Fury's Command Center[/B][/COLOR][/FONT][/SIZE]
+With [URL="https://www.esoui.com/downloads/info5131.html"]Fury's Command Center[/URL] installed, the Healer Toolset gets an icon there that opens its window.
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Saved data[/B][/COLOR][/FONT][/SIZE]
+[FONT="Courier New"][B]SavedVariables\FurysHealerToolset_SV.lua[/B][/FONT]. Nothing leaves your PC.
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]More from Fury[/B][/COLOR][/FONT][/SIZE]
+[LIST]
+[*][URL="https://www.esoui.com/downloads/info5106.html"]Fury's Account Sync[/URL]: make your other accounts on this PC match your main one: settings, keybinds, addon settings and builds.
+[*][URL="https://www.esoui.com/downloads/info5236-FurysArmory.html"]Fury's Armory Toolset[/URL]: more builds than the armory has slots: unlimited variations of skills, bars, attributes, gear and champion points, loaded with a step-by-step checklist.
+[*][URL="https://www.esoui.com/downloads/info5078.html"]Fury's Character Tracker[/URL]: every character on one board: skill lines, crafting, research, daily writs, wallet and gear.
+[*][URL="https://www.esoui.com/downloads/info5131.html"]Fury's Command Center[/URL]: a small strip of live counts from all your Fury addons (applications, bank alerts, writs, bag space and more), and one window with a card for each.
+[*][URL="https://www.esoui.com/downloads/info5063.html"]Fury's Guild Toolset[/URL]: an officer's toolkit: bank alerts, member and inactivity reports, trader week totals, raffles, event sign-ups and recruiting.
+[*][URL="https://www.esoui.com/downloads/info5099.html"]Fury's Inventory Ledger[/URL]: every item you own in one list, across all your characters, the bank and your houses, with export to Excel.
+[*][URL="https://www.esoui.com/downloads/info5115.html"]Fury's Quality of Life[/URL]: small comforts for everyday play: Select all when you deconstruct, a fishing bite alert with the right bait, a queue alert and a lock for everything you wear.
+[*][URL="https://www.esoui.com/downloads/info5134.html"]Fury's Tank Toolset[/URL]: hold your taunts, watch your resists, see every fight, and prove it with a Qualification Card.
+[/LIST]
+All free on ESOUI and in Minion.
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Bugs, ideas and source[/B][/COLOR][/FONT][/SIZE]
+Healer feedback is what this alpha needs most. Bug reports and ideas are welcome in the comments.
+Source code: [URL="https://github.com/AlbertHoffpauir/Furyshealertoolset"]GitHub[/URL]
+
+[CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [URL="https://www.esoui.com/downloads/info5106.html"]Account Sync[/URL]   |   [URL="https://www.esoui.com/downloads/info5236-FurysArmory.html"]Armory Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Tracker[/URL]   |   [URL="https://www.esoui.com/downloads/info5131.html"]Command Center[/URL]   |   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [COLOR="#A08CFF"][B]Healer Toolset[/B][/COLOR]   |   [URL="https://www.esoui.com/downloads/info5099.html"]Inventory Ledger[/URL]   |   [URL="https://www.esoui.com/downloads/info5115.html"]Quality of Life[/URL]   |   [URL="https://www.esoui.com/downloads/info5134.html"]Tank Toolset[/URL][/SIZE][/CENTER]
