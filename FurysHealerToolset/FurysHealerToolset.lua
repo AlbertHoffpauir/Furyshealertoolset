@@ -17,7 +17,7 @@ local HT = FurysHealerToolset
 
 HT.name    = "FurysHealerToolset"
 HT.title   = "Fury's Healer Toolset"
-HT.version = "2026.12.20.03"
+HT.version = "2026.12.20.04"
 
 local defaults = {
     welcomed = false,
@@ -316,7 +316,7 @@ local START_SECTIONS = {
     { title = GetString(FURYSHEALERTOOLSET_GUIDE_4_TITLE), lines = {
         GetString(FURYSHEALERTOOLSET_GUIDE_4_A), GetString(FURYSHEALERTOOLSET_GUIDE_4_B) } },
     { title = GetString(FURYSHEALERTOOLSET_GUIDE_5_TITLE), lines = {
-        GetString(FURYSHEALERTOOLSET_GUIDE_5_A), GetString(FURYSHEALERTOOLSET_GUIDE_5_B) } },
+        GetString(FURYSHEALERTOOLSET_GUIDE_5_A) } },
     { title = GetString(FURYSHEALERTOOLSET_GUIDE_6_TITLE), lines = {
         GetString(FURYSHEALERTOOLSET_GUIDE_6_A), GetString(FURYSHEALERTOOLSET_GUIDE_6_B), GetString(FURYSHEALERTOOLSET_GUIDE_6_C) } },
     { title = GetString(FURYSHEALERTOOLSET_GUIDE_7_TITLE), lines = {

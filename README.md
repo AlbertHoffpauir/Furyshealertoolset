@@ -28,7 +28,7 @@ The addon is made for keyboard and mouse. It is not built or tested for gamepad 
 
 ## The three steps
 
-- **Starting out**: alerts, a warning for heavy hits on you, what you keep up (heals over time first), your resources, and the fight summary with its death review.
+- **Starting out**: alerts, a warning for heavy hits on you, what you keep up (heals over time first), the horn, and the fight summary with its death review.
 - **Dungeons**: all of that, plus the group buff grid.
 - **Trials**: all of that, plus heavy-hit warnings for group members, so you can heal ahead of the hit.
 
@@ -44,7 +44,7 @@ Overheal trackers, each with its own switch: Ink-Scribe's Verve (Arcanist), Spel
 
 **Group buffs.** One row per group member, one column per buff. Green is from you, blue is covered by someone else, red is missing. Pick the columns in the settings. It works in every zone.
 
-**Resources.** Your magicka, stamina and ultimate as bars. With a War Horn slotted: whether it is ready, and when someone else's Major Force is already up.
+**Horn.** With a War Horn slotted: whether it is ready, and when someone else's Major Force is already up. No magicka, stamina or ultimate bars, since the game already shows them.
 
 ## Fight summary
 

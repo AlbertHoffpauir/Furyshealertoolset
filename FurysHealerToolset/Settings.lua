@@ -140,9 +140,9 @@ function HT.InitSettings()
               Slider("gridScale", GetString(FURYSHEALERTOOLSET_SIZE), GetString(FURYSHEALERTOOLSET_SIZE_TIP), 50, 150, 5, Off("gridOn")) },
         }, "gridOn"),
 
-        Box(GetString(FURYSHEALERTOOLSET_RESOURCES), GetString(FURYSHEALERTOOLSET_RESOURCES_TIP), {
+        Box(GetString(FURYSHEALERTOOLSET_HORN), GetString(FURYSHEALERTOOLSET_SHOW_HORN_TIP), {
             { heading = GetString(FURYSHEALERTOOLSET_WHAT_IT_SHOWS),
-              Switch("resOn", GetString(FURYSHEALERTOOLSET_SHOW_RES), GetString(FURYSHEALERTOOLSET_SHOW_RES_TIP)) },
+              Switch("resOn", GetString(FURYSHEALERTOOLSET_SHOW_HORN), GetString(FURYSHEALERTOOLSET_SHOW_HORN_TIP)) },
             { heading = GetString(FURYSHEALERTOOLSET_WHEN_IT_SHOWS),
               Switch("resCombatOnly", GetString(FURYSHEALERTOOLSET_COMBAT_ONLY), GetString(FURYSHEALERTOOLSET_RES_COMBAT_ONLY_TIP), Off("resOn")) },
             { heading = GetString(FURYSHEALERTOOLSET_LOOK),
