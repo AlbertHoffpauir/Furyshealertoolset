@@ -25,7 +25,7 @@ Todo empieza desactivado. No aparece nada hasta que lo activas.
 Necesitas estas bibliotecas gratuitas. En Minion, busca cada una e instálala.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (versión 43 o más reciente). Crea la página de ajustes.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.13 o más reciente). Contiene el aspecto, las ventanas emergentes y las ventanas de ajustes que comparten todos los addons de Fury.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.16 o más reciente). Contiene el aspecto, las ventanas emergentes y las ventanas de ajustes que comparten todos los addons de Fury.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 o más reciente), de votan, Sharlikran y Dack. LibFury la necesita.
 
 El addon está hecho para teclado y ratón. No está hecho ni probado para el modo mando.
@@ -126,6 +126,8 @@ La curación hecha se muestra para que compares tus propios combates. Nunca se c
 
 Otros interruptores: **Solo combates de jefe**, **Combate más corto a guardar**, **Abrir el combate cuando termine** y **Solo cuando mi rol de grupo es Sanación**.
 
+**Compartido entre conjuntos.** Con dos o más conjuntos de rol de Fury, cada pestaña Combates también muestra lo que los otros guardaron del mismo combate, bajo **El mismo combate: <rol>**. Los combates y las tarjetas también recuerdan la build que tenías cargada en Fury's Armory Toolset, mostrada como **Configuración de Armory Toolset: <nombre>**.
+
 ## El examen de sanador
 
 Un examen de 10 minutos con un maniquí en tu casa. Target Centurion, Robust Refabricated es el hecho para ello: un maniquí de mazmorra veterana sin ventajas. Los niveles se cuentan como la tarjeta de cualificación del Tank Toolset.
@@ -162,6 +164,8 @@ Tus 10 tarjetas más recientes se guardan en **Mis tarjetas**. El código detect
 - Las habilidades, ventajas y conjuntos se leen en el idioma de tu cliente del juego. Fuera del inglés esto es nuevo: si falta una de tus habilidades en Lo que mantienes, dilo en los comentarios.
 - Si tienes un addon que hace el mismo trabajo que uno de estos cuadros, desactiva uno de los dos para que no choquen.
 - La página de ajustes también tiene **Tema** (el tema de Fury o el aspecto del juego) y **Mensajes del chat**.
+
+**Personajes.** Los ajustes de Healer Toolset tienen un cuadro **Personajes**: Todos los personajes o Solo este personaje, además de Copiar a todos los personajes. Las tarjetas de sanador siguen compartidas entre todos tus personajes.
 
 ## Opcional: Fury's Command Center
 

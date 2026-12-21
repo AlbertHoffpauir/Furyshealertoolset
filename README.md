@@ -23,7 +23,7 @@ Everything starts turned off. Nothing shows until you turn it on.
 You need these free libraries. In Minion, search for each one and install it.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (version 43 or newer). It makes the settings page.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.13 or newer). It holds the look, pop-ups and settings windows that all Fury addons share.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.16 or newer). It holds the look, pop-ups and settings windows that all Fury addons share.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 or newer), by votan, Sharlikran and Dack. LibFury needs it.
 
 The addon is made for keyboard and mouse. It is not built or tested for gamepad mode.
@@ -124,6 +124,8 @@ Healing done is shown so you can compare your own fights. It is never graded.
 
 Other switches: **Boss fights only**, **Shortest fight to keep**, **Open the fight when it ends**, and **Only when my group role is Healer**.
 
+**Shared between toolsets.** With two or more of Fury's role toolsets, each Fights tab also shows what the others saved about the same fight, under **The same fight: <role>**. Fights and cards also remember the build you had loaded in Fury's Armory Toolset, shown as **Armory Toolset build: <name>**.
+
 ## The Healer test
 
 A 10 minute test on a dummy in your house. Target Centurion, Robust Refabricated is the one made for it: a veteran dungeon dummy with no buffs. The levels are counted like Tank Toolset's Qualification Card.
@@ -160,6 +162,8 @@ Your 10 newest cards are kept under **My cards**. The code catches an edited car
 - Skills, buffs and sets are read in your game client's own language. Outside English this is new, so if a skill of yours is missing from What you keep up, please say so in the comments.
 - If you have an addon that does the same job as one of these boxes, turn one of them off so they don't conflict.
 - The settings page also has **Theme** (Fury's look or the game's own look) and **Chat messages**.
+
+**Characters.** Healer Toolset settings have a **Characters** box: All characters or This character only, plus Copy to all characters. Healer cards stay shared by all your characters.
 
 ## Optional: Fury's Command Center
 

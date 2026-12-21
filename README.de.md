@@ -25,7 +25,7 @@ Alles ist am Anfang ausgeschaltet. Nichts erscheint, bis du es einschaltest.
 Du brauchst diese kostenlosen Bibliotheken. Suche in Minion nach jeder einzelnen und installiere sie.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (Version 43 oder neuer). Sie erstellt die Einstellungsseite.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.13 oder neuer). Sie enthält den Look, die Pop-ups und Einstellungsfenster, die alle Fury-Addons teilen.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.16 oder neuer). Sie enthält den Look, die Pop-ups und Einstellungsfenster, die alle Fury-Addons teilen.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 oder neuer), von votan, Sharlikran und Dack. LibFury braucht sie.
 
 Das Addon ist für Tastatur und Maus gemacht. Für den Gamepad-Modus ist es weder gebaut noch getestet.
@@ -126,6 +126,8 @@ Die gewirkte Heilung wird gezeigt, damit du deine eigenen Kämpfe vergleichen ka
 
 Weitere Schalter: **Nur Bosskämpfe**, **Kürzester behaltener Kampf**, **Den Kampf öffnen, wenn er endet** und **Nur wenn meine Gruppenrolle Heilung ist**.
 
+**Zwischen den Toolsets geteilt.** Mit zwei oder mehr Rollen-Toolsets von Fury zeigt jeder Reiter Kämpfe auch, was die anderen zum selben Kampf gespeichert haben, unter **Derselbe Kampf: <Rolle>**. Kämpfe und Karten merken sich außerdem den Build, den du in Furys Armory Toolset geladen hattest, angezeigt als **Armory-Toolset-Build: <Name>**.
+
 ## Der Heilertest
 
 Ein 10-Minuten-Test an einer Übungspuppe in deinem Haus. Target Centurion, Robust Refabricated ist die dafür gemachte: eine Veteranen-Verlies-Puppe ohne Verbesserungen. Die Stufen werden wie bei der Qualifikationskarte des Tank Toolset gezählt.
@@ -162,6 +164,8 @@ Deine 10 neuesten Karten bleiben unter **Meine Karten** erhalten. Der Code erken
 - Fähigkeiten, Verbesserungen und Sets werden in der Sprache deines Spielclients gelesen. Außerhalb von Englisch ist das neu: Fehlt eine deiner Fähigkeiten bei Was du aufrechterhältst, sag es bitte in den Kommentaren.
 - Wenn du ein Addon hast, das dieselbe Aufgabe wie eine dieser Boxen erfüllt, schalte eines davon aus, damit sie sich nicht in die Quere kommen.
 - Die Einstellungsseite hat auch **Design** (Fury-Design oder das Aussehen des Spiels) und **Chatnachrichten**.
+
+**Charaktere.** Die Einstellungen des Healer Toolset haben eine Box **Charaktere**: Alle Charaktere oder Nur dieser Charakter, dazu Auf alle Charaktere kopieren. Heiler-Karten bleiben für alle deine Charaktere geteilt.
 
 ## Optional: Fury's Command Center
 

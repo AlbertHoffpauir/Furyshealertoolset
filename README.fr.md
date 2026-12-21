@@ -25,7 +25,7 @@ Tout est désactivé au départ. Rien ne s'affiche tant que vous ne l'activez pa
 Il vous faut ces bibliothèques gratuites. Dans Minion, cherchez chacune et installez-la.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (version 43 ou plus récente). Elle crée la page des réglages.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.13 ou plus récente). Elle contient l'apparence, les fenêtres contextuelles et les fenêtres de réglages communes à tous les addons Fury.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.16 ou plus récente). Elle contient l'apparence, les fenêtres contextuelles et les fenêtres de réglages communes à tous les addons Fury.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 ou plus récente), par votan, Sharlikran et Dack. LibFury en a besoin.
 
 L'addon est fait pour le clavier et la souris. Il n'est ni conçu ni testé pour le mode manette.
@@ -126,6 +126,8 @@ Les soins effectués sont affichés pour comparer vos propres combats. Ils ne so
 
 Autres interrupteurs : **Combats de boss seulement**, **Combat gardé le plus court**, **Ouvrir le combat quand il se termine**, et **Seulement si mon rôle de groupe est Soins**.
 
+**Partagé entre les boîtes à outils.** Avec au moins deux boîtes à outils de rôle de Fury, chaque onglet Combats montre aussi ce que les autres ont enregistré sur le même combat, sous **Le même combat : <rôle>**. Les combats et les cartes retiennent aussi le build chargé dans Fury's Armory Toolset, affiché comme **Build Armory Toolset : <nom>**.
+
 ## Le test de soigneur
 
 Un test de 10 minutes sur un mannequin dans votre maison. Target Centurion, Robust Refabricated est celui fait pour ça : un mannequin de donjon vétéran sans bonus. Les niveaux sont comptés comme la carte de qualification du Tank Toolset.
@@ -162,6 +164,8 @@ Vos 10 cartes les plus récentes sont gardées sous **Mes cartes**. Le code rep�
 - Les compétences, bonus et ensembles sont lus dans la langue de votre client de jeu. Hors anglais, c'est nouveau : s'il manque une de vos compétences dans Ce que vous maintenez, dites-le dans les commentaires.
 - Si vous avez un addon qui fait le même travail qu'un de ces cadres, désactivez l'un des deux pour qu'ils n'entrent pas en conflit.
 - La page des paramètres a aussi **Thème** (le thème Fury ou l'apparence du jeu) et **Messages du chat**.
+
+**Personnages.** Les réglages du Healer Toolset ont un cadre **Personnages** : Tous les personnages ou Ce personnage uniquement, plus Copier vers tous les personnages. Les cartes de soigneur restent partagées par tous vos personnages.
 
 ## Facultatif : Fury's Command Center
 

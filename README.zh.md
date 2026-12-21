@@ -25,7 +25,7 @@
 你需要这些免费的库。在 Minion 中逐个搜索并安装。
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html)（43 或更新版本）。它生成设置页面。
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html)（2026.12.21.13 或更新版本）。它包含所有 Fury 插件共用的外观、弹窗和设置窗口。
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html)（2026.12.21.16 或更新版本）。它包含所有 Fury 插件共用的外观、弹窗和设置窗口。
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html)（3.1.6 或更新版本），作者 votan、Sharlikran 和 Dack。LibFury 需要它。
 
 本插件为键盘和鼠标设计，没有为手柄模式制作或测试。
@@ -126,6 +126,8 @@
 
 其他开关：**仅首领战**、**保留的最短战斗**、**战斗结束时打开**，以及 **仅在我的队伍职责为治疗者时**。
 
+**工具集之间共享。** 如果你使用两个或更多 Fury 职责工具集，每个“战斗”标签页还会在 **同一场战斗：<职责>** 下显示其他工具集为同一场战斗保存的内容。战斗和卡片也会记住你当时在 Fury's Armory Toolset 中载入的配装，显示为 **Armory Toolset 配置：<名称>**。
+
 ## 治疗测试
 
 在你住宅中的训练假人上进行 10 分钟测试。Target Centurion, Robust Refabricated 就是为此准备的：一个没有增益的老兵地下城假人。等级的计算方式同 Tank Toolset 的资格卡。
@@ -162,6 +164,8 @@
 - 技能、增益和套装按你的游戏客户端语言读取。英文以外的语言是新功能：如果"你维持的效果"中少了你的某个技能，请在评论中说明。
 - 如果你有插件做着和这些框相同的事，请关掉其中一个，以免冲突。
 - 设置页面还有 **主题**（Fury主题或游戏自带的外观）和 **聊天消息**。
+
+**角色。** Healer Toolset 设置中有一个 **角色** 框：所有角色或仅此角色，另有复制到所有角色。治疗卡片仍由你的所有角色共享。
 
 ## 可选：Fury's Command Center
 
