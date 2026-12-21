@@ -25,7 +25,7 @@ Todo empieza desactivado. No aparece nada hasta que lo activas.
 Necesitas estas bibliotecas gratuitas. En Minion, busca cada una e instálala.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (versión 43 o más reciente). Crea la página de ajustes.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.11 o más reciente). Contiene el aspecto, las ventanas emergentes y las ventanas de ajustes que comparten todos los addons de Fury.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.13 o más reciente). Contiene el aspecto, las ventanas emergentes y las ventanas de ajustes que comparten todos los addons de Fury.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 o más reciente), de votan, Sharlikran y Dack. LibFury la necesita.
 
 El addon está hecho para teclado y ratón. No está hecho ni probado para el modo mando.
@@ -91,6 +91,8 @@ Escribe `/fheal`. Funciona enseguida, sin nada activado. Cinco pestañas. Nada e
 ![La pestaña Revisión de la configuración](docs/images/setup-check.png)
 
 ![La pestaña Aprender](docs/images/learn.png)
+
+**Con más de un conjunto de rol.** Si usas dos o más de los Tank, Healer y DPS Toolsets de Fury, una fila de pestañas de rol (Tanque, Sanador, DPS) aparece sobre la ventana y cambia entre ellos. Al lado, **Seguir mi rol de grupo** hace que cada opción "solo cuando soy ..." siga el rol que elegiste para tu grupo.
 
 ## Los cuadros
 

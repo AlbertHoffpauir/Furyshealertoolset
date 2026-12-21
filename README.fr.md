@@ -25,7 +25,7 @@ Tout est désactivé au départ. Rien ne s'affiche tant que vous ne l'activez pa
 Il vous faut ces bibliothèques gratuites. Dans Minion, cherchez chacune et installez-la.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (version 43 ou plus récente). Elle crée la page des réglages.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.11 ou plus récente). Elle contient l'apparence, les fenêtres contextuelles et les fenêtres de réglages communes à tous les addons Fury.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.13 ou plus récente). Elle contient l'apparence, les fenêtres contextuelles et les fenêtres de réglages communes à tous les addons Fury.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 ou plus récente), par votan, Sharlikran et Dack. LibFury en a besoin.
 
 L'addon est fait pour le clavier et la souris. Il n'est ni conçu ni testé pour le mode manette.
@@ -91,6 +91,8 @@ Tapez `/fheal`. Cela fonctionne tout de suite, sans rien activer. Cinq onglets. 
 ![L'onglet Vérification du build](docs/images/setup-check.png)
 
 ![L'onglet Apprendre](docs/images/learn.png)
+
+**Avec plusieurs boîtes à outils de rôle.** Si vous utilisez au moins deux des Tank, Healer et DPS Toolsets de Fury, une rangée d'onglets de rôle (Tank, Soigneur, DPS) se place au-dessus de la fenêtre et passe de l'un à l'autre. À côté, **Suivre mon rôle de groupe** fait suivre à chaque option « seulement quand je suis ... » le rôle choisi pour votre groupe.
 
 ## Les cadres
 
