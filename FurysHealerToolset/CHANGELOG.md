@@ -1,5 +1,8 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.20.10
+- **Alpha test note**: the first time the Healer Toolset window opens, a short note says the addon is still under development and asks healers for feedback, with a button to the comments. Start here follows.
+
 ## 2026.12.20.09
 - Healer Toolset window: wider, so Start here and Healer test no longer overlap in the title bar.
 - Healing Done in Your stats now shows the character sheet's percent (it read 0).

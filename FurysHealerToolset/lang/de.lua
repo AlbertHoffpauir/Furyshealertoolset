@@ -387,3 +387,8 @@ SafeAddString(FURYSHEALERTOOLSET_HEAVY_SOUND_PICK, "Ton", 1)
 SafeAddString(FURYSHEALERTOOLSET_HEAVY_SOUND_PICK_TIP, "Welcher Spielton abgespielt wird. Beim Auswählen wird er abgespielt, damit du ihn hörst.", 1)
 SafeAddString(FURYSHEALERTOOLSET_SOUND_TEST, "Test", 1)
 SafeAddString(FURYSHEALERTOOLSET_SOUND_TEST_TIP, "Spielt den gewählten Ton einmal ab, damit du ihn hörst.", 1)
+
+-- Alpha test pop-up (before Start here the first time)
+SafeAddString(FURYSHEALERTOOLSET_ALPHA_TITLE, "Alphatest", 1)
+SafeAddString(FURYSHEALERTOOLSET_ALPHA_TEXT, "Fury's Healer Toolset ist noch in Entwicklung. Es braucht echte Rückmeldungen von Heilern, um ausgereift zu werden.\n\nWenn etwas falsch ist, fehlt oder dich stört, schreib es mir bitte in die Kommentare.", 1)
+SafeAddString(FURYSHEALERTOOLSET_ALPHA_OPEN, "Kommentare öffnen", 1)

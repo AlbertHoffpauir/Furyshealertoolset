@@ -17,10 +17,11 @@ local HT = FurysHealerToolset
 
 HT.name    = "FurysHealerToolset"
 HT.title   = "Fury's Healer Toolset"
-HT.version = "2026.12.20.09"
+HT.version = "2026.12.20.10"
 
 local defaults = {
     welcomed = false,
+    alphaPending = true,        -- the Alpha test pop-up shows once, before Start here
     walkthroughPending = true,  -- Start here opens over the window the first time it opens
     moving = false,             -- the boxes can be dragged (never saved on: see OnAddOnLoaded)
     namesAs = "account",        -- players by "account" (@name) or "character"
@@ -363,7 +364,24 @@ end
 function HT.ShowStart()
     HT.HideGuide()
     HT.ShowPage()
-    if HT.SV().walkthroughPending then HT.ShowWalkthrough() end
+    if HT.SV().alphaPending then
+        HT.ShowAlpha()
+    elseif HT.SV().walkthroughPending then
+        HT.ShowWalkthrough()
+    end
+end
+
+-- Alpha test (Albert): once, before Start here, a short note that the addon is still being built
+-- and asks healers for feedback, with a button to the comments. Start here follows either way.
+HT.COMMENTS_URL = "https://github.com/AlbertHoffpauir/Furyshealertoolset/issues"
+function HT.ShowAlpha()
+    HT.SV().alphaPending = nil
+    local function Next()
+        if HT.SV().walkthroughPending then HT.ShowWalkthrough() end
+    end
+    HT.Theme.Confirm(GetString(FURYSHEALERTOOLSET_ALPHA_TITLE), GetString(FURYSHEALERTOOLSET_ALPHA_TEXT),
+        GetString(FURYSHEALERTOOLSET_ALPHA_OPEN),
+        function() RequestOpenUnsafeURL(HT.COMMENTS_URL) Next() end, Next)
 end
 
 function HT.HideGuide()

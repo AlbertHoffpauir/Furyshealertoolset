@@ -387,3 +387,8 @@ SafeAddString(FURYSHEALERTOOLSET_HEAVY_SOUND_PICK, "声音", 1)
 SafeAddString(FURYSHEALERTOOLSET_HEAVY_SOUND_PICK_TIP, "播放哪个游戏音效。选中时会播放一次，以便你试听。", 1)
 SafeAddString(FURYSHEALERTOOLSET_SOUND_TEST, "测试", 1)
 SafeAddString(FURYSHEALERTOOLSET_SOUND_TEST_TIP, "播放一次所选的声音，以便你试听。", 1)
+
+-- Alpha test pop-up (before Start here the first time)
+SafeAddString(FURYSHEALERTOOLSET_ALPHA_TITLE, "Alpha 测试", 1)
+SafeAddString(FURYSHEALERTOOLSET_ALPHA_TEXT, "Fury's Healer Toolset 仍在开发中。它需要治疗者的真实反馈来完善。\n\n如果有错误、缺少的内容或妨碍你的地方，请在评论中告诉我。", 1)
+SafeAddString(FURYSHEALERTOOLSET_ALPHA_OPEN, "打开评论", 1)

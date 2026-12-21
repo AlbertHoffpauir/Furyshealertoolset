@@ -389,3 +389,8 @@ ZO_CreateStringId("FURYSHEALERTOOLSET_HEAVY_SOUND_PICK", "Sound")
 ZO_CreateStringId("FURYSHEALERTOOLSET_HEAVY_SOUND_PICK_TIP", "Which game sound plays. Picking one plays it so you can hear it.")
 ZO_CreateStringId("FURYSHEALERTOOLSET_SOUND_TEST", "Test")
 ZO_CreateStringId("FURYSHEALERTOOLSET_SOUND_TEST_TIP", "Plays the chosen sound once, so you can hear it.")
+
+-- Alpha test pop-up (before Start here the first time)
+ZO_CreateStringId("FURYSHEALERTOOLSET_ALPHA_TITLE", "Alpha test")
+ZO_CreateStringId("FURYSHEALERTOOLSET_ALPHA_TEXT", "Fury's Healer Toolset is still under development. It needs real feedback from healers to firm it up.\n\nIf something is wrong, missing or gets in your way, please tell me in the comments.")
+ZO_CreateStringId("FURYSHEALERTOOLSET_ALPHA_OPEN", "Open the comments")
