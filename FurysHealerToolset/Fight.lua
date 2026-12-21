@@ -55,7 +55,7 @@ local sk          -- what your skills and sets give (Skills.Scan), read at the f
 local endListeners = {}
 
 local function Clean(name) return zo_strformat("<<1>>", name) end
-local ENGLISH = GetCVar("language.2") == "en"
+local ENGLISH = LibFury.LANG == "en"
 local ENEMY_ARMOR = 18200   -- an instanced (dungeon and trial) enemy's physical and spell resistance
 local function Norm(name) return (string.gsub(zo_strlower(name or ""), "%-", " ")) end
 
@@ -162,11 +162,11 @@ local function OnSlotUsed(_, slot)
     if not F then return end
     local now = GetFrameTimeMilliseconds()
     if slot == 1 then F.lightAt = now return end   -- a light attack
-    if slot < 3 or slot > 8 then return end
+    if slot < LibFury.FIRST_SKILL_SLOT or slot > LibFury.ULT_SLOT then return end
     local id = HT.Skills.SlotAbility(slot, GetActiveHotbarCategory())
     if not id or id == 0 then return end
     if F.x then
-        if slot == 8 then F.x.ults = F.x.ults + 1 end
+        if slot == LibFury.ULT_SLOT then F.x.ults = F.x.ults + 1 end
         local kinds = F.x.kindBy[id]
         if kinds == nil then
             kinds = HT.Skills.Kinds(id) or false

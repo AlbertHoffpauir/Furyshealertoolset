@@ -55,7 +55,7 @@ local function Update()
     local sk = Skills(now)
     if sk.horn then
         n = n + 1
-        local hornCost = GetSlotAbilityCost(8, COMBAT_MECHANIC_FLAGS_ULTIMATE, sk.horn.bar)
+        local hornCost = GetSlotAbilityCost(LibFury.ULT_SLOT, COMBAT_MECHANIC_FLAGS_ULTIMATE, sk.horn.bar)
         local text
         if ult >= hornCost then
             text = string.format(GetString(FURYSHEALERTOOLSET_HORN_READY), zo_strformat(SI_ABILITY_NAME, GetAbilityName(sk.horn.id)))

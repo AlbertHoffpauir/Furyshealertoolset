@@ -17,7 +17,7 @@ local HT = FurysHealerToolset
 
 HT.name    = "FurysHealerToolset"
 HT.title   = "Fury's Healer Toolset"
-HT.version = "2026.12.21.04"
+HT.version = "2026.12.21.05"
 
 local defaults = {
     welcomed = false,
@@ -264,7 +264,7 @@ function HT.Lines(win)
         local label = WINDOW_MANAGER:GetControlByName(prefix .. index)
             or WINDOW_MANAGER:CreateControl(prefix .. index, win.child, CT_LABEL)
         label:SetWidth(win.lineWidth)
-        label:SetFont(kind == "title" and T.Font(T.FONT_SECTION) or T.Font("$(ANTIQUE_FONT)|18|soft-shadow-thin"))
+        label:SetFont(kind == "title" and T.Font(T.FONT_SECTION) or T.Font(LibFury.FONT_18))
         T.Paint(label, T[LINE_LOOK[kind] or "TEXT"])
         label:SetText(text)
         label:SetHidden(false)
@@ -330,7 +330,7 @@ HT.STEPS = {
     { key = "dungeon", name = GetString(FURYSHEALERTOOLSET_STEP_DUNGEONS),
       text = GetString(FURYSHEALERTOOLSET_STEP_DUNGEONS_TEXT),
       on = { "gridOn", "debOn", "keepCasting" } },
-    { key = "trial",   name = GetString(FURYSHEALERTOOLSET_STEP_TRIALS),
+    { key = "trial",   name = GetString(LIBFURY_W_TRIALS),
       text = GetString(FURYSHEALERTOOLSET_STEP_TRIALS_TEXT),
       on = { "heavyGroup", "setsOn", "keepPotion" } },
 }
@@ -421,7 +421,7 @@ end
 -- Slash commands: /furyheal, and /fheal when no other addon has it.
 ------------------------------------------------------------------------------
 local function Help()
-    HT.Msg(string.format(GetString(FURYSHEALERTOOLSET_HELP_TITLE), HT.title, HT.version))
+    HT.Msg(string.format(GetString(LIBFURY_W_N_VN_COMMANDS_2), HT.title, HT.version))
     for _, id in ipairs({ FURYSHEALERTOOLSET_HELP_MAIN, FURYSHEALERTOOLSET_HELP_GUIDE, FURYSHEALERTOOLSET_HELP_PAGE, FURYSHEALERTOOLSET_HELP_SETTINGS, FURYSHEALERTOOLSET_HELP_FIGHT,
         FURYSHEALERTOOLSET_HELP_TEST, FURYSHEALERTOOLSET_HELP_CARD, FURYSHEALERTOOLSET_HELP_VERIFY,
         FURYSHEALERTOOLSET_HELP_MOVE, FURYSHEALERTOOLSET_HELP_SKILLS, FURYSHEALERTOOLSET_HELP_IDS, FURYSHEALERTOOLSET_HELP_DEBUG }) do

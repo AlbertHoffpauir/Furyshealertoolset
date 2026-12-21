@@ -38,7 +38,7 @@ end
 local function StepWelcome()
     return { title = GetString(FURYSHEALERTOOLSET_WALK_WELCOME), note = GetString(FURYSHEALERTOOLSET_WALK_NOTE_FIRST),
         intro = GetString(FURYSHEALERTOOLSET_WALK_WELCOME_INTRO),
-        controls = Lines({ FURYSHEALERTOOLSET_WALK_WELCOME_A, FURYSHEALERTOOLSET_WALK_ROLE, FURYSHEALERTOOLSET_WALK_WELCOME_B }) }
+        controls = Lines({ FURYSHEALERTOOLSET_WALK_WELCOME_A, FURYSHEALERTOOLSET_WALK_ROLE, LIBFURY_W_CLICK_NEXT_TO_START }) }
 end
 
 local function StepWhere()
@@ -109,7 +109,7 @@ local function StepGrid()
 end
 
 local function StepDebuffs()
-    return { title = GetString(FURYSHEALERTOOLSET_DEB_TITLE), intro = GetString(FURYSHEALERTOOLSET_SHOW_DEB_TIP),
+    return { title = GetString(FURYSHEALERTOOLSET_SETUP_DEBUFFS), intro = GetString(FURYSHEALERTOOLSET_SHOW_DEB_TIP),
         controls = { O("debOn"), O("debHealerOnly", true), O("debScale") } }
 end
 
@@ -155,7 +155,7 @@ local function StepMove()
             { type = "button", name = GetString(FURYSHEALERTOOLSET_RESET_PLACES), width = "half",
               tooltip = GetString(FURYSHEALERTOOLSET_RESET_PLACES_TIP),
               func = function() HT.ResetPlaces() end },
-        }, Lines({ FURYSHEALERTOOLSET_WALK_MOVE_1, FURYSHEALERTOOLSET_WALK_MOVE_2, FURYSHEALERTOOLSET_WALK_MOVE_3 })) }
+        }, Lines({ FURYSHEALERTOOLSET_WALK_MOVE_1, LIBFURY_W_2_WHEN_YOU_ARE_HAPPY_CLICK, FURYSHEALERTOOLSET_WALK_MOVE_3 })) }
 end
 
 local function StepTest()
@@ -175,7 +175,7 @@ local function StepDone()
     local parts = {
         { "alertsOn", GetString(FURYSHEALERTOOLSET_ALERTS) }, { "heavySelf", GetString(FURYSHEALERTOOLSET_HEAVY_HITS) },
         { "keepOn", GetString(FURYSHEALERTOOLSET_KEEP_TITLE) }, { "gridOn", GetString(FURYSHEALERTOOLSET_GRID_TITLE) },
-        { "debOn", GetString(FURYSHEALERTOOLSET_DEB_TITLE) }, { "resOn", GetString(FURYSHEALERTOOLSET_HORN) },
+        { "debOn", GetString(FURYSHEALERTOOLSET_SETUP_DEBUFFS) }, { "resOn", GetString(FURYSHEALERTOOLSET_HORN) },
         { "setsOn", GetString(FURYSHEALERTOOLSET_SETS_TITLE) }, { "summaryOn", GetString(FURYSHEALERTOOLSET_FIGHT_SUMMARY) },
     }
     return { title = GetString(FURYSHEALERTOOLSET_WALK_DONE_TITLE), note = GetString(FURYSHEALERTOOLSET_WALK_NOTE_LAST),

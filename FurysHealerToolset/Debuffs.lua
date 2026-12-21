@@ -128,7 +128,7 @@ local function Update()
             end
         end
     end
-    if n == 0 and SV().moving then Line(GetString(FURYSHEALERTOOLSET_DEB_TITLE), nil, T.SUB) end
+    if n == 0 and SV().moving then Line(GetString(FURYSHEALERTOOLSET_SETUP_DEBUFFS), nil, T.SUB) end
     for i = n + 1, MAX_ROWS do
         rows[i].name:SetHidden(true)
         rows[i].time:SetHidden(true)

@@ -46,7 +46,7 @@ local function FillOverview(L, line)
 
     -- You
     L.Add(GetString(FURYSHEALERTOOLSET_PAGE_YOU), "title")
-    L.Add(string.format(line, GetString(FURYSHEALERTOOLSET_PAGE_ROLE), RoleName()))
+    L.Add(string.format(line, GetString(LIBFURY_W_GROUP_ROLE), RoleName()))
     local stepName
     for _, step in ipairs(HT.STEPS) do
         if step.key == sv.step then stepName = step.name end
@@ -113,7 +113,7 @@ local function FillOverview(L, line)
     L.Add(GetString(FURYSHEALERTOOLSET_HEALER_TEST), "title")
     local card = sv.cards and sv.cards[1]
     if card then
-        local tiers = { GetString(FURYSHEALERTOOLSET_BASIC), GetString(FURYSHEALERTOOLSET_ADVANCED), GetString(FURYSHEALERTOOLSET_EXPERT) }
+        local tiers = { GetString(LIBFURY_W_BASIC), GetString(LIBFURY_W_ADVANCED), GetString(LIBFURY_W_EXPERT) }
         L.Add(string.format(GetString(FURYSHEALERTOOLSET_CARD_LEVEL), tiers[card.tier] or "", card.number or 0), "good")
         L.Add(T.DateTime(card.time), "sub")
     else

@@ -155,7 +155,7 @@ local function Update()
         if link ~= "" and GetItemLinkItemType(link) == ITEMTYPE_POTION then
             local remain = GetSlotCooldownInfo(slot, HOTBAR_CATEGORY_QUICKSLOT_WHEEL)
             if remain <= 0 then
-                if Add(GetString(FURYSHEALERTOOLSET_KEEP_POTION_READY)) then
+                if Add(GetString(FURYSHEALERTOOLSET_KEEP_POTION)) then
                     T.Paint(lines[n].name, T.GOLD)
                     lines[n].name:SetWidth(WIDTH - PAD * 2)
                 end

@@ -33,7 +33,7 @@ end
 local function Slotted()
     local out, order = {}, {}
     for b, bar in ipairs(BARS) do
-        for slot = 3, 8 do
+        for slot = LibFury.FIRST_SKILL_SLOT, LibFury.ULT_SLOT do
             local id = HT.Skills.SlotAbility(slot, bar)
             if id and id > 0 then
                 if not out[id] then
@@ -197,7 +197,7 @@ local STAR_KINDS = {
 local function HealsFor(text, kindsOf)
     local low = zo_strlower(text)
     local want
-    if GetCVar("language.2") == "en" then
+    if LibFury.LANG == "en" then
         for _, pair in ipairs(STAR_KINDS) do
             if string.find(low, pair[1], 1, true) then want = pair[2] break end
         end
@@ -371,7 +371,7 @@ function SU.Fill(L, line)
     DrawChampion(L, kindsOf)
     local count = 0
     for _, bar in ipairs(BARS) do
-        for slot = 3, 8 do
+        for slot = LibFury.FIRST_SKILL_SLOT, LibFury.ULT_SLOT do
             if GetSlotType(slot, bar) ~= ACTION_TYPE_NOTHING then count = count + 1 end
         end
     end

@@ -104,7 +104,7 @@ local function HasWord(low, id)
     return false
 end
 
-local ENGLISH = GetCVar("language.2") == "en"
+local ENGLISH = LibFury.LANG == "en"
 local BARS = { HOTBAR_CATEGORY_PRIMARY, HOTBAR_CATEGORY_BACKUP }
 
 local function Plain(text)
@@ -372,11 +372,11 @@ end
 function S.Scan()
     local sk = { rows = {}, byKey = {}, byAbility = {}, setNames = {}, worn = {}, wornById = {}, limits = {}, oneBarSets = {}, timedSets = {}, hasCleanse = false }
     for _, bar in ipairs(BARS) do
-        for slot = 3, 8 do
+        for slot = LibFury.FIRST_SKILL_SLOT, LibFury.ULT_SLOT do
             local id = S.SlotAbility(slot, bar)
             if id and id > 0 then
                 ReadSkill(sk, id)
-                if slot == 8 and HORNS[id] then sk.horn = { id = id, bar = bar } end
+                if slot == LibFury.ULT_SLOT and HORNS[id] then sk.horn = { id = id, bar = bar } end
             end
         end
     end

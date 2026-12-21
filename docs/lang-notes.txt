@@ -1,0 +1,5 @@
+Fury's Healer Toolset: notes for translators, one per text id (id, a tab, then the note).
+The texts themselves are in the addon folder: lang/strings.lua (English) and lang/<language>.lua.
+Note format: where it shows | length limit | what it is about.
+
+

@@ -49,7 +49,7 @@ end
 
 local function Pct(share) return zo_round((share or 0) * 100) .. "%" end
 
-local TIERS = { GetString(FURYSHEALERTOOLSET_BASIC), GetString(FURYSHEALERTOOLSET_ADVANCED), GetString(FURYSHEALERTOOLSET_EXPERT) }
+local TIERS = { GetString(LIBFURY_W_BASIC), GetString(LIBFURY_W_ADVANCED), GetString(LIBFURY_W_EXPERT) }
 
 ------------------------------------------------------------------------------
 -- Checks
@@ -146,10 +146,10 @@ local function ShowText(title, hint, text, selectable)
         box:SetNewLineEnabled(true)
         box:SetMaxInputChars(20000)
         T.SkinEdit(boxBg, box)
-        local select = T.Button(NAME .. "TextSelect", win, GetString(FURYSHEALERTOOLSET_SELECT_ALL), function()
+        local select = T.Button(NAME .. "TextSelect", win, GetString(LIBFURY_W_SELECT_ALL), function()
             box:TakeFocus()
             box:SelectAll()
-        end, GetString(FURYSHEALERTOOLSET_SELECT_ALL_TIP))
+        end, GetString(LIBFURY_W_SELECTS_ALL_THE_TEXT_THEN_PRESS))
         select:SetAnchor(BOTTOMRIGHT, win, BOTTOMRIGHT, -20, -18)
         textWin = { win = win, title = win:GetNamedChild("Title"), hint = hintLabel, box = box, select = select }
     end
@@ -192,7 +192,7 @@ local function ShowHud(at)
         hud.label = HT.Label(NAME .. "HudText", hud.inner, 18, T.VIOLET, TEXT_ALIGN_CENTER)
         hud.label:SetDimensions(234, 24)
         hud.label:SetAnchor(TOP, hud.inner, TOP, 0, 8)
-        hud.stop = T.Button(NAME .. "HudStop", hud.inner, GetString(FURYSHEALERTOOLSET_STOP_TEST), function() Q.Cancel() end,
+        hud.stop = T.Button(NAME .. "HudStop", hud.inner, GetString(LIBFURY_W_STOP_THE_TEST), function() Q.Cancel() end,
             GetString(FURYSHEALERTOOLSET_STOP_TEST_TIP), "danger")
         hud.stop:SetDimensions(170, 30)
         hud.stop:SetAnchor(BOTTOM, hud.inner, BOTTOM, 0, -10)
@@ -242,7 +242,7 @@ RefreshTest = function()
     local c = Q.Checks()
     local L = HT.Lines(testWin)
     L.Add(GetString(FURYSHEALERTOOLSET_TEST_INTRO), "sub")
-    L.Add(GetString(FURYSHEALERTOOLSET_BEFORE_YOU_START), "title")
+    L.Add(GetString(LIBFURY_W_BEFORE_YOU_START), "title")
     L.Add((c.house and YES or NO) .. " " .. GetString(c.house and FURYSHEALERTOOLSET_IN_A_HOUSE or FURYSHEALERTOOLSET_NOT_IN_A_HOUSE))
     L.Add((c.solo and YES or NO) .. " " .. GetString(c.solo and FURYSHEALERTOOLSET_ALONE or FURYSHEALERTOOLSET_NOT_ALONE))
     L.Add((c.log and YES or NO) .. " " .. GetString(c.log and FURYSHEALERTOOLSET_LOG_ON or FURYSHEALERTOOLSET_LOG_OFF))
@@ -495,9 +495,9 @@ function Q.ShowCard(index)
     if not cardWin then
         cardWin = HT.NewWindow(NAME .. "Card", 560, 760, GetString(FURYSHEALERTOOLSET_CARD_TITLE), 64)
         HT.Theme.Paint(cardWin:GetNamedChild("Title"), HT.Theme.GOLD)
-        cardWin.copy = T.Button(NAME .. "CardCopy", cardWin, GetString(FURYSHEALERTOOLSET_COPY_FOR_DISCORD), function()
+        cardWin.copy = T.Button(NAME .. "CardCopy", cardWin, GetString(LIBFURY_W_COPY_FOR_DISCORD), function()
             local card = SV().cards[shownCard]
-            if card then ShowText(GetString(FURYSHEALERTOOLSET_COPY_FOR_DISCORD), GetString(FURYSHEALERTOOLSET_COPY_HINT), DiscordText(card), true) end
+            if card then ShowText(GetString(LIBFURY_W_COPY_FOR_DISCORD), GetString(FURYSHEALERTOOLSET_COPY_HINT), DiscordText(card), true) end
         end, GetString(FURYSHEALERTOOLSET_COPY_FOR_DISCORD_TIP))
         cardWin.copy:SetDimensions(180, 30)
         cardWin.copy:SetAnchor(BOTTOMLEFT, cardWin, BOTTOMLEFT, 20, -18)
@@ -540,5 +540,5 @@ function Q.Verify(args)
             GetString(FURYSHEALERTOOLSET_VERIFY_NOTE),
         }, "\n")
     end
-    ShowText(GetString(FURYSHEALERTOOLSET_VERIFY_TITLE), GetString(FURYSHEALERTOOLSET_WHAT_THE_CODE_SAYS), text, false)
+    ShowText(GetString(LIBFURY_W_VERIFY_A_CARD), GetString(FURYSHEALERTOOLSET_WHAT_THE_CODE_SAYS), text, false)
 end

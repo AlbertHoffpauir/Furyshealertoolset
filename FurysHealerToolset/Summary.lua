@@ -147,7 +147,7 @@ Fill = function()
         if On("xFirst") and #x.first > 0 then
             L.Add(GetString(FURYSHEALERTOOLSET_X_FIRST))
             for _, r in ipairs(x.first) do
-                L.Add(string.format(GetString(FURYSHEALERTOOLSET_X_FIRST_LINE), r.name,
+                L.Add(string.format(GetString(FURYSHEALERTOOLSET_PAGE_LINE), r.name,
                     r.at and Seconds(r.at) or GetString(FURYSHEALERTOOLSET_X_NOT_UP)), "sub", 2)
             end
         end
@@ -202,7 +202,7 @@ Fill = function()
         end
     end
 
-    L.Add(GetString(FURYSHEALERTOOLSET_RESOURCES), "title")
+    L.Add(GetString(LIBFURY_W_RESOURCES), "title")
     L.Add(string.format(GetString(FURYSHEALERTOOLSET_LOWEST_LINE), Pct(f.lowMag), Pct(f.lowStam)))
     L.Add(string.format(GetString(FURYSHEALERTOOLSET_DRY_LINE), Seconds(f.dryMs)))
     if f.fullMs then L.Add(string.format(GetString(FURYSHEALERTOOLSET_REP_FULL), Seconds(f.fullMs))) end
