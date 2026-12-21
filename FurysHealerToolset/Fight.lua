@@ -568,7 +568,7 @@ local function Record(fight, skills, ms)
     end
     table.sort(members, function(a, b) return a.who < b.who end)
     return {
-        time = fight.time, zone = fight.zone, boss = fight.boss, ms = ms,
+        time = fight.time, zone = fight.zone, boss = fight.boss, ms = ms, ended = os.time(), build = LibFury.Roles.Build(),
         casts = fight.casts, woven = fight.woven, cpm = minutes > 0 and fight.casts / minutes or 0, early = fight.early,
         healing = fight.healing, overheal = fight.overheal, hps = ms > 0 and fight.healing * 1000 / ms or 0,
         overPct = total > 0 and fight.overheal / total or 0,

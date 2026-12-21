@@ -409,7 +409,9 @@ Pass = function()
         return
     end
     local sv = SV()
-    sv.cardCount = sv.cardCount + 1
+    -- Cards are shared by all characters, so the count follows the newest card too.
+    sv.cardCount = math.max(sv.cardCount, sv.cards[1] and sv.cards[1].number or 0) + 1
+    card.build = LibFury.Roles.Build()
     card.number = sv.cardCount
     card.code = MakeCode(card)
     table.insert(sv.cards, 1, card)

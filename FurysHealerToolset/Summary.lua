@@ -47,6 +47,7 @@ function HT.Fights.Fill(L)
         return
     end
     L.Add(string.format(GetString(FURYSHEALERTOOLSET_FIGHT_HEAD), f.boss or f.zone, Clock(f.ms), HT.Theme.DateTime(f.time)), "sub")
+    if f.build then L.Add(string.format(GetString(LIBFURY_ARMORY_BUILD), f.build), "sub") end
 
     L.Add(GetString(FURYSHEALERTOOLSET_YOUR_CASTING), "title")
     L.Add(string.format(GetString(FURYSHEALERTOOLSET_CPM_LINE), zo_round(f.cpm)))
@@ -194,6 +195,52 @@ function HT.Fights.Fill(L)
     L.Add(string.format(GetString(FURYSHEALERTOOLSET_LOWEST_LINE), Pct(f.lowMag), Pct(f.lowStam)))
     L.Add(string.format(GetString(FURYSHEALERTOOLSET_DRY_LINE), Seconds(f.dryMs)))
     if f.fullMs then L.Add(string.format(GetString(FURYSHEALERTOOLSET_REP_FULL), Seconds(f.fullMs))) end
+    -- What the other role toolsets you have saved about the same fight.
+    for _, side in ipairs(LibFury.Roles.Sides("healer", f.ended or (f.time + zo_round(f.ms / 1000)))) do
+        L.Add(side.title, "title")
+        for _, text in ipairs(side.lines) do L.Add(text) end
+    end
+end
+
+-- One fight, every side (LibFury.Roles): the lines of the saved fight in a time window, for
+-- another role toolset's Fights tab (the healing in short and every death with its review);
+-- and opening that fight here.
+function HT.Fights.Side(from, to)
+    local f = LibFury.Roles.Pick(HT.SV().fights, from, to, "ended")
+    if not f then return nil end
+    local lines = {
+        string.format(GetString(FURYSHEALERTOOLSET_HEALING_LINE), HT.Theme.Short(f.healing), HT.Theme.Short(f.hps)),
+        string.format(GetString(FURYSHEALERTOOLSET_OVERHEAL_LINE), Pct(f.overPct)),
+        string.format(GetString(FURYSHEALERTOOLSET_DEATHS_N), #f.deaths),
+    }
+    for _, d in ipairs(f.deaths) do
+        lines[#lines + 1] = string.format(GetString(FURYSHEALERTOOLSET_DIED_AT), d.who, Clock(d.at))
+        if not d.inRange then lines[#lines + 1] = GetString(FURYSHEALERTOOLSET_WAS_OUT_OF_RANGE) end
+        for _, line in ipairs(d.lines) do
+            if line.heal then
+                lines[#lines + 1] = string.format(GetString(FURYSHEALERTOOLSET_REVIEW_HEAL), Seconds(line.t), HT.Theme.Num(line.heal))
+            else
+                lines[#lines + 1] = string.format(GetString(FURYSHEALERTOOLSET_REVIEW_HEALTH), Seconds(line.t), Pct(line.hp))
+            end
+        end
+        if d.healAgo then
+            lines[#lines + 1] = string.format(GetString(FURYSHEALERTOOLSET_LAST_HEAL_AGO), Seconds(d.healAgo))
+        else
+            lines[#lines + 1] = GetString(FURYSHEALERTOOLSET_NO_HEAL_ON_THEM)
+        end
+    end
+    return lines
+end
+
+function HT.Fights.Open(from, to)
+    local fights = HT.SV().fights
+    local f = LibFury.Roles.Pick(fights, from, to, "ended")
+    if not f then return false end
+    for index, other in ipairs(fights) do
+        if other == f then shown = index end
+    end
+    HT.ShowPage("fights")
+    return true
 end
 
 -- Opens the Healer Toolset window on its Fights tab, on the newest fight or the one you name.

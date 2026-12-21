@@ -17,7 +17,7 @@ local HT = FurysHealerToolset
 
 HT.name    = "FurysHealerToolset"
 HT.title   = "Fury's Healer Toolset"
-HT.version = "2026.12.21.11"
+HT.version = "2026.12.21.12"
 
 local defaults = {
     welcomed = false,
@@ -320,6 +320,9 @@ LibFury.Roles.Register("healer", {
     show = function() HT.ShowPage() end,
     hide = function() HT.HidePage() end,
     refresh = function() HT.RefreshAll() end,
+    -- One fight, every side: this toolset's lines about a saved fight, for the other toolsets.
+    fight = function(from, to) return HT.Fights.Side(from, to) end,
+    open = function(from, to) return HT.Fights.Open(from, to) end,
 })
 
 -- The same four "when it shows" switches on every box (as in Tank and DPS Toolset): Only in
@@ -578,7 +581,9 @@ end
 local function OnAddOnLoaded(_, name)
     if name ~= HT.name then return end
     EVENT_MANAGER:UnregisterForEvent(HT.name, EVENT_ADD_ON_LOADED)
-    sv = HT.Theme.SavedVars("FurysHealerToolset_SV")
+    -- "All characters" or "This character only" (LibFury.Characters). Cards stay shared.
+    sv, HT.chars = LibFury.Characters(HT.Theme, HT.Theme.SavedVars("FurysHealerToolset_SV"),
+        { title = HT.title, keep = { "cards" }, panel = function() return HT.settingsPanel end })
     for key, value in pairs(defaults) do
         if sv[key] == nil then
             if type(value) == "table" then sv[key] = {} else sv[key] = value end
