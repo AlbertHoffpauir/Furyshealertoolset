@@ -44,7 +44,7 @@ Eine Stufe schaltet nur ein. Du kannst jede Box weiterhin von Hand ein- oder aus
 
 **Alarme.** Was dich gerade braucht, das Dringendste zuerst: kommende schwere Treffer, wenig Leben (du, der Tank, dann die anderen), negative Effekte, die du entfernen kannst, tote Gruppenmitglieder, Ressourcen am Ende, eine Verbesserung, die gleich ausläuft, und wie viele außerhalb deiner Heilreichweite sind. Warnungen vor schweren Treffern nennen den Angriff und zählen herunter. Sie können einen Ton abspielen; wähle den Spielton und klicke Test, um ihn zu hören. Sie sagen dir nie, was du tun sollst. Blocken, ausweichen oder rausgehen ist deine Entscheidung.
 
-**Was du aufrechterhältst.** Wie lange im Kampf alles aktiv war, was du gibst: Heilung über Zeit, Verbesserungen für die Gruppe, Beeinträchtigungen auf dem Boss, Synergien und Set-Effekte. Sie werden aus deinen Leisten und deiner Ausrüstung gelesen, du musst also nichts einrichten. Eine Synergie zählt nach jedem Wirken 20 Sekunden lang als aktiv, weil jeder Spieler eine Synergie nur alle 20 Sekunden nehmen kann.
+**Was du aufrechterhältst.** Wie lange im Kampf alles aktiv war, was du gibst: Heilung über Zeit, Verbesserungen für die Gruppe, Beeinträchtigungen auf dem Boss, Synergien und Set-Effekte. Sie werden aus deinen Leisten, passiven Klassenfähigkeiten und deiner Ausrüstung gelesen, du musst also nichts einrichten. Eine Synergie zählt nach jedem Wirken 20 Sekunden lang als aktiv, weil jeder Spieler eine Synergie nur alle 20 Sekunden nehmen kann.
 
 Überheilungs-Zähler, jeder mit eigenem Schalter: Ink-Scribe's Verve (Arkanist), Spell Power Cure, Maligalig's Maelstrom und Enlivening Overflow.
 
@@ -74,11 +74,11 @@ Jede Box und die Kampfübersicht haben **Nur wenn meine Gruppenrolle Heilung ist
 
 ## Befehle
 
-- `/fheal` öffnet das Healer-Toolset-Fenster: deine Rolle und Werte, was deine Leisten und Ausrüstung geben, welche Teile an sind, dein letzter Kampf und deine letzte Heilerkarte.
+- `/fheal` öffnet das Healer-Toolset-Fenster: deine Rolle und Werte, was deine Leisten, passiven Klassenfähigkeiten und Ausrüstung geben, welche Teile an sind, dein letzter Kampf und deine letzte Heilerkarte.
 - `/fheal start` öffnet Hier starten.
 - `/fheal guide` öffnet eine Seite dazu, was jeder Teil macht.
 - `/fheal settings`, `/fheal fight`, `/fheal test`, `/fheal card`, `/fheal move`.
-- `/fheal skills` gibt aus, was das Addon aus deinen Leisten und deiner Ausrüstung gelesen hat.
+- `/fheal skills` gibt aus, was das Addon aus deinen Leisten, passiven Klassenfähigkeiten und deiner Ausrüstung gelesen hat.
 - `/fheal ids` prüft die Effekt-IDs gegen ihre englischen Namen (mit englischem Spielclient).
 - `/fheal help` listet alle auf.
 

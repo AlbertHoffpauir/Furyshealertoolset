@@ -44,7 +44,7 @@ Un nivel solo activa cosas. Puedes seguir activando o desactivando cada cuadro a
 
 **Alertas.** Lo que te necesita ahora, lo más urgente primero: golpes fuertes que llegan, salud baja (tú, el tanque y luego los demás), efectos negativos que puedes purgar, miembros del grupo muertos, recursos agotados, una ventaja a punto de caer y cuántos están fuera de tu alcance de curación. Los avisos de golpes fuertes nombran el ataque y hacen una cuenta atrás. Pueden reproducir un sonido; elige el sonido del juego y haz clic en Probar para oírlo. Nunca te dicen qué hacer. Bloquear, esquivar o salir es decisión tuya.
 
-**Lo que mantienes.** Cuánto tiempo del combate estuvo activa cada cosa que das: curaciones en el tiempo, ventajas para el grupo, desventajas en el jefe, sinergias y efectos de conjuntos. Se leen de tus barras y tu equipo, así que no hay nada que configurar. Una sinergia cuenta como activa durante 20 segundos tras cada lanzamiento, porque cada jugador puede tomar una sinergia una vez cada 20 segundos.
+**Lo que mantienes.** Cuánto tiempo del combate estuvo activa cada cosa que das: curaciones en el tiempo, ventajas para el grupo, desventajas en el jefe, sinergias y efectos de conjuntos. Se leen de tus barras, tus pasivas de clase y tu equipo, así que no hay nada que configurar. Una sinergia cuenta como activa durante 20 segundos tras cada lanzamiento, porque cada jugador puede tomar una sinergia una vez cada 20 segundos.
 
 Contadores de sobrecuración, cada uno con su propio interruptor: Ink-Scribe's Verve (Arcanista), Spell Power Cure, Maligalig's Maelstrom y Enlivening Overflow.
 
@@ -74,11 +74,11 @@ Cada cuadro, y el resumen de combate, tiene **Solo cuando mi rol de grupo es San
 
 ## Comandos
 
-- `/fheal` abre la ventana del Healer Toolset: tu rol y tus estadísticas, lo que dan tus barras y tu equipo, qué partes están activas, tu último combate y tu última tarjeta de sanador.
+- `/fheal` abre la ventana del Healer Toolset: tu rol y tus estadísticas, lo que dan tus barras, tus pasivas de clase y tu equipo, qué partes están activas, tu último combate y tu última tarjeta de sanador.
 - `/fheal start` abre Empieza aquí.
 - `/fheal guide` abre una página sobre lo que hace cada parte.
 - `/fheal settings`, `/fheal fight`, `/fheal test`, `/fheal card`, `/fheal move`.
-- `/fheal skills` muestra lo que el addon leyó de tus barras y tu equipo.
+- `/fheal skills` muestra lo que el addon leyó de tus barras, tus pasivas de clase y tu equipo.
 - `/fheal ids` comprueba los identificadores de efectos con sus nombres en inglés (con el cliente del juego en inglés).
 - `/fheal help` los lista todos.
 

@@ -54,7 +54,7 @@ Type [FONT="Courier New"][B]/fheal[/B][/FONT]. This works right away, with nothi
 [LIST]
 [*]Your group role and your step.
 [*]Your stats: max magicka and stamina, their recovery, spell damage and healing done.
-[*]What your bars and gear give right now: heals over time, buffs, debuffs, synergies and set effects.
+[*]What your bars, class passives and gear give right now: heals over time, buffs, debuffs, synergies and set effects.
 [*]Which parts are on, your last fight, and your last Healer card.
 [*][B]Start here[/B], the settings gear and [B]Healer test[/B] in the title bar. [B]Fight summary[/B], [B]My cards[/B] and [B]Move my boxes[/B] at the bottom.
 [/LIST]
@@ -68,7 +68,7 @@ What needs you right now, most urgent first:
 Alerts never tell you what to do. Block, dodge or walk out is your call.
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]What you keep up[/B][/COLOR][/FONT][/SIZE]
-How much of the fight each thing you give was up: heals over time, buffs for the group, debuffs on the boss, synergies and set effects. They are read from your bars and gear, so there is nothing to set up. A synergy counts as up for 20 seconds after each cast, because each player can take a synergy once every 20 seconds.
+How much of the fight each thing you give was up: heals over time, buffs for the group, debuffs on the boss, synergies and set effects. They are read from your bars, class passives and gear, so there is nothing to set up. A synergy counts as up for 20 seconds after each cast, because each player can take a synergy once every 20 seconds.
 
 Overheal trackers, each with its own switch: Ink-Scribe's Verve (Arcanist), Spell Power Cure, Maligalig's Maelstrom and Enlivening Overflow.
 
@@ -106,7 +106,7 @@ Press Esc, click [B]Settings[/B], click [B]Addons[/B], then click [B]Fury's Heal
 [*][FONT="Courier New"][B]/fheal start[/B][/FONT] opens Start here.
 [*][FONT="Courier New"][B]/fheal guide[/B][/FONT] opens one page on what each part does.
 [*][FONT="Courier New"][B]/fheal settings[/B][/FONT], [FONT="Courier New"][B]/fheal fight[/B][/FONT], [FONT="Courier New"][B]/fheal test[/B][/FONT], [FONT="Courier New"][B]/fheal card[/B][/FONT], [FONT="Courier New"][B]/fheal move[/B][/FONT].
-[*][FONT="Courier New"][B]/fheal skills[/B][/FONT] prints what the addon read from your bars and gear. [FONT="Courier New"][B]/fheal ids[/B][/FONT] checks the effect ids against their English names (on an English game client).
+[*][FONT="Courier New"][B]/fheal skills[/B][/FONT] prints what the addon read from your bars, class passives and gear. [FONT="Courier New"][B]/fheal ids[/B][/FONT] checks the effect ids against their English names (on an English game client).
 [*][FONT="Courier New"][B]/fheal help[/B][/FONT] lists them all. [FONT="Courier New"][B]/furyheal[/B][/FONT] does the same, in case another addon uses [FONT="Courier New"][B]/fheal[/B][/FONT].
 [/LIST]
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Good to know[/B][/COLOR][/FONT][/SIZE]

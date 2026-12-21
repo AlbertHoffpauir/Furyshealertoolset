@@ -212,7 +212,9 @@ local function ReadSkill(sk, id)
     else
         overTime = HasWord(low, FURYSHEALERTOOLSET_MATCH_OVER_TIME)
     end
-    if HasWord(low, FURYSHEALERTOOLSET_MATCH_HEAL) and dur > 0 and overTime then
+    -- A channel (like Remedy Cascade) heals only while you hold it: not a heal over time to keep up.
+    local channeled = GetAbilityCastInfo(id, nil, "player")
+    if HasWord(low, FURYSHEALERTOOLSET_MATCH_HEAL) and dur > 0 and overTime and not channeled then
         Link(sk, id, NewRow(sk, "hot:" .. name, name, "hot", dur, icon))
     end
     local group = ReachesGroup(low)
@@ -221,6 +223,31 @@ local function ReadSkill(sk, id)
             Link(sk, id, NewRow(sk, effect, effect, isDebuff and "debuff" or "buff", dur, icon))
         end
     end)
+end
+
+-- Class passives you bought (your class lines, subclass lines and class mastery) that give your
+-- group a Major or Minor effect, or put one on enemies. They have no cast, so they count while
+-- the game shows them up.
+local function ReadPassives(sk)
+    local classId = GetUnitClassId("player")
+    for line = 1, GetNumSkillLines(SKILL_TYPE_CLASS) do
+        local _, _, isActive, _, _, _, isClassMastery = GetSkillLineDynamicInfo(SKILL_TYPE_CLASS, line)
+        if isActive or (isClassMastery and GetSkillLineClassId(SKILL_TYPE_CLASS, line) == classId) then
+            for index = 1, GetNumSkillAbilities(SKILL_TYPE_CLASS, line) do
+                local _, icon, _, passive, _, purchased = GetSkillAbilityInfo(SKILL_TYPE_CLASS, line, index)
+                if passive and purchased then
+                    local id = GetSkillAbilityId(SKILL_TYPE_CLASS, line, index, false)
+                    local text = Plain(GetAbilityDescription(id, nil, "player"))
+                    local group = ReachesGroup(zo_strlower(text))
+                    EachEffect(text, function(effect, isDebuff)
+                        if isDebuff or group then
+                            NewRow(sk, effect, effect, isDebuff and "debuff" or "buff", 0, icon).fromSkill = true
+                        end
+                    end)
+                end
+            end
+        end
+    end
 end
 
 ------------------------------------------------------------------------------
@@ -300,6 +327,7 @@ function S.Scan()
             end
         end
     end
+    ReadPassives(sk)
     ReadSets(sk)
     return sk
 end

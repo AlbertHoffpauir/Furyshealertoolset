@@ -44,7 +44,7 @@ Un palier ne fait qu'activer. Vous pouvez toujours activer ou désactiver chaque
 
 **Alertes.** Ce qui a besoin de vous maintenant, le plus urgent d'abord : coups lourds à venir, santé basse (vous, le tank, puis les autres), effets négatifs que vous pouvez purger, membres du groupe morts, ressources à sec, un bonus sur le point de tomber, et combien sont hors de portée de vos soins. Les avertissements de coups lourds nomment l'attaque et font un compte à rebours. Ils peuvent jouer un son ; choisissez le son du jeu et cliquez sur Tester pour l'entendre. Ils ne vous disent jamais quoi faire. Bloquer, esquiver ou sortir, c'est votre choix.
 
-**Ce que vous maintenez.** Combien de temps, pendant le combat, chaque chose que vous donnez était active : soins sur la durée, bonus pour le groupe, malus sur le boss, synergies et effets d'ensembles. Ils sont lus depuis vos barres et votre équipement, il n'y a donc rien à configurer. Une synergie compte comme active pendant 20 secondes après chaque lancement, car chaque joueur peut prendre une synergie une fois toutes les 20 secondes.
+**Ce que vous maintenez.** Combien de temps, pendant le combat, chaque chose que vous donnez était active : soins sur la durée, bonus pour le groupe, malus sur le boss, synergies et effets d'ensembles. Ils sont lus depuis vos barres, vos passifs de classe et votre équipement, il n'y a donc rien à configurer. Une synergie compte comme active pendant 20 secondes après chaque lancement, car chaque joueur peut prendre une synergie une fois toutes les 20 secondes.
 
 Compteurs de soins en excès, chacun avec son propre interrupteur : Ink-Scribe's Verve (Arcaniste), Spell Power Cure, Maligalig's Maelstrom et Enlivening Overflow.
 
@@ -74,11 +74,11 @@ Chaque cadre, et le résumé de combat, a **Seulement si mon rôle de groupe est
 
 ## Commandes
 
-- `/fheal` ouvre la fenêtre du Healer Toolset : votre rôle et vos statistiques, ce que vos barres et votre équipement donnent, quelles parties sont actives, votre dernier combat et votre dernière carte de soigneur.
+- `/fheal` ouvre la fenêtre du Healer Toolset : votre rôle et vos statistiques, ce que vos barres, vos passifs de classe et votre équipement donnent, quelles parties sont actives, votre dernier combat et votre dernière carte de soigneur.
 - `/fheal start` ouvre Commencer ici.
 - `/fheal guide` ouvre une page sur ce que fait chaque partie.
 - `/fheal settings`, `/fheal fight`, `/fheal test`, `/fheal card`, `/fheal move`.
-- `/fheal skills` affiche ce que l'addon a lu de vos barres et de votre équipement.
+- `/fheal skills` affiche ce que l'addon a lu de vos barres, de vos passifs de classe et de votre équipement.
 - `/fheal ids` vérifie les identifiants d'effets par rapport à leurs noms anglais (avec un client de jeu en anglais).
 - `/fheal help` les liste toutes.
 

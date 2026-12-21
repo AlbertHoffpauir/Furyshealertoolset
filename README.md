@@ -42,7 +42,7 @@ A step only turns things on. You can still turn any box on or off by hand.
 
 **Alerts.** What needs you right now, most urgent first: heavy hits coming, low health (you, the tank, then the others), harmful effects you can cleanse, dead group members, running dry, a buff about to drop, and how many are out of your heal range. Heavy-hit warnings name the attack and count down. They can play a sound; pick which game sound and hit Test to hear it. They never tell you what to do. Block, dodge or walk out is your call.
 
-**What you keep up.** How much of the fight each thing you give was up: heals over time, buffs for the group, debuffs on the boss, synergies and set effects. They are read from your bars and gear, so there is nothing to set up. A synergy counts as up for 20 seconds after each cast, because each player can take a synergy once every 20 seconds.
+**What you keep up.** How much of the fight each thing you give was up: heals over time, buffs for the group, debuffs on the boss, synergies and set effects. They are read from your bars, class passives and gear, so there is nothing to set up. A synergy counts as up for 20 seconds after each cast, because each player can take a synergy once every 20 seconds.
 
 Overheal trackers, each with its own switch: Ink-Scribe's Verve (Arcanist), Spell Power Cure, Maligalig's Maelstrom and Enlivening Overflow.
 
@@ -72,11 +72,11 @@ Each box, and the fight summary, has **Only when my group role is Healer**, so i
 
 ## Commands
 
-- `/fheal` opens the Healer Toolset window: your role and stats, what your bars and gear give, which parts are on, your last fight and your last Healer card.
+- `/fheal` opens the Healer Toolset window: your role and stats, what your bars, class passives and gear give, which parts are on, your last fight and your last Healer card.
 - `/fheal start` opens Start here.
 - `/fheal guide` opens one page on what each part does.
 - `/fheal settings`, `/fheal fight`, `/fheal test`, `/fheal card`, `/fheal move`.
-- `/fheal skills` prints what the addon read from your bars and gear.
+- `/fheal skills` prints what the addon read from your bars, class passives and gear.
 - `/fheal ids` checks the effect ids against their English names (on an English game client).
 - `/fheal help` lists them all.
 

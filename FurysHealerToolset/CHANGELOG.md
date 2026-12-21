@@ -1,5 +1,9 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.20.12
+- **Class passives count**: What you keep up and the window now also read the class passives you bought (your class, subclass and class mastery lines) for buffs they give your group and debuffs they put on enemies, like the Arcanist's Minor Evasion and Major Force. Every class, every game language.
+- Channeled heals (like Remedy Cascade) no longer show as a heal over time to keep up: they heal only while you hold them.
+
 ## 2026.12.20.11
 - **Every game language**: What you keep up, the group buff grid, the Horn box's Major Force line and the Spell Power Cure and Maligalig's Maelstrom trackers now read your game client's own names, so they work in German, French, Spanish, Russian, Japanese and Chinese, not only English.
 - The Alpha test note's button opens the comments on the ESOUI page.
