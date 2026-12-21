@@ -452,27 +452,39 @@ end
 -- Encounter log: with the switch on, the game's encounter log turns on in group dungeons and
 -- trials (for players who upload their logs) and back off when you leave, if this turned it on.
 ------------------------------------------------------------------------------
-local loggedByUs = false
-local function EncounterLog()
-    if not sv.encounterLog then return end
-    local instance = IsUnitInDungeon("player") or IsPlayerInRaid()
-    if instance and not IsEncounterLogEnabled() then
-        SetEncounterLogEnabled(true)
-        loggedByUs = true
-        HT.Msg(GetString(FURYSHEALERTOOLSET_ENCLOG_ON))
-    elseif not instance and loggedByUs then
-        SetEncounterLogEnabled(false)
-        loggedByUs = false
-        HT.Msg(GetString(FURYSHEALERTOOLSET_ENCLOG_OFF))
+-- sv.logByUs remembers (over /reloadui) that this turned the log on.
+local function LogOff()
+    if sv.logByUs then
+        sv.logByUs = nil
+        if IsEncounterLogEnabled() then
+            SetEncounterLogEnabled(false)
+            HT.Msg(GetString(FURYSHEALERTOOLSET_ENCLOG_OFF))
+        end
     end
 end
 
--- Listen for zone changes only while the switch is on.
+local function EncounterLog()
+    if not sv.encounterLog then return end
+    -- A group dungeon (it has a difficulty) or a trial; not delves or public dungeons.
+    local instance = GetCurrentZoneDungeonDifficulty() ~= DUNGEON_DIFFICULTY_NONE or IsPlayerInRaid()
+    if instance and not IsEncounterLogEnabled() then
+        SetEncounterLogEnabled(true)
+        sv.logByUs = true
+        HT.Msg(GetString(FURYSHEALERTOOLSET_ENCLOG_ON))
+    elseif not instance then
+        LogOff()
+    end
+end
+
+-- Listen for zone changes only while the switch is on; turning it on acts right away, turning it
+-- off turns the log back off if this turned it on.
 HT.OnRefresh(function()
     if sv.encounterLog then
         EVENT_MANAGER:RegisterForEvent(HT.name .. "Log", EVENT_PLAYER_ACTIVATED, EncounterLog)
+        EncounterLog()
     else
         EVENT_MANAGER:UnregisterForEvent(HT.name .. "Log", EVENT_PLAYER_ACTIVATED)
+        LogOff()
     end
 end)
 

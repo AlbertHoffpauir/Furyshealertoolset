@@ -18,7 +18,7 @@ local LOW = 3
 local b
 local rows = {}
 local looping = false
-local named, skills, skillsAt = nil, nil, -100000
+local named, skills = nil, nil       -- skills: your bars read again when they change (nil = read now)
 
 local function SV() return HT.SV() end
 
@@ -50,10 +50,10 @@ local function Named()
     return named
 end
 
-local function Skills(now)
+local function Skills()
     local _, current = HT.Fight.Current()
     if current then return current end
-    if not skills or now - skillsAt > 10000 then skills, skillsAt = HT.Skills.Scan(), now end
+    if not skills then skills = HT.Skills.Scan() end
     return skills
 end
 
@@ -86,17 +86,20 @@ end
 
 local function Update()
     local T = HT.Theme
-    local nowMs = GetFrameTimeMilliseconds()
     local now = GetFrameTimeSeconds()
-    local own = {}
-    for _, row in ipairs(Skills(nowMs).rows) do
-        if row.kind == "debuff" then own[row.name] = true end
-    end
     local enemies = {}
     if DoesUnitExist("boss1") and not IsUnitDead("boss1") then enemies[#enemies + 1] = { "boss1", FURYSHEALERTOOLSET_DEB_BOSS } end
     if DoesUnitExist("reticleover") and IsUnitAttackable("reticleover") and not IsUnitDead("reticleover")
         and not (enemies[1] and AreUnitsEqual("reticleover", "boss1")) then
         enemies[#enemies + 1] = { "reticleover", FURYSHEALERTOOLSET_DEB_TARGET }
+    end
+    if (#enemies == 0 or not HT.RoleOk("debHealerOnly")) and not SV().moving then
+        b.Show(false)
+        return
+    end
+    local own = {}
+    for _, row in ipairs(Skills().rows) do
+        if row.kind == "debuff" then own[row.name] = true end
     end
     local n = 0
     local function Line(text, time, color, timeColor)
@@ -138,10 +141,13 @@ local function Refresh()
     if b then b.Place() end
     if want and not looping then
         looping = true
+        skills = nil
         EVENT_MANAGER:RegisterForUpdate(NAME, TICK, Update)
+        EVENT_MANAGER:RegisterForEvent(NAME, EVENT_ACTION_SLOTS_ALL_HOTBARS_UPDATED, function() skills = nil end)
     elseif not want and looping then
         looping = false
         EVENT_MANAGER:UnregisterForUpdate(NAME)
+        EVENT_MANAGER:UnregisterForEvent(NAME, EVENT_ACTION_SLOTS_ALL_HOTBARS_UPDATED)
     end
     if b then
         if want then Update() else b.Show(false) end

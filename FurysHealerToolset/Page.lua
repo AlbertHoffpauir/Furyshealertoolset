@@ -221,6 +221,7 @@ function HT.PageTab(key)
     for _, button in ipairs(setupButtons) do button:SetHidden(key ~= "setup") end
     for _, button in ipairs(setupButtons.overview or {}) do button:SetHidden(key ~= "overview") end
     Fill()
+    ZO_Scroll_ResetToTop(win:GetNamedChild("Body"))
 end
 
 function HT.ShowPage()

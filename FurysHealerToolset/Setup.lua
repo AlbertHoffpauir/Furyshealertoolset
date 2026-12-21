@@ -112,8 +112,10 @@ local function DrawGives(L, sk)
     -- The buffs your Group buffs box shows that nothing of yours gives.
     local missing = {}
     for _, buff in ipairs(HT.GRID_BUFFS) do
+        -- Major and Minor effects only: a set name here would read as advice to wear it.
+        local effect = string.find(buff.name, "^Major ") or string.find(buff.name, "^Minor ")
         local name = HT.EffectName(buff.name)
-        if HT.GridColOn(buff) and not mine[name] then missing[#missing + 1] = name end
+        if effect and HT.GridColOn(buff) and not mine[name] then missing[#missing + 1] = name end
     end
     if #missing > 0 then
         L.Add(string.format(GetString(FURYSHEALERTOOLSET_SETUP_NOT_YOURS), Join(missing)))
@@ -143,8 +145,8 @@ end
 
 ------------------------------------------------------------------------------
 -- Champion points, as in Tank Toolset: the stars you slotted, checked against your bars.
--- A star whose text is about healing is matched against the kinds of heals on your bars
--- (English client: over time, area, single target, direct; other clients: every heal).
+-- A star whose text is about a kind of heal is matched against the heals of that kind on your bars
+-- (English client only: over time, area, single target, direct). Other stars show their own text.
 ------------------------------------------------------------------------------
 local STAR_KINDS = {
     { "over time", "hot" }, { "area", "area" }, { "single target", "single" }, { "direct", "burst" },
@@ -158,6 +160,8 @@ local function HealsFor(text, kindsOf)
             if string.find(low, pair[1], 1, true) then want = pair[2] break end
         end
     end
+    -- Only a star about a kind of heal gets a count (not one that heals you on a trigger).
+    if not want then return nil end
     local n = 0
     for _, k in pairs(kindsOf) do
         if k and (k.burst or k.hot) and (not want or k[want]) then n = n + 1 end
@@ -187,8 +191,8 @@ local function DrawChampion(L, kindsOf)
             local name = zo_strformat(SI_CHAMPION_STAR_NAME, GetChampionSkillName(id))
             local bonus = HT.Skills.Plain(GetChampionSkillCurrentBonusText(id, points))
             local about = HT.Skills.Plain(GetChampionSkillDescription(id, 0))
-            if HT.Skills.HasWord(zo_strlower(about), FURYSHEALERTOOLSET_MATCH_HEAL) then
-                local n = HealsFor(about, kindsOf)
+            local n = HT.Skills.HasWord(zo_strlower(about), FURYSHEALERTOOLSET_MATCH_HEAL) and HealsFor(about, kindsOf)
+            if n then
                 if n > 0 then
                     L.Add(CHECK .. name, "good")
                     L.Add(string.format(GetString(FURYSHEALERTOOLSET_SETUP_STAR_BOOSTS), n), "sub", 2)

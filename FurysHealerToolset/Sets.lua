@@ -11,12 +11,11 @@ local NAME = "FurysHealerToolset_Sets"
 local TICK = 250
 local ROW_H, WIDTH, PAD, TIME_W = 20, 260, 6, 70
 local MAX_ROWS = 8
-local RESCAN = 10000
 
 local b
 local rows = {}
 local looping = false
-local worn, wornAt = {}, -100000     -- list of { name, cd (s or nil) }
+local worn, dirty = {}, true          -- list of { name, cd (s or nil) }; dirty: read gear again
 local byName = {}                     -- set name -> its entry
 local fired = {}                      -- set name -> game time (s) it last fired
 
@@ -41,17 +40,23 @@ end
 
 local function Scan()
     local sk = HT.Skills.Scan()
-    worn, byName = {}, {}
+    worn, byName, rawNames = {}, {}, {}
     for _, set in ipairs(sk.timedSets) do
         worn[#worn + 1] = set
         byName[set.name] = set
     end
 end
 
-local function Seen(name)
-    if not name or name == "" then return end
-    name = zo_strformat("<<1>>", name)
-    if byName[name] then fired[name] = GetFrameTimeSeconds() end
+local rawNames = {}                   -- raw event name -> set name, or false (formatted once)
+local function Seen(raw)
+    if not raw or raw == "" then return end
+    local name = rawNames[raw]
+    if name == nil then
+        name = zo_strformat("<<1>>", raw)
+        if not byName[name] then name = false end
+        rawNames[raw] = name
+    end
+    if name then fired[name] = GetFrameTimeSeconds() end
 end
 
 local function OnCombat(_, _, _, abilityName)
@@ -64,9 +69,8 @@ end
 
 local function Update()
     local T = HT.Theme
-    local nowMs = GetFrameTimeMilliseconds()
-    if nowMs - wornAt > RESCAN and not IsUnitInCombat("player") then
-        wornAt = nowMs
+    if dirty then
+        dirty = false
         Scan()
     end
     local now = GetFrameTimeSeconds()
@@ -76,8 +80,8 @@ local function Update()
             n = n + 1
             local at = fired[set.name]
             local text, color
-            if set.cd then
-                local left = at and (at + set.cd - now) or 0
+            if set.cd and at then
+                local left = at + set.cd - now
                 if left > 0 then
                     text, color = string.format(GetString(FURYSHEALERTOOLSET_SETS_IN), math.ceil(left)), T.SUB
                 else
@@ -117,8 +121,12 @@ local function Refresh()
     if b then b.Place() end
     if want and not looping then
         looping = true
-        wornAt = -RESCAN
+        dirty = true
         EVENT_MANAGER:RegisterForUpdate(NAME, TICK, Update)
+        -- Gear or bars changed: read them again on the next tick.
+        EVENT_MANAGER:RegisterForEvent(NAME, EVENT_INVENTORY_SINGLE_SLOT_UPDATE, function() dirty = true end)
+        EVENT_MANAGER:AddFilterForEvent(NAME, EVENT_INVENTORY_SINGLE_SLOT_UPDATE, REGISTER_FILTER_BAG_ID, BAG_WORN)
+        EVENT_MANAGER:RegisterForEvent(NAME, EVENT_ACTION_SLOTS_ALL_HOTBARS_UPDATED, function() dirty = true end)
         EVENT_MANAGER:RegisterForEvent(NAME, EVENT_COMBAT_EVENT, OnCombat)
         EVENT_MANAGER:AddFilterForEvent(NAME, EVENT_COMBAT_EVENT, REGISTER_FILTER_SOURCE_COMBAT_UNIT_TYPE, COMBAT_UNIT_TYPE_PLAYER)
         EVENT_MANAGER:RegisterForEvent(NAME, EVENT_EFFECT_CHANGED, OnEffect)
@@ -128,6 +136,8 @@ local function Refresh()
         EVENT_MANAGER:UnregisterForUpdate(NAME)
         EVENT_MANAGER:UnregisterForEvent(NAME, EVENT_COMBAT_EVENT)
         EVENT_MANAGER:UnregisterForEvent(NAME, EVENT_EFFECT_CHANGED)
+        EVENT_MANAGER:UnregisterForEvent(NAME, EVENT_INVENTORY_SINGLE_SLOT_UPDATE)
+        EVENT_MANAGER:UnregisterForEvent(NAME, EVENT_ACTION_SLOTS_ALL_HOTBARS_UPDATED)
     end
     if b then
         if want then Update() else b.Show(false) end

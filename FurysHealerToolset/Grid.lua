@@ -107,13 +107,15 @@ local function Update()
     elseif SV().moving then
         tags[1] = "player"
     end
+    local read = {}   -- tag -> { has, ends } already read this tick
     -- "Only who is missing something": keep the members out of range, dead or missing a buff.
     if SV().gridOnlyMissing and not SV().moving then
         local keep = {}
         for _, tag in ipairs(tags) do
             local ok = not IsUnitDead(tag) and (AreUnitsEqual(tag, "player") or IsUnitInGroupSupportRange(tag))
             if ok then
-                local has = Has(tag)
+                local has, ends = Has(tag)
+                read[tag] = { has, ends }
                 for _, c in ipairs(cols) do
                     if not has[HT.EffectName(HT.GRID_BUFFS[c].name)] then ok = false break end
                 end
@@ -143,7 +145,9 @@ local function Update()
             names[r]:SetText(label)
             T.Paint(names[r], (dead or not near) and T.MUTED or T.TEXT)
             local has, ends = {}, {}
-            if near and not dead then has, ends = Has(tag) end
+            if near and not dead then
+                if read[tag] then has, ends = read[tag][1], read[tag][2] else has, ends = Has(tag) end
+            end
             for i, c in ipairs(cols) do
                 local cell = cells[r][c]
                 cell:ClearAnchors()

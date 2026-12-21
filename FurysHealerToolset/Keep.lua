@@ -100,9 +100,10 @@ local function Update()
     end
     local n = 0
     local function Add(...)
-        if n >= MAX_ROWS then return end
+        if n >= MAX_ROWS then return false end
         n = n + 1
         SetLine(n, ...)
+        return true
     end
     for _, k in ipairs(KINDS) do
         if sv[k.key] then
@@ -132,9 +133,10 @@ local function Update()
         end
         table.sort(lapsed, function(a, c) return a.untilMs > c.untilMs end)
         for i = 1, math.min(2, #lapsed) do
-            Add(string.format(GetString(FURYSHEALERTOOLSET_KEEP_LAPSED), lapsed[i].name, math.floor((nowMs - lapsed[i].untilMs) / 1000)))
-            T.Paint(lines[n].name, T.BAD)
-            lines[n].name:SetWidth(WIDTH - PAD * 2)
+            if Add(string.format(GetString(FURYSHEALERTOOLSET_KEEP_LAPSED), lapsed[i].name, math.floor((nowMs - lapsed[i].untilMs) / 1000))) then
+                T.Paint(lines[n].name, T.BAD)
+                lines[n].name:SetWidth(WIDTH - PAD * 2)
+            end
         end
     end
     -- Casting: skills per minute so far, and how many had a light attack before them.
@@ -142,8 +144,9 @@ local function Update()
         local minutes = (GetFrameTimeMilliseconds() - F.startMs) / 60000
         local cpm = minutes > 0.05 and zo_round(F.casts / minutes) or 0
         local woven = F.casts > 0 and zo_round(F.woven / F.casts * 100) or 0
-        Add(string.format(GetString(FURYSHEALERTOOLSET_KEEP_CASTING), cpm, woven))
-        lines[n].name:SetWidth(WIDTH - PAD * 2)
+        if Add(string.format(GetString(FURYSHEALERTOOLSET_KEEP_CASTING), cpm, woven)) then
+            lines[n].name:SetWidth(WIDTH - PAD * 2)
+        end
     end
     -- Potion: your quickslot potion is ready in a fight.
     if sv.keepPotion and IsUnitInCombat("player") then
@@ -152,9 +155,10 @@ local function Update()
         if link ~= "" and GetItemLinkItemType(link) == ITEMTYPE_POTION then
             local remain = GetSlotCooldownInfo(slot, HOTBAR_CATEGORY_QUICKSLOT_WHEEL)
             if remain <= 0 then
-                Add(GetString(FURYSHEALERTOOLSET_KEEP_POTION_READY))
-                T.Paint(lines[n].name, T.GOLD)
-                lines[n].name:SetWidth(WIDTH - PAD * 2)
+                if Add(GetString(FURYSHEALERTOOLSET_KEEP_POTION_READY)) then
+                    T.Paint(lines[n].name, T.GOLD)
+                    lines[n].name:SetWidth(WIDTH - PAD * 2)
+                end
             end
         end
     end

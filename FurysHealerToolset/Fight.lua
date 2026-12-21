@@ -105,6 +105,7 @@ local function Overheal(o, now, target, overflow, direct, amount)
     end
 end
 
+local healNames = {}         -- raw ability name -> its formatted name (formatted once)
 local function OnHeal(_, result, isError, abilityName, _, _, _, _, targetName, _, hitValue, _, _, _, _, _, _, overflow)
     if isError or not F then return end
     overflow = overflow or 0
@@ -113,8 +114,12 @@ local function OnHeal(_, result, isError, abilityName, _, _, _, _, targetName, _
     F.overheal = F.overheal + overflow
     -- Report: raw healing (overheal included) by skill and by 5 second window.
     local raw = hitValue + overflow
-    local skill = zo_strformat(SI_ABILITY_NAME, abilityName)
-    F.rawBy[skill] = (F.rawBy[skill] or 0) + raw
+    local skill = healNames[abilityName]
+    if not skill then
+        skill = zo_strformat(SI_ABILITY_NAME, abilityName)
+        healNames[abilityName] = skill
+    end
+    if skill ~= "" then F.rawBy[skill] = (F.rawBy[skill] or 0) + raw end
     local window = math.floor((now - F.startMs) / WINDOW_MS) + 1
     F.rawWin[window] = (F.rawWin[window] or 0) + raw
     local target = Clean(targetName)
@@ -257,7 +262,7 @@ local function Sample()
     if F.ticks % UPTIME_EVERY == 0 then
         local up = HT.Skills.Up(sk, now, HT.TargetUnit())
         F.nowUp = up                  -- what is up right now (the lapse warning reads it)
-        if DoesUnitExist("boss1") then Members() end
+        if DoesUnitExist("boss1") and (HT.SV().summaryOn or HT.Test.Running()) then Members() end
         F.samples = F.samples + 1
         for key in pairs(up) do F.up[key] = (F.up[key] or 0) + 1 end
     end
