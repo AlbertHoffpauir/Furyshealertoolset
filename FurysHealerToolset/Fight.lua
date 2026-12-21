@@ -463,7 +463,7 @@ local function Start()
         low = { [POWERTYPE_MAGICKA] = 1, [POWERTYPE_STAMINA] = 1 },
         oh = { verve = 0, crux = 0, cure = 0, cureAt = {}, flow = 0, flowAt = {}, mael = 0, maelAt = -MAELSTROM_CD },
     }
-    if HT.AnyFacts() then F.x = NewExtra() end
+    if HT.SV().summaryOn and HT.AnyFacts() then F.x = NewExtra() end
     EVENT_MANAGER:RegisterForUpdate(NAME, TICK, Sample)
 end
 

@@ -17,7 +17,7 @@ local HT = FurysHealerToolset
 
 HT.name    = "FurysHealerToolset"
 HT.title   = "Fury's Healer Toolset"
-HT.version = "2026.12.21.02"
+HT.version = "2026.12.21.03"
 
 local defaults = {
     welcomed = false,
@@ -404,7 +404,7 @@ end
 -- and asks healers for feedback, with a button to the comments. Start here follows either way.
 HT.COMMENTS_URL = "https://www.esoui.com/downloads/info5265-FurysHealerToolset.html#comments"
 function HT.ShowAlpha()
-    HT.SV().alphaPending = nil
+    HT.SV().alphaPending = false   -- false, not nil: the start-up loop refills a nil with the default
     local function Next()
         if HT.SV().walkthroughPending then HT.ShowWalkthrough() end
     end

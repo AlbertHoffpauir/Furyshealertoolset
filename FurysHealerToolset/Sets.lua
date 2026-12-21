@@ -38,6 +38,7 @@ local function Build()
     b.win:SetWidth(WIDTH)
 end
 
+local rawNames = {}                   -- raw event name -> set name, or false (formatted once)
 local function Scan()
     local sk = HT.Skills.Scan()
     worn, byName, rawNames = {}, {}, {}
@@ -47,7 +48,6 @@ local function Scan()
     end
 end
 
-local rawNames = {}                   -- raw event name -> set name, or false (formatted once)
 local function Seen(raw)
     if not raw or raw == "" then return end
     local name = rawNames[raw]

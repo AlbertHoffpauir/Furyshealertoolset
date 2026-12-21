@@ -1,5 +1,8 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.21.03
+- Full code review, fixes: Healer test can't start in the middle of a fight or adopt a fight from before you pressed Start; Set timers no longer leak a global name; Enemy debuffs rereads your bars every 10 seconds at most; the Setup check page reads your skills once per 10 seconds instead of on every redraw; More facts are only gathered while the Fight summary is on; the alpha and walkthrough pop-ups stay answered across characters.
+
 ## 2026.12.21.02
 - **More facts: one switch per line**, each in Healer Toolset settings > Fight summary > More facts and in its own Start here step.
 - **New facts**: stacks of your stacking debuffs (time at each count), enemy armor taken off by the group's debuffs and enchants (against an instanced enemy's 18,200), and in Setup check your mundus stone's number with your Divines pieces.

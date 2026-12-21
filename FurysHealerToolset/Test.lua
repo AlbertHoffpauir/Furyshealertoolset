@@ -282,7 +282,7 @@ local function Tick()
     if not c.log then return Fail(GetString(FURYSHEALERTOOLSET_FAIL_LOG)) end
     local F = HT.Fight.Current()
     if not run.startMs then
-        if F then
+        if F and F.startMs >= run.armedAt then   -- never a fight from before Start was pressed
             run.startMs = F.startMs
             run.fight = F
             T.Alert(GetString(FURYSHEALERTOOLSET_CLOCK_RUNNING), "info", 3000, nil, true)
@@ -314,7 +314,12 @@ function Q.Start()
         Say(GetString(FURYSHEALERTOOLSET_LEAVE_COMBAT_FIRST))
         return
     end
-    run = {}
+    -- a fight stays open a few seconds after combat ends: wait for it to close
+    if LibFury.Fight.InFight() then
+        Say(GetString(FURYSHEALERTOOLSET_LEAVE_COMBAT_FIRST))
+        return
+    end
+    run = { armedAt = GetFrameTimeMilliseconds() }
     HT.Fight.Refresh()
     EVENT_MANAGER:RegisterForUpdate(NAME, TICK, Tick)
     LibFury.Fight.On(NAME, "death", function(tag, isDead) OnDeath(nil, tag, isDead) end)

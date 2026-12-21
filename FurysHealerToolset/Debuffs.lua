@@ -50,10 +50,13 @@ local function Named()
     return named
 end
 
+local skillsAt = 0
 local function Skills()
     local _, current = HT.Fight.Current()
     if current then return current end
-    if not skills then skills = HT.Skills.Scan() end
+    -- read again every 10 s: swapping one skill sends no "all bars" event
+    local now = GetFrameTimeMilliseconds()
+    if not skills or now - skillsAt > 10000 then skills, skillsAt = HT.Skills.Scan(), now end
     return skills
 end
 

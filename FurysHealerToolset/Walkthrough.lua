@@ -198,7 +198,7 @@ local function StepDone()
 end
 
 function HT.ShowWalkthrough()
-    HT.SV().walkthroughPending = nil
+    HT.SV().walkthroughPending = false
     HT.HideGuide()
     if not walk then
         walk = HT.Theme.SettingsWindow(nil, {
