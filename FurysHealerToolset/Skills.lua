@@ -179,7 +179,7 @@ local function NewRow(sk, key, name, kind, dur, icon)
 end
 
 local function Link(sk, id, row)
-    row.fromSkill = true   -- a slotted skill gives it (a set's limit no longer applies)
+    row.fromSkill = true   -- a slotted skill or class passive gives it (a set's limit no longer applies)
     local list = sk.byAbility[id]
     if not list then
         list = {}
@@ -237,13 +237,18 @@ local function ReadPassives(sk)
                 local _, icon, _, passive, _, purchased = GetSkillAbilityInfo(SKILL_TYPE_CLASS, line, index)
                 if passive and purchased then
                     local id = GetSkillAbilityId(SKILL_TYPE_CLASS, line, index, false)
+                    -- Sentence by sentence, so "when you heal an ally, you gain ..." stays yours alone.
                     local text = Plain(GetAbilityDescription(id, nil, "player"))
-                    local group = ReachesGroup(zo_strlower(text))
-                    EachEffect(text, function(effect, isDebuff)
-                        if isDebuff or group then
-                            NewRow(sk, effect, effect, isDebuff and "debuff" or "buff", 0, icon).fromSkill = true
-                        end
-                    end)
+                    for sentence in string.gmatch(text, "[^%.。]+") do
+                        local group = ReachesGroup(zo_strlower(sentence))
+                        EachEffect(sentence, function(effect, isDebuff)
+                            if isDebuff or group then
+                                local row = NewRow(sk, effect, effect, isDebuff and "debuff" or "buff", 0, icon)
+                                if not row.fromSkill then row.passive = true end
+                                row.fromSkill = true
+                            end
+                        end)
+                    end
                 end
             end
         end

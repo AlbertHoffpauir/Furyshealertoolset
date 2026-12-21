@@ -72,7 +72,8 @@ function FI.Rows(fight, skills)
         -- A set's "once every N seconds" limit only when no slotted skill also gives this effect.
         local limit = not row.fromSkill and skills.limits[row.name] or nil
         if limit then share = math.min(1, share / (limit.dur / limit.cd)) end
-        list[#list + 1] = { key = row.key, name = row.name, kind = row.kind, pct = share, limited = limit ~= nil }
+        -- A class passive's effect that never showed this fight (it may only reach others) is left out.
+        if not (row.passive and share == 0) then list[#list + 1] = { key = row.key, name = row.name, kind = row.kind, pct = share, limited = limit ~= nil } end
     end
     table.sort(list, function(a, b)
         if a.pct ~= b.pct then return a.pct > b.pct end
