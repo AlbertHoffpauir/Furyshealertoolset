@@ -17,7 +17,7 @@ local HT = FurysHealerToolset
 
 HT.name    = "FurysHealerToolset"
 HT.title   = "Fury's Healer Toolset"
-HT.version = "2026.12.21.08"
+HT.version = "2026.12.21.10"
 
 local defaults = {
     welcomed = false,
@@ -335,8 +335,9 @@ function HT.ResetPlaces()
 end
 
 ------------------------------------------------------------------------------
--- Where are you as a healer? Three steps, picked in Start here and the settings. A step only turns
--- things ON (it never turns off what you picked yourself); a later step has everything earlier.
+-- Where are you as a healer? Three steps, picked in Start here and the settings. A step turns nothing
+-- on (2026.12.21.10): its switches say (suggested) in Start here, and a later step has everything
+-- in the steps before it.
 ------------------------------------------------------------------------------
 HT.STEPS = {
     { key = "start",   name = GetString(FURYSHEALERTOOLSET_STEP_STARTING_OUT),
@@ -353,17 +354,34 @@ HT.STEPS = {
 function HT.PickStep(index)
     local step = HT.STEPS[index]
     if not step then return end
-    HT.Theme.Confirm(step.name, string.format(GetString(FURYSHEALERTOOLSET_STEP_CONFIRM), step.name),
-        GetString(FURYSHEALERTOOLSET_TURN_THEM_ON),
-        function()
-            for i = 1, index do
-                for _, key in ipairs(HT.STEPS[i].on) do sv[key] = true end
-            end
-            sv.step = step.key
-            HT.RefreshAll()
-            CALLBACK_MANAGER:FireCallbacks("LAM-RefreshPanel", HT.settingsPanel)
-            HT.Msg(string.format(GetString(FURYSHEALERTOOLSET_STEP_DONE), step.name))
-        end)
+    -- 2026.12.21 (Albert): picking a step turns nothing on. Start here marks that step's switches
+    -- with (suggested), and every switch is your own click.
+    sv.step = step.key
+    HT.RefreshPage("overview")
+    HT.RefreshPage("learn")
+    HT.Msg(string.format(GetString(FURYSHEALERTOOLSET_STEP_DONE), step.name))
+end
+
+-- True when the step you picked (or an earlier one) suggests this switch. Before you pick, the
+-- first step's switches are the suggested ones.
+function HT.StepSuggests(field)
+    for _, step in ipairs(HT.STEPS) do
+        for _, key in ipairs(step.on) do
+            if key == field then return true end
+        end
+        if step.key == sv.step or not sv.step then return false end
+    end
+    return false
+end
+
+-- True when any step suggests this switch.
+function HT.InAStep(field)
+    for _, step in ipairs(HT.STEPS) do
+        for _, key in ipairs(step.on) do
+            if key == field then return true end
+        end
+    end
+    return false
 end
 
 ------------------------------------------------------------------------------
@@ -476,6 +494,8 @@ local function Slash(args)
         HT.CheckEffectIds()
     elseif cmd == "debug" then
         HT.ToggleDebug()
+    elseif HT.Theme.SlashWord(cmd) then
+        return
     else
         Help()
     end
