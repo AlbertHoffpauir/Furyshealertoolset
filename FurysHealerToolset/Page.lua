@@ -248,6 +248,8 @@ local function Build()
 
     win:SetHandler("OnEffectivelyShown", function() HT.PageTab(tab); StartLoop() end)
     win:SetHandler("OnEffectivelyHidden", StopLoop)
+    -- 2026.12.21.11: with another Fury role toolset installed, a row of role tabs on top.
+    LibFury.Roles.Row(T, win, "healer")
 end
 
 -- Switch the window to a tab: overview, setup, fights, test or learn.

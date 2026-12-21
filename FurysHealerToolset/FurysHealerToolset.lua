@@ -17,7 +17,7 @@ local HT = FurysHealerToolset
 
 HT.name    = "FurysHealerToolset"
 HT.title   = "Fury's Healer Toolset"
-HT.version = "2026.12.21.10"
+HT.version = "2026.12.21.11"
 
 local defaults = {
     welcomed = false,
@@ -310,9 +310,17 @@ function HT.IsHealerRole()
 end
 
 -- A box's "Only when my group role is Healer" switch lets it show (true when the switch is off).
+-- 2026.12.21.11: with "Follow my group role" on (two or more Fury role toolsets installed), every
+-- box follows your role, whatever its own switch says.
 function HT.RoleOk(field)
+    if LibFury.Roles.Follow() then return HT.IsHealerRole() end
     return not HT.SV()[field] or HT.IsHealerRole()
 end
+LibFury.Roles.Register("healer", {
+    show = function() HT.ShowPage() end,
+    hide = function() HT.HidePage() end,
+    refresh = function() HT.RefreshAll() end,
+})
 
 -- The same four "when it shows" switches on every box (as in Tank and DPS Toolset): Only in
 -- combat, Only when my group role is Healer, Stay up after a fight, and the size. key is the
