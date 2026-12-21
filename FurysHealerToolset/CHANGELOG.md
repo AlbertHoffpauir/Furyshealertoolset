@@ -1,5 +1,17 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.20.13
+- **One place for healing (single pane of glass).** The Healer Toolset window has tabs: Overview, **Setup check** and **Learn**. Outcomes, not recipes: nothing names a skill, set or champion star you should use.
+- **Setup check**: kinds of healing on your bars, what your setup gives the group, the buffs in your Group buffs box that nothing of yours gives, your numbers, what your slotted champion stars do for the heals on your bars, ready to go (food, mundus, gear, weapon charge, empty slots, unspent points), and what only works from one bar. Check again and Copy as text.
+- **Learn**: the growth path (Starting out, Dungeons, Trials) with the outcome each aims for, and six Why cards.
+- **Group buffs**: seconds left in each cell, a red x for missing, a grey - out of range, and **Only who is missing something**.
+- **Enemy debuffs** (new box): the boss and your target, with their names and the seconds left on each debuff; a red x for a debuff of yours that is missing.
+- **Set timers** (new box): ready or the seconds left for each set you wear with a cooldown.
+- **What you keep up**: optional lapse warning, casting rhythm (skills per minute, light attacks between) and potion-ready lines.
+- **Fight summary**: raw healing per second, active time, dips, light attacks between skills, back bar time, healing by skill with the longest gap, your group buffs on each player during the boss, and time with your main resource full.
+- **Encounter log in dungeons and trials** switch (Fight summary settings).
+- The three steps turn on the new parts too: lapse warning (Starting out), enemy debuffs and casting (Dungeons), set timers and potion (Trials).
+
 ## 2026.12.20.12
 - **Class passives count**: What you keep up and the window now also read the class passives you bought (your class, subclass and class mastery lines) for buffs they give your group and debuffs they put on enemies, like the Arcanist's Minor Evasion and Major Force. Every class, every game language.
 - Channeled heals (like Remedy Cascade) no longer show as a heal over time to keep up: they heal only while you hold them.

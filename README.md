@@ -32,27 +32,41 @@ The addon is made for keyboard and mouse. It is not built or tested for gamepad 
 
 ## The three steps
 
-- **Starting out**: alerts, a warning for heavy hits on you, what you keep up (heals over time first), the horn, and the fight summary with its death review.
-- **Dungeons**: all of that, plus the group buff grid.
-- **Trials**: all of that, plus heavy-hit warnings for group members, so you can heal ahead of the hit.
+- **Starting out**: alerts, a warning for heavy hits on you, what you keep up (heals over time first) with a warning when something drops, the horn, and the fight summary with its death review.
+- **Dungeons**: all of that, plus the group buff grid, the enemy debuffs box and your casting rhythm.
+- **Trials**: all of that, plus heavy-hit warnings for group members, set timers and a potion reminder.
 
 A step only turns things on. You can still turn any box on or off by hand.
+
+## The Healer Toolset window
+
+Three tabs. Nothing in them tells you which skill, set or champion star to use: they show what your own setup does, and how you get there is your call.
+
+- **Overview**: your role and stats, what your bars, class passives and gear give, which parts are on, your last fight and your last Healer card.
+- **Setup check**: the kinds of healing on your bars (burst, over time, ground, damage shield, more than one player, single target), what your setup gives the group, the buffs in your Group buffs box that nothing of yours gives, your numbers, what your slotted champion stars do for the heals on your bars (checked and shown, never recommended, as in Tank Toolset), whether you are ready (food, mundus, gear, weapon charge, empty slots, unspent points), and set bonuses or effects that only work from one bar. **Copy as text** for asking advice.
+- **Learn**: the growth path from Starting out to Trials, and short Why cards behind the numbers.
 
 ## The boxes
 
 **Alerts.** What needs you right now, most urgent first: heavy hits coming, low health (you, the tank, then the others), harmful effects you can cleanse, dead group members, running dry, a buff about to drop, and how many are out of your heal range. Heavy-hit warnings name the attack and count down. They can play a sound; pick which game sound and hit Test to hear it. They never tell you what to do. Block, dodge or walk out is your call.
 
-**What you keep up.** How much of the fight each thing you give was up: heals over time, buffs for the group, debuffs on the boss, synergies and set effects. They are read from your bars, class passives and gear, so there is nothing to set up. A synergy counts as up for 20 seconds after each cast, because each player can take a synergy once every 20 seconds.
+**What you keep up.** How much of the fight each thing you give was up: heals over time, buffs for the group, debuffs on the boss, synergies and set effects. They are read from your bars, class passives and gear, so there is nothing to set up. A synergy counts as up for 20 seconds after each cast, because each player can take a synergy once every 20 seconds. Channeled heals are not counted as heals over time. Optional lines: a red warning when something you keep up has dropped, your skills per minute with how many had a light attack before them, and a gold line when your quickslot potion is ready.
 
 Overheal trackers, each with its own switch: Ink-Scribe's Verve (Arcanist), Spell Power Cure, Maligalig's Maelstrom and Enlivening Overflow.
 
-**Group buffs.** One row per group member, one column per buff. Green is from you, blue is covered by someone else, red is missing. Pick the columns in Start here. It works in every zone.
+**Group buffs.** One row per group member, one column per buff, with the seconds left. A green number is from you, blue is from someone else, a red x is missing, a grey - is out of your heal range. **Only who is missing something** hides everyone who is covered. Pick the columns in Start here. It works in every zone.
+
+**Enemy debuffs.** The boss and your current target, each with its name: every Major and Minor debuff and every debuff of yours with the seconds left, gold under 3 seconds, and a red x for a debuff your bars give that is not on it. The game hides some effects other players apply, so a few rows may show only your own.
 
 **Horn.** With a War Horn slotted: whether it is ready, and when someone else's Major Force is already up. No magicka, stamina or ultimate bars, since the game already shows them.
 
+**Set timers.** A line for each set you wear whose bonus has a cooldown: ready, or the seconds until it can fire again. What you wear decides what shows. On a non-English game client the cooldown can't be read, so the line shows how long ago the set last fired.
+
 ## Fight summary
 
-Type `/fheal fight`. Your last 10 fights: casts per minute, early recasts, healing done and overheal, what you kept up, the synergies you gave, and your resources.
+Type `/fheal fight`. Your last 10 fights: casts per minute, early recasts, healing done and overheal, raw healing per second (overheal included), active time, dips under half your average, how many skills had a light attack before them, time on your back bar, healing by skill with each skill's longest gap, your group buffs on each player during the boss, what you kept up, the synergies you gave, and your resources (lowest, time dry, time full). Every number depends on the fight: none of them is a pass mark.
+
+**Encounter log in dungeons and trials** turns the game's encounter log on when you enter a group dungeon or trial, and off when you leave, for players who upload their logs.
 
 The death review shows, for each death, the last 5 seconds of that player's health and your heals on them, and whether they were in your heal range.
 
@@ -85,6 +99,10 @@ Each box, and the fight summary, has **Only when my group role is Healer**, so i
 - The game doesn't tell addons who took your synergies, so the summary counts the synergies you gave, not who took them.
 - Skills, buffs and sets are read in your game client's own language. Outside English this is new, so if a skill of yours is missing from What you keep up, please say so in the comments.
 - If you have an addon that does the same job as one of these boxes, turn one of them off so they don't conflict.
+
+## Sources
+
+Ideas and facts from, A to Z: Buff The Group (bitrock, garlicmoon), Combat Metrics (Solinur), DebuffTracker (SkullElf), ESO-Skillbook, and [Healer's Haven](https://discord.com/channels/694302562211463289), a healer community whose guides set the bar for how healing is taught. Everything here is written in our own words and checked against the game.
 
 ## Languages
 

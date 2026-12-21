@@ -1,14 +1,12 @@
--- Fury's Healer Toolset - the healer page (/fheal, the Command Center icon), the main window, like
--- Tank Toolset's tank page. Start here, the settings gear and the Healer test sit in the title bar.
--- The page shows, and refreshes once a second while it is open:
---   you          your group role and the step you picked in Start here
---   your stats   max magicka and stamina, their recovery, spell damage, healing done
---   you give     what your bars and gear give right now (heals over time, buffs, debuffs,
---                synergies, set effects), read the same way the boxes and the test read them
---   parts        which parts are on
---   last fight   the head of your last kept fight; the fight summary has the rest
---   test         your last Healer Qualification Card
--- Buttons at the bottom: Fight summary, My cards, Move my boxes.
+-- Fury's Healer Toolset - the Healer Toolset window (/fheal, the Command Center icon), like Tank
+-- Toolset's tank page. Start here, the settings gear and the Healer test sit in the title bar.
+-- Three tabs:
+--   Overview      (refreshes once a second while open) your group role and step, your stats, what
+--                 your bars, passives and gear give, which parts are on, your last fight and card.
+--                 Buttons at the bottom: Fight summary, My cards, Move my boxes.
+--   Setup check   (Setup.lua) outcomes only: what your setup does, never what to use. Read when
+--                 the tab opens or on Check again; Copy as text at the bottom.
+--   Learn         (Learn.lua) the growth path and the Why cards.
 
 local HT = FurysHealerToolset
 
@@ -16,7 +14,7 @@ local NAME = "FurysHealerToolset_Page"
 local TICK = 1000
 local win
 local looping = false
-local tab = "overview"   -- the tab you are on: overview or setup
+local tab = "overview"   -- the tab you are on: overview, setup or learn
 local tabs, setupButtons = {}, {}
 
 local KIND = {
@@ -123,6 +121,8 @@ local function Fill()
     local line = GetString(FURYSHEALERTOOLSET_PAGE_LINE)
     if tab == "setup" then
         HT.Setup.Fill(L, line)
+    elseif tab == "learn" then
+        HT.Learn.Fill(L)
     else
         FillOverview(L, line)
     end
@@ -179,7 +179,8 @@ local function Build()
     move:SetAnchor(LEFT, cards, RIGHT, 10, 0)
 
     -- Tabs under the title bar; the page scrolls below them.
-    local TABS = { { "overview", FURYSHEALERTOOLSET_TAB_OVERVIEW }, { "setup", FURYSHEALERTOOLSET_TAB_SETUP } }
+    local TABS = { { "overview", FURYSHEALERTOOLSET_TAB_OVERVIEW }, { "setup", FURYSHEALERTOOLSET_TAB_SETUP },
+        { "learn", FURYSHEALERTOOLSET_TAB_LEARN } }
     local previous
     for _, t in ipairs(TABS) do
         local key = t[1]
@@ -213,12 +214,12 @@ local function Build()
     win:SetHandler("OnEffectivelyHidden", StopLoop)
 end
 
--- Switch the window to a tab: overview or setup.
+-- Switch the window to a tab: overview, setup or learn.
 function HT.PageTab(key)
     tab = key
     for k, button in pairs(tabs) do HT.Theme.TabActive(button, k == key) end
     for _, button in ipairs(setupButtons) do button:SetHidden(key ~= "setup") end
-    for _, button in ipairs(setupButtons.overview or {}) do button:SetHidden(key == "setup") end
+    for _, button in ipairs(setupButtons.overview or {}) do button:SetHidden(key ~= "overview") end
     Fill()
 end
 
