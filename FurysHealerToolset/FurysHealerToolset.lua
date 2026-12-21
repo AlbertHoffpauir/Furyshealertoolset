@@ -17,7 +17,7 @@ local HT = FurysHealerToolset
 
 HT.name    = "FurysHealerToolset"
 HT.title   = "Fury's Healer Toolset"
-HT.version = "2026.12.21.12"
+HT.version = "2026.12.21.13"
 
 local defaults = {
     welcomed = false,
@@ -323,6 +323,13 @@ LibFury.Roles.Register("healer", {
     -- One fight, every side: this toolset's lines about a saved fight, for the other toolsets.
     fight = function(from, to) return HT.Fights.Side(from, to) end,
     open = function(from, to) return HT.Fights.Open(from, to) end,
+    -- The newest card of the account that is logged in, for "Your cards in every role".
+    card = function()
+        local me = GetDisplayName()
+        for _, card in ipairs(HT.SV().cards) do
+            if card.account == me then return { tier = card.tier, time = card.time, code = card.code, verify = "/fheal verify" } end
+        end
+    end,
 })
 
 -- The same four "when it shows" switches on every box (as in Tank and DPS Toolset): Only in

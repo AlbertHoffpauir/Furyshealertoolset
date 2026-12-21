@@ -536,5 +536,14 @@ FURYSHEALERTOOLSET_GEAR_GOOD = "Les %d pièces sont en or, à votre niveau, avec
 SI_BINDING_NAME_FURYSHEALERTOOLSET_PAGE = "Ouvrir/fermer la fenêtre du Healer Toolset",
 SI_BINDING_NAME_FURYSHEALERTOOLSET_MOVE = "Déplacer mes cadres",
 SI_BINDING_NAME_FURYSHEALERTOOLSET_TEST = "Ouvrir le test de soigneur",
+FURYSHEALERTOOLSET_CARD_KEEP_TIP = "Garde cette carte quel que soit le nombre de cartes plus récentes. Vos 10 cartes les plus récentes restent de toute façon, plus jusqu'à 5 que vous marquez avec Garder. Appuyez de nouveau pour la laisser partir avec les autres.",
+FURYSHEALERTOOLSET_CARD_KEPT = "Gardée. Elle reste jusqu'à ce que vous la libériez.",
+FURYSHEALERTOOLSET_CARD_KEPT_FULL = "Vous gardez déjà %d cartes. Libérez-en une d'abord.",
+FURYSHEALERTOOLSET_CARD_KEEP = "Garder",
+FURYSHEALERTOOLSET_CARD_UNKEEP = "Ne pas garder",
+FURYSHEALERTOOLSET_CARD_PAGE_2 = "Page 2",
+FURYSHEALERTOOLSET_CARD_PAGE_1 = "Page 1",
+FURYSHEALERTOOLSET_CARD_PAGE_TIP = "Page 2 : tout ce que le combat du test a enregistré : vos lancements, les morts, ce que vous avez maintenu, chaque compétence, chaque membre du groupe et vos ressources. Appuyez de nouveau pour la carte.",
+FURYSHEALERTOOLSET_CARD_NO_PAGE_2 = "Cette carte a été obtenue avant l'existence de la page 2 ; elle n'a donc pas de détails de combat.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

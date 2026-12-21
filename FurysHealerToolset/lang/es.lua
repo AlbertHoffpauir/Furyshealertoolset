@@ -536,5 +536,14 @@ FURYSHEALERTOOLSET_GEAR_GOOD = "Las %d piezas son de oro, de tu nivel, con rasgo
 SI_BINDING_NAME_FURYSHEALERTOOLSET_PAGE = "Abrir/cerrar la ventana del Healer Toolset",
 SI_BINDING_NAME_FURYSHEALERTOOLSET_MOVE = "Mover mis cuadros",
 SI_BINDING_NAME_FURYSHEALERTOOLSET_TEST = "Abrir el examen de sanador",
+FURYSHEALERTOOLSET_CARD_KEEP_TIP = "Conserva esta tarjeta sin importar cuántas tarjetas nuevas lleguen después. Tus 10 tarjetas más recientes se quedan de todos modos, más hasta 5 que marques con Conservar. Pulsa otra vez para dejar que se vaya con las demás.",
+FURYSHEALERTOOLSET_CARD_KEPT = "Conservada. Se queda hasta que la sueltes.",
+FURYSHEALERTOOLSET_CARD_KEPT_FULL = "Ya conservas %d tarjetas. Suelta una primero.",
+FURYSHEALERTOOLSET_CARD_KEEP = "Conservar",
+FURYSHEALERTOOLSET_CARD_UNKEEP = "No conservar",
+FURYSHEALERTOOLSET_CARD_PAGE_2 = "Página 2",
+FURYSHEALERTOOLSET_CARD_PAGE_1 = "Página 1",
+FURYSHEALERTOOLSET_CARD_PAGE_TIP = "Página 2: todo lo que registró el combate del examen: tus lanzamientos, las muertes, lo que mantuviste, cada habilidad, cada miembro del grupo y tus recursos. Pulsa otra vez para ver la tarjeta.",
+FURYSHEALERTOOLSET_CARD_NO_PAGE_2 = "Esta tarjeta se ganó antes de que existiera la página 2, así que no tiene detalles del combate.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

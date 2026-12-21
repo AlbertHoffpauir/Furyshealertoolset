@@ -540,5 +540,14 @@ FURYSHEALERTOOLSET_GEAR_GOOD = "All %d pieces are gold, at your level, with a tr
 SI_BINDING_NAME_FURYSHEALERTOOLSET_PAGE = "Open/close the Healer Toolset window",
 SI_BINDING_NAME_FURYSHEALERTOOLSET_MOVE = "Move my boxes",
 SI_BINDING_NAME_FURYSHEALERTOOLSET_TEST = "Open the Healer test",
+FURYSHEALERTOOLSET_CARD_KEEP_TIP = "Keeps this card however many newer cards come after it. Your 10 newest cards stay anyway, plus up to 5 you mark with Keep. Press again to let it go with the others.",
+FURYSHEALERTOOLSET_CARD_KEPT = "Kept. It stays until you let it go.",
+FURYSHEALERTOOLSET_CARD_KEPT_FULL = "You already keep %d cards. Let one go first.",
+FURYSHEALERTOOLSET_CARD_KEEP = "Keep",
+FURYSHEALERTOOLSET_CARD_UNKEEP = "Don't keep",
+FURYSHEALERTOOLSET_CARD_PAGE_2 = "Page 2",
+FURYSHEALERTOOLSET_CARD_PAGE_1 = "Page 1",
+FURYSHEALERTOOLSET_CARD_PAGE_TIP = "Page 2: everything the test fight recorded: your casting, deaths, what you kept up, each skill, each group member and your resources. Press again for the card.",
+FURYSHEALERTOOLSET_CARD_NO_PAGE_2 = "This card was earned before page 2 existed, so it has no fight details.",
 }
 for id, text in pairs(strings) do ZO_CreateStringId(id, text) end

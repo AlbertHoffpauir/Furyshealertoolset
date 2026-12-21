@@ -30,6 +30,22 @@ local ADV_N, ADV_PCT = 3, 0.5
 local EXP_N, EXP_PCT = 5, 0.8
 local DRY = 0.02
 local KEEP_CARDS = 10
+
+-- Which cards stay: the 10 newest, plus up to 5 you marked with Keep.
+local KEEP_MARKED = 5
+local function TrimCards(cards)
+    local plain = 0
+    for index = 1, #cards do
+        if not cards[index].kept then plain = plain + 1 end
+    end
+    for index = #cards, 1, -1 do
+        if plain <= KEEP_CARDS then break end
+        if not cards[index].kept then
+            table.remove(cards, index)
+            plain = plain - 1
+        end
+    end
+end
 local YES = "|t18:18:/esoui/art/cadwell/check.dds|t"
 local NO = "|t18:18:/esoui/art/buttons/decline_up.dds|t"
 
@@ -244,6 +260,12 @@ function Q.Fill(L)
         L.Add(GetString(FURYSHEALERTOOLSET_LAST_RESULT), "title")
         for _, line in ipairs(lastResult) do L.Add(line.text, line.kind) end
     end
+    -- With another role toolset installed: the newest card of every role.
+    local all = LibFury.Roles.CardLines(HT.Theme)
+    if all then
+        L.Add(all.title, "title")
+        for _, text in ipairs(all.lines) do L.Add(text) end
+    end
 end
 
 function Q.CanStart() return run == nil and AllPass(Q.Checks()) end
@@ -396,7 +418,8 @@ Pass = function()
         healing = F.healing, hps = F.healing * 1000 / NEED_MS, overPct = total > 0 and F.overheal / total or 0,
         version = HT.version,
     }
-    HT.Fight.EndNow()
+    -- Page 2 of the card: everything the fight reader recorded about the test fight.
+    card.rec = HT.Fight.EndNow()
     Stop()
     if tier == 0 then
         lastResult = { { text = GetString(FURYSHEALERTOOLSET_NOT_PASSED), kind = "bad" } }
@@ -415,7 +438,7 @@ Pass = function()
     card.number = sv.cardCount
     card.code = MakeCode(card)
     table.insert(sv.cards, 1, card)
-    while #sv.cards > KEEP_CARDS do table.remove(sv.cards) end
+    TrimCards(sv.cards)
     lastResult = { { text = string.format(GetString(FURYSHEALERTOOLSET_PASSED_TIER), TIERS[tier]), kind = "good" } }
     Say(string.format(GetString(FURYSHEALERTOOLSET_PASSED_TIER), TIERS[tier]))
     T.Alert(string.format(GetString(FURYSHEALERTOOLSET_PASSED_TIER), TIERS[tier]), "good", 6000, nil, true)
@@ -441,6 +464,8 @@ local function DiscordText(card)
     return table.concat(lines, "\n")
 end
 
+local cardPage = 1   -- 1: the card, 2: the test fight in full
+
 local function FillCard()
     local cards = SV().cards
     shownCard = zo_clamp(shownCard, 1, math.max(#cards, 1))
@@ -449,13 +474,29 @@ local function FillCard()
     cardWin.prev:SetEnabled(shownCard < #cards)
     cardWin.next:SetEnabled(shownCard > 1)
     cardWin.copy:SetEnabled(card ~= nil)
+    cardWin.keep:SetEnabled(card ~= nil)
+    cardWin.page:SetEnabled(card ~= nil)
+    cardWin.keep:SetText(GetString(card and card.kept and FURYSHEALERTOOLSET_CARD_UNKEEP or FURYSHEALERTOOLSET_CARD_KEEP))
+    cardWin.page:SetText(GetString(cardPage == 2 and FURYSHEALERTOOLSET_CARD_PAGE_1 or FURYSHEALERTOOLSET_CARD_PAGE_2))
     if not card then
         L.Add(GetString(FURYSHEALERTOOLSET_NO_CARDS), "sub")
         L.Done()
         return
     end
+    if cardPage == 2 then
+        L.Add(string.format(GetString(FURYSHEALERTOOLSET_CARD_LEVEL), TIERS[card.tier], card.number), "good")
+        if card.rec then
+            HT.Fights.Fill(L, card.rec)
+        else
+            L.Add(GetString(FURYSHEALERTOOLSET_CARD_NO_PAGE_2), "sub")
+        end
+        L.Done()
+        return
+    end
     L.Add(string.format(GetString(FURYSHEALERTOOLSET_CARD_LEVEL), TIERS[card.tier], card.number), "good")
     L.Add(string.format("%s · %s · %s", card.account, card.character, HT.Theme.DateTime(card.time)), "sub")
+    if card.kept then L.Add(GetString(FURYSHEALERTOOLSET_CARD_KEPT), "sub") end
+    if card.build then L.Add(string.format(GetString(LIBFURY_ARMORY_BUILD), card.build), "sub") end
     L.Add(GetString(FURYSHEALERTOOLSET_BASIC_STEADY), "title")
     L.Add(YES .. " " .. string.format(GetString(FURYSHEALERTOOLSET_CARD_CPM), zo_round(card.cpm), AIM_LOW, AIM_HIGH))
     L.Add(YES .. " " .. string.format(GetString(FURYSHEALERTOOLSET_CARD_LOW), Pct(card.low)))
@@ -483,7 +524,7 @@ end
 function Q.ShowCard(index)
     T = HT.Theme
     if not cardWin then
-        cardWin = HT.NewWindow(NAME .. "Card", 560, 760, GetString(FURYSHEALERTOOLSET_CARD_TITLE), 64)
+        cardWin = HT.NewWindow(NAME .. "Card", 700, 760, GetString(FURYSHEALERTOOLSET_CARD_TITLE), 64)
         HT.Theme.Paint(cardWin:GetNamedChild("Title"), HT.Theme.GOLD)
         cardWin.copy = T.Button(NAME .. "CardCopy", cardWin, GetString(LIBFURY_W_COPY_FOR_DISCORD), function()
             local card = SV().cards[shownCard]
@@ -493,14 +534,44 @@ function Q.ShowCard(index)
         cardWin.copy:SetAnchor(BOTTOMLEFT, cardWin, BOTTOMLEFT, 20, -18)
         cardWin.prev = T.Button(NAME .. "CardPrev", cardWin, GetString(FURYSHEALERTOOLSET_OLDER), function() shownCard = shownCard + 1; FillCard() end,
             GetString(FURYSHEALERTOOLSET_OLDER_CARD_TIP))
-        cardWin.prev:SetDimensions(110, 30)
-        cardWin.prev:SetAnchor(LEFT, cardWin.copy, RIGHT, 10, 0)
+        cardWin.prev:SetDimensions(100, 30)
+        cardWin.prev:SetAnchor(LEFT, cardWin.copy, RIGHT, 8, 0)
         cardWin.next = T.Button(NAME .. "CardNext", cardWin, GetString(FURYSHEALERTOOLSET_NEWER), function() shownCard = shownCard - 1; FillCard() end,
             GetString(FURYSHEALERTOOLSET_NEWER_CARD_TIP))
-        cardWin.next:SetDimensions(110, 30)
-        cardWin.next:SetAnchor(LEFT, cardWin.prev, RIGHT, 10, 0)
+        cardWin.next:SetDimensions(100, 30)
+        cardWin.next:SetAnchor(LEFT, cardWin.prev, RIGHT, 8, 0)
+        -- Page 2: the whole test fight, as the Fights tab draws a fight.
+        cardWin.page = T.Button(NAME .. "CardPage", cardWin, GetString(FURYSHEALERTOOLSET_CARD_PAGE_2), function()
+            cardPage = cardPage == 2 and 1 or 2
+            FillCard()
+        end, GetString(FURYSHEALERTOOLSET_CARD_PAGE_TIP))
+        cardWin.page:SetDimensions(100, 30)
+        cardWin.page:SetAnchor(LEFT, cardWin.next, RIGHT, 8, 0)
+        -- Keep: this card stays however many newer ones come (up to 5 kept).
+        cardWin.keep = T.Button(NAME .. "CardKeep", cardWin, GetString(FURYSHEALERTOOLSET_CARD_KEEP), function()
+            local card = SV().cards[shownCard]
+            if not card then return end
+            if card.kept then
+                card.kept = nil
+                TrimCards(SV().cards)
+            else
+                local kept = 0
+                for _, other in ipairs(SV().cards) do
+                    if other.kept then kept = kept + 1 end
+                end
+                if kept >= KEEP_MARKED then
+                    Say(string.format(GetString(FURYSHEALERTOOLSET_CARD_KEPT_FULL), KEEP_MARKED))
+                    return
+                end
+                card.kept = true
+            end
+            FillCard()
+        end, GetString(FURYSHEALERTOOLSET_CARD_KEEP_TIP))
+        cardWin.keep:SetDimensions(140, 30)
+        cardWin.keep:SetAnchor(LEFT, cardWin.page, RIGHT, 8, 0)
     end
     shownCard = index or 1
+    cardPage = 1
     FillCard()
     HT.ShowWindow(cardWin)
 end
