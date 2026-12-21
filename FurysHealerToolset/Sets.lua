@@ -112,7 +112,7 @@ local function Update()
         rows[i].time:SetHidden(true)
     end
     b.win:SetHeight(PAD * 2 + math.max(n, 1) * ROW_H)
-    b.Show(#worn > 0 and (not SV().setsCombatOnly or IsUnitInCombat("player")) and HT.RoleOk("setsHealerOnly"))
+    b.Show(#worn > 0 and HT.WhenOk("sets"))
 end
 
 -- Through LibFury's shared fight reader (one game event for every Fury addon that reads it).

@@ -35,7 +35,7 @@ local NO = "|t18:18:/esoui/art/buttons/decline_up.dds|t"
 
 local T
 local run
-local testWin, cardWin, textWin, hud
+local cardWin, textWin, hud
 local shownCard = 1
 local lastResult
 
@@ -223,24 +223,13 @@ end
 ------------------------------------------------------------------------------
 -- The test window
 ------------------------------------------------------------------------------
-local RefreshTest
+-- The Test tab of the Healer Toolset window (Page.lua) draws these lines and owns the Start the
+-- test and My cards buttons.
+local function RefreshTest() HT.RefreshPage("test") end
 
-local function BuildTest()
-    testWin = HT.NewWindow(NAME .. "Win", 600, 640, GetString(FURYSHEALERTOOLSET_HEALER_TEST), 64)
-    testWin.start = T.Button(NAME .. "Start", testWin, GetString(FURYSHEALERTOOLSET_START_TEST), function() Q.Start() end,
-        GetString(FURYSHEALERTOOLSET_START_TEST_TIP))
-    testWin.start:SetDimensions(200, 30)
-    testWin.start:SetAnchor(BOTTOMLEFT, testWin, BOTTOMLEFT, 20, -18)
-    testWin.cards = T.Button(NAME .. "Cards", testWin, GetString(FURYSHEALERTOOLSET_MY_CARDS), function() Q.ShowLastCard() end,
-        GetString(FURYSHEALERTOOLSET_MY_CARDS_TIP))
-    testWin.cards:SetDimensions(160, 30)
-    testWin.cards:SetAnchor(LEFT, testWin.start, RIGHT, 10, 0)
-end
-
-RefreshTest = function()
-    if not testWin then return end
+function Q.Fill(L)
+    T = HT.Theme
     local c = Q.Checks()
-    local L = HT.Lines(testWin)
     L.Add(GetString(FURYSHEALERTOOLSET_TEST_INTRO), "sub")
     L.Add(GetString(LIBFURY_W_BEFORE_YOU_START), "title")
     L.Add((c.house and YES or NO) .. " " .. GetString(c.house and FURYSHEALERTOOLSET_IN_A_HOUSE or FURYSHEALERTOOLSET_NOT_IN_A_HOUSE))
@@ -255,15 +244,14 @@ RefreshTest = function()
         L.Add(GetString(FURYSHEALERTOOLSET_LAST_RESULT), "title")
         for _, line in ipairs(lastResult) do L.Add(line.text, line.kind) end
     end
-    L.Done()
-    testWin.start:SetEnabled(AllPass(c) and not run)
 end
 
+function Q.CanStart() return run == nil and AllPass(Q.Checks()) end
+
+-- Opens the Healer Toolset window on its Test tab.
 function Q.ShowTest()
     T = HT.Theme
-    if not testWin then BuildTest() end
-    RefreshTest()
-    HT.ShowWindow(testWin)
+    HT.ShowPage("test")
 end
 
 ------------------------------------------------------------------------------
@@ -325,7 +313,7 @@ function Q.Start()
     LibFury.Fight.On(NAME, "death", function(tag, isDead) OnDeath(nil, tag, isDead) end)
     Say(GetString(FURYSHEALERTOOLSET_TEST_STARTED))
     ShowHud(nil)
-    if testWin then SCENE_MANAGER:HideTopLevel(testWin) end
+    HT.HidePage()
 end
 
 Stop = function()

@@ -168,7 +168,7 @@ local function Update()
         end
     end
     b.win:SetDimensions(width, PAD * 2 + HEAD_H + math.max(#tags, 1) * ROW_H)
-    b.Show(#tags > 0 and HT.RoleOk("gridHealerOnly"))
+    b.Show(#tags > 0 and HT.WhenOk("grid"))
 end
 
 local function Refresh()

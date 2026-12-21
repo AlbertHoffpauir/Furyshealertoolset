@@ -1,4 +1,4 @@
--- Fury's Healer Toolset - Fight summary (/fheal fight)
+-- Fury's Healer Toolset - Fights (/fheal fights): the Fights tab of the Healer Toolset window
 -- Your last fights (up to 10, boss fights only unless you pick all), one at a time:
 --   your casting   casts per minute, early recasts, healing done and per second, overheal
 --   deaths         for each death the last 5 seconds: the player's health and your heals on
@@ -12,7 +12,7 @@
 local HT = FurysHealerToolset
 
 local NAME = "FurysHealerToolset_Summary"
-local win, shown = nil, 1
+local shown = 1
 
 local function Clock(ms)
     local s = math.floor(math.max(ms, 0) / 1000)
@@ -30,32 +30,20 @@ local KIND = {
     synergy = FURYSHEALERTOOLSET_KIND_SYNERGY, set = FURYSHEALERTOOLSET_KIND_SET,
 }
 
-local Fill
+-- The Fights tab of the Healer Toolset window (Page.lua) draws these lines. Page.lua owns the
+-- Older and Newer buttons and asks HT.Fights for the place in the list.
+HT.Fights = {}
 
-local function Build()
-    local T = HT.Theme
-    win = HT.NewWindow(NAME, 640, 720, GetString(FURYSHEALERTOOLSET_FIGHT_SUMMARY), 60)
-    win.prev = T.Button(NAME .. "Prev", win, GetString(FURYSHEALERTOOLSET_OLDER), function() shown = shown + 1; Fill() end,
-        GetString(FURYSHEALERTOOLSET_OLDER_TIP))
-    win.prev:SetAnchor(BOTTOMLEFT, win, BOTTOMLEFT, 20, -16)
-    win.next = T.Button(NAME .. "Next", win, GetString(FURYSHEALERTOOLSET_NEWER), function() shown = shown - 1; Fill() end,
-        GetString(FURYSHEALERTOOLSET_NEWER_TIP))
-    win.next:SetAnchor(LEFT, win.prev, RIGHT, 10, 0)
-    win.count = HT.Label(NAME .. "Count", win, 16, T.SUB, TEXT_ALIGN_RIGHT)
-    win.count:SetAnchor(BOTTOMRIGHT, win, BOTTOMRIGHT, -24, -20)
-end
+function HT.Fights.Shown() return shown end
+function HT.Fights.Count() return #HT.SV().fights end
+function HT.Fights.Step(delta) shown = shown + delta end
 
-Fill = function()
+function HT.Fights.Fill(L)
     local fights = HT.SV().fights
     shown = zo_clamp(shown, 1, math.max(#fights, 1))
-    local L = HT.Lines(win)
     local f = fights[shown]
-    win.prev:SetEnabled(shown < #fights)
-    win.next:SetEnabled(shown > 1)
-    win.count:SetText(#fights > 0 and string.format(GetString(FURYSHEALERTOOLSET_FIGHT_N_OF), shown, #fights) or "")
     if not f then
         L.Add(HT.SV().summaryOn and GetString(FURYSHEALERTOOLSET_NO_FIGHTS_YET) or GetString(FURYSHEALERTOOLSET_SUMMARY_OFF), "sub")
-        L.Done()
         return
     end
     L.Add(string.format(GetString(FURYSHEALERTOOLSET_FIGHT_HEAD), f.boss or f.zone, Clock(f.ms), HT.Theme.DateTime(f.time)), "sub")
@@ -206,18 +194,20 @@ Fill = function()
     L.Add(string.format(GetString(FURYSHEALERTOOLSET_LOWEST_LINE), Pct(f.lowMag), Pct(f.lowStam)))
     L.Add(string.format(GetString(FURYSHEALERTOOLSET_DRY_LINE), Seconds(f.dryMs)))
     if f.fullMs then L.Add(string.format(GetString(FURYSHEALERTOOLSET_REP_FULL), Seconds(f.fullMs))) end
-    L.Done()
 end
 
+-- Opens the Healer Toolset window on its Fights tab, on the newest fight or the one you name.
 function HT.ShowSummary(index)
-    if not win then Build() end
     shown = index or 1
-    Fill()
-    HT.ShowWindow(win)
+    HT.ShowPage("fights")
 end
 
 HT.Fight.OnEnd(function(record)
     local sv = HT.SV()
-    if record.kept and sv.summaryOpen and not HT.Test.Running() then HT.ShowSummary(1) end
-    if win and not win:IsHidden() then Fill() end
+    HT.NoteFightEnded()
+    if record.kept and sv.summaryOpen and not HT.Test.Running() then
+        HT.ShowSummary(1)
+    else
+        HT.RefreshPage("fights")
+    end
 end)

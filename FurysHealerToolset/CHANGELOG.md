@@ -1,5 +1,12 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.21.09
+- One shape for all Fury role toolsets. The Healer Toolset window now has five tabs: Overview, Setup check, Fights, Test, Learn. The fight summary is the Fights tab (same content, Older and Newer at the bottom) and the Healer test is the Test tab. They no longer open as windows of their own.
+- "Fight summary" is now called "Fights" everywhere. /fheal fights opens it (/fheal fight still works).
+- Every box has the same When it shows switches: Only in combat, Only when my group role is Healer, and Stay up after a fight. Alerts, Group buffs and Enemy debuffs got Only in combat; all six boxes got Stay up after a fight.
+- Setup check: new "Your gear" lines. Generic only: how many pieces can still be upgraded to gold, are under your level, or have no enchant or no trait.
+- Keys under Controls > Keybindings > Fury's Healer Toolset: open or close the window, move my boxes, open the Healer test.
+
 ## 2026.12.21.08
 - Encounter log switch: the log is turned on once when you enter a group dungeon or trial. If you turn it off yourself inside, it stays off until you leave. Before, it was turned on again every time a setting changed and after every loading screen.
 - Heavy attack alerts: when the game gives no name for the group member being attacked, the alert says "coming at a group member" instead of leaving the name blank, and the same attack on two players gives two alerts.

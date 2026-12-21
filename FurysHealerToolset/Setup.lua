@@ -9,6 +9,7 @@
 --   numbers      max magicka, magicka recovery, spell damage, healing done, max health
 --   champion     the stars you slotted and what they do for the heals on your bars (as in Tank
 --                Toolset: checked and shown, never recommended); empty star slots
+--   gear         generic lines: pieces that can still go to gold, under your level, no enchant, no trait
 --   ready        your longest timed effect (food), mundus, gear condition, weapon charge, empty
 --                bar slots, unspent points
 --   swap         set bonuses only full on one bar, effects only on one bar
@@ -265,6 +266,43 @@ local WORN = {
 }
 local LONG_MIN, LONG_MAX = 20 * 60, 3 * 60 * 60   -- food and drink last 30 min to 2 h
 
+-- Your gear: generic lines only (counts, never a named set or piece), the same in every Fury role toolset.
+local GEAR_SLOTS = {
+    EQUIP_SLOT_HEAD, EQUIP_SLOT_SHOULDERS, EQUIP_SLOT_CHEST, EQUIP_SLOT_HAND, EQUIP_SLOT_WAIST,
+    EQUIP_SLOT_LEGS, EQUIP_SLOT_FEET, EQUIP_SLOT_NECK, EQUIP_SLOT_RING1, EQUIP_SLOT_RING2,
+    EQUIP_SLOT_MAIN_HAND, EQUIP_SLOT_OFF_HAND, EQUIP_SLOT_BACKUP_MAIN, EQUIP_SLOT_BACKUP_OFF,
+}
+
+local function DrawGear(L)
+    L.Add(GetString(FURYSHEALERTOOLSET_SETUP_GEAR), "title")
+    local cap = GetChampionPointsPlayerProgressionCap()
+    local capped = GetPlayerChampionPointsEarned() >= cap
+    local total, notGold, under, noEnchant, noTrait = 0, 0, 0, 0, 0
+    for _, slot in ipairs(GEAR_SLOTS) do
+        local link = GetItemLink(BAG_WORN, slot)
+        if link ~= "" then
+            total = total + 1
+            if GetItemLinkFunctionalQuality(link) < ITEM_FUNCTIONAL_QUALITY_LEGENDARY then notGold = notGold + 1 end
+            if capped and GetItemLinkRequiredChampionPoints(link) < cap then under = under + 1 end
+            local _, header = GetItemLinkEnchantInfo(link)
+            if not header or header == "" then noEnchant = noEnchant + 1 end
+            if GetItemLinkTraitInfo(link) == ITEM_TRAIT_TYPE_NONE then noTrait = noTrait + 1 end
+        end
+    end
+    local lines = {
+        { notGold, FURYSHEALERTOOLSET_GEAR_NOT_GOLD }, { under, FURYSHEALERTOOLSET_GEAR_UNDER_LEVEL },
+        { noEnchant, FURYSHEALERTOOLSET_GEAR_NO_ENCHANT }, { noTrait, FURYSHEALERTOOLSET_GEAR_NO_TRAIT },
+    }
+    local any = false
+    for _, l in ipairs(lines) do
+        if l[1] > 0 then
+            any = true
+            L.Add(string.format(GetString(l[2]), l[1], total), "warn")
+        end
+    end
+    if not any then L.Add(CHECK .. string.format(GetString(FURYSHEALERTOOLSET_GEAR_GOOD), total), "good") end
+end
+
 local function Left(seconds)
     local m = math.floor(seconds / 60)
     if m >= 60 then return string.format("%d h %02d m", math.floor(m / 60), m % 60) end
@@ -375,6 +413,7 @@ function SU.Fill(L, line)
             if GetSlotType(slot, bar) ~= ACTION_TYPE_NOTHING then count = count + 1 end
         end
     end
+    DrawGear(L)
     DrawReady(L, count)
     DrawSwap(L, sk, slotted)
 end

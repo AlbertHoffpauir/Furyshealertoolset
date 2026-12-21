@@ -76,7 +76,7 @@ local function Update()
     end
     for i = n + 1, 2 do lines[i].name:SetHidden(true) end
     b.win:SetHeight(PAD * 2 + math.max(n, 1) * ROW_H)
-    b.Show(n > 0 and (not SV().resCombatOnly or IsUnitInCombat("player")) and HT.RoleOk("resHealerOnly"))
+    b.Show(n > 0 and HT.WhenOk("res"))
 end
 
 local function Refresh()

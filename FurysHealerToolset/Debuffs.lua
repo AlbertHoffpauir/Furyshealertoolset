@@ -95,7 +95,7 @@ local function Update()
         and not (enemies[1] and AreUnitsEqual("reticleover", "boss1")) then
         enemies[#enemies + 1] = { "reticleover", FURYSHEALERTOOLSET_DEB_TARGET }
     end
-    if (#enemies == 0 or not HT.RoleOk("debHealerOnly")) and not SV().moving then
+    if (#enemies == 0 or not HT.WhenOk("deb")) and not SV().moving then
         b.Show(false)
         return
     end
@@ -134,7 +134,7 @@ local function Update()
         rows[i].time:SetHidden(true)
     end
     b.win:SetHeight(PAD * 2 + math.max(n, 1) * ROW_H)
-    b.Show(#enemies > 0 and HT.RoleOk("debHealerOnly"))
+    b.Show(#enemies > 0 and HT.WhenOk("deb"))
 end
 
 local function Refresh()

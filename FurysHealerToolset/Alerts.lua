@@ -204,7 +204,7 @@ local function Update()
     local list
     if SV().moving then
         list = { { text = GetString(FURYSHEALERTOOLSET_ALERTS), tag = "", level = "note" } }
-    elseif HT.RoleOk("alertsHealerOnly") then
+    elseif HT.WhenOk("alerts") then
         list = Collect(now, inCombat)
     else
         list = {}

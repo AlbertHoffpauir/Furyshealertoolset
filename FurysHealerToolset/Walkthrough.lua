@@ -62,7 +62,7 @@ local function StepAlerts()
             O("alertDry"), O("dryPct"),
             O("alertDrop"),
             O("alertRange"),
-            O("alertsHealerOnly", true),
+            O("alertsCombatOnly"), O("alertsHealerOnly", true), O("alertsStay"),
             O("alertsScale"),
         } }
 end
@@ -83,7 +83,7 @@ local function StepKeep()
             O("keepHots"), O("keepBuffs"), O("keepDebuffs"), O("keepSynergies"), O("keepSets"),
             O("keepLapse"), O("keepCasting"), O("keepPotion"),
             Text(FURYSHEALERTOOLSET_GUIDE_3_B),
-            O("keepCombatOnly"), O("keepHealerOnly", true), O("keepScale"),
+            O("keepCombatOnly"), O("keepHealerOnly", true), O("keepStay"), O("keepScale"),
         } }
 end
 
@@ -102,7 +102,9 @@ local function StepGrid()
         for key, value in pairs(source) do option[key] = value end
         controls[#controls + 1] = option
     end
+    controls[#controls + 1] = O("gridCombatOnly")
     controls[#controls + 1] = O("gridHealerOnly", true)
+    controls[#controls + 1] = O("gridStay")
     controls[#controls + 1] = O("gridScale")
     return { title = GetString(FURYSHEALERTOOLSET_GRID_TITLE), intro = GetString(FURYSHEALERTOOLSET_GUIDE_4_A),
         controls = controls }
@@ -110,17 +112,17 @@ end
 
 local function StepDebuffs()
     return { title = GetString(FURYSHEALERTOOLSET_SETUP_DEBUFFS), intro = GetString(FURYSHEALERTOOLSET_SHOW_DEB_TIP),
-        controls = { O("debOn"), O("debHealerOnly", true), O("debScale") } }
+        controls = { O("debOn"), O("debCombatOnly"), O("debHealerOnly", true), O("debStay"), O("debScale") } }
 end
 
 local function StepSets()
     return { title = GetString(FURYSHEALERTOOLSET_SETS_TITLE), intro = GetString(FURYSHEALERTOOLSET_SHOW_SETS_TIP),
-        controls = { O("setsOn"), O("setsCombatOnly"), O("setsHealerOnly", true), O("setsScale") } }
+        controls = { O("setsOn"), O("setsCombatOnly"), O("setsHealerOnly", true), O("setsStay"), O("setsScale") } }
 end
 
 local function StepHorn()
     return { title = GetString(FURYSHEALERTOOLSET_HORN), intro = GetString(FURYSHEALERTOOLSET_GUIDE_5_A),
-        controls = { O("resOn"), O("resCombatOnly"), O("resHealerOnly", true), O("resScale") } }
+        controls = { O("resOn"), O("resCombatOnly"), O("resHealerOnly", true), O("resStay"), O("resScale") } }
 end
 
 local function StepSummary()

@@ -65,6 +65,17 @@ end
 
 local function Off(field) return function() return not HT.SV()[field] end end
 
+-- The same "When it shows" group on every box: Only in combat, Only when my group role is
+-- Healer, Stay up after a fight (only means something with Only in combat on).
+local function When(key)
+    local off = Off(key .. "On")
+    return { heading = GetString(FURYSHEALERTOOLSET_WHEN_IT_SHOWS),
+        Switch(key .. "CombatOnly", GetString(LIBFURY_W_ONLY_IN_COMBAT), GetString(FURYSHEALERTOOLSET_COMBAT_ONLY_TIP), off),
+        Switch(key .. "HealerOnly", GetString(FURYSHEALERTOOLSET_ONLY_HEALER_ROLE), GetString(FURYSHEALERTOOLSET_ONLY_HEALER_ROLE_TIP), off),
+        Switch(key .. "Stay", GetString(FURYSHEALERTOOLSET_STAY), GetString(FURYSHEALERTOOLSET_STAY_TIP),
+            function() return not HT.SV()[key .. "On"] or not HT.SV()[key .. "CombatOnly"] end) }
+end
+
 -- More facts (information only): one switch per line. Fight summary lines need the summary on;
 -- the mundus line shows in Setup check.
 local FACTS = {
@@ -155,8 +166,7 @@ function HT.InitSettings()
               Switch("heavySound", GetString(FURYSHEALERTOOLSET_HEAVY_SOUND), GetString(FURYSHEALERTOOLSET_HEAVY_SOUND_TIP), HeavyOff),
               SoundPick(function() return HeavyOff() or not HT.SV().heavySound end),
               SoundTest() },
-            { heading = GetString(FURYSHEALERTOOLSET_WHEN_IT_SHOWS),
-              Switch("alertsHealerOnly", GetString(FURYSHEALERTOOLSET_ONLY_HEALER_ROLE), GetString(FURYSHEALERTOOLSET_ONLY_HEALER_ROLE_TIP), alertsOff) },
+            When("alerts"),
             { heading = GetString(LIBFURY_W_LOOK),
               Slider("alertsScale", GetString(FURYSHEALERTOOLSET_SIZE), GetString(FURYSHEALERTOOLSET_SIZE_TIP), 50, 150, 5, alertsOff) },
         }, "alertsOn"),
@@ -178,9 +188,7 @@ function HT.InitSettings()
               Switch("ohCure", HT.SetName(HT.SET_SPELL_POWER_CURE), GetString(FURYSHEALERTOOLSET_CURE_TIP), keepOff),
               Switch("ohMaelstrom", HT.SetName(HT.SET_MALIGALIG), GetString(FURYSHEALERTOOLSET_MAELSTROM_TIP), keepOff),
               Switch("ohOverflow", GetString(FURYSHEALERTOOLSET_OVERFLOW), GetString(FURYSHEALERTOOLSET_OVERFLOW_TIP), keepOff) },
-            { heading = GetString(FURYSHEALERTOOLSET_WHEN_IT_SHOWS),
-              Switch("keepCombatOnly", GetString(LIBFURY_W_ONLY_IN_COMBAT), GetString(FURYSHEALERTOOLSET_KEEP_COMBAT_ONLY_TIP), keepOff),
-              Switch("keepHealerOnly", GetString(FURYSHEALERTOOLSET_ONLY_HEALER_ROLE), GetString(FURYSHEALERTOOLSET_ONLY_HEALER_ROLE_TIP), keepOff) },
+            When("keep"),
             { heading = GetString(LIBFURY_W_LOOK),
               Slider("keepScale", GetString(FURYSHEALERTOOLSET_SIZE), GetString(FURYSHEALERTOOLSET_SIZE_TIP), 50, 150, 5, keepOff) },
         }, "keepOn"),
@@ -190,8 +198,7 @@ function HT.InitSettings()
               Switch("gridOn", GetString(FURYSHEALERTOOLSET_SHOW_GRID), GetString(FURYSHEALERTOOLSET_SHOW_GRID_TIP)),
               Switch("gridOnlyMissing", GetString(FURYSHEALERTOOLSET_GRID_ONLY_MISSING), GetString(FURYSHEALERTOOLSET_GRID_ONLY_MISSING_TIP), Off("gridOn")) },
             { heading = GetString(FURYSHEALERTOOLSET_GRID_COLUMNS), unpack(gridCols) },
-            { heading = GetString(FURYSHEALERTOOLSET_WHEN_IT_SHOWS),
-              Switch("gridHealerOnly", GetString(FURYSHEALERTOOLSET_ONLY_HEALER_ROLE), GetString(FURYSHEALERTOOLSET_ONLY_HEALER_ROLE_TIP), Off("gridOn")) },
+            When("grid"),
             { heading = GetString(LIBFURY_W_LOOK),
               Slider("gridScale", GetString(FURYSHEALERTOOLSET_SIZE), GetString(FURYSHEALERTOOLSET_SIZE_TIP), 50, 150, 5, Off("gridOn")) },
         }, "gridOn"),
@@ -199,8 +206,7 @@ function HT.InitSettings()
         Box(GetString(FURYSHEALERTOOLSET_SETUP_DEBUFFS), GetString(FURYSHEALERTOOLSET_DEB_TIP), {
             { heading = GetString(FURYSHEALERTOOLSET_WHAT_IT_SHOWS),
               Switch("debOn", GetString(FURYSHEALERTOOLSET_SHOW_DEB), GetString(FURYSHEALERTOOLSET_SHOW_DEB_TIP)) },
-            { heading = GetString(FURYSHEALERTOOLSET_WHEN_IT_SHOWS),
-              Switch("debHealerOnly", GetString(FURYSHEALERTOOLSET_ONLY_HEALER_ROLE), GetString(FURYSHEALERTOOLSET_ONLY_HEALER_ROLE_TIP), Off("debOn")) },
+            When("deb"),
             { heading = GetString(LIBFURY_W_LOOK),
               Slider("debScale", GetString(FURYSHEALERTOOLSET_SIZE), GetString(FURYSHEALERTOOLSET_SIZE_TIP), 50, 150, 5, Off("debOn")) },
         }, "debOn"),
@@ -208,9 +214,7 @@ function HT.InitSettings()
         Box(GetString(FURYSHEALERTOOLSET_HORN), GetString(FURYSHEALERTOOLSET_SHOW_HORN_TIP), {
             { heading = GetString(FURYSHEALERTOOLSET_WHAT_IT_SHOWS),
               Switch("resOn", GetString(FURYSHEALERTOOLSET_SHOW_HORN), GetString(FURYSHEALERTOOLSET_SHOW_HORN_TIP)) },
-            { heading = GetString(FURYSHEALERTOOLSET_WHEN_IT_SHOWS),
-              Switch("resCombatOnly", GetString(LIBFURY_W_ONLY_IN_COMBAT), GetString(FURYSHEALERTOOLSET_KEEP_COMBAT_ONLY_TIP), Off("resOn")),
-              Switch("resHealerOnly", GetString(FURYSHEALERTOOLSET_ONLY_HEALER_ROLE), GetString(FURYSHEALERTOOLSET_ONLY_HEALER_ROLE_TIP), Off("resOn")) },
+            When("res"),
             { heading = GetString(LIBFURY_W_LOOK),
               Slider("resScale", GetString(FURYSHEALERTOOLSET_SIZE), GetString(FURYSHEALERTOOLSET_SIZE_TIP), 50, 150, 5, Off("resOn")) },
         }, "resOn"),
@@ -218,9 +222,7 @@ function HT.InitSettings()
         Box(GetString(FURYSHEALERTOOLSET_SETS_TITLE), GetString(FURYSHEALERTOOLSET_SETS_TIP), {
             { heading = GetString(FURYSHEALERTOOLSET_WHAT_IT_SHOWS),
               Switch("setsOn", GetString(FURYSHEALERTOOLSET_SHOW_SETS), GetString(FURYSHEALERTOOLSET_SHOW_SETS_TIP)) },
-            { heading = GetString(FURYSHEALERTOOLSET_WHEN_IT_SHOWS),
-              Switch("setsCombatOnly", GetString(LIBFURY_W_ONLY_IN_COMBAT), GetString(FURYSHEALERTOOLSET_SETS_COMBAT_ONLY_TIP), Off("setsOn")),
-              Switch("setsHealerOnly", GetString(FURYSHEALERTOOLSET_ONLY_HEALER_ROLE), GetString(FURYSHEALERTOOLSET_ONLY_HEALER_ROLE_TIP), Off("setsOn")) },
+            When("sets"),
             { heading = GetString(LIBFURY_W_LOOK),
               Slider("setsScale", GetString(FURYSHEALERTOOLSET_SIZE), GetString(FURYSHEALERTOOLSET_SIZE_TIP), 50, 150, 5, Off("setsOn")) },
         }, "setsOn"),

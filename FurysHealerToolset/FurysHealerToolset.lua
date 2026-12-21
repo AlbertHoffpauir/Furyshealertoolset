@@ -43,12 +43,13 @@ local defaults = {
     heavySound = false,
     heavySoundKey = "DUEL_BOUNDARY_WARNING",
     alertsHealerOnly = false,   -- only while your group role is Healer
+    alertsCombatOnly = false, alertsStay = false,
     alertsScale = 100,
     alertsX = 0, alertsY = -260,
 
     -- What you keep up
     keepOn = false,
-    keepCombatOnly = true,
+    keepCombatOnly = true, keepStay = false,   -- Stay: after a fight the box stays until the next one
     keepHealerOnly = false,
     keepHots = true, keepBuffs = true, keepDebuffs = true, keepSynergies = true, keepSets = true,
     keepLapse = false, keepCasting = false, keepPotion = false,
@@ -60,6 +61,7 @@ local defaults = {
     gridOn = false,
     gridCols = {},              -- key = true for a column turned on (empty at first: the defaults)
     gridHealerOnly = false,
+    gridCombatOnly = false, gridStay = false,
     gridOnlyMissing = false,   -- show only the members missing a buff (or out of range)
     gridScale = 100,
     gridX = 420, gridY = -200,
@@ -67,19 +69,20 @@ local defaults = {
     -- Enemy debuffs
     debOn = false,
     debHealerOnly = false,
+    debCombatOnly = false, debStay = false,
     debScale = 100,
     debX = -420, debY = -200,
 
     -- Set timers
     setsOn = false,
-    setsCombatOnly = false,
+    setsCombatOnly = false, setsStay = false,
     setsHealerOnly = false,
     setsScale = 100,
     setsX = -420, setsY = 40,
 
     -- Resources
     resOn = false,
-    resCombatOnly = false,
+    resCombatOnly = false, resStay = false,
     resHealerOnly = false,
     resScale = 100,
     resX = -420, resY = 200,
@@ -311,6 +314,18 @@ function HT.RoleOk(field)
     return not HT.SV()[field] or HT.IsHealerRole()
 end
 
+-- The same four "when it shows" switches on every box (as in Tank and DPS Toolset): Only in
+-- combat, Only when my group role is Healer, Stay up after a fight, and the size. key is the
+-- box's prefix in the saved settings (alerts, keep, grid, deb, sets, res).
+local hadFight = false
+function HT.WhenOk(key)
+    local s = HT.SV()
+    if not HT.RoleOk(key .. "HealerOnly") then return false end
+    if not s[key .. "CombatOnly"] or IsUnitInCombat("player") then return true end
+    return s[key .. "Stay"] and hadFight
+end
+function HT.NoteFightEnded() hadFight = true end
+
 function HT.ResetPlaces()
     for _, key in ipairs({ "alertsX", "alertsY", "keepX", "keepY", "gridX", "gridY", "resX", "resY", "debX", "debY", "setsX", "setsY" }) do
         sv[key] = defaults[key]
@@ -429,6 +444,11 @@ local function Help()
     end
 end
 
+-- /fheal move and the Move my boxes key: starts dragging the boxes, or ends it.
+function HT.ToggleMove()
+    if HT.Theme.IsMoving() then HT.Theme.StopMoving() else HT.Theme.StartMoving() end
+end
+
 local function Slash(args)
     local first, rest = string.match(args or "", "^%s*(%S*)%s*(.-)%s*$")
     local cmd = zo_strlower(first or "")
@@ -442,14 +462,14 @@ local function Slash(args)
         HT.ShowGuide()
     elseif cmd == "settings" then
         HT.OpenSettings()
-    elseif cmd == "fight" or cmd == "summary" then
+    elseif cmd == "fight" or cmd == "fights" or cmd == "summary" then
         HT.ShowSummary()
     elseif cmd == "test" then
         HT.Test.ShowTest()
     elseif cmd == "card" then
         HT.Test.ShowLastCard()
     elseif cmd == "move" then
-        if HT.Theme.IsMoving() then HT.Theme.StopMoving() else HT.Theme.StartMoving() end
+        HT.ToggleMove()
     elseif cmd == "skills" then
         HT.PrintSkills()
     elseif cmd == "ids" then
