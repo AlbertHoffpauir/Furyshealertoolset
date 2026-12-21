@@ -36,7 +36,7 @@ A step only turns things on. You can still turn any box on or off by hand.
 
 ## The boxes
 
-**Alerts.** What needs you right now, most urgent first: heavy hits coming, low health (you, the tank, then the others), harmful effects you can cleanse, dead group members, running dry, a buff about to drop, and how many are out of your heal range. Heavy-hit warnings name the attack and count down. They never tell you what to do. Block, dodge or walk out is your call.
+**Alerts.** What needs you right now, most urgent first: heavy hits coming, low health (you, the tank, then the others), harmful effects you can cleanse, dead group members, running dry, a buff about to drop, and how many are out of your heal range. Heavy-hit warnings name the attack and count down. They can play a sound; pick which game sound and hit Test to hear it. They never tell you what to do. Block, dodge or walk out is your call.
 
 **What you keep up.** How much of the fight each thing you give was up: heals over time, buffs for the group, debuffs on the boss, synergies and set effects. They are read from your bars and gear, so there is nothing to set up. A synergy counts as up for 20 seconds after each cast, because each player can take a synergy once every 20 seconds.
 

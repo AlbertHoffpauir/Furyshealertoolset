@@ -1,5 +1,8 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.20.08
+- **Heavy-hit sound picker**: choose which game sound plays with heavy-hit warnings, with a Test button to hear it (Alerts box and Start here).
+
 ## 2026.12.20.07
 - **The Healer Toolset window** (/fheal, the Command Center icon), like Tank Toolset's tank page: your group role and step, your stats (max magicka and stamina, recovery, spell damage, healing done), what your bars and gear give right now, which parts are on, your last fight and your last Healer card. Start here, the settings gear and the Healer test are in the title bar; Fight summary, My cards and Move my boxes at the bottom. Start here opens over it the first time.
 - /fheal start opens Start here.

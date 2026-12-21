@@ -72,6 +72,7 @@ local function StepHeavy()
         controls = {
             Text(FURYSHEALERTOOLSET_WALK_HEAVY_NEEDS_ALERTS),
             O("heavySelf"), O("heavyGroup"), O("heavyMinMs"), O("heavySound"),
+            O("heavySoundKey"), O("heavySoundTest"),
         } }
 end
 

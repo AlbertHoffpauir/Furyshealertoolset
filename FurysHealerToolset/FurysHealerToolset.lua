@@ -17,7 +17,7 @@ local HT = FurysHealerToolset
 
 HT.name    = "FurysHealerToolset"
 HT.title   = "Fury's Healer Toolset"
-HT.version = "2026.12.20.07"
+HT.version = "2026.12.20.08"
 
 local defaults = {
     welcomed = false,
@@ -40,6 +40,7 @@ local defaults = {
     heavyGroup = false,         -- heavy hit coming at a group member
     heavyMinMs = 1000,          -- shortest cast time that counts as a heavy hit
     heavySound = false,
+    heavySoundKey = "DUEL_BOUNDARY_WARNING",
     alertsHealerOnly = false,   -- only while your group role is Healer
     alertsScale = 100,
     alertsX = 0, alertsY = -260,

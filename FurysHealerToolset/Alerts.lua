@@ -85,7 +85,7 @@ local function OnBegin(_, _, isError, abilityName, _, _, _, sourceType, targetNa
         text = string.format(GetString(FURYSHEALERTOOLSET_HEAVY_ON_OTHER), attack, WhoByName(target))
     end
     heavy[#heavy + 1] = { text = text, endsAt = now + hitValue, self = isSelf, key = key }
-    if SV().heavySound and HT.RoleOk("alertsHealerOnly") then PlaySound(SOUNDS.DUEL_BOUNDARY_WARNING) end
+    if SV().heavySound and HT.RoleOk("alertsHealerOnly") then HT.PlayHeavySound() end
     if HT.Debug() then HT.Msg(string.format("%s (%d ms, id %d)", text, hitValue, abilityId)) end
 end
 
@@ -250,3 +250,48 @@ local function Refresh()
     if b and not wantLoop then b.Show(false) elseif b then Update() end
 end
 HT.OnRefresh(Refresh)
+
+------------------------------------------------------------------------------
+-- Heavy-hit sound: the game's own sounds; the list keeps only the ones this game version has.
+------------------------------------------------------------------------------
+local SOUND_CHOICES = {
+    { "DUEL_BOUNDARY_WARNING",         FURYSHEALERTOOLSET_SND_DUEL_BOUNDARY },
+    { "GENERAL_ALERT_ERROR",           FURYSHEALERTOOLSET_SND_ERROR },
+    { "ABILITY_ULTIMATE_READY",        FURYSHEALERTOOLSET_SND_ULTIMATE_READY },
+    { "DUEL_START",                    FURYSHEALERTOOLSET_SND_DUEL_START },
+    { "NEW_NOTIFICATION",              FURYSHEALERTOOLSET_SND_NOTIFICATION },
+    { "NEW_MAIL",                      FURYSHEALERTOOLSET_SND_NEW_MAIL },
+    { "CHAMPION_POINTS_COMMITTED",     FURYSHEALERTOOLSET_SND_CP_COMMITTED },
+    { "LEVEL_UP",                      FURYSHEALERTOOLSET_SND_LEVEL_UP },
+    { "QUEST_COMPLETED",               FURYSHEALERTOOLSET_SND_QUEST_DONE },
+    { "QUEST_ABANDONED",               FURYSHEALERTOOLSET_SND_QUEST_ABANDONED },
+    { "ACHIEVEMENT_AWARDED",           FURYSHEALERTOOLSET_SND_ACHIEVEMENT },
+    { "BOOK_ACQUIRED",                 FURYSHEALERTOOLSET_SND_BOOK },
+    { "SKILL_GAINED",                  FURYSHEALERTOOLSET_SND_SKILL },
+    { "LOCKPICKING_BREAK",             FURYSHEALERTOOLSET_SND_LOCKPICK_BREAKS },
+    { "LOCKPICKING_SUCCESS",           FURYSHEALERTOOLSET_SND_LOCKPICK_OPENS },
+    { "JUSTICE_STATE_CHANGED",         FURYSHEALERTOOLSET_SND_BOUNTY },
+    { "ENLIGHTENED_STATE_GAINED",      FURYSHEALERTOOLSET_SND_ENLIGHTENED },
+    { "RAID_TRIAL_COUNTER_UPDATE",     FURYSHEALERTOOLSET_SND_TRIAL_SCORE },
+    { "BATTLEGROUND_COUNTDOWN_FINISH", FURYSHEALERTOOLSET_SND_BG_COUNTDOWN },
+    { "COUNTDOWN_TICK",                FURYSHEALERTOOLSET_SND_COUNTDOWN_TICK },
+    { "DEFAULT_CLICK",                 FURYSHEALERTOOLSET_SND_CLICK },
+}
+HT.DEFAULT_HEAVY_SOUND = "DUEL_BOUNDARY_WARNING"
+
+-- Names and keys of the sounds this game has, for the dropdown.
+function HT.HeavySoundChoices()
+    local names, keys = {}, {}
+    for _, choice in ipairs(SOUND_CHOICES) do
+        if SOUNDS[choice[1]] then
+            names[#names + 1] = GetString(choice[2])
+            keys[#keys + 1] = choice[1]
+        end
+    end
+    return names, keys
+end
+
+function HT.PlayHeavySound(key)
+    local sound = SOUNDS[key or HT.SV().heavySoundKey] or SOUNDS[HT.DEFAULT_HEAVY_SOUND] or SOUNDS.GENERAL_ALERT_ERROR
+    if sound then PlaySound(sound) end
+end

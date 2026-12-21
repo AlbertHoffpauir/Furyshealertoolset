@@ -30,6 +30,28 @@ local function Slider(field, name, tooltip, low, high, step, disabled)
     return walkOptions[field]
 end
 
+-- Heavy-hit sound: which one, and a button to hear it.
+local function SoundPick(disabled)
+    local names, keys = HT.HeavySoundChoices()
+    walkOptions.heavySoundKey = { type = "dropdown", name = GetString(FURYSHEALERTOOLSET_HEAVY_SOUND_PICK),
+             tooltip = GetString(FURYSHEALERTOOLSET_HEAVY_SOUND_PICK_TIP),
+             choices = names, choicesValues = keys,
+             getFunc = function() return HT.SV().heavySoundKey end,
+             setFunc = function(value)
+                 HT.SV().heavySoundKey = value
+                 HT.PlayHeavySound(value)
+             end,
+             default = HT.DEFAULT_HEAVY_SOUND, disabled = disabled }
+    return walkOptions.heavySoundKey
+end
+
+local function SoundTest()
+    walkOptions.heavySoundTest = { type = "button", name = GetString(FURYSHEALERTOOLSET_SOUND_TEST),
+             tooltip = GetString(FURYSHEALERTOOLSET_SOUND_TEST_TIP),
+             func = function() HT.PlayHeavySound() end, width = "half" }
+    return walkOptions.heavySoundTest
+end
+
 local function Box(name, tip, groups, state, fixed)
     local controls = {}
     for _, group in ipairs(groups) do
@@ -113,7 +135,9 @@ function HT.InitSettings()
               Switch("heavySelf", GetString(FURYSHEALERTOOLSET_HEAVY_SELF), GetString(FURYSHEALERTOOLSET_HEAVY_SELF_TIP), alertsOff),
               Switch("heavyGroup", GetString(FURYSHEALERTOOLSET_HEAVY_GROUP), GetString(FURYSHEALERTOOLSET_HEAVY_GROUP_TIP), alertsOff),
               Slider("heavyMinMs", GetString(FURYSHEALERTOOLSET_HEAVY_MIN), GetString(FURYSHEALERTOOLSET_HEAVY_MIN_TIP), 500, 3000, 100, HeavyOff),
-              Switch("heavySound", GetString(FURYSHEALERTOOLSET_HEAVY_SOUND), GetString(FURYSHEALERTOOLSET_HEAVY_SOUND_TIP), HeavyOff) },
+              Switch("heavySound", GetString(FURYSHEALERTOOLSET_HEAVY_SOUND), GetString(FURYSHEALERTOOLSET_HEAVY_SOUND_TIP), HeavyOff),
+              SoundPick(function() return HeavyOff() or not HT.SV().heavySound end),
+              SoundTest() },
             { heading = GetString(FURYSHEALERTOOLSET_WHEN_IT_SHOWS),
               Switch("alertsHealerOnly", GetString(FURYSHEALERTOOLSET_ONLY_HEALER_ROLE), GetString(FURYSHEALERTOOLSET_ONLY_HEALER_ROLE_TIP), alertsOff) },
             { heading = GetString(FURYSHEALERTOOLSET_LOOK),
