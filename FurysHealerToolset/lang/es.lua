@@ -347,3 +347,7 @@ SafeAddString(FURYSHEALERTOOLSET_WALK_DONE_NONE, "Aún no hay nada activado. Haz
 SafeAddString(FURYSHEALERTOOLSET_WALK_DONE_COUNT, "%d de %d partes activadas: %s. Nada de esto necesita recargar.", 1)
 SafeAddString(FURYSHEALERTOOLSET_WALK_WHAT_EACH, "Qué hace cada parte", 1)
 SafeAddString(FURYSHEALERTOOLSET_WALK_WHAT_EACH_TIP, "Una página que explica cada parte. También /fheal guide.", 1)
+SafeAddString(FURYSHEALERTOOLSET_ONLY_HEALER_ROLE, "Solo cuando mi rol de grupo es Sanación", 1)
+SafeAddString(FURYSHEALERTOOLSET_ONLY_HEALER_ROLE_TIP, "Solo se muestra mientras tu rol de grupo es Sanación, así no molesta cuando juegas de Daño o Tanque.", 1)
+SafeAddString(FURYSHEALERTOOLSET_SUMMARY_HEALER_ONLY_TIP, "Guarda combates solo mientras tu rol de grupo es Sanación.", 1)
+SafeAddString(FURYSHEALERTOOLSET_WALK_ROLE, "¿Juegas también otros roles? Entre los interruptores marcados como sugerido está \"Solo cuando mi rol de grupo es Sanación\": esa parte no molesta cuando buscas grupo como Daño o Tanque.", 1)

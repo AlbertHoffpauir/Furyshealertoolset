@@ -12,10 +12,12 @@ local walk
 
 -- The same switch or slider as on the settings page (it reads and writes the same saved setting).
 -- A copy, so the guide never changes the settings page's own option.
-local function O(field)
+-- suggested: the switch carries a (suggested) tag, a word and not a color.
+local function O(field, suggested)
     local source = HT.WalkOption(field)
     local option = {}
     for key, value in pairs(source) do option[key] = value end
+    option.suggested = suggested
     return option
 end
 
@@ -35,7 +37,7 @@ end
 local function StepWelcome()
     return { title = GetString(FURYSHEALERTOOLSET_WALK_WELCOME), note = GetString(FURYSHEALERTOOLSET_WALK_NOTE_FIRST),
         intro = GetString(FURYSHEALERTOOLSET_WALK_WELCOME_INTRO),
-        controls = Lines({ FURYSHEALERTOOLSET_WALK_WELCOME_A, FURYSHEALERTOOLSET_WALK_WELCOME_B }) }
+        controls = Lines({ FURYSHEALERTOOLSET_WALK_WELCOME_A, FURYSHEALERTOOLSET_WALK_ROLE, FURYSHEALERTOOLSET_WALK_WELCOME_B }) }
 end
 
 local function StepWhere()
@@ -59,6 +61,7 @@ local function StepAlerts()
             O("alertDry"), O("dryPct"),
             O("alertDrop"),
             O("alertRange"),
+            O("alertsHealerOnly", true),
             O("alertsScale"),
         } }
 end
@@ -77,7 +80,7 @@ local function StepKeep()
             O("keepOn"),
             O("keepHots"), O("keepBuffs"), O("keepDebuffs"), O("keepSynergies"), O("keepSets"),
             Text(FURYSHEALERTOOLSET_GUIDE_3_B),
-            O("keepCombatOnly"), O("keepScale"),
+            O("keepCombatOnly"), O("keepHealerOnly", true), O("keepScale"),
         } }
 end
 
@@ -96,6 +99,7 @@ local function StepGrid()
         for key, value in pairs(source) do option[key] = value end
         controls[#controls + 1] = option
     end
+    controls[#controls + 1] = O("gridHealerOnly", true)
     controls[#controls + 1] = O("gridScale")
     return { title = GetString(FURYSHEALERTOOLSET_GRID_TITLE), intro = GetString(FURYSHEALERTOOLSET_GUIDE_4_A),
         controls = controls }
@@ -103,13 +107,13 @@ end
 
 local function StepHorn()
     return { title = GetString(FURYSHEALERTOOLSET_HORN), intro = GetString(FURYSHEALERTOOLSET_GUIDE_5_A),
-        controls = { O("resOn"), O("resCombatOnly"), O("resScale") } }
+        controls = { O("resOn"), O("resCombatOnly"), O("resHealerOnly", true), O("resScale") } }
 end
 
 local function StepSummary()
     return { title = GetString(FURYSHEALERTOOLSET_FIGHT_SUMMARY), intro = GetString(FURYSHEALERTOOLSET_GUIDE_6_A),
         controls = {
-            O("summaryOn"), O("summaryBossOnly"), O("summaryMinSeconds"), O("summaryOpen"),
+            O("summaryOn"), O("summaryBossOnly"), O("summaryHealerOnly", true), O("summaryMinSeconds"), O("summaryOpen"),
             Text(FURYSHEALERTOOLSET_GUIDE_6_B),
             Text(FURYSHEALERTOOLSET_GUIDE_6_C),
             { type = "button", name = GetString(FURYSHEALERTOOLSET_FIGHT_SUMMARY), width = "half",

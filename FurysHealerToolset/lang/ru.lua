@@ -347,3 +347,7 @@ SafeAddString(FURYSHEALERTOOLSET_WALK_DONE_NONE, "Пока ничего не в�
 SafeAddString(FURYSHEALERTOOLSET_WALK_DONE_COUNT, "Включено частей: %d из %d (%s). Перезагрузка не нужна.", 1)
 SafeAddString(FURYSHEALERTOOLSET_WALK_WHAT_EACH, "Что делает каждая часть", 1)
 SafeAddString(FURYSHEALERTOOLSET_WALK_WHAT_EACH_TIP, "Одна страница с описанием каждой части. Также /fheal guide.", 1)
+SafeAddString(FURYSHEALERTOOLSET_ONLY_HEALER_ROLE, "Только когда моя роль в группе — целитель", 1)
+SafeAddString(FURYSHEALERTOOLSET_ONLY_HEALER_ROLE_TIP, "Показывается, только пока ваша роль в группе — целитель, чтобы не мешать, когда вы играете бойцом или танком.", 1)
+SafeAddString(FURYSHEALERTOOLSET_SUMMARY_HEALER_ONLY_TIP, "Сохраняет бои, только пока ваша роль в группе — целитель.", 1)
+SafeAddString(FURYSHEALERTOOLSET_WALK_ROLE, "Играете и другие роли? Среди переключателей с пометкой «советуем» есть «Только когда моя роль в группе — целитель»: эта часть не мешает, когда вы ищете группу бойцом или танком.", 1)

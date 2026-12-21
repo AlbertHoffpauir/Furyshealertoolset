@@ -347,3 +347,7 @@ SafeAddString(FURYSHEALERTOOLSET_WALK_DONE_NONE, "まだ何もオンになって
 SafeAddString(FURYSHEALERTOOLSET_WALK_DONE_COUNT, "%d / %d 個の部分がオン: %s。リロードは不要です。", 1)
 SafeAddString(FURYSHEALERTOOLSET_WALK_WHAT_EACH, "各部分の説明", 1)
 SafeAddString(FURYSHEALERTOOLSET_WALK_WHAT_EACH_TIP, "各部分を説明する1ページ。/fheal guide でも開けます。", 1)
+SafeAddString(FURYSHEALERTOOLSET_ONLY_HEALER_ROLE, "グループのロールが治癒師のときのみ", 1)
+SafeAddString(FURYSHEALERTOOLSET_ONLY_HEALER_ROLE_TIP, "グループのロールが治癒師のときだけ表示します。ダメージやタンクでプレイするときは表示しません。", 1)
+SafeAddString(FURYSHEALERTOOLSET_SUMMARY_HEALER_ONLY_TIP, "グループのロールが治癒師のときだけ戦闘を記録します。", 1)
+SafeAddString(FURYSHEALERTOOLSET_WALK_ROLE, "ほかのロールもプレイしますか? おすすめと書かれたスイッチには「グループのロールが治癒師のときのみ」があります: ダメージやタンクで参加するときは、その部分は表示されません。", 1)

@@ -85,7 +85,7 @@ local function OnBegin(_, _, isError, abilityName, _, _, _, sourceType, targetNa
         text = string.format(GetString(FURYSHEALERTOOLSET_HEAVY_ON_OTHER), attack, WhoByName(target))
     end
     heavy[#heavy + 1] = { text = text, endsAt = now + hitValue, self = isSelf, key = key }
-    if SV().heavySound then PlaySound(SOUNDS.DUEL_BOUNDARY_WARNING) end
+    if SV().heavySound and HT.RoleOk("alertsHealerOnly") then PlaySound(SOUNDS.DUEL_BOUNDARY_WARNING) end
     if HT.Debug() then HT.Msg(string.format("%s (%d ms, id %d)", text, hitValue, abilityId)) end
 end
 
@@ -197,7 +197,14 @@ local function Update()
     ticks = ticks + 1
     local now = GetFrameTimeMilliseconds()
     local inCombat = IsUnitInCombat("player")
-    local list = SV().moving and { { text = GetString(FURYSHEALERTOOLSET_ALERTS), tag = "", level = "note" } } or Collect(now, inCombat)
+    local list
+    if SV().moving then
+        list = { { text = GetString(FURYSHEALERTOOLSET_ALERTS), tag = "", level = "note" } }
+    elseif HT.RoleOk("alertsHealerOnly") then
+        list = Collect(now, inCombat)
+    else
+        list = {}
+    end
     local T = HT.Theme
     for i = 1, ROWS do
         local row, a = rows[i], list[i]

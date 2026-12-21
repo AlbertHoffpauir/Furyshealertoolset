@@ -347,3 +347,7 @@ SafeAddString(FURYSHEALERTOOLSET_WALK_DONE_NONE, "目前什么都还没开启。
 SafeAddString(FURYSHEALERTOOLSET_WALK_DONE_COUNT, "%d / %d 个部分已开启：%s。这里的一切都不需要重载。", 1)
 SafeAddString(FURYSHEALERTOOLSET_WALK_WHAT_EACH, "各部分的作用", 1)
 SafeAddString(FURYSHEALERTOOLSET_WALK_WHAT_EACH_TIP, "一页说明每个部分的作用。也可以用 /fheal guide。", 1)
+SafeAddString(FURYSHEALERTOOLSET_ONLY_HEALER_ROLE, "仅在我的队伍职责为治疗者时", 1)
+SafeAddString(FURYSHEALERTOOLSET_ONLY_HEALER_ROLE_TIP, "仅在你的队伍职责为治疗者时显示，打伤害或坦克时不会打扰你。", 1)
+SafeAddString(FURYSHEALERTOOLSET_SUMMARY_HEALER_ONLY_TIP, "仅在你的队伍职责为治疗者时保存战斗。", 1)
+SafeAddString(FURYSHEALERTOOLSET_WALK_ROLE, "你也玩其他职责吗？标为推荐的开关里有“仅在我的队伍职责为治疗者时”：当你以伤害或坦克排队时，这部分不会打扰你。", 1)

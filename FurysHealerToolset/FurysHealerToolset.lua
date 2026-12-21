@@ -17,7 +17,7 @@ local HT = FurysHealerToolset
 
 HT.name    = "FurysHealerToolset"
 HT.title   = "Fury's Healer Toolset"
-HT.version = "2026.12.20.05"
+HT.version = "2026.12.20.06"
 
 local defaults = {
     welcomed = false,
@@ -39,12 +39,14 @@ local defaults = {
     heavyGroup = false,         -- heavy hit coming at a group member
     heavyMinMs = 1000,          -- shortest cast time that counts as a heavy hit
     heavySound = false,
+    alertsHealerOnly = false,   -- only while your group role is Healer
     alertsScale = 100,
     alertsX = 0, alertsY = -260,
 
     -- What you keep up
     keepOn = false,
     keepCombatOnly = true,
+    keepHealerOnly = false,
     keepHots = true, keepBuffs = true, keepDebuffs = true, keepSynergies = true, keepSets = true,
     ohVerve = false, ohCure = false, ohMaelstrom = false, ohOverflow = false,   -- overheal trackers
     keepScale = 100,
@@ -53,12 +55,14 @@ local defaults = {
     -- Group buffs
     gridOn = false,
     gridCols = {},              -- key = true for a column turned on (empty at first: the defaults)
+    gridHealerOnly = false,
     gridScale = 100,
     gridX = 420, gridY = -200,
 
     -- Resources
     resOn = false,
     resCombatOnly = false,
+    resHealerOnly = false,
     resScale = 100,
     resX = -420, resY = 200,
 
@@ -66,6 +70,7 @@ local defaults = {
     summaryOn = false,          -- keep fights for the summary
     summaryOpen = false,        -- open the summary after a fight
     summaryBossOnly = true,
+    summaryHealerOnly = false,  -- keep fights only while your group role is Healer
     summaryMinSeconds = 20,
     fights = {},                -- newest first, up to 10
 
@@ -261,6 +266,17 @@ end
 function HT.SetMoving(on)
     sv.moving = on
     HT.RefreshAll()
+end
+
+-- Your group role is Healer (picked in the group finder; in a group, the role the group sees).
+function HT.IsHealerRole()
+    if GetSelectedLFGRole() == LFG_ROLE_HEAL then return true end
+    return IsUnitGrouped("player") and GetGroupMemberSelectedRole("player") == LFG_ROLE_HEAL
+end
+
+-- A box's "Only when my group role is Healer" switch lets it show (true when the switch is off).
+function HT.RoleOk(field)
+    return not HT.SV()[field] or HT.IsHealerRole()
 end
 
 function HT.ResetPlaces()

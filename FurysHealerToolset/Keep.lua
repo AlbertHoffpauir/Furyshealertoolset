@@ -156,7 +156,7 @@ local function Update()
         line.tick80:SetHidden(true)
     end
     b.win:SetHeight(PAD * 2 + n * ROW_H)
-    local shown = not sv.keepCombatOnly or IsUnitInCombat("player")
+    local shown = (not sv.keepCombatOnly or IsUnitInCombat("player")) and HT.RoleOk("keepHealerOnly")
     b.Show(shown)
 end
 

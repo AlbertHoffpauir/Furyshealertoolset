@@ -248,7 +248,8 @@ local function Finish(grace)
     if ms < 3000 then return end
     local record = Record(fight, skills, ms)
     local sv = HT.SV()
-    if sv.summaryOn and (fight.boss or not sv.summaryBossOnly) and ms >= sv.summaryMinSeconds * 1000 then
+    if sv.summaryOn and (fight.boss or not sv.summaryBossOnly) and ms >= sv.summaryMinSeconds * 1000
+        and HT.RoleOk("summaryHealerOnly") then
         table.insert(sv.fights, 1, record)
         while #sv.fights > MAX_FIGHTS do table.remove(sv.fights) end
         record.kept = true

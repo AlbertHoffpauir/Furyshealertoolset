@@ -1,5 +1,8 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.20.06
+- **Only when my group role is Healer** for the Alerts, What you keep up, Group buffs and Horn boxes, and for keeping fights in the fight summary. In Start here too (marked suggested).
+
 ## 2026.12.20.05
 - **Start here is now a walkthrough in its own window**: one part per step (where you are as a healer, alerts, heavy hits, what you keep up, overheal, group buffs, horn, fight summary, placing your boxes, the Healer test), with the real switches in it. Nothing sends you to the settings. The old one-page explanation is "What each part does" (last step, or /fheal guide).
 

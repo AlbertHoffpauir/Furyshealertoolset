@@ -349,3 +349,7 @@ ZO_CreateStringId("FURYSHEALERTOOLSET_WALK_DONE_NONE", "Nothing is turned on yet
 ZO_CreateStringId("FURYSHEALERTOOLSET_WALK_DONE_COUNT", "%d of %d parts are on: %s. Nothing here needs a reload.")
 ZO_CreateStringId("FURYSHEALERTOOLSET_WALK_WHAT_EACH", "What each part does")
 ZO_CreateStringId("FURYSHEALERTOOLSET_WALK_WHAT_EACH_TIP", "One page that explains each part. Also /fheal guide.")
+ZO_CreateStringId("FURYSHEALERTOOLSET_ONLY_HEALER_ROLE", "Only when my group role is Healer")
+ZO_CreateStringId("FURYSHEALERTOOLSET_ONLY_HEALER_ROLE_TIP", "Shows only while your group role is Healer, so it stays quiet when you play damage or tank.")
+ZO_CreateStringId("FURYSHEALERTOOLSET_SUMMARY_HEALER_ONLY_TIP", "Keeps fights only while your group role is Healer.")
+ZO_CreateStringId("FURYSHEALERTOOLSET_WALK_ROLE", "Play other roles too? Switches marked suggested include \"Only when my group role is Healer\": that part stays quiet when you queue as damage or tank.")

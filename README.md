@@ -66,6 +66,8 @@ Pass and you get a Healer Qualification Card with a code anyone with the addon c
 
 ## Commands
 
+Each box, and the fight summary, has **Only when my group role is Healer**, so it stays quiet when you play damage or tank.
+
 - `/fheal` opens Start here.
 - `/fheal guide` opens one page on what each part does.
 - `/fheal settings`, `/fheal fight`, `/fheal test`, `/fheal card`, `/fheal move`.

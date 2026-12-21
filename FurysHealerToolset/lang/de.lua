@@ -347,3 +347,7 @@ SafeAddString(FURYSHEALERTOOLSET_WALK_DONE_NONE, "Noch ist nichts eingeschaltet.
 SafeAddString(FURYSHEALERTOOLSET_WALK_DONE_COUNT, "%d von %d Teilen sind an: %s. Nichts hier braucht ein Neuladen.", 1)
 SafeAddString(FURYSHEALERTOOLSET_WALK_WHAT_EACH, "Was jeder Teil macht", 1)
 SafeAddString(FURYSHEALERTOOLSET_WALK_WHAT_EACH_TIP, "Eine Seite, die jeden Teil erklärt. Auch /fheal guide.", 1)
+SafeAddString(FURYSHEALERTOOLSET_ONLY_HEALER_ROLE, "Nur wenn meine Gruppenrolle Heilung ist", 1)
+SafeAddString(FURYSHEALERTOOLSET_ONLY_HEALER_ROLE_TIP, "Zeigt sich nur, solange deine Gruppenrolle Heilung ist, damit es still bleibt, wenn du Schaden oder Verteidigung spielst.", 1)
+SafeAddString(FURYSHEALERTOOLSET_SUMMARY_HEALER_ONLY_TIP, "Speichert Kämpfe nur, solange deine Gruppenrolle Heilung ist.", 1)
+SafeAddString(FURYSHEALERTOOLSET_WALK_ROLE, "Spielst du auch andere Rollen? Zu den als empfohlen markierten Schaltern gehört \"Nur wenn meine Gruppenrolle Heilung ist\": dieser Teil bleibt still, wenn du als Schaden oder Verteidigung suchst.", 1)

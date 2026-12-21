@@ -347,3 +347,7 @@ SafeAddString(FURYSHEALERTOOLSET_WALK_DONE_NONE, "Rien n'est encore activé. Cli
 SafeAddString(FURYSHEALERTOOLSET_WALK_DONE_COUNT, "%d parties sur %d activées : %s. Rien ici ne demande de rechargement.", 1)
 SafeAddString(FURYSHEALERTOOLSET_WALK_WHAT_EACH, "À quoi sert chaque partie", 1)
 SafeAddString(FURYSHEALERTOOLSET_WALK_WHAT_EACH_TIP, "Une page qui explique chaque partie. Aussi /fheal guide.", 1)
+SafeAddString(FURYSHEALERTOOLSET_ONLY_HEALER_ROLE, "Seulement si mon rôle de groupe est Soins", 1)
+SafeAddString(FURYSHEALERTOOLSET_ONLY_HEALER_ROLE_TIP, "S'affiche seulement si votre rôle de groupe est Soins, pour rester discret quand vous jouez Dégâts ou Tank.", 1)
+SafeAddString(FURYSHEALERTOOLSET_SUMMARY_HEALER_ONLY_TIP, "Garde les combats seulement si votre rôle de groupe est Soins.", 1)
+SafeAddString(FURYSHEALERTOOLSET_WALK_ROLE, "Vous jouez aussi d'autres rôles ? Parmi les interrupteurs marqués conseillé, il y a \"Seulement si mon rôle de groupe est Soins\" : cette partie reste discrète quand vous cherchez un groupe en Dégâts ou Tank.", 1)
