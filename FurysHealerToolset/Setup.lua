@@ -414,6 +414,16 @@ function SU.Fill(L, line)
         end
     end
     DrawGear(L)
+    -- Compare gear: the shared part of Fury's role toolsets (LibFury.Compare), kept per character.
+    local sv, id = HT.SV(), GetCurrentCharacterId()
+    LibFury.Compare.Fill({ T = HT.Theme, L = L, role = "healer", name = "FurysHealerToolset_Compare",
+        parent = HT.PageWindow() and HT.PageWindow().child,
+        get = function() return sv.compare and sv.compare[id] end,
+        set = function(saved)
+            sv.compare = sv.compare or {}
+            sv.compare[id] = saved
+        end,
+        redraw = function() HT.RefreshPage("setup") end })
     DrawReady(L, count)
     DrawSwap(L, sk, slotted)
 end

@@ -280,6 +280,7 @@ function HT.HidePage()
 end
 
 -- Draws the window again when it is open on the tab you name (after a fight or a test ends).
+function HT.PageWindow() return win end
 function HT.RefreshPage(key)
     if win and not win:IsHidden() and tab == key then Fill() end
 end
