@@ -51,6 +51,7 @@ local defaults = {
     keepCombatOnly = true,
     keepHealerOnly = false,
     keepHots = true, keepBuffs = true, keepDebuffs = true, keepSynergies = true, keepSets = true,
+    keepLapse = false, keepCasting = false, keepPotion = false,
     ohVerve = false, ohCure = false, ohMaelstrom = false, ohOverflow = false,   -- overheal trackers
     keepScale = 100,
     keepX = 420, keepY = 60,
@@ -59,8 +60,22 @@ local defaults = {
     gridOn = false,
     gridCols = {},              -- key = true for a column turned on (empty at first: the defaults)
     gridHealerOnly = false,
+    gridOnlyMissing = false,   -- show only the members missing a buff (or out of range)
     gridScale = 100,
     gridX = 420, gridY = -200,
+
+    -- Enemy debuffs
+    debOn = false,
+    debHealerOnly = false,
+    debScale = 100,
+    debX = -420, debY = -200,
+
+    -- Set timers
+    setsOn = false,
+    setsCombatOnly = false,
+    setsHealerOnly = false,
+    setsScale = 100,
+    setsX = -420, setsY = 40,
 
     -- Resources
     resOn = false,
@@ -283,7 +298,7 @@ function HT.RoleOk(field)
 end
 
 function HT.ResetPlaces()
-    for _, key in ipairs({ "alertsX", "alertsY", "keepX", "keepY", "gridX", "gridY", "resX", "resY" }) do
+    for _, key in ipairs({ "alertsX", "alertsY", "keepX", "keepY", "gridX", "gridY", "resX", "resY", "debX", "debY", "setsX", "setsY" }) do
         sv[key] = defaults[key]
     end
     HT.RefreshAll()
@@ -297,13 +312,13 @@ end
 HT.STEPS = {
     { key = "start",   name = GetString(FURYSHEALERTOOLSET_STEP_STARTING_OUT),
       text = GetString(FURYSHEALERTOOLSET_STEP_STARTING_OUT_TEXT),
-      on = { "alertsOn", "heavySelf", "keepOn", "resOn", "summaryOn", "summaryOpen" } },
+      on = { "alertsOn", "heavySelf", "keepOn", "keepLapse", "resOn", "summaryOn", "summaryOpen" } },
     { key = "dungeon", name = GetString(FURYSHEALERTOOLSET_STEP_DUNGEONS),
       text = GetString(FURYSHEALERTOOLSET_STEP_DUNGEONS_TEXT),
-      on = { "gridOn" } },
+      on = { "gridOn", "debOn", "keepCasting" } },
     { key = "trial",   name = GetString(FURYSHEALERTOOLSET_STEP_TRIALS),
       text = GetString(FURYSHEALERTOOLSET_STEP_TRIALS_TEXT),
-      on = { "heavyGroup" } },
+      on = { "heavyGroup", "setsOn", "keepPotion" } },
 }
 
 function HT.PickStep(index)

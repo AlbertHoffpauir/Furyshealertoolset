@@ -350,6 +350,11 @@ local function ReadSets(sk)
                 local cd = ENGLISH and tonumber(string.match(low, "once every (%d+%.?%d*) second"))
                 local dur = ENGLISH and tonumber(string.match(low, "for (%d+%.?%d*) second"))
                 local limit = (cd and dur and dur < cd) and { dur = dur, cd = cd } or nil
+                -- Set timers: a bonus with a cooldown (other clients: any bonus that names seconds).
+                if not f.timed and (cd or (not ENGLISH and AnySeconds(low))) then
+                    f.timed = true
+                    sk.timedSets[#sk.timedSets + 1] = { name = f.name, cd = cd }
+                end
                 if limit then sk.limits[f.name] = limit end
                 if ReachesGroup(low) then
                     NewRow(sk, f.name, f.name, "set", 0, nil)
@@ -365,7 +370,7 @@ end
 
 -- Everything your bars and gear give right now.
 function S.Scan()
-    local sk = { rows = {}, byKey = {}, byAbility = {}, setNames = {}, worn = {}, wornById = {}, limits = {}, oneBarSets = {}, hasCleanse = false }
+    local sk = { rows = {}, byKey = {}, byAbility = {}, setNames = {}, worn = {}, wornById = {}, limits = {}, oneBarSets = {}, timedSets = {}, hasCleanse = false }
     for _, bar in ipairs(BARS) do
         for slot = 3, 8 do
             local id = S.SlotAbility(slot, bar)

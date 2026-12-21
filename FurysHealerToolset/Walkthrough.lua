@@ -8,7 +8,7 @@ local HT = FurysHealerToolset
 
 -- The place of the "Place your boxes" step in the list in HT.ShowWalkthrough: its button puts the
 -- guide away while the boxes are dragged and brings it back on the same step.
-local MOVE_STEP = 10
+local MOVE_STEP = 12
 local walk
 
 -- The same switch or slider as on the settings page (it reads and writes the same saved setting).
@@ -81,6 +81,7 @@ local function StepKeep()
         controls = {
             O("keepOn"),
             O("keepHots"), O("keepBuffs"), O("keepDebuffs"), O("keepSynergies"), O("keepSets"),
+            O("keepLapse"), O("keepCasting"), O("keepPotion"),
             Text(FURYSHEALERTOOLSET_GUIDE_3_B),
             O("keepCombatOnly"), O("keepHealerOnly", true), O("keepScale"),
         } }
@@ -95,7 +96,7 @@ local function StepOverheal()
 end
 
 local function StepGrid()
-    local controls = { O("gridOn"), { type = "header", name = GetString(FURYSHEALERTOOLSET_GRID_COLUMNS) } }
+    local controls = { O("gridOn"), O("gridOnlyMissing"), { type = "header", name = GetString(FURYSHEALERTOOLSET_GRID_COLUMNS) } }
     for _, source in ipairs(HT.gridColOptions or {}) do
         local option = {}
         for key, value in pairs(source) do option[key] = value end
@@ -105,6 +106,16 @@ local function StepGrid()
     controls[#controls + 1] = O("gridScale")
     return { title = GetString(FURYSHEALERTOOLSET_GRID_TITLE), intro = GetString(FURYSHEALERTOOLSET_GUIDE_4_A),
         controls = controls }
+end
+
+local function StepDebuffs()
+    return { title = GetString(FURYSHEALERTOOLSET_DEB_TITLE), intro = GetString(FURYSHEALERTOOLSET_SHOW_DEB_TIP),
+        controls = { O("debOn"), O("debHealerOnly", true), O("debScale") } }
+end
+
+local function StepSets()
+    return { title = GetString(FURYSHEALERTOOLSET_SETS_TITLE), intro = GetString(FURYSHEALERTOOLSET_SHOW_SETS_TIP),
+        controls = { O("setsOn"), O("setsCombatOnly"), O("setsHealerOnly", true), O("setsScale") } }
 end
 
 local function StepHorn()
@@ -156,7 +167,8 @@ local function StepDone()
     local parts = {
         { "alertsOn", GetString(FURYSHEALERTOOLSET_ALERTS) }, { "heavySelf", GetString(FURYSHEALERTOOLSET_HEAVY_HITS) },
         { "keepOn", GetString(FURYSHEALERTOOLSET_KEEP_TITLE) }, { "gridOn", GetString(FURYSHEALERTOOLSET_GRID_TITLE) },
-        { "resOn", GetString(FURYSHEALERTOOLSET_HORN) }, { "summaryOn", GetString(FURYSHEALERTOOLSET_FIGHT_SUMMARY) },
+        { "debOn", GetString(FURYSHEALERTOOLSET_DEB_TITLE) }, { "resOn", GetString(FURYSHEALERTOOLSET_HORN) },
+        { "setsOn", GetString(FURYSHEALERTOOLSET_SETS_TITLE) }, { "summaryOn", GetString(FURYSHEALERTOOLSET_FIGHT_SUMMARY) },
     }
     return { title = GetString(FURYSHEALERTOOLSET_WALK_DONE_TITLE), note = GetString(FURYSHEALERTOOLSET_WALK_NOTE_LAST),
         controls = {
@@ -185,7 +197,7 @@ function HT.ShowWalkthrough()
             title = GetString(FURYSHEALERTOOLSET_WALK_TITLE), version = HT.version,
             -- MOVE_STEP (top of the file) is the place of StepMove here.
             steps = { StepWelcome(), StepWhere(), StepAlerts(), StepHeavy(), StepKeep(), StepOverheal(),
-                StepGrid(), StepHorn(), StepSummary(), StepMove(), StepTest(), StepDone() },
+                StepGrid(), StepDebuffs(), StepHorn(), StepSets(), StepSummary(), StepMove(), StepTest(), StepDone() },
         })
     end
     walk:Show(1)

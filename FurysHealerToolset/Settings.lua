@@ -151,7 +151,10 @@ function HT.InitSettings()
               Switch("keepBuffs", GetString(FURYSHEALERTOOLSET_KEEP_BUFFS), GetString(FURYSHEALERTOOLSET_KEEP_BUFFS_TIP), keepOff),
               Switch("keepDebuffs", GetString(FURYSHEALERTOOLSET_KEEP_DEBUFFS), GetString(FURYSHEALERTOOLSET_KEEP_DEBUFFS_TIP), keepOff),
               Switch("keepSynergies", GetString(FURYSHEALERTOOLSET_KEEP_SYNERGIES), GetString(FURYSHEALERTOOLSET_KEEP_SYNERGIES_TIP), keepOff),
-              Switch("keepSets", GetString(FURYSHEALERTOOLSET_KEEP_SETS), GetString(FURYSHEALERTOOLSET_KEEP_SETS_TIP), keepOff) },
+              Switch("keepSets", GetString(FURYSHEALERTOOLSET_KEEP_SETS), GetString(FURYSHEALERTOOLSET_KEEP_SETS_TIP), keepOff),
+              Switch("keepLapse", GetString(FURYSHEALERTOOLSET_KEEP_LAPSE), GetString(FURYSHEALERTOOLSET_KEEP_LAPSE_TIP), keepOff),
+              Switch("keepCasting", GetString(FURYSHEALERTOOLSET_KEEP_CASTING_SWITCH), GetString(FURYSHEALERTOOLSET_KEEP_CASTING_TIP), keepOff),
+              Switch("keepPotion", GetString(FURYSHEALERTOOLSET_KEEP_POTION), GetString(FURYSHEALERTOOLSET_KEEP_POTION_TIP), keepOff) },
             { heading = GetString(FURYSHEALERTOOLSET_KEEP_OVERHEAL),
               { type = "description", text = GetString(FURYSHEALERTOOLSET_OVERHEAL_INTRO) },
               Switch("ohVerve", GetString(FURYSHEALERTOOLSET_VERVE), GetString(FURYSHEALERTOOLSET_VERVE_TIP), keepOff),
@@ -167,13 +170,23 @@ function HT.InitSettings()
 
         Box(GetString(FURYSHEALERTOOLSET_GRID_TITLE), GetString(FURYSHEALERTOOLSET_GRID_TIP), {
             { heading = GetString(FURYSHEALERTOOLSET_WHAT_IT_SHOWS),
-              Switch("gridOn", GetString(FURYSHEALERTOOLSET_SHOW_GRID), GetString(FURYSHEALERTOOLSET_SHOW_GRID_TIP)) },
+              Switch("gridOn", GetString(FURYSHEALERTOOLSET_SHOW_GRID), GetString(FURYSHEALERTOOLSET_SHOW_GRID_TIP)),
+              Switch("gridOnlyMissing", GetString(FURYSHEALERTOOLSET_GRID_ONLY_MISSING), GetString(FURYSHEALERTOOLSET_GRID_ONLY_MISSING_TIP), Off("gridOn")) },
             { heading = GetString(FURYSHEALERTOOLSET_GRID_COLUMNS), unpack(gridCols) },
             { heading = GetString(FURYSHEALERTOOLSET_WHEN_IT_SHOWS),
               Switch("gridHealerOnly", GetString(FURYSHEALERTOOLSET_ONLY_HEALER_ROLE), GetString(FURYSHEALERTOOLSET_ONLY_HEALER_ROLE_TIP), Off("gridOn")) },
             { heading = GetString(FURYSHEALERTOOLSET_LOOK),
               Slider("gridScale", GetString(FURYSHEALERTOOLSET_SIZE), GetString(FURYSHEALERTOOLSET_SIZE_TIP), 50, 150, 5, Off("gridOn")) },
         }, "gridOn"),
+
+        Box(GetString(FURYSHEALERTOOLSET_DEB_TITLE), GetString(FURYSHEALERTOOLSET_DEB_TIP), {
+            { heading = GetString(FURYSHEALERTOOLSET_WHAT_IT_SHOWS),
+              Switch("debOn", GetString(FURYSHEALERTOOLSET_SHOW_DEB), GetString(FURYSHEALERTOOLSET_SHOW_DEB_TIP)) },
+            { heading = GetString(FURYSHEALERTOOLSET_WHEN_IT_SHOWS),
+              Switch("debHealerOnly", GetString(FURYSHEALERTOOLSET_ONLY_HEALER_ROLE), GetString(FURYSHEALERTOOLSET_ONLY_HEALER_ROLE_TIP), Off("debOn")) },
+            { heading = GetString(FURYSHEALERTOOLSET_LOOK),
+              Slider("debScale", GetString(FURYSHEALERTOOLSET_SIZE), GetString(FURYSHEALERTOOLSET_SIZE_TIP), 50, 150, 5, Off("debOn")) },
+        }, "debOn"),
 
         Box(GetString(FURYSHEALERTOOLSET_HORN), GetString(FURYSHEALERTOOLSET_SHOW_HORN_TIP), {
             { heading = GetString(FURYSHEALERTOOLSET_WHAT_IT_SHOWS),
@@ -184,6 +197,16 @@ function HT.InitSettings()
             { heading = GetString(FURYSHEALERTOOLSET_LOOK),
               Slider("resScale", GetString(FURYSHEALERTOOLSET_SIZE), GetString(FURYSHEALERTOOLSET_SIZE_TIP), 50, 150, 5, Off("resOn")) },
         }, "resOn"),
+
+        Box(GetString(FURYSHEALERTOOLSET_SETS_TITLE), GetString(FURYSHEALERTOOLSET_SETS_TIP), {
+            { heading = GetString(FURYSHEALERTOOLSET_WHAT_IT_SHOWS),
+              Switch("setsOn", GetString(FURYSHEALERTOOLSET_SHOW_SETS), GetString(FURYSHEALERTOOLSET_SHOW_SETS_TIP)) },
+            { heading = GetString(FURYSHEALERTOOLSET_WHEN_IT_SHOWS),
+              Switch("setsCombatOnly", GetString(FURYSHEALERTOOLSET_COMBAT_ONLY), GetString(FURYSHEALERTOOLSET_SETS_COMBAT_ONLY_TIP), Off("setsOn")),
+              Switch("setsHealerOnly", GetString(FURYSHEALERTOOLSET_ONLY_HEALER_ROLE), GetString(FURYSHEALERTOOLSET_ONLY_HEALER_ROLE_TIP), Off("setsOn")) },
+            { heading = GetString(FURYSHEALERTOOLSET_LOOK),
+              Slider("setsScale", GetString(FURYSHEALERTOOLSET_SIZE), GetString(FURYSHEALERTOOLSET_SIZE_TIP), 50, 150, 5, Off("setsOn")) },
+        }, "setsOn"),
 
         Box(GetString(FURYSHEALERTOOLSET_FIGHT_SUMMARY), GetString(FURYSHEALERTOOLSET_FIGHT_SUMMARY_TIP), {
             { heading = GetString(FURYSHEALERTOOLSET_WHAT_IT_SHOWS),

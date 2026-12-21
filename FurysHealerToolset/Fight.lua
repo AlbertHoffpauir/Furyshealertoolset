@@ -120,10 +120,15 @@ local function OnHeal(_, result, isError, _, _, _, _, _, targetName, _, hitValue
 end
 
 local function OnSlotUsed(_, slot)
-    if not F or slot < 3 or slot > 8 then return end
+    if not F then return end
+    local now = GetFrameTimeMilliseconds()
+    if slot == 1 then F.lightAt = now return end   -- a light attack
+    if slot < 3 or slot > 8 then return end
     local id = HT.Skills.SlotAbility(slot, GetActiveHotbarCategory())
     if not id or id == 0 then return end
-    local now = GetFrameTimeMilliseconds()
+    -- A light attack since your last skill: this cast was woven.
+    if F.lightAt > F.castAt then F.woven = F.woven + 1 end
+    F.castAt = now
     F.casts = F.casts + 1
     if HT.Skills.Cast(sk, id, now) then F.early = F.early + 1 end
     for _, row in ipairs(sk.byAbility[id] or {}) do
@@ -197,6 +202,7 @@ local function Sample()
     end
     if F.ticks % UPTIME_EVERY == 0 then
         local up = HT.Skills.Up(sk, now, HT.TargetUnit())
+        F.nowUp = up                  -- what is up right now (the lapse warning reads it)
         F.samples = F.samples + 1
         for key in pairs(up) do F.up[key] = (F.up[key] or 0) + 1 end
     end
@@ -210,7 +216,7 @@ local function Start()
     local now = GetFrameTimeMilliseconds()
     F = {
         startMs = now, time = os.time(), zone = zo_strformat("<<1>>", GetUnitZone("player")),
-        casts = 0, early = 0, healing = 0, overheal = 0, syn = {}, heals = {}, health = {}, deaths = {},
+        casts = 0, woven = 0, lightAt = 0, castAt = 0, early = 0, healing = 0, overheal = 0, syn = {}, heals = {}, health = {}, deaths = {},
         ticks = 0, samples = 0, up = {}, dryMs = 0,
         low = { [POWERTYPE_MAGICKA] = 1, [POWERTYPE_STAMINA] = 1 },
         oh = { verve = 0, crux = 0, cure = 0, cureAt = {}, flow = 0, flowAt = {}, mael = 0, maelAt = -MAELSTROM_CD },
@@ -231,7 +237,7 @@ local function Record(fight, skills, ms)
     local total = fight.healing + fight.overheal
     return {
         time = fight.time, zone = fight.zone, boss = fight.boss, ms = ms,
-        casts = fight.casts, cpm = minutes > 0 and fight.casts / minutes or 0, early = fight.early,
+        casts = fight.casts, woven = fight.woven, cpm = minutes > 0 and fight.casts / minutes or 0, early = fight.early,
         healing = fight.healing, overheal = fight.overheal, hps = ms > 0 and fight.healing * 1000 / ms or 0,
         overPct = total > 0 and fight.overheal / total or 0,
         rows = FI.Rows(fight, skills), syn = syn, deaths = deaths,

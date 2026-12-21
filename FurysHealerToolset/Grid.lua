@@ -1,11 +1,12 @@
 -- Fury's Healer Toolset - Group buffs
 -- Who in your group has which group buff right now. One row per group member, one column per buff
--- you pick in the settings. A square in each cell:
---   green   they have it, from you
---   blue    they have it from someone else (covered)
---   red     they don't have it
--- Members out of your heal range show grey (their effects can't be read from far away). It
--- shows only while you are in a group. Works in every zone; no zone list.
+-- you pick in the settings. Each cell shows the seconds left, or a mark:
+--   green number   they have it, from you
+--   blue number    they have it from someone else (covered)
+--   red x          they don't have it
+--   grey -         out of your heal range or dead (their effects can't be read from far away)
+-- "Only who is missing something" hides the members who have every buff shown. It shows only
+-- while you are in a group. Works in every zone; no zone list.
 
 local HT = FurysHealerToolset
 
@@ -64,8 +65,8 @@ local function Build()
         names[r] = label
         cells[r] = {}
         for c in ipairs(HT.GRID_BUFFS) do
-            local cell = T.Rect(NAME .. "Cell" .. r .. "_" .. c, b.box, T.GOOD, DL_CONTROLS, 2)
-            cell:SetDimensions(12, 12)
+            local cell = HT.Label(NAME .. "Cell" .. r .. "_" .. c, b.box, 14, T.GOOD, TEXT_ALIGN_CENTER)
+            cell:SetDimensions(COL_W, ROW_H)
             cells[r][c] = cell
         end
     end
@@ -79,15 +80,22 @@ local function Columns()
     return list
 end
 
--- name -> "me" or "other" for one unit's effects.
+-- name -> "me" or "other" for one unit's effects, and name -> when it ends (game seconds).
 local function Has(tag)
-    local has = {}
+    local has, ends = {}, {}
     for index = 1, GetNumBuffs(tag) do
-        local name, _, _, _, _, _, _, _, _, _, _, _, byMe = GetUnitBuffInfo(tag, index)
+        local name, _, ending, _, _, _, _, _, _, _, _, _, byMe = GetUnitBuffInfo(tag, index)
         name = zo_strformat(SI_ABILITY_NAME, name)
         if byMe then has[name] = "me" elseif not has[name] then has[name] = "other" end
+        if not ends[name] or ending > ends[name] then ends[name] = ending end
     end
-    return has
+    return has, ends
+end
+
+local function Left(ending, now)
+    local left = ending - now
+    if left <= 0 or left > 99 then return "+" end   -- no end time, or a long one
+    return tostring(math.floor(left))
 end
 
 local function Update()
@@ -99,6 +107,22 @@ local function Update()
     elseif SV().moving then
         tags[1] = "player"
     end
+    -- "Only who is missing something": keep the members out of range, dead or missing a buff.
+    if SV().gridOnlyMissing and not SV().moving then
+        local keep = {}
+        for _, tag in ipairs(tags) do
+            local ok = not IsUnitDead(tag) and (AreUnitsEqual(tag, "player") or IsUnitInGroupSupportRange(tag))
+            if ok then
+                local has = Has(tag)
+                for _, c in ipairs(cols) do
+                    if not has[HT.EffectName(HT.GRID_BUFFS[c].name)] then ok = false break end
+                end
+            end
+            if not ok then keep[#keep + 1] = tag end
+        end
+        tags = keep
+    end
+    local now = GetFrameTimeSeconds()
     local width = PAD * 2 + NAME_W + #cols * COL_W
     for c, head in ipairs(heads) do head:SetHidden(true) end
     for i, c in ipairs(cols) do
@@ -118,25 +142,23 @@ local function Update()
             if dead then label = string.format(GetString(FURYSHEALERTOOLSET_GRID_DEAD), label) end
             names[r]:SetText(label)
             T.Paint(names[r], (dead or not near) and T.MUTED or T.TEXT)
-            local has = (near and not dead) and Has(tag) or {}
+            local has, ends = {}, {}
+            if near and not dead then has, ends = Has(tag) end
             for i, c in ipairs(cols) do
                 local cell = cells[r][c]
                 cell:ClearAnchors()
-                cell:SetAnchor(TOPLEFT, b.box, TOPLEFT, PAD + NAME_W + (i - 1) * COL_W + (COL_W - 12) / 2,
-                    PAD + HEAD_H + (r - 1) * ROW_H + 4)
-                local state = has[HT.EffectName(HT.GRID_BUFFS[c].name)]
+                cell:SetAnchor(TOPLEFT, b.box, TOPLEFT, PAD + NAME_W + (i - 1) * COL_W, PAD + HEAD_H + (r - 1) * ROW_H)
+                local effect = HT.EffectName(HT.GRID_BUFFS[c].name)
+                local state = has[effect]
                 if dead or not near then
+                    cell:SetText("-")
                     T.Paint(cell, T.MUTED)
-                    cell:SetAlpha(0.4)
-                elseif state == "me" then
-                    T.Paint(cell, T.GOOD)
-                    cell:SetAlpha(1)
-                elseif state == "other" then
-                    T.Paint(cell, T.BLUE)
-                    cell:SetAlpha(1)
+                elseif state then
+                    cell:SetText(Left(ends[effect], now))
+                    T.Paint(cell, state == "me" and T.GOOD or T.BLUE)
                 else
+                    cell:SetText("x")
                     T.Paint(cell, T.BAD)
-                    cell:SetAlpha(0.7)
                 end
                 cell:SetHidden(false)
             end

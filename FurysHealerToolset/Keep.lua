@@ -19,6 +19,7 @@ local ROW_H, WIDTH, PAD = 20, 330, 6
 local NAME_W, BAR_W, PCT_W = 130, 140, 44
 local VERVE_TOTAL = 100000
 local MAELSTROM_CD = 10000
+local LAPSE_SHOW = 30000     -- a lapse shows for 30 seconds
 
 local KINDS = {
     { kind = "hot", key = "keepHots" }, { kind = "buff", key = "keepBuffs" }, { kind = "debuff", key = "keepDebuffs" },
@@ -62,6 +63,7 @@ local function SetLine(i, name, share, pctText, color, ticks, heading)
     local line = lines[i]
     local T = HT.Theme
     line.name:SetHidden(false)
+    line.name:SetWidth(NAME_W)
     line.name:SetText(name)
     T.Paint(line.name, heading and T.BLUE or T.TEXT)
     line.pct:SetHidden(pctText == nil)
@@ -115,6 +117,44 @@ local function Update()
                     local color = (r.pct >= 0.8 and T.GOOD) or (r.pct >= need and T.GOOD) or T.WARN
                     Add(r.name, r.pct, Pct(r.pct), color, k.kind == "hot" and 1 or 2)
                 end
+            end
+        end
+    end
+    -- Lapse warning: something you keep up by casting has dropped (up to 2, newest first).
+    if F and sv.keepLapse and F.nowUp then
+        local nowMs = GetFrameTimeMilliseconds()
+        local lapsed = {}
+        for _, row in ipairs(sk.rows) do
+            if row.dur > 0 and row.kind ~= "synergy" and row.untilMs > 0 and nowMs > row.untilMs
+                and nowMs - row.untilMs < LAPSE_SHOW and not F.nowUp[row.key] then
+                lapsed[#lapsed + 1] = row
+            end
+        end
+        table.sort(lapsed, function(a, c) return a.untilMs > c.untilMs end)
+        for i = 1, math.min(2, #lapsed) do
+            Add(string.format(GetString(FURYSHEALERTOOLSET_KEEP_LAPSED), lapsed[i].name, math.floor((nowMs - lapsed[i].untilMs) / 1000)))
+            T.Paint(lines[n].name, T.BAD)
+            lines[n].name:SetWidth(WIDTH - PAD * 2)
+        end
+    end
+    -- Casting: skills per minute so far, and how many had a light attack before them.
+    if F and sv.keepCasting then
+        local minutes = (GetFrameTimeMilliseconds() - F.startMs) / 60000
+        local cpm = minutes > 0.05 and zo_round(F.casts / minutes) or 0
+        local woven = F.casts > 0 and zo_round(F.woven / F.casts * 100) or 0
+        Add(string.format(GetString(FURYSHEALERTOOLSET_KEEP_CASTING), cpm, woven))
+        lines[n].name:SetWidth(WIDTH - PAD * 2)
+    end
+    -- Potion: your quickslot potion is ready in a fight.
+    if sv.keepPotion and IsUnitInCombat("player") then
+        local slot = GetCurrentQuickslot()
+        local link = GetSlotItemLink(slot, HOTBAR_CATEGORY_QUICKSLOT_WHEEL)
+        if link ~= "" and GetItemLinkItemType(link) == ITEMTYPE_POTION then
+            local remain = GetSlotCooldownInfo(slot, HOTBAR_CATEGORY_QUICKSLOT_WHEEL)
+            if remain <= 0 then
+                Add(GetString(FURYSHEALERTOOLSET_KEEP_POTION_READY))
+                T.Paint(lines[n].name, T.GOLD)
+                lines[n].name:SetWidth(WIDTH - PAD * 2)
             end
         end
     end
