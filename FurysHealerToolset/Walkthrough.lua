@@ -8,7 +8,7 @@ local HT = FurysHealerToolset
 
 -- The place of the "Place your boxes" step in the list in HT.ShowWalkthrough: its button puts the
 -- guide away while the boxes are dragged and brings it back on the same step.
-local MOVE_STEP = 12
+local MOVE_STEP = 13
 local walk
 
 -- The same switch or slider as on the settings page (it reads and writes the same saved setting).
@@ -127,13 +127,20 @@ local function StepSummary()
     return { title = GetString(FURYSHEALERTOOLSET_FIGHT_SUMMARY), intro = GetString(FURYSHEALERTOOLSET_GUIDE_6_A),
         controls = {
             O("summaryOn"), O("summaryBossOnly"), O("summaryHealerOnly", true), O("summaryMinSeconds"), O("summaryOpen"),
-            O("repExtra"), O("encounterLog"),
+            O("encounterLog"),
             Text(FURYSHEALERTOOLSET_GUIDE_6_B),
             Text(FURYSHEALERTOOLSET_GUIDE_6_C),
             { type = "button", name = GetString(FURYSHEALERTOOLSET_FIGHT_SUMMARY), width = "half",
               tooltip = GetString(FURYSHEALERTOOLSET_FIGHT_SUMMARY_TIP),
               func = function() walk:Hide() HT.ShowSummary() end },
         } }
+end
+
+-- More facts (information only): one switch per line.
+local function StepFacts()
+    local controls = { Text(FURYSHEALERTOOLSET_X_WALK) }
+    for _, f in ipairs(HT.FACTS) do controls[#controls + 1] = O(f[1]) end
+    return { title = GetString(FURYSHEALERTOOLSET_X_HEADING), intro = GetString(FURYSHEALERTOOLSET_X_NOTE), controls = controls }
 end
 
 local function StepMove()
@@ -198,7 +205,7 @@ function HT.ShowWalkthrough()
             title = GetString(FURYSHEALERTOOLSET_WALK_TITLE), version = HT.version,
             -- MOVE_STEP (top of the file) is the place of StepMove here.
             steps = { StepWelcome(), StepWhere(), StepAlerts(), StepHeavy(), StepKeep(), StepOverheal(),
-                StepGrid(), StepDebuffs(), StepHorn(), StepSets(), StepSummary(), StepMove(), StepTest(), StepDone() },
+                StepGrid(), StepDebuffs(), StepHorn(), StepSets(), StepSummary(), StepFacts(), StepMove(), StepTest(), StepDone() },
         })
     end
     walk:Show(1)

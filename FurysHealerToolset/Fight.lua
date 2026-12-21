@@ -55,6 +55,8 @@ local sk          -- what your skills and sets give (Skills.Scan), read at the f
 local endListeners = {}
 
 local function Clean(name) return zo_strformat("<<1>>", name) end
+local ENGLISH = GetCVar("language.2") == "en"
+local ENEMY_ARMOR = 18200   -- an instanced (dungeon and trial) enemy's physical and spell resistance
 local function Norm(name) return (string.gsub(zo_strlower(name or ""), "%-", " ")) end
 
 -- The skill scan only while a fight runs; between fights Alerts and Resources rescan on their own.
@@ -271,14 +273,47 @@ Spike = function(x, now, avg)
     end
 end
 
+-- More facts: how much armor (physical and spell resistance) one debuff takes off, read once per
+-- ability from its own text (English client), or the game's fixed values for Major and Minor Breach.
+-- Stacking effects whose text gives the value per stack are multiplied by the stacks.
+local armorBy = {}
+local function ArmorOf(x, id, name)
+    local v = armorBy[id]
+    if v == nil then
+        v = 0
+        if ENGLISH then
+            local low = zo_strlower(GetAbilityDescription(id))
+            local num = string.match(low, "resistance by ([%d,]+)") or string.match(low, "armor by ([%d,]+)")
+            if num then v = tonumber((string.gsub(num, ",", ""))) or 0 end
+        end
+        if v == 0 then v = x.breach[name] or 0 end
+        armorBy[id] = v
+    end
+    return v
+end
+
 -- More facts: Off Balance (anyone's) and your weapon enchants on the enemy you fight.
 ReadTarget = function(x, at, target)
     x.targetSamples = x.targetSamples + 1
     local ob, obMine = false, false
-    local seen = {}
+    local seen, armorSeen, armor = {}, {}, 0
     for _, e in ipairs(LibFury.Fight.Buffs(target)) do
         local name, abilityId, byMe = e.raw, e.id, e.byMe
         local norm = Norm(name)
+        -- Stacks of your own stacking debuffs (time at each count).
+        if byMe and (e.stacks or 0) >= 1 and e.effectType == BUFF_EFFECT_TYPE_DEBUFF then
+            local st = x.stacks[e.name]
+            if not st then
+                st = {}
+                x.stacks[e.name] = st
+            end
+            st[e.stacks] = (st[e.stacks] or 0) + 1
+        end
+        -- Armor taken off by every debuff on the enemy (anyone's), each effect counted once.
+        if e.effectType == BUFF_EFFECT_TYPE_DEBUFF and not armorSeen[e.name] then
+            armorSeen[e.name] = true
+            armor = armor + ArmorOf(x, abilityId, e.name) * math.max(1, e.stacks or 1)
+        end
         if abilityId == OFF_BALANCE_ID or norm == x.obName or norm == "off balance" then
             ob = true
             if byMe then obMine = true end
@@ -293,6 +328,8 @@ ReadTarget = function(x, at, target)
             end
         end
     end
+    x.armorSum = x.armorSum + armor
+    if armor > x.armorMax then x.armorMax = armor end
     if ob then
         x.ob = x.ob + 1
         if obMine then x.obMine = x.obMine + 1 end
@@ -398,7 +435,8 @@ local function NewExtra()
         burst = 0, kindBy = {}, first = {}, ults = 0, ultGain = 0, ultLast = (GetUnitPower("player", POWERTYPE_ULTIMATE)),
         targetSamples = 0, ob = 0, obMine = 0, obName = Norm(GetAbilityName(OFF_BALANCE_ID)), ench = {}, enchants = {},
         buffs = {}, open = {}, reach = {}, hp = {}, spikes = 0, spikeMag = 0, spikeLow = 1, spikeAt = -SPIKE_GAP,
-        top = {}, mending = {},
+        top = {}, mending = {}, stacks = {}, armorSum = 0, armorMax = 0,
+        breach = { [HT.EffectName("Major Breach")] = 5948, [HT.EffectName("Minor Breach")] = 2974 },
     }
     for _, slot in ipairs(ENCHANT_SLOTS) do
         local link = GetItemLink(BAG_WORN, slot)
@@ -425,7 +463,7 @@ local function Start()
         low = { [POWERTYPE_MAGICKA] = 1, [POWERTYPE_STAMINA] = 1 },
         oh = { verve = 0, crux = 0, cure = 0, cureAt = {}, flow = 0, flowAt = {}, mael = 0, maelAt = -MAELSTROM_CD },
     }
-    if HT.SV().repExtra then F.x = NewExtra() end
+    if HT.AnyFacts() then F.x = NewExtra() end
     EVENT_MANAGER:RegisterForUpdate(NAME, TICK, Sample)
 end
 
@@ -451,7 +489,25 @@ Extra = function(fight, skills, minutes)
         for _, heal in ipairs(x.top) do if heal.on[name] then n = n + 1 end end
         big[#big + 1] = { name = name, n = n }
     end
+    local stacks = {}
+    for name, st in pairs(x.stacks) do
+        local most = 0
+        for n in pairs(st) do if n > most then most = n end end
+        if most >= 2 then
+            local parts = {}
+            for n = 1, most do
+                if st[n] then parts[#parts + 1] = { n = n, pct = fight.samples > 0 and st[n] / fight.samples or 0 } end
+            end
+            stacks[#stacks + 1] = { name = name, parts = parts }
+        end
+    end
+    table.sort(stacks, function(a, b) return a.name < b.name end)
+    local sv = HT.SV()
+    local on = {}
+    for _, key in ipairs(HT.X_REPORT) do on[key] = sv[key] == true end
     return {
+        on = on, stacks = stacks, armorAvg = x.targetSamples > 0 and x.armorSum / x.targetSamples or 0,
+        armorMax = x.armorMax, armorOf = ENEMY_ARMOR,
         burst = fight.casts > 0 and x.burst / fight.casts or 0, first = first,
         target = x.targetSamples > 0, ob = fight.samples > 0 and x.ob / fight.samples or 0,
         obMine = fight.samples > 0 and x.obMine / fight.samples or 0, obFirst = x.obFirst,
@@ -597,21 +653,23 @@ local function Listen(on)
     end
 end
 
--- More facts needs two more feeds, only while its switch and the fight reader are on.
-local extraOn = false
-local function ListenExtra(on)
-    if on == extraOn then return end
-    extraOn = on
-    for feed, fn in pairs(EXTRA_FEEDS) do
-        if on then LFF.On(NAME, feed, fn) else LFF.Off(NAME, feed) end
-    end
+-- More facts: players reached per cast and ultimate each need one more feed, only while their
+-- switch (and the fight summary) is on.
+local extraOn = {}
+local function ListenFeed(feed, on)
+    on = on and true or false
+    if on == (extraOn[feed] or false) then return end
+    extraOn[feed] = on
+    if on then LFF.On(NAME, feed, EXTRA_FEEDS[feed]) else LFF.Off(NAME, feed) end
 end
 
 function FI.Refresh()
     local sv = HT.SV()
     local on = (sv.keepOn or sv.summaryOn or sv.alertsOn or HT.Test.Running()) == true
     Listen(on)
-    ListenExtra(on and sv.summaryOn and sv.repExtra and true or false)
+    local facts = on and sv.summaryOn
+    ListenFeed("groupEffect", facts and sv.xReach)
+    ListenFeed("ultimate", facts and sv.xUlt)
 end
 HT.OnRefresh(FI.Refresh)
 

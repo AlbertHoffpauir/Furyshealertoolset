@@ -128,6 +128,47 @@ end
 ------------------------------------------------------------------------------
 local NUMBERS = { STAT_MAGICKA_MAX, STAT_MAGICKA_REGEN_COMBAT, STAT_SPELL_POWER, STAT_HEALING_DONE, STAT_HEALTH_MAX }
 
+-- More facts (information only): your mundus stone's number with your Divines armor pieces.
+-- The stone's own number comes from its text; each Divines piece adds the percent in its trait text.
+local ARMOR_SLOTS = { EQUIP_SLOT_HEAD, EQUIP_SLOT_SHOULDERS, EQUIP_SLOT_CHEST, EQUIP_SLOT_HAND, EQUIP_SLOT_WAIST, EQUIP_SLOT_LEGS, EQUIP_SLOT_FEET }
+
+-- The first number in a text, with its % sign if it has one ("2,028" and "2.028" are 2028).
+local function FirstNumber(text)
+    local num, pct = string.match(text or "", "(%d[%d,%.]*)(%%?)")
+    if not num then return nil end
+    num = string.gsub(string.gsub(num, ",", ""), "%.$", "")
+    if string.find(num, "^%d+%.%d%d%d$") then num = string.gsub(num, "%.", "") end
+    return tonumber(num), pct == "%"
+end
+
+local function DrawMundus(L)
+    local divines, pieces = 0, 0
+    for _, slot in ipairs(ARMOR_SLOTS) do
+        local link = GetItemLink(BAG_WORN, slot)
+        if link ~= "" then
+            local trait, text = GetItemLinkTraitInfo(link)
+            if trait == ITEM_TRAIT_TYPE_ARMOR_DIVINES then
+                pieces = pieces + 1
+                divines = divines + (FirstNumber(text) or 0)
+            end
+        end
+    end
+    local found = false
+    for _, index in ipairs({ GetUnitActiveMundusStoneBuffIndices("player") }) do
+        local name, _, _, _, _, _, _, _, _, _, id = GetUnitBuffInfo("player", index)
+        local base, isPct = FirstNumber(GetAbilityDescription(id))
+        if base then
+            found = true
+            local value = base * (1 + divines / 100)
+            local shown = isPct and (tostring(zo_round(value * 10) / 10) .. "%") or HT.Theme.Num(zo_round(value))
+            local from = isPct and (tostring(base) .. "%") or HT.Theme.Num(base)
+            L.Add(string.format(GetString(FURYSHEALERTOOLSET_X_MUNDUS_LINE), zo_strformat(SI_ABILITY_NAME, name), from,
+                pieces, tostring(zo_round(divines * 10) / 10) .. "%", shown))
+        end
+    end
+    if not found then L.Add(GetString(FURYSHEALERTOOLSET_SETUP_NO_MUNDUS), "sub") end
+end
+
 local function DrawNumbers(L, line)
     local T = HT.Theme
     L.Add(GetString(FURYSHEALERTOOLSET_SETUP_NUMBERS), "title")
@@ -140,6 +181,7 @@ local function DrawNumbers(L, line)
             L.Add(string.format(line, name, T.Num(GetPlayerStat(stat))))
         end
     end
+    if HT.SV().xMundus then DrawMundus(L) end
     L.Add(GetString(FURYSHEALERTOOLSET_SETUP_NOT_JUDGED), "sub")
 end
 

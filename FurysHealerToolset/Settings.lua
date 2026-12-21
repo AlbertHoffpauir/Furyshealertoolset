@@ -65,6 +65,23 @@ end
 
 local function Off(field) return function() return not HT.SV()[field] end end
 
+-- More facts (information only): one switch per line. Fight summary lines need the summary on;
+-- the mundus line shows in Setup check.
+local FACTS = {
+    { "xBurst", "BURST" }, { "xFirst", "FIRST" }, { "xOffBalance", "OB" }, { "xEnchant", "ENCH" },
+    { "xStacks", "STACKS" }, { "xArmor", "ARMOR" }, { "xReach", "REACH" }, { "xSpike", "SPIKE" },
+    { "xUlt", "ULT" }, { "xBig", "BIG" }, { "xMundus", "MUNDUS" },
+}
+HT.FACTS = FACTS
+local function FactSwitches()
+    local list = {}
+    for _, f in ipairs(FACTS) do
+        list[#list + 1] = Switch(f[1], GetString(_G["FURYSHEALERTOOLSET_XS_" .. f[2]]), GetString(_G["FURYSHEALERTOOLSET_XS_" .. f[2] .. "_TIP"]),
+            f[1] ~= "xMundus" and Off("summaryOn") or nil)
+    end
+    return list
+end
+
 function HT.InitSettings()
     local LAM = LibAddonMenu2
     panel = LAM:RegisterAddonPanel("FurysHealerToolset_Settings", {
@@ -213,8 +230,8 @@ function HT.InitSettings()
               Switch("summaryOn", GetString(FURYSHEALERTOOLSET_KEEP_FIGHTS), GetString(FURYSHEALERTOOLSET_KEEP_FIGHTS_TIP)),
               Switch("summaryBossOnly", GetString(FURYSHEALERTOOLSET_BOSS_ONLY), GetString(FURYSHEALERTOOLSET_BOSS_ONLY_TIP), Off("summaryOn")),
               Switch("summaryHealerOnly", GetString(FURYSHEALERTOOLSET_ONLY_HEALER_ROLE), GetString(FURYSHEALERTOOLSET_SUMMARY_HEALER_ONLY_TIP), Off("summaryOn")),
-              Slider("summaryMinSeconds", GetString(FURYSHEALERTOOLSET_MIN_SECONDS), GetString(FURYSHEALERTOOLSET_MIN_SECONDS_TIP), 5, 120, 5, Off("summaryOn")),
-              Switch("repExtra", GetString(FURYSHEALERTOOLSET_X_SWITCH), GetString(FURYSHEALERTOOLSET_X_SWITCH_TIP), Off("summaryOn")) },
+              Slider("summaryMinSeconds", GetString(FURYSHEALERTOOLSET_MIN_SECONDS), GetString(FURYSHEALERTOOLSET_MIN_SECONDS_TIP), 5, 120, 5, Off("summaryOn")) },
+            { heading = GetString(FURYSHEALERTOOLSET_X_HEADING), unpack(FactSwitches()) },
             { heading = GetString(FURYSHEALERTOOLSET_WHEN_IT_SHOWS),
               Switch("summaryOpen", GetString(FURYSHEALERTOOLSET_OPEN_AFTER), GetString(FURYSHEALERTOOLSET_OPEN_AFTER_TIP), Off("summaryOn")),
               Switch("encounterLog", GetString(FURYSHEALERTOOLSET_LOG_SWITCH), GetString(FURYSHEALERTOOLSET_LOG_SWITCH_TIP)) },

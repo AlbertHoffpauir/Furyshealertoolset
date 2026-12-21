@@ -1,5 +1,9 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.21.02
+- **More facts: one switch per line**, each in Healer Toolset settings > Fight summary > More facts and in its own Start here step.
+- **New facts**: stacks of your stacking debuffs (time at each count), enemy armor taken off by the group's debuffs and enchants (against an instanced enemy's 18,200), and in Setup check your mundus stone's number with your Divines pieces.
+
 ## 2026.12.21.01
 - **Learn: what healing guides agree on.** The outcomes guides share (heal ahead of the damage, renew on time, keep your effects up, reach everyone, never run dry, keep people alive first, and more), each with where the addon shows it. Where guides disagree (skills, gear, champion stars) the addon takes no side.
 - **More facts (information only)**, a new switch in the Fight summary box: burst heal share, first up after the pull, Off Balance and your weapon enchants on the enemy, players reached per cast, your magicka when group health dropped fast, ultimate, and the healing-done effects on you at your biggest heals. Never judged, never part of the Healer test.

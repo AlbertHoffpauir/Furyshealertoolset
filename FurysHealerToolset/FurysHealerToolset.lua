@@ -17,7 +17,7 @@ local HT = FurysHealerToolset
 
 HT.name    = "FurysHealerToolset"
 HT.title   = "Fury's Healer Toolset"
-HT.version = "2026.12.21.01"
+HT.version = "2026.12.21.02"
 
 local defaults = {
     welcomed = false,
@@ -91,7 +91,9 @@ local defaults = {
     summaryHealerOnly = false,  -- keep fights only while your group role is Healer
     summaryMinSeconds = 20,
     encounterLog = false,
-    repExtra = false,           -- More facts (information only) in the fight summary       -- turn the game's encounter log on in group dungeons and trials
+    -- More facts (information only), one switch per line: fight summary lines, and xMundus in Setup check
+    xBurst = false, xFirst = false, xOffBalance = false, xEnchant = false, xReach = false,
+    xSpike = false, xUlt = false, xBig = false, xStacks = false, xArmor = false, xMundus = false,       -- turn the game's encounter log on in group dungeons and trials
     fights = {},                -- newest first, up to 10
 
     -- Test
@@ -99,6 +101,16 @@ local defaults = {
     cardCount = 0,
 }
 HT.defaults = defaults
+
+-- More facts (information only): the fight summary's switches, one per line.
+HT.X_REPORT = { "xBurst", "xFirst", "xOffBalance", "xEnchant", "xReach", "xSpike", "xUlt", "xBig", "xStacks", "xArmor" }
+function HT.AnyFacts()
+    local sv = HT.SV()
+    for _, key in ipairs(HT.X_REPORT) do
+        if sv[key] then return true end
+    end
+    return false
+end
 
 local sv
 function HT.SV() return sv end
