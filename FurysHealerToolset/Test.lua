@@ -261,7 +261,7 @@ function Q.Fill(L)
         for _, line in ipairs(lastResult) do L.Add(line.text, line.kind) end
     end
     -- With another role toolset installed: the newest card of every role.
-    local all = LibFury.Roles.CardLines(HT.Theme)
+    local all = LibFury.Roles.CardLines(HT.Theme, "/fheal verify")
     if all then
         L.Add(all.title, "title")
         for _, text in ipairs(all.lines) do L.Add(text) end
@@ -585,6 +585,14 @@ function Q.Verify(args)
         Say(GetString(FURYSHEALERTOOLSET_VERIFY_HOW))
         return
     end
+    ShowText(GetString(LIBFURY_W_VERIFY_A_CARD), GetString(FURYSHEALERTOOLSET_WHAT_THE_CODE_SAYS), Q.CheckText(code, account), false)
+end
+
+-- What one code says, as text. A code for all roles ("T:.../H:.../D:...") goes to LibFury,
+-- which asks each role's toolset for its part.
+function Q.CheckText(code, account)
+    T = HT.Theme
+    if LibFury.Roles.IsAllCode(code) then return LibFury.Roles.CheckAll(code, account) end
     local card, why = ReadCode(code, account)
     local text
     if not card then
@@ -601,5 +609,5 @@ function Q.Verify(args)
             GetString(FURYSHEALERTOOLSET_VERIFY_NOTE),
         }, "\n")
     end
-    ShowText(GetString(LIBFURY_W_VERIFY_A_CARD), GetString(FURYSHEALERTOOLSET_WHAT_THE_CODE_SAYS), text, false)
+    return text
 end

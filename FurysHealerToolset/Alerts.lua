@@ -70,6 +70,8 @@ local function OnBegin(_, _, isError, abilityName, _, _, _, sourceType, targetNa
         or sourceType == COMBAT_UNIT_TYPE_GROUP or sourceType == COMBAT_UNIT_TYPE_PLAYER_COMPANION then return end
     local isSelf = targetType == COMBAT_UNIT_TYPE_PLAYER
     if isSelf and not SV().heavySelf then return end
+    -- One heavy-hit warning: Tank Toolset's combat warning speaks for hits on you while it is on.
+    if isSelf and not LibFury.RoleBox.Mine("heavy", "healer") then return end
     if not isSelf and (targetType ~= COMBAT_UNIT_TYPE_GROUP or not SV().heavyGroup) then return end
     local now = GetFrameTimeMilliseconds()
     -- 2026.12.21.08: the name comes as "Name^Mx" (zo_strformat drops the ending, like WhoByName

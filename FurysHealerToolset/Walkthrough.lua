@@ -206,6 +206,9 @@ end
 function HT.ShowWalkthrough()
     HT.SV().walkthroughPending = false
     HT.HideGuide()
+    -- 2026.12.21.14: the Healer Toolset window under Start here showed its text between the
+    -- options (every window is see-through). It closes while Start here is open.
+    HT.HidePage()
     if not walk then
         walk = HT.Theme.SettingsWindow(nil, {
             title = GetString(FURYSHEALERTOOLSET_WALK_TITLE), version = HT.version,
