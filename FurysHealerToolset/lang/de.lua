@@ -536,5 +536,14 @@ FURYSHEALERTOOLSET_GEAR_GOOD = "Alle %d Teile sind golden, auf deiner Stufe, mit
 SI_BINDING_NAME_FURYSHEALERTOOLSET_PAGE = "Fenster des Healer Toolset öffnen/schließen",
 SI_BINDING_NAME_FURYSHEALERTOOLSET_MOVE = "Meine Boxen verschieben",
 SI_BINDING_NAME_FURYSHEALERTOOLSET_TEST = "Heilertest öffnen",
+FURYSHEALERTOOLSET_CARD_KEEP_TIP = "Behält diese Karte, egal wie viele neuere Karten folgen. Deine 10 neuesten Karten bleiben ohnehin, dazu bis zu 5, die du mit Behalten markierst. Erneut drücken, damit sie wieder mit den anderen verschwindet.",
+FURYSHEALERTOOLSET_CARD_KEPT = "Behalten. Sie bleibt, bis du sie freigibst.",
+FURYSHEALERTOOLSET_CARD_KEPT_FULL = "Du behältst bereits %d Karten. Gib zuerst eine frei.",
+FURYSHEALERTOOLSET_CARD_KEEP = "Behalten",
+FURYSHEALERTOOLSET_CARD_UNKEEP = "Nicht behalten",
+FURYSHEALERTOOLSET_CARD_PAGE_2 = "Seite 2",
+FURYSHEALERTOOLSET_CARD_PAGE_1 = "Seite 1",
+FURYSHEALERTOOLSET_CARD_PAGE_TIP = "Seite 2: alles, was der Testkampf aufgezeichnet hat: dein Wirken, Tode, was du aufrechterhalten hast, jede Fähigkeit, jedes Gruppenmitglied und deine Ressourcen. Erneut drücken für die Karte.",
+FURYSHEALERTOOLSET_CARD_NO_PAGE_2 = "Diese Karte wurde verdient, bevor es Seite 2 gab, daher hat sie keine Kampfdetails.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

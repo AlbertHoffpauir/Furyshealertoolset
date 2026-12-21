@@ -38,10 +38,11 @@ function HT.Fights.Shown() return shown end
 function HT.Fights.Count() return #HT.SV().fights end
 function HT.Fights.Step(delta) shown = shown + delta end
 
-function HT.Fights.Fill(L)
+-- given: a fight record to draw instead of the saved fight the tab is on (a card's page 2).
+function HT.Fights.Fill(L, given)
     local fights = HT.SV().fights
     shown = zo_clamp(shown, 1, math.max(#fights, 1))
-    local f = fights[shown]
+    local f = given or fights[shown]
     if not f then
         L.Add(HT.SV().summaryOn and GetString(FURYSHEALERTOOLSET_NO_FIGHTS_YET) or GetString(FURYSHEALERTOOLSET_SUMMARY_OFF), "sub")
         return
@@ -196,7 +197,7 @@ function HT.Fights.Fill(L)
     L.Add(string.format(GetString(FURYSHEALERTOOLSET_DRY_LINE), Seconds(f.dryMs)))
     if f.fullMs then L.Add(string.format(GetString(FURYSHEALERTOOLSET_REP_FULL), Seconds(f.fullMs))) end
     -- What the other role toolsets you have saved about the same fight.
-    for _, side in ipairs(LibFury.Roles.Sides("healer", f.ended or (f.time + zo_round(f.ms / 1000)))) do
+    for _, side in ipairs(given and {} or LibFury.Roles.Sides("healer", f.ended or (f.time + zo_round(f.ms / 1000)))) do
         L.Add(side.title, "title")
         for _, text in ipairs(side.lines) do L.Add(text) end
     end

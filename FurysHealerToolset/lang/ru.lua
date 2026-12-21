@@ -536,5 +536,14 @@ FURYSHEALERTOOLSET_GEAR_GOOD = "Все %d предметов золотые, в�
 SI_BINDING_NAME_FURYSHEALERTOOLSET_PAGE = "Открыть/закрыть окно Healer Toolset",
 SI_BINDING_NAME_FURYSHEALERTOOLSET_MOVE = "Переместить мои окна",
 SI_BINDING_NAME_FURYSHEALERTOOLSET_TEST = "Открыть тест хилера",
+FURYSHEALERTOOLSET_CARD_KEEP_TIP = "Сохраняет эту карточку, сколько бы новых карточек ни появилось после неё. Ваши 10 последних карточек остаются в любом случае, плюс до 5, отмеченных кнопкой «Сохранить». Нажмите ещё раз, чтобы она уходила вместе с остальными.",
+FURYSHEALERTOOLSET_CARD_KEPT = "Сохранена. Останется, пока вы её не отпустите.",
+FURYSHEALERTOOLSET_CARD_KEPT_FULL = "Вы уже сохранили %d карточек. Сначала отпустите одну.",
+FURYSHEALERTOOLSET_CARD_KEEP = "Сохранить",
+FURYSHEALERTOOLSET_CARD_UNKEEP = "Не сохранять",
+FURYSHEALERTOOLSET_CARD_PAGE_2 = "Стр. 2",
+FURYSHEALERTOOLSET_CARD_PAGE_1 = "Стр. 1",
+FURYSHEALERTOOLSET_CARD_PAGE_TIP = "Стр. 2: всё, что записал бой теста: ваши применения, смерти, что вы поддерживали, каждая способность, каждый участник группы и ваши ресурсы. Нажмите ещё раз, чтобы вернуться к карточке.",
+FURYSHEALERTOOLSET_CARD_NO_PAGE_2 = "Эта карточка получена до появления страницы 2, поэтому в ней нет подробностей боя.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

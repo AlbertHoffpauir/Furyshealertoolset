@@ -1,5 +1,9 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.21.13
+- Healer Qualification Card: a **Page 2** button shows everything the test fight recorded (casting, deaths, what you kept up, each skill, each group member, resources), and a **Keep** button holds a card: your 10 newest cards stay as before, plus up to 5 you mark with Keep. Cards earned before this build have no page 2. The card also shows the Armory Toolset build it was earned with.
+- Test tab: with another Fury role toolset installed, "Your cards in every role" lists your newest card of each role with its level, date and check command. Needs LibFury 2026.12.21.17.
+
 ## 2026.12.21.12
 - One fight, every side: with Tank Toolset or DPS Toolset installed, the Fights tab also shows what they saved about the same fight, and they show your healing and every death with its review.
 - Characters: a new settings box. All characters share the settings (as before) or this character gets its own. Cards stay shared.

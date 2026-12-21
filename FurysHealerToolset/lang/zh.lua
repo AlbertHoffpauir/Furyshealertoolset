@@ -536,5 +536,14 @@ FURYSHEALERTOOLSET_GEAR_GOOD = "全部 %d 件都是金色、符合你的等级�
 SI_BINDING_NAME_FURYSHEALERTOOLSET_PAGE = "打开/关闭 Healer Toolset 窗口",
 SI_BINDING_NAME_FURYSHEALERTOOLSET_MOVE = "移动我的框",
 SI_BINDING_NAME_FURYSHEALERTOOLSET_TEST = "打开治疗测试",
+FURYSHEALERTOOLSET_CARD_KEEP_TIP = "无论之后有多少新卡，都保留这张卡。你最新的 10 张卡本来就会保留，另外最多还能用“保留”标记 5 张。再按一次，它会和其他卡一样被替换掉。",
+FURYSHEALERTOOLSET_CARD_KEPT = "已保留。在你取消之前一直都在。",
+FURYSHEALERTOOLSET_CARD_KEPT_FULL = "你已经保留了 %d 张卡。请先取消一张。",
+FURYSHEALERTOOLSET_CARD_KEEP = "保留",
+FURYSHEALERTOOLSET_CARD_UNKEEP = "不保留",
+FURYSHEALERTOOLSET_CARD_PAGE_2 = "第 2 页",
+FURYSHEALERTOOLSET_CARD_PAGE_1 = "第 1 页",
+FURYSHEALERTOOLSET_CARD_PAGE_TIP = "第 2 页：测试战斗记录的一切：你的施放、死亡、你维持的效果、每个技能、每名队员和你的资源。再按一次回到卡片。",
+FURYSHEALERTOOLSET_CARD_NO_PAGE_2 = "这张卡是在有第 2 页之前获得的，所以没有战斗详情。",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

@@ -597,6 +597,7 @@ local function Finish(endMs)
         record.kept = true
     end
     for _, fn in ipairs(endListeners) do fn(record, fight, skills) end
+    return record
 end
 
 -- LibFury's fight bounds: "start", or "end" 3 seconds after you left combat (leftAt).
@@ -610,9 +611,10 @@ end
 
 -- For the test: end the fight now (its record goes to the listeners).
 function FI.EndNow()
-    Finish()
+    local record = Finish()
     -- Still fighting (the test passed mid-fight): the boxes start a fresh fight right away.
     if listening and IsUnitInCombat("player") then Start() end
+    return record
 end
 
 -- Bars or gear changed mid-fight: a new scan, keeping the timers of rows that are still there.

@@ -536,5 +536,14 @@ FURYSHEALERTOOLSET_GEAR_GOOD = "%d 個すべてが金で、あなたのレベル
 SI_BINDING_NAME_FURYSHEALERTOOLSET_PAGE = "Healer Toolset のウィンドウを開く/閉じる",
 SI_BINDING_NAME_FURYSHEALERTOOLSET_MOVE = "ボックスを移動",
 SI_BINDING_NAME_FURYSHEALERTOOLSET_TEST = "ヒーラーテストを開く",
+FURYSHEALERTOOLSET_CARD_KEEP_TIP = "後からどれだけ新しいカードが来ても、このカードを残します。最新の10枚はいつも残り、さらに「残す」を付けたカードを5枚まで残せます。もう一度押すと、他のカードと同じように消えていきます。",
+FURYSHEALERTOOLSET_CARD_KEPT = "残しています。外すまで消えません。",
+FURYSHEALERTOOLSET_CARD_KEPT_FULL = "すでに %d 枚のカードを残しています。先に 1 枚外してください。",
+FURYSHEALERTOOLSET_CARD_KEEP = "残す",
+FURYSHEALERTOOLSET_CARD_UNKEEP = "残さない",
+FURYSHEALERTOOLSET_CARD_PAGE_2 = "ページ2",
+FURYSHEALERTOOLSET_CARD_PAGE_1 = "ページ1",
+FURYSHEALERTOOLSET_CARD_PAGE_TIP = "ページ2: テストの戦闘が記録したすべて。スキルの使用、死亡、維持したもの、各スキル、各グループメンバー、リソース。もう一度押すとカードに戻ります。",
+FURYSHEALERTOOLSET_CARD_NO_PAGE_2 = "このカードはページ2ができる前に取得したため、戦闘の詳細がありません。",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end
