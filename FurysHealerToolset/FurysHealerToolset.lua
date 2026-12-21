@@ -90,7 +90,8 @@ local defaults = {
     summaryBossOnly = true,
     summaryHealerOnly = false,  -- keep fights only while your group role is Healer
     summaryMinSeconds = 20,
-    encounterLog = false,       -- turn the game's encounter log on in group dungeons and trials
+    encounterLog = false,
+    repExtra = false,           -- More facts (information only) in the fight summary       -- turn the game's encounter log on in group dungeons and trials
     fights = {},                -- newest first, up to 10
 
     -- Test

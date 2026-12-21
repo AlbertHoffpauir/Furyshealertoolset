@@ -127,7 +127,7 @@ local function StepSummary()
     return { title = GetString(FURYSHEALERTOOLSET_FIGHT_SUMMARY), intro = GetString(FURYSHEALERTOOLSET_GUIDE_6_A),
         controls = {
             O("summaryOn"), O("summaryBossOnly"), O("summaryHealerOnly", true), O("summaryMinSeconds"), O("summaryOpen"),
-            O("encounterLog"),
+            O("repExtra"), O("encounterLog"),
             Text(FURYSHEALERTOOLSET_GUIDE_6_B),
             Text(FURYSHEALERTOOLSET_GUIDE_6_C),
             { type = "button", name = GetString(FURYSHEALERTOOLSET_FIGHT_SUMMARY), width = "half",

@@ -136,6 +136,47 @@ Fill = function()
         if sv.ohOverflow then L.Add(string.format(GetString(FURYSHEALERTOOLSET_OH_FLOW_LINE), f.flow)) end
     end
 
+    local x = f.extra
+    if x then
+        -- More facts (information only): shown to players who turned them on, never judged.
+        L.Add(GetString(FURYSHEALERTOOLSET_X_TITLE), "title")
+        L.Add(GetString(FURYSHEALERTOOLSET_X_NOTE), "sub")
+        L.Add(string.format(GetString(FURYSHEALERTOOLSET_X_BURST), Pct(x.burst)))
+        if #x.first > 0 then
+            L.Add(GetString(FURYSHEALERTOOLSET_X_FIRST))
+            for _, r in ipairs(x.first) do
+                L.Add(string.format(GetString(FURYSHEALERTOOLSET_X_FIRST_LINE), r.name,
+                    r.at and Seconds(r.at) or GetString(FURYSHEALERTOOLSET_X_NOT_UP)), "sub", 2)
+            end
+        end
+        if not x.target then
+            L.Add(GetString(FURYSHEALERTOOLSET_X_NO_TARGET), "sub")
+        else
+            if x.obFirst then
+                L.Add(string.format(GetString(FURYSHEALERTOOLSET_X_OB), Pct(x.ob), Pct(x.obMine), Seconds(x.obFirst)))
+            else
+                L.Add(GetString(FURYSHEALERTOOLSET_X_OB_NONE))
+            end
+            for _, e in ipairs(x.ench) do L.Add(string.format(GetString(FURYSHEALERTOOLSET_X_ENCH), e.name, Pct(e.pct))) end
+            if #x.ench == 0 and x.hadEnchants then L.Add(GetString(FURYSHEALERTOOLSET_X_ENCH_NONE)) end
+        end
+        if #x.reach == 0 then L.Add(GetString(FURYSHEALERTOOLSET_X_REACH_NONE)) end
+        for _, r in ipairs(x.reach) do
+            L.Add(string.format(GetString(FURYSHEALERTOOLSET_X_REACH), r.name, tostring(zo_round(r.avg * 10) / 10), r.casts))
+        end
+        if x.spikes > 0 then
+            L.Add(string.format(GetString(FURYSHEALERTOOLSET_X_SPIKE), x.spikes, Pct(x.spikeAvg), Pct(x.spikeLow)))
+        else
+            L.Add(GetString(FURYSHEALERTOOLSET_X_SPIKE_NONE))
+        end
+        L.Add(string.format(GetString(FURYSHEALERTOOLSET_X_ULT), tostring(zo_round(x.ultPm)), x.ults))
+        if x.bigN > 0 then
+            for _, b in ipairs(x.big) do
+                L.Add(string.format(GetString(FURYSHEALERTOOLSET_X_BIG), x.bigN, b.name, b.n))
+            end
+        end
+    end
+
     L.Add(GetString(FURYSHEALERTOOLSET_RESOURCES), "title")
     L.Add(string.format(GetString(FURYSHEALERTOOLSET_LOWEST_LINE), Pct(f.lowMag), Pct(f.lowStam)))
     L.Add(string.format(GetString(FURYSHEALERTOOLSET_DRY_LINE), Seconds(f.dryMs)))

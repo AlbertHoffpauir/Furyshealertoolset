@@ -14,6 +14,10 @@
 --   resources   your lowest magicka and stamina, and time spent dry (2% or less)
 --   overheal    the overheal trackers (Ink-Scribe's Verve, Spell Power Cure, Maligalig's
 --               Maelstrom, Enlivening Overflow)
+--   extra       More facts (information only, its own switch): burst heal share, first up after
+--               the pull, Off Balance and your weapon enchants on the enemy, players reached per
+--               cast, your magicka when group health dropped fast, ultimate, Mending on your
+--               biggest heals. Never judged, never part of the test.
 
 local HT = FurysHealerToolset
 local FI = {}
@@ -34,17 +38,27 @@ local VERVE_TOTAL = 100000  -- Ink-Scribe's Verve: heal or overheal this much fo
 local CURE_MS = 5000        -- Spell Power Cure: Major Courage for 5 seconds
 local MAELSTROM_CD = 10000  -- Maligalig's Maelstrom: once every 10 seconds
 local OVERFLOW_MS = 6000    -- Enlivening Overflow: recovery for 6 seconds
+local OFF_BALANCE_ID = 62988 -- Off Balance (LibCombat's id; the name is matched too)
+local REACH_MS = 1000       -- More facts: gains of one buff within 1 second are one cast
+local SPIKE_BACK = 10       -- More facts: group health compared with 10 samples (2 seconds) ago
+local SPIKE_DROP = 0.2      -- a fast drop: average group health down 20 points in that time
+local SPIKE_GAP = 5000      -- one drop at most every 5 seconds
+local TOP_HEALS = 5         -- More facts: your biggest heals
+local MENDING = { "Major Mending", "Minor Mending" }
+local ENCHANT_SLOTS = { EQUIP_SLOT_MAIN_HAND, EQUIP_SLOT_OFF_HAND, EQUIP_SLOT_BACKUP_MAIN, EQUIP_SLOT_BACKUP_OFF }
 
 local HEALS = { ACTION_RESULT_HEAL, ACTION_RESULT_CRITICAL_HEAL, ACTION_RESULT_HOT_TICK, ACTION_RESULT_HOT_TICK_CRITICAL }
 local DIRECT = { [ACTION_RESULT_HEAL] = true, [ACTION_RESULT_CRITICAL_HEAL] = true }
 
 local listening = false
+local Spike, ReadTarget, Extra
 local F           -- the fight now (nil out of a fight)
 local sk          -- what your skills and sets give (Skills.Scan), read at the fight's start
 local outToken = 0
 local endListeners = {}
 
 local function Clean(name) return zo_strformat("<<1>>", name) end
+local function Norm(name) return (string.gsub(zo_strlower(name or ""), "%-", " ")) end
 
 -- The skill scan only while a fight runs; between fights Alerts and Resources rescan on their own.
 function FI.Current() return F, F and sk or nil end
@@ -131,6 +145,19 @@ local function OnHeal(_, result, isError, abilityName, _, _, _, _, targetName, _
     list[#list + 1] = { t = now, v = hitValue }
     while #list > 0 and now - list[1].t > KEEP_MS do table.remove(list, 1) end
     Overheal(F.oh, now, target, overflow, DIRECT[result] == true, hitValue + overflow)
+    if F.x then
+        local top = F.x.top
+        if #top < TOP_HEALS or raw > top[#top].v then
+            local on = {}
+            for index = 1, GetNumBuffs("player") do
+                local name = zo_strformat(SI_ABILITY_NAME, (GetUnitBuffInfo("player", index)))
+                if F.x.mending[name] then on[name] = true end
+            end
+            top[#top + 1] = { v = raw, on = on }
+            table.sort(top, function(a, b) return a.v > b.v end)
+            if #top > TOP_HEALS then table.remove(top) end
+        end
+    end
 end
 
 local function OnSlotUsed(_, slot)
@@ -140,6 +167,15 @@ local function OnSlotUsed(_, slot)
     if slot < 3 or slot > 8 then return end
     local id = HT.Skills.SlotAbility(slot, GetActiveHotbarCategory())
     if not id or id == 0 then return end
+    if F.x then
+        if slot == 8 then F.x.ults = F.x.ults + 1 end
+        local kinds = F.x.kindBy[id]
+        if kinds == nil then
+            kinds = HT.Skills.Kinds(id) or false
+            F.x.kindBy[id] = kinds
+        end
+        if kinds and kinds.burst then F.x.burst = F.x.burst + 1 end
+    end
     -- A light attack since your last skill: this cast was woven.
     if F.lightAt > F.castAt then F.woven = F.woven + 1 end
     F.castAt = now
@@ -225,10 +261,91 @@ local function Members()
     end
 end
 
+-- More facts: your magicka when average group health dropped fast.
+Spike = function(x, now, avg)
+    local hist = x.hp
+    hist[#hist + 1] = avg
+    if #hist > SPIKE_BACK + 1 then table.remove(hist, 1) end
+    if #hist > SPIKE_BACK and hist[1] - avg >= SPIKE_DROP and now - x.spikeAt >= SPIKE_GAP then
+        x.spikeAt = now
+        local cur, max = GetUnitPower("player", POWERTYPE_MAGICKA)
+        local share = max > 0 and cur / max or 0
+        x.spikes = x.spikes + 1
+        x.spikeMag = x.spikeMag + share
+        if share < x.spikeLow then x.spikeLow = share end
+    end
+end
+
+-- More facts: Off Balance (anyone's) and your weapon enchants on the enemy you fight.
+ReadTarget = function(x, at, target)
+    x.targetSamples = x.targetSamples + 1
+    local ob, obMine = false, false
+    local seen = {}
+    for index = 1, GetNumBuffs(target) do
+        local name, _, _, _, _, _, _, _, _, _, abilityId, _, byMe = GetUnitBuffInfo(target, index)
+        local norm = Norm(name)
+        if abilityId == OFF_BALANCE_ID or norm == x.obName or norm == "off balance" then
+            ob = true
+            if byMe then obMine = true end
+        elseif byMe and #norm >= 4 and not seen[norm] then
+            for _, header in ipairs(x.enchants) do
+                if string.find(header, norm, 1, true) then
+                    seen[norm] = true
+                    local clean = zo_strformat(SI_ABILITY_NAME, name)
+                    x.ench[clean] = (x.ench[clean] or 0) + 1
+                    break
+                end
+            end
+        end
+    end
+    if ob then
+        x.ob = x.ob + 1
+        if obMine then x.obMine = x.obMine + 1 end
+        if not x.obFirst then x.obFirst = at end
+    end
+end
+
+-- More facts: one of your group buffs landing on group members; gains within a second are one cast.
+local reachNames = {}
+local function CloseReach(x, name, open)
+    local r = x.reach[name]
+    if not r then
+        r = { casts = 0, players = 0 }
+        x.reach[name] = r
+    end
+    r.casts, r.players = r.casts + 1, r.players + open.n
+end
+
+local function OnGroupEffect(_, change, _, effectName, unitTag, _, _, _, _, _, _, _, _, _, _, _, sourceType)
+    if not F or not F.x or sourceType ~= COMBAT_UNIT_TYPE_PLAYER then return end
+    if change ~= EFFECT_RESULT_GAINED and change ~= EFFECT_RESULT_UPDATED then return end
+    local name = reachNames[effectName]
+    if not name then
+        name = zo_strformat(SI_ABILITY_NAME, effectName)
+        reachNames[effectName] = name
+    end
+    if not F.x.buffs[name] then return end
+    local now = GetFrameTimeMilliseconds()
+    local open = F.x.open[name]
+    if open and now - open.at <= REACH_MS then
+        if not open.units[unitTag] then open.units[unitTag], open.n = true, open.n + 1 end
+        return
+    end
+    if open then CloseReach(F.x, name, open) end
+    F.x.open[name] = { at = now, units = { [unitTag] = true }, n = 1 }
+end
+
+local function OnUltimate(_, _, _, _, value)
+    if not F or not F.x then return end
+    if value > F.x.ultLast then F.x.ultGain = F.x.ultGain + value - F.x.ultLast end
+    F.x.ultLast = value
+end
+
 local function Sample()
     if not F then return end
     local now = GetFrameTimeMilliseconds()
     F.ticks = F.ticks + 1
+    local hpSum, hpN = 0, 0
     for _, tag in ipairs(HT.GroupTags()) do
         local cur, max = GetUnitPower(tag, POWERTYPE_HEALTH)
         local key = Clean(GetUnitName(tag))
@@ -237,9 +354,12 @@ local function Sample()
             list = {}
             F.health[key] = list
         end
-        list[#list + 1] = { t = now, hp = max > 0 and cur / max or 0 }
+        local hp = max > 0 and cur / max or 0
+        list[#list + 1] = { t = now, hp = hp }
         while #list > 0 and now - list[1].t > KEEP_MS do table.remove(list, 1) end
+        if not IsUnitDead(tag) then hpSum, hpN = hpSum + hp, hpN + 1 end
     end
+    if F.x and hpN > 0 then Spike(F.x, now, hpSum / hpN) end
     local mainMax, mainShare = -1, 1
     for _, power in ipairs({ POWERTYPE_MAGICKA, POWERTYPE_STAMINA }) do
         local cur, max = GetUnitPower("player", power)
@@ -262,6 +382,13 @@ local function Sample()
     if F.ticks % UPTIME_EVERY == 0 then
         local up = HT.Skills.Up(sk, now, HT.TargetUnit())
         F.nowUp = up                  -- what is up right now (the lapse warning reads it)
+        if F.x then
+            for key in pairs(up) do
+                if not F.x.first[key] then F.x.first[key] = now - F.startMs end
+            end
+            local target = HT.TargetUnit()
+            if target then ReadTarget(F.x, now - F.startMs, target) end
+        end
         if DoesUnitExist("boss1") and (HT.SV().summaryOn or HT.Test.Running()) then Members() end
         F.samples = F.samples + 1
         for key in pairs(up) do F.up[key] = (F.up[key] or 0) + 1 end
@@ -271,6 +398,27 @@ end
 ------------------------------------------------------------------------------
 -- Start and end of a fight
 ------------------------------------------------------------------------------
+local function NewExtra()
+    local x = {
+        burst = 0, kindBy = {}, first = {}, ults = 0, ultGain = 0, ultLast = (GetUnitPower("player", POWERTYPE_ULTIMATE)),
+        targetSamples = 0, ob = 0, obMine = 0, obName = Norm(GetAbilityName(OFF_BALANCE_ID)), ench = {}, enchants = {},
+        buffs = {}, open = {}, reach = {}, hp = {}, spikes = 0, spikeMag = 0, spikeLow = 1, spikeAt = -SPIKE_GAP,
+        top = {}, mending = {},
+    }
+    for _, slot in ipairs(ENCHANT_SLOTS) do
+        local link = GetItemLink(BAG_WORN, slot)
+        if link ~= "" then
+            local _, header = GetItemLinkEnchantInfo(link)
+            if header and header ~= "" then x.enchants[#x.enchants + 1] = zo_strlower(header) end
+        end
+    end
+    for _, row in ipairs(sk.rows) do
+        if row.kind == "buff" then x.buffs[row.name] = true end
+    end
+    for _, english in ipairs(MENDING) do x.mending[HT.EffectName(english)] = true end
+    return x
+end
+
 local function Start()
     sk = HT.Skills.Scan()
     local now = GetFrameTimeMilliseconds()
@@ -282,7 +430,40 @@ local function Start()
         low = { [POWERTYPE_MAGICKA] = 1, [POWERTYPE_STAMINA] = 1 },
         oh = { verve = 0, crux = 0, cure = 0, cureAt = {}, flow = 0, flowAt = {}, mael = 0, maelAt = -MAELSTROM_CD },
     }
+    if HT.SV().repExtra then F.x = NewExtra() end
     EVENT_MANAGER:RegisterForUpdate(NAME, TICK, Sample)
+end
+
+-- More facts as a record (information only).
+Extra = function(fight, skills, minutes)
+    local x = fight.x
+    for name, open in pairs(x.open) do CloseReach(x, name, open) end
+    x.open = {}
+    local first = {}
+    for _, row in ipairs(FI.Rows(fight, skills)) do
+        first[#first + 1] = { name = row.name, at = x.first[row.key] }
+    end
+    local ench = {}
+    for name, n in pairs(x.ench) do ench[#ench + 1] = { name = name, pct = fight.samples > 0 and n / fight.samples or 0 } end
+    table.sort(ench, function(a, b) return a.name < b.name end)
+    local reach = {}
+    for name, r in pairs(x.reach) do reach[#reach + 1] = { name = name, casts = r.casts, avg = r.players / r.casts } end
+    table.sort(reach, function(a, b) return a.name < b.name end)
+    local big = {}
+    for _, english in ipairs(MENDING) do
+        local name = HT.EffectName(english)
+        local n = 0
+        for _, heal in ipairs(x.top) do if heal.on[name] then n = n + 1 end end
+        big[#big + 1] = { name = name, n = n }
+    end
+    return {
+        burst = fight.casts > 0 and x.burst / fight.casts or 0, first = first,
+        target = x.targetSamples > 0, ob = fight.samples > 0 and x.ob / fight.samples or 0,
+        obMine = fight.samples > 0 and x.obMine / fight.samples or 0, obFirst = x.obFirst,
+        ench = ench, hadEnchants = #x.enchants > 0, reach = reach,
+        spikes = x.spikes, spikeAvg = x.spikes > 0 and x.spikeMag / x.spikes or 0, spikeLow = x.spikeLow,
+        ultPm = minutes > 0 and x.ultGain / minutes or 0, ults = x.ults, big = big, bigN = #x.top,
+    }
 end
 
 -- The fight as a record to keep (no live tables in it).
@@ -341,7 +522,7 @@ local function Record(fight, skills, ms)
         crux = fight.oh.crux, cure = fight.oh.cure, mael = fight.oh.mael, flow = fight.oh.flow,
         rawHps = ms > 0 and total * 1000 / ms or 0, active = active / windows, dips = dips, dipMs = dipMs,
         fullMs = fight.fullMs, back = fight.ticks > 0 and fight.backTicks / fight.ticks or 0,
-        skills = bySkill, members = members,
+        skills = bySkill, members = members, extra = fight.x and Extra(fight, skills, minutes) or nil,
     }
 end
 
@@ -423,9 +604,28 @@ local function Listen(on)
     end
 end
 
+-- More facts needs two more events, only while its switch and the fight reader are on.
+local extraOn = false
+local function ListenExtra(on)
+    if on == extraOn then return end
+    extraOn = on
+    if on then
+        EVENT_MANAGER:RegisterForEvent(NAME .. "Reach", EVENT_EFFECT_CHANGED, OnGroupEffect)
+        EVENT_MANAGER:AddFilterForEvent(NAME .. "Reach", EVENT_EFFECT_CHANGED, REGISTER_FILTER_UNIT_TAG_PREFIX, "group")
+        EVENT_MANAGER:RegisterForEvent(NAME .. "Ult", EVENT_POWER_UPDATE, OnUltimate)
+        EVENT_MANAGER:AddFilterForEvent(NAME .. "Ult", EVENT_POWER_UPDATE, REGISTER_FILTER_UNIT_TAG, "player",
+            REGISTER_FILTER_POWER_TYPE, POWERTYPE_ULTIMATE)
+    else
+        EVENT_MANAGER:UnregisterForEvent(NAME .. "Reach", EVENT_EFFECT_CHANGED)
+        EVENT_MANAGER:UnregisterForEvent(NAME .. "Ult", EVENT_POWER_UPDATE)
+    end
+end
+
 function FI.Refresh()
     local sv = HT.SV()
-    Listen((sv.keepOn or sv.summaryOn or sv.alertsOn or HT.Test.Running()) == true)
+    local on = (sv.keepOn or sv.summaryOn or sv.alertsOn or HT.Test.Running()) == true
+    Listen(on)
+    ListenExtra(on and sv.summaryOn and sv.repExtra and true or false)
 end
 HT.OnRefresh(FI.Refresh)
 
