@@ -6,7 +6,7 @@
 - The warning for a heavy hit on you stays quiet while Tank Toolset's combat warning is on, so you get one warning. Heavy hits on group members still show.
 - Setup check: Compare gear. Save your numbers, change gear, and see what went up or down.
 - One check code: with cards in more than one role, "Your cards in every role" on the Test tab gives one code for all of them. The verify command of any Fury role toolset checks it and shows each role's part.
-- Needs LibFury 2026.12.21.21.
+- Needs LibFury 2026.12.21.22.
 
 ## 2026.12.21.13
 - Healer Qualification Card: a **Page 2** button shows everything the test fight recorded (casting, deaths, what you kept up, each skill, each group member, resources), and a **Keep** button holds a card: your 10 newest cards stay as before, plus up to 5 you mark with Keep. Cards earned before this build have no page 2. The card also shows the Armory Toolset build it was earned with.
