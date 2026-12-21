@@ -164,6 +164,8 @@ local function ShowText(title, hint, text, selectable)
     end
 end
 
+HT.ShowText = function(...) return ShowText(...) end
+
 ------------------------------------------------------------------------------
 -- While a test runs: a small box with the clock and a Stop button.
 ------------------------------------------------------------------------------

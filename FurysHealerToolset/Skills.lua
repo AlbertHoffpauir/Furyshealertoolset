@@ -112,6 +112,8 @@ local function Plain(text)
 end
 S.Plain = Plain
 
+S.HasWord = HasWord
+
 local function ReachesGroup(low)
     return HasWord(low, FURYSHEALERTOOLSET_MATCH_GROUP)
 end
@@ -255,6 +257,41 @@ local function ReadPassives(sk)
     end
 end
 
+-- What kind of healing a slotted skill is (Setup check), from its own text and the game's
+-- target type, or nil when it neither heals nor shields. Kinds: burst (heals now), hot (heal over
+-- time), ground (on a spot you pick), shield (damage shield), area (reaches more than one), single.
+local TARGET = {}
+function S.Kinds(id)
+    if not TARGET.ground then
+        TARGET.ground = GetString(SI_ABILITY_TOOLTIP_TARGET_TYPE_GROUND)
+        TARGET.area = GetString(SI_ABILITY_TOOLTIP_TARGET_TYPE_AREA)
+        TARGET.cone = GetString(SI_ABILITY_TOOLTIP_TARGET_TYPE_CONE)
+    end
+    local low = zo_strlower(Plain(GetAbilityDescription(id, nil, "player")))
+    local heal = HasWord(low, FURYSHEALERTOOLSET_MATCH_HEAL)
+    local shield = HasWord(low, FURYSHEALERTOOLSET_MATCH_SHIELD)
+    if not heal and not shield then return nil end
+    local k = { shield = shield }
+    if heal then
+        local dur = GetAbilityDuration(id, nil, "player") or 0
+        if dur <= 0 then dur = (ENGLISH and (Seconds(low, "over (%d+%.?%d*) second") or 0)) or AnySeconds(low) or 0 end
+        local overTime
+        if ENGLISH then
+            overTime = string.find(low, " over %d") or string.find(low, "every %d")
+        else
+            overTime = HasWord(low, FURYSHEALERTOOLSET_MATCH_OVER_TIME)
+        end
+        k.hot = dur > 0 and overTime and not GetAbilityCastInfo(id, nil, "player") and true or false
+        k.burst = not k.hot
+        local target = GetAbilityTargetDescription(id, nil, "player") or ""
+        k.ground = target == TARGET.ground
+        k.area = k.ground or target == TARGET.area or target == TARGET.cone or (GetAbilityRadius(id, nil, "player") or 0) > 0
+            or ReachesGroup(low)
+        k.single = not k.area
+    end
+    return k
+end
+
 ------------------------------------------------------------------------------
 -- Worn sets (pieces counted over both bars, perfected and normal together), as Tank Toolset does.
 ------------------------------------------------------------------------------
@@ -298,8 +335,14 @@ local function ReadSets(sk)
         sk.wornById[f.id] = sk.worn[f.name]
         local all = f.n.body + math.max(f.n.front, f.n.back)
         local perf = f.p.body + math.max(f.p.front, f.p.back)
+        local least = f.n.body + math.min(f.n.front, f.n.back)
         for index = 1, f.bonuses do
             local need, text, perfectedBonus = GetItemLinkSetBonusInfo(f.link, true, index)
+            -- Setup check: a bonus you reach on one bar only (the weapons make the difference).
+            if need and not perfectedBonus and need > least and need <= all and not f.oneBar then
+                f.oneBar = true
+                sk.oneBarSets[#sk.oneBarSets + 1] = { name = f.name, bar = f.n.front > f.n.back and "front" or "back" }
+            end
             if text and (perfectedBonus and perf or all) >= need then
                 text = Plain(text)
                 local low = zo_strlower(text)
@@ -322,7 +365,7 @@ end
 
 -- Everything your bars and gear give right now.
 function S.Scan()
-    local sk = { rows = {}, byKey = {}, byAbility = {}, setNames = {}, worn = {}, wornById = {}, limits = {}, hasCleanse = false }
+    local sk = { rows = {}, byKey = {}, byAbility = {}, setNames = {}, worn = {}, wornById = {}, limits = {}, oneBarSets = {}, hasCleanse = false }
     for _, bar in ipairs(BARS) do
         for slot = 3, 8 do
             local id = S.SlotAbility(slot, bar)

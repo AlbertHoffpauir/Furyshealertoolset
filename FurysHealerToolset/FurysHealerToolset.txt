@@ -22,4 +22,5 @@ Summary.lua
 Test.lua
 Settings.lua
 Walkthrough.lua
+Setup.lua
 Page.lua

@@ -16,6 +16,8 @@ local NAME = "FurysHealerToolset_Page"
 local TICK = 1000
 local win
 local looping = false
+local tab = "overview"   -- the tab you are on: overview or setup
+local tabs, setupButtons = {}, {}
 
 local KIND = {
     hot = FURYSHEALERTOOLSET_KIND_HOT, buff = FURYSHEALERTOOLSET_KIND_BUFF, debuff = FURYSHEALERTOOLSET_KIND_DEBUFF,
@@ -40,11 +42,9 @@ local function RoleName()
     return GetString("SI_LFGROLE", role)
 end
 
-local function Fill()
+local function FillOverview(L, line)
     local T = HT.Theme
     local sv = HT.SV()
-    local L = HT.Lines(win)
-    local line = GetString(FURYSHEALERTOOLSET_PAGE_LINE)
 
     -- You
     L.Add(GetString(FURYSHEALERTOOLSET_PAGE_YOU), "title")
@@ -116,7 +116,22 @@ local function Fill()
     else
         L.Add(GetString(FURYSHEALERTOOLSET_PAGE_NO_CARD), "sub")
     end
+end
+
+local function Fill()
+    local L = HT.Lines(win)
+    local line = GetString(FURYSHEALERTOOLSET_PAGE_LINE)
+    if tab == "setup" then
+        HT.Setup.Fill(L, line)
+    else
+        FillOverview(L, line)
+    end
     L.Done()
+end
+
+-- Overview refreshes once a second; Setup check reads when you open it or press Check again.
+local function Tick()
+    if tab == "overview" then Fill() end
 end
 
 local function StopLoop()
@@ -129,7 +144,7 @@ end
 local function StartLoop()
     if not looping then
         looping = true
-        EVENT_MANAGER:RegisterForUpdate(NAME, TICK, Fill)
+        EVENT_MANAGER:RegisterForUpdate(NAME, TICK, Tick)
     end
 end
 
@@ -163,8 +178,48 @@ local function Build()
         function() HT.Theme.StartMoving() end)
     move:SetAnchor(LEFT, cards, RIGHT, 10, 0)
 
-    win:SetHandler("OnEffectivelyShown", function() Fill(); StartLoop() end)
+    -- Tabs under the title bar; the page scrolls below them.
+    local TABS = { { "overview", FURYSHEALERTOOLSET_TAB_OVERVIEW }, { "setup", FURYSHEALERTOOLSET_TAB_SETUP } }
+    local previous
+    for _, t in ipairs(TABS) do
+        local key = t[1]
+        local button = T.Tab(NAME .. "Tab" .. key, win)
+        button:SetText(GetString(t[2]))
+        button:SetDimensions(button:GetLabelControl():GetTextWidth() + 24, 30)
+        if previous then
+            button:SetAnchor(LEFT, previous, RIGHT, 6, 0)
+        else
+            button:SetAnchor(TOPLEFT, win, TOPLEFT, 16, 56)
+        end
+        button:SetHandler("OnClicked", function() HT.PageTab(key) end)
+        tabs[key] = button
+        previous = button
+    end
+    T.TabLine(NAME .. "TabLine", tabs.overview)
+    local body = win:GetNamedChild("Body")
+    body:ClearAnchors()
+    body:SetAnchor(TOPLEFT, win, TOPLEFT, 20, 98)
+    body:SetAnchor(BOTTOMRIGHT, win, BOTTOMRIGHT, -16, -64)
+
+    local again = Button("Again", GetString(FURYSHEALERTOOLSET_SETUP_AGAIN), GetString(FURYSHEALERTOOLSET_SETUP_AGAIN_TIP), Fill)
+    again:SetAnchor(BOTTOMLEFT, win, BOTTOMLEFT, 20, -16)
+    local copy = Button("Copy", GetString(FURYSHEALERTOOLSET_SETUP_COPY), GetString(FURYSHEALERTOOLSET_SETUP_COPY_TIP), function()
+        HT.ShowText(GetString(FURYSHEALERTOOLSET_TAB_SETUP), GetString(FURYSHEALERTOOLSET_SETUP_COPY_HINT), HT.Setup.Text(), true)
+    end)
+    copy:SetAnchor(LEFT, again, RIGHT, 10, 0)
+    setupButtons = { again, copy, overview = { summary, cards, move } }
+
+    win:SetHandler("OnEffectivelyShown", function() HT.PageTab(tab); StartLoop() end)
     win:SetHandler("OnEffectivelyHidden", StopLoop)
+end
+
+-- Switch the window to a tab: overview or setup.
+function HT.PageTab(key)
+    tab = key
+    for k, button in pairs(tabs) do HT.Theme.TabActive(button, k == key) end
+    for _, button in ipairs(setupButtons) do button:SetHidden(key ~= "setup") end
+    for _, button in ipairs(setupButtons.overview or {}) do button:SetHidden(key == "setup") end
+    Fill()
 end
 
 function HT.ShowPage()
