@@ -76,7 +76,7 @@ Picking a step turns nothing on. Every switch is your own click, and what you al
 Type [FONT="Courier New"][B]/fheal[/B][/FONT]. It works right away, with nothing turned on. Five tabs, and nothing in them tells you which skill, set or champion star to use: they show what your own setup does, and how you get there is your call.
 [LIST]
 [*][B]Overview[/B]: your role and step, your stats, what your bars, class passives and gear give, which parts are on, your last fight and your last Healer card.
-[*][B]Setup check[/B]: the kinds of healing on your bars (burst, over time, ground, damage shield, more than one player, single target), what your setup gives the group, the buffs in your Group buffs box that nothing of yours gives, your numbers, what your slotted champion stars do for the heals on your bars (checked and shown, never recommended), whether you are ready (food, mundus, gear, weapon charge, empty slots, unspent points), and what only works from one bar. [B]Your gear[/B] says, in general terms only, how many pieces can still be upgraded to gold, are under your level, or have no enchant or no trait. It never names a set. [B]Copy as text[/B] for asking advice.
+[*][B]Setup check[/B]: the kinds of healing on your bars (burst, over time, ground, damage shield, more than one player, single target), what your setup gives the group, the buffs in your Group buffs box that nothing of yours gives, your numbers, what your slotted champion stars do for the heals on your bars (checked and shown, never recommended), whether you are ready (food, mundus, gear, weapon charge, empty slots, unspent points), and what only works from one bar. [B]Your gear[/B] says, in general terms only, how many pieces can still be upgraded to gold, are under your level, or have no enchant or no trait. It never names a set. [B]Look it up[/B] (English game): click a slotted skill or worn set to open its page on ESO-Skillbook or ESO-Sets, after the game asks. [B]Copy as text[/B] for asking advice.
 [*][B]Fights[/B]: your saved fights, one at a time, with Older and Newer at the bottom.
 [*][B]Test[/B]: the Healer test: what it needs, the levels, your last result, Start the test and My cards.
 [*][B]Learn[/B]: what healing guides agree on (the outcomes, with where the addon shows each one), the growth path from Starting out to Trials, and short Why cards behind the numbers.
@@ -99,7 +99,7 @@ Alerts never tell you what to do. Block, dodge or walk out is your call.
 [COLOR="#A08CFF"][B]What you keep up[/B][/COLOR]
 How much of the fight each thing you give was up: heals over time, buffs for the group, debuffs on the boss, synergies and set effects. They are read from your bars, class passives and gear, so there is nothing to set up. A synergy counts as up for 20 seconds after each cast, because each player can take a synergy once every 20 seconds. Channeled heals are not counted as heals over time.
 
-Optional lines: a red warning when something you keep up has dropped, your skills per minute with how many had a light attack before them, and a gold line when your quickslot potion is ready.
+Optional lines: a red warning when something you keep up has dropped, your skills per minute with how many had a light attack before them,, a gold line when your quickslot potion is ready, and the synergies you take with each one's 20 second wait (also listed in the fight summary).
 
 Overheal trackers, each with its own switch: Ink-Scribe's Verve (Arcanist), Spell Power Cure, Maligalig's Maelstrom and Enlivening Overflow.
 

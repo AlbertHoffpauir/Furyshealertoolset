@@ -85,7 +85,7 @@ local function StepKeep()
         controls = {
             O("keepOn"),
             O("keepHots"), O("keepBuffs"), O("keepDebuffs"), O("keepSynergies"), O("keepSets"),
-            O("keepLapse"), O("keepCasting"), O("keepPotion"),
+            O("keepLapse"), O("keepCasting"), O("keepPotion"), O("keepSynTaken"),
             Text(SI_FURYSHEALERTOOLSET_GUIDE_3_B),
             O("keepCombatOnly"), O("keepHealerOnly", true), O("keepStay"), O("keepScale"),
         } }

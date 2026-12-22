@@ -377,9 +377,40 @@ local function OnUltimate(_, _, _, _, value)
     F.x.ultLast = value
 end
 
+-- Synergies you take: the game offers one synergy at a time (GetSynergyInfo). When a hit or heal
+-- of yours carries that synergy's name within a moment of the offer, you took it. Taking the same
+-- synergy again has a 20 second wait, so hits inside that wait are the same use.
+local SYN_WAIT = 20000
+local SYN_OFFER_MS = 1500
+local function OnHit(_, _, isError, abilityName)
+    if isError or not F or not F.took or not F.synOffer then return end
+    local now = GetFrameTimeMilliseconds()
+    if now - F.synOfferAt > SYN_OFFER_MS then return end
+    local name = healNames[abilityName]
+    if not name then
+        name = zo_strformat(SI_ABILITY_NAME, abilityName)
+        healNames[abilityName] = name
+    end
+    if name ~= F.synOffer then return end
+    local t = F.took[name]
+    if t and now - t.at < SYN_WAIT then return end
+    if not t then
+        t = { n = 0 }
+        F.took[name] = t
+    end
+    t.n, t.at = t.n + 1, now
+end
+FI.SYN_WAIT = SYN_WAIT
+
 local function Sample()
     if not F then return end
     local now = GetFrameTimeMilliseconds()
+    if F.took then
+        local offer = GetSynergyInfo()
+        if type(offer) == "string" and offer ~= "" then
+            F.synOffer, F.synOfferAt = zo_strformat(SI_ABILITY_NAME, offer), now
+        end
+    end
     F.ticks = F.ticks + 1
     local hpSum, hpN = 0, 0
     for _, tag in ipairs(HT.GroupTags()) do
@@ -464,6 +495,7 @@ local function Start()
         casts = 0, woven = 0, lightAt = 0, castAt = 0, early = 0, healing = 0, overheal = 0, syn = {}, heals = {}, health = {}, deaths = {},
         ticks = 0, samples = 0, up = {}, dryMs = 0, fullMs = 0, backTicks = 0,
         rawBy = {}, rawWin = {}, castBy = {}, activeWin = {}, members = {},
+        took = HT.SV().keepSynTaken and {} or nil, synOfferAt = 0,
         low = { [POWERTYPE_MAGICKA] = 1, [POWERTYPE_STAMINA] = 1 },
         oh = { verve = 0, crux = 0, cure = 0, cureAt = {}, flow = 0, flowAt = {}, mael = 0, maelAt = -MAELSTROM_CD },
     }
@@ -527,6 +559,12 @@ local function Record(fight, skills, ms)
     local syn = {}
     for name, n in pairs(fight.syn) do syn[#syn + 1] = { name = name, casts = n } end
     table.sort(syn, function(a, b) return a.name < b.name end)
+    local took
+    if fight.took then
+        took = {}
+        for name, t in pairs(fight.took) do took[#took + 1] = { name = name, n = t.n } end
+        table.sort(took, function(a, b) return a.name < b.name end)
+    end
     local deaths = {}
     for _, d in ipairs(fight.deaths) do
         deaths[#deaths + 1] = { who = d.who, at = d.at, lines = d.lines, healAgo = d.healAgo, inRange = d.inRange }
@@ -572,7 +610,7 @@ local function Record(fight, skills, ms)
         casts = fight.casts, woven = fight.woven, cpm = minutes > 0 and fight.casts / minutes or 0, early = fight.early,
         healing = fight.healing, overheal = fight.overheal, hps = ms > 0 and fight.healing * 1000 / ms or 0,
         overPct = total > 0 and fight.overheal / total or 0,
-        rows = FI.Rows(fight, skills), syn = syn, deaths = deaths,
+        rows = FI.Rows(fight, skills), syn = syn, took = took, deaths = deaths,
         lowMag = fight.low[POWERTYPE_MAGICKA], lowStam = fight.low[POWERTYPE_STAMINA], dryMs = fight.dryMs,
         crux = fight.oh.crux, cure = fight.oh.cure, mael = fight.oh.mael, flow = fight.oh.flow,
         rawHps = ms > 0 and total * 1000 / ms or 0, active = active / windows, dips = dips, dipMs = dipMs,
@@ -641,6 +679,7 @@ local FEEDS = {
     playerHeal = function(...) OnHeal(nil, ...) end,
 }
 local EXTRA_FEEDS = {
+    playerHit = function(...) OnHit(nil, ...) end,
     groupEffect = function(...) OnGroupEffect(nil, ...) end,
     ultimate = function(...) OnUltimate(nil, ...) end,
 }
@@ -674,6 +713,7 @@ function FI.Refresh()
     local on = (sv.keepOn or sv.summaryOn or sv.alertsOn or HT.Test.Running()) == true
     Listen(on)
     local facts = on and sv.summaryOn
+    ListenFeed("playerHit", on and sv.keepSynTaken)
     ListenFeed("groupEffect", facts and sv.xReach)
     ListenFeed("ultimate", facts and sv.xUlt)
 end

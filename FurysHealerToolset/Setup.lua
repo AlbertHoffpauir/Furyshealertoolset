@@ -397,6 +397,41 @@ local function DrawSwap(L, sk, slotted)
 end
 
 ------------------------------------------------------------------------------
+-- Look it up: your slotted skills on ESO-Skillbook and your worn sets on ESO-Sets. A click opens
+-- the page after the game's own "open this link?" confirm. English client only: both sites name
+-- their pages after the English names.
+------------------------------------------------------------------------------
+local SKILL_URL = "https://eso-skillbook.com/skill/"
+local SET_URL = "https://eso-sets.com/set/"
+
+-- "Ink-Scribe's Verve" -> "ink-scribes-verve" (the sites' page names).
+local function Slug(name)
+    local s = zo_strlower(name)
+    s = string.gsub(s, "['\226\128\153]", "")
+    s = string.gsub(s, "[^%w]+", "-")
+    s = string.gsub(s, "^%-+", "")
+    s = string.gsub(s, "%-+$", "")
+    return s
+end
+SU.Slug = Slug
+
+local function DrawLookUp(L, order, sk)
+    if L.copying or GetCVar("language.2") ~= "en" then return end
+    L.Add(GetString(SI_FURYSHEALERTOOLSET_LOOKUP), "title")
+    L.Add(GetString(SI_FURYSHEALERTOOLSET_LOOKUP_SUB), "sub")
+    for _, id in ipairs(order) do
+        local name = Name(id)
+        if name ~= "" then L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_LOOKUP_SKILL), name), nil, 2, SKILL_URL .. Slug(name)) end
+    end
+    local sets = {}
+    for name in pairs(sk.setNames) do sets[#sets + 1] = name end
+    table.sort(sets)
+    for _, name in ipairs(sets) do
+        L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_LOOKUP_SET), name), nil, 2, SET_URL .. Slug(name))
+    end
+end
+
+------------------------------------------------------------------------------
 -- The whole tab (the Page window calls this with its line list).
 ------------------------------------------------------------------------------
 function SU.Fill(L, line)
@@ -426,12 +461,13 @@ function SU.Fill(L, line)
         redraw = function() HT.RefreshPage("setup") end })
     DrawReady(L, count)
     DrawSwap(L, sk, slotted)
+    DrawLookUp(L, order, sk)
 end
 
 -- Copy as text: the same lines, one per row, for pasting.
 function SU.Text()
     local out = {}
-    local L = {}
+    local L = { copying = true }
     function L.Add(text) out[#out + 1] = (string.gsub(text, "|t[^|]*|t ?", "")) end
     SU.Fill(L, GetString(SI_FURYSHEALERTOOLSET_PAGE_LINE))
     return table.concat(out, "\n")

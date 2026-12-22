@@ -162,6 +162,23 @@ local function Update()
             end
         end
     end
+    -- Synergies you take: each one's 20 second wait, and how many times you took it this fight.
+    if F and F.took and next(F.took) then
+        Add(GetString(SI_FURYSHEALERTOOLSET_KEEP_TOOK_TITLE), nil, nil, nil, nil, true)
+        local names = {}
+        for name in pairs(F.took) do names[#names + 1] = name end
+        table.sort(names)
+        local nowMs = GetFrameTimeMilliseconds()
+        for _, name in ipairs(names) do
+            local t = F.took[name]
+            local wait = HT.Fight.SYN_WAIT - (nowMs - t.at)
+            if wait > 0 then
+                Add(name, nil, string.format(GetString(SI_FURYSHEALERTOOLSET_KEEP_TOOK_WAIT), math.ceil(wait / 1000), t.n), T.WARN)
+            else
+                Add(name, nil, string.format(GetString(SI_FURYSHEALERTOOLSET_KEEP_TOOK_READY), t.n), T.GOOD)
+            end
+        end
+    end
     if oh and (sv.ohVerve or sv.ohCure or sv.ohMaelstrom or sv.ohOverflow) then
         Add(GetString(SI_FURYSHEALERTOOLSET_KEEP_OVERHEAL), nil, nil, nil, nil, true)
         if sv.ohVerve then

@@ -17,7 +17,7 @@ local HT = FurysHealerToolset
 
 HT.name    = "FurysHealerToolset"
 HT.title   = "Fury's Healer Toolset"
-HT.version = "2026.12.22.01"
+HT.version = "2026.12.22.02"
 
 local defaults = {
     welcomed = false,
@@ -52,7 +52,7 @@ local defaults = {
     keepCombatOnly = true, keepStay = false,   -- Stay: after a fight the box stays until the next one
     keepHealerOnly = false,
     keepHots = true, keepBuffs = true, keepDebuffs = true, keepSynergies = true, keepSets = true,
-    keepLapse = false, keepCasting = false, keepPotion = false,
+    keepLapse = false, keepCasting = false, keepPotion = false, keepSynTaken = false,
     ohVerve = false, ohCure = false, ohMaelstrom = false, ohOverflow = false,   -- overheal trackers
     keepScale = 100,
     keepX = 420, keepY = 60,
@@ -256,7 +256,7 @@ end
 
 -- Lines in a window's scrolling body. kind: "title" (blue heading), "sub" (grey), "good", "bad",
 -- or nil (plain).
-local LINE_LOOK = { title = "BLUE", sub = "SUB", good = "GOOD", bad = "BAD", warn = "WARN" }
+local LINE_LOOK = { title = "BLUE", sub = "SUB", good = "GOOD", bad = "BAD", warn = "WARN", link = "BLUE" }
 function HT.Lines(win)
     local T = HT.Theme
     local prefix = win:GetName() .. "Line"
@@ -277,14 +277,23 @@ function HT.Lines(win)
         win.extras[control] = index
         control.furyLineRun = win.lineRun
     end
-    function lines.Add(text, kind, gap)
+    -- url: the line is a link (Look it up): a click opens it after the game's own confirm.
+    function lines.Add(text, kind, gap, url)
         index = index + 1
         local label = WINDOW_MANAGER:GetControlByName(prefix .. index)
             or WINDOW_MANAGER:CreateControl(prefix .. index, win.child, CT_LABEL)
         label:SetWidth(win.lineWidth)
         label:SetFont(kind == "title" and T.Font(T.FONT_SECTION) or T.Font(LibFury.FONT_18))
-        T.Paint(label, T[LINE_LOOK[kind] or "TEXT"])
+        T.Paint(label, T[LINE_LOOK[url and "link" or kind] or "TEXT"])
         label:SetText(text)
+        label.furyUrl = url
+        if url and not label.furyLinkReady then
+            label.furyLinkReady = true
+            label:SetHandler("OnMouseUp", function(self, button, upInside)
+                if upInside and button == MOUSE_BUTTON_INDEX_LEFT and self.furyUrl then RequestOpenUnsafeURL(self.furyUrl) end
+            end, "FurysHealerToolset_LookUp")
+        end
+        label:SetMouseEnabled(url ~= nil)
         label:SetHidden(false)
         label:ClearAnchors()
         if previous then
@@ -385,7 +394,7 @@ HT.STEPS = {
       on = { "gridOn", "debOn", "keepCasting" } },
     { key = "trial",   name = GetString(SI_LIBFURY_W_TRIALS),
       text = GetString(SI_FURYSHEALERTOOLSET_STEP_TRIALS_TEXT),
-      on = { "heavyGroup", "setsOn", "keepPotion" } },
+      on = { "heavyGroup", "setsOn", "keepPotion", "keepSynTaken" } },
 }
 
 function HT.PickStep(index)

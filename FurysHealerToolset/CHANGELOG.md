@@ -1,5 +1,9 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.22.02
+- **Synergies you take** (What you keep up, new switch): each synergy you take, with its 20 second wait before you can take the same one again and how many times you took it. The fight summary lists them too.
+- **Look it up** (Setup check, English game): click a slotted skill or a worn set to open its page on ESO-Skillbook or ESO-Sets. The game asks before it opens your browser.
+
 ## 2026.12.22.01
 - The Healer Toolset window can be made taller: drag its top or bottom edge, like the Tank Toolset window. It remembers the height.
 

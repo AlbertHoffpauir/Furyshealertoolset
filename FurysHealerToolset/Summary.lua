@@ -116,6 +116,11 @@ function HT.Fights.Fill(L, given)
         L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_SYN_LINE), s.name, s.casts))
     end
     if #f.syn > 0 then L.Add(GetString(SI_FURYSHEALERTOOLSET_SYN_WHO_NOTE), "sub") end
+    if f.took then
+        L.Add(GetString(SI_FURYSHEALERTOOLSET_KEEP_TOOK_TITLE), "title")
+        if #f.took == 0 then L.Add(GetString(SI_FURYSHEALERTOOLSET_TOOK_NONE), "sub") end
+        for _, t in ipairs(f.took) do L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_TOOK_LINE), t.name, t.n)) end
+    end
 
     local sv = HT.SV()
     if sv.ohVerve or sv.ohCure or sv.ohMaelstrom or sv.ohOverflow then
