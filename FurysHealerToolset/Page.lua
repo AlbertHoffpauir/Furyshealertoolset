@@ -1,6 +1,6 @@
 -- Fury's Healer Toolset - the Healer Toolset window (/fheal, the Command Center icon), like Tank
 -- Toolset's tank page. Start here and the settings gear sit in the title bar.
--- Five tabs, the same five in every Fury role toolset:
+-- Six tabs: the five every Fury role toolset has, plus Trackers (2026.12.22.03):
 --   Overview      (refreshes once a second while open) your group role and step, your stats, what
 --                 your bars, passives and gear give, which parts are on, your last fight and card.
 --                 Buttons at the bottom: Fight summary, My cards, Move my boxes.
@@ -8,6 +8,8 @@
 --                 the tab opens or on Check again; Copy as text at the bottom.
 --   Fights        (Summary.lua) your saved fights, one at a time, with Older and Newer.
 --   Test          (Test.lua) the Healer test: what it needs, the levels, your last result.
+--   Trackers      (Trackers.lua, 2026.12.22.03) your own trackers, picked from the effects of
+--                 your last fight. Buttons: the box on or off, Move my boxes.
 --   Learn         (Learn.lua) the growth path and the Why cards.
 
 local HT = FurysHealerToolset
@@ -16,7 +18,7 @@ local NAME = "FurysHealerToolset_Page"
 local TICK = 1000
 local win
 local looping = false
-local tab = "overview"   -- the tab you are on: overview, setup, fights, test or learn
+local tab = "overview"   -- the tab you are on: overview, setup, fights, test, trackers or learn
 local tabs, tabButtons = {}, {}
 
 local KIND = {
@@ -91,6 +93,7 @@ local function FillOverview(L, line)
     local parts = {
         { sv.alertsOn, SI_FURYSHEALERTOOLSET_ALERTS }, { sv.keepOn, SI_FURYSHEALERTOOLSET_KEEP_TITLE },
         { sv.gridOn, SI_FURYSHEALERTOOLSET_GRID_TITLE }, { sv.resOn, SI_FURYSHEALERTOOLSET_HORN },
+        { sv.trkOn, SI_FURYSHEALERTOOLSET_TRK_TITLE },
         { sv.summaryOn, SI_FURYSHEALERTOOLSET_FIGHT_SUMMARY },
     }
     for _, part in ipairs(parts) do
@@ -139,6 +142,9 @@ local function Fill()
     elseif tab == "test" then
         HT.Test.Fill(L)
         win.start:SetEnabled(HT.Test.CanStart())
+    elseif tab == "trackers" then
+        HT.Trk.Fill(L)
+        win.trkBox:SetText(GetString(HT.SV().trkOn and SI_FURYSHEALERTOOLSET_TRK_BOX_TURN_OFF or SI_FURYSHEALERTOOLSET_TRK_BOX_TURN_ON))
     elseif tab == "learn" then
         HT.Learn.Fill(L)
     else
@@ -195,6 +201,7 @@ local function Build()
     -- Tabs under the title bar; the page scrolls below them.
     local TABS = { { "overview", SI_FURYSHEALERTOOLSET_TAB_OVERVIEW }, { "setup", SI_FURYSHEALERTOOLSET_TAB_SETUP },
         { "fights", SI_FURYSHEALERTOOLSET_FIGHT_SUMMARY }, { "test", SI_FURYSHEALERTOOLSET_TAB_TEST },
+        { "trackers", SI_FURYSHEALERTOOLSET_TAB_TRACKERS },
         { "learn", SI_FURYSHEALERTOOLSET_TAB_LEARN } }
     local previous
     for _, t in ipairs(TABS) do
@@ -250,8 +257,21 @@ local function Build()
         function() HT.Test.ShowLastCard() end)
     testCards:SetAnchor(LEFT, win.start, RIGHT, 10, 0)
 
+    -- Trackers tab: the Your trackers box on or off, and Move my boxes
+    win.trkBox = Button("TrkBox", "", GetString(SI_FURYSHEALERTOOLSET_TRK_BOX_TIP), function()
+        local sv = HT.SV()
+        sv.trkOn = not sv.trkOn
+        HT.RefreshAll()
+        Fill()
+    end)
+    win.trkBox:SetDimensions(200, 30)
+    win.trkBox:SetAnchor(BOTTOMLEFT, win, BOTTOMLEFT, 20, -16)
+    local trkMove = Button("TrkMove", GetString(SI_FURYSHEALERTOOLSET_MOVE_BOXES), GetString(SI_FURYSHEALERTOOLSET_MOVE_BOXES_TIP),
+        function() HT.Theme.StartMoving() end)
+    trkMove:SetAnchor(LEFT, win.trkBox, RIGHT, 10, 0)
+
     tabButtons = { overview = { summary, cards, move }, setup = { again, copy },
-        fights = { win.prev, win.next, win.count }, test = { win.start, testCards }, learn = {} }
+        fights = { win.prev, win.next, win.count }, test = { win.start, testCards }, trackers = { win.trkBox, trkMove }, learn = {} }
 
     -- 2026.12.21.15: under a name of their own. Without a name these replaced the handler that
     -- T.TitleIcons (above) uses to draw the jump icons, so the title bar never got them.
@@ -261,7 +281,7 @@ local function Build()
     LibFury.Roles.Row(T, win, "healer")
 end
 
--- Switch the window to a tab: overview, setup, fights, test or learn.
+-- Switch the window to a tab: overview, setup, fights, test, trackers or learn.
 function HT.PageTab(key)
     if not tabs[key] then key = "overview" end
     tab = key
@@ -277,7 +297,7 @@ end
 -- once you stand idle after login (LibFury.Prebuild). It stays hidden until you open it.
 LibFury.Prebuild({ function() if not win then Build() end end })
 
--- Opens the window, on the tab you name (overview, setup, fights, test, learn) or the one you were on.
+-- Opens the window, on the tab you name (overview, setup, fights, test, trackers, learn) or the one you were on.
 function HT.ShowPage(key)
     if not win then Build() end
     if key then tab = key end

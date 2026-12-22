@@ -17,7 +17,7 @@ local HT = FurysHealerToolset
 
 HT.name    = "FurysHealerToolset"
 HT.title   = "Fury's Healer Toolset"
-HT.version = "2026.12.22.02"
+HT.version = "2026.12.22.03"
 
 local defaults = {
     welcomed = false,
@@ -72,6 +72,15 @@ local defaults = {
     debCombatOnly = false, debStay = false,
     debScale = 100,
     debX = -420, debY = -200,
+
+    -- Your trackers (2026.12.22.03): effects you pick on the Trackers tab
+    trkOn = false,
+    trkCombatOnly = false, trkStay = false,
+    trkHealerOnly = false,
+    trkScale = 100,
+    trkX = 0, trkY = 200,
+    trackers = {},              -- { side = "self"/"group"/"enemy", name, icon, missing, mine, sound, combat }
+                                -- trkSeen: the effects of the last fight (Trackers.lua), nil at first
 
     -- Set timers
     setsOn = false,
@@ -264,6 +273,7 @@ function HT.Lines(win)
     local lines = {}
     win.extras = win.extras or {}
     win.lineRun = (win.lineRun or 0) + 1
+    lines.win = win
     -- A control of your own (a row of buttons) as the next line.
     function lines.Control(control, gap)
         control:SetHidden(false)
@@ -373,7 +383,7 @@ end
 function HT.NoteFightEnded() hadFight = true end
 
 function HT.ResetPlaces()
-    for _, key in ipairs({ "alertsX", "alertsY", "keepX", "keepY", "gridX", "gridY", "resX", "resY", "debX", "debY", "setsX", "setsY" }) do
+    for _, key in ipairs({ "alertsX", "alertsY", "keepX", "keepY", "gridX", "gridY", "resX", "resY", "debX", "debY", "setsX", "setsY", "trkX", "trkY" }) do
         sv[key] = defaults[key]
     end
     HT.RefreshAll()
@@ -394,7 +404,7 @@ HT.STEPS = {
       on = { "gridOn", "debOn", "keepCasting" } },
     { key = "trial",   name = GetString(SI_LIBFURY_W_TRIALS),
       text = GetString(SI_FURYSHEALERTOOLSET_STEP_TRIALS_TEXT),
-      on = { "heavyGroup", "setsOn", "keepPotion", "keepSynTaken" } },
+      on = { "heavyGroup", "setsOn", "keepPotion", "keepSynTaken", "trkOn" } },
 }
 
 function HT.PickStep(index)
@@ -502,7 +512,7 @@ end
 local function Help()
     HT.Msg(string.format(GetString(SI_LIBFURY_W_N_VN_COMMANDS_2), HT.title, HT.version))
     for _, id in ipairs({ SI_FURYSHEALERTOOLSET_HELP_MAIN, SI_FURYSHEALERTOOLSET_HELP_GUIDE, SI_FURYSHEALERTOOLSET_HELP_PAGE, SI_FURYSHEALERTOOLSET_HELP_SETTINGS, SI_FURYSHEALERTOOLSET_HELP_FIGHT,
-        SI_FURYSHEALERTOOLSET_HELP_TEST, SI_FURYSHEALERTOOLSET_HELP_CARD, SI_FURYSHEALERTOOLSET_HELP_VERIFY,
+        SI_FURYSHEALERTOOLSET_HELP_TEST, SI_FURYSHEALERTOOLSET_HELP_TRACKERS, SI_FURYSHEALERTOOLSET_HELP_CARD, SI_FURYSHEALERTOOLSET_HELP_VERIFY,
         SI_FURYSHEALERTOOLSET_HELP_MOVE, SI_FURYSHEALERTOOLSET_HELP_SKILLS, SI_FURYSHEALERTOOLSET_HELP_IDS, SI_FURYSHEALERTOOLSET_HELP_DEBUG }) do
         HT.Msg(GetString(id))
     end
@@ -530,6 +540,8 @@ local function Slash(args)
         HT.ShowSummary()
     elseif cmd == "test" then
         HT.Test.ShowTest()
+    elseif cmd == "trackers" then
+        HT.ShowPage("trackers")
     elseif cmd == "card" then
         HT.Test.ShowLastCard()
     elseif cmd == "move" then

@@ -69,19 +69,20 @@ The 15 steps:
 
 - **Starting out**: alerts, a warning for heavy hits on you, what you keep up (heals over time first) with a warning when something drops, the horn, and your fights with the death review.
 - **Dungeons**: all of that, plus the group buff grid, the enemy debuffs box and your casting rhythm.
-- **Trials**: all of that, plus heavy-hit warnings for group members, set timers and a potion reminder.
+- **Trials**: all of that, plus heavy-hit warnings for group members, set timers, a potion reminder, the synergies you take and your own trackers.
 
 Picking a step turns nothing on. It only marks that step's switches with **(suggested)** in Start here. Every switch is your own click, and what you already turned on stays as it is.
 
 ## The Healer Toolset window
 
-Type `/fheal`. It works right away, with nothing turned on. Five tabs. Nothing in them tells you which skill, set or champion star to use: they show what your own setup does, and how you get there is your call.
+Type `/fheal`. It works right away, with nothing turned on. Six tabs. Nothing in them tells you which skill, set or champion star to use: they show what your own setup does, and how you get there is your call.
 
 - **Overview**: your role and stats, what your bars, class passives and gear give, which parts are on, your last fight and your last Healer card.
 - **Setup check**: the kinds of healing on your bars (burst, over time, ground, damage shield, more than one player, single target), what your setup gives the group, the buffs in your Group buffs box that nothing of yours gives, your numbers, what your slotted champion stars do for the heals on your bars (checked and shown, never recommended, as in Tank Toolset), whether you are ready (food, mundus, gear, weapon charge, empty slots, unspent points), and set bonuses or effects that only work from one bar. **Look it up** (English game): click a slotted skill or worn set to open its page on ESO-Skillbook or ESO-Sets, after the game asks. **Copy as text** for asking advice.
 - **Your gear** (in Setup check), in general terms only: how many pieces can still be upgraded to gold, are under your level, or have no enchant or no trait. It never names a set.
-- **Fights**: your saved fights, one at a time, with **Older** and **Newer** at the bottom.
+- **Fights**: your saved fights, one at a time, with **Older** and **Newer** at the bottom. At the top, a **healing graph**: one bar per 5 seconds of raw healing, dips under half your average in gold, deaths as red lines. Point at a bar for its time and the skill that healed most.
 - **Test**: the Healer test: what it needs, the levels, your last result, **Start the test** and **My cards**.
+- **Trackers**: your own trackers, picked from the effects the game showed in your last fight: on you, on the group or on the enemy. No ids to type. Tick an effect to track it (up to 12); each tracker can show only when missing, count only yours, play a sound when it drops, or show only in combat. They show in the **Your trackers** box (seconds left, gold under 3 seconds, a red x when missing, how many group members have a group effect), and the Fights tab lists each one's time up.
 - **Learn**: what healing guides agree on (the outcomes, with where the addon shows each one), the growth path from Starting out to Trials, and short Why cards behind the numbers.
 
 **Start here** and the settings gear are at the top of the window.

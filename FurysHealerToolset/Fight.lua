@@ -12,6 +12,9 @@
 --   synergies   synergy skills you cast
 --   deaths      for each death: the last 5 seconds of the player's health and your heals on them
 --   resources   your lowest magicka and stamina, and time spent dry (2% or less)
+--   graph       raw healing per 5 second window and the skill that healed most in each (the
+--               Fights tab's healing graph, 2026.12.22.03)
+--   trk         your trackers' time up (Trackers.lua; it also keeps the effects seen for its tab)
 --   overheal    the overheal trackers (Ink-Scribe's Verve, Spell Power Cure, Maligalig's
 --               Maelstrom, Enlivening Overflow)
 --   extra       More facts (information only, its own switch): burst heal share, first up after
@@ -135,6 +138,14 @@ local function OnHeal(_, result, isError, abilityName, _, _, _, _, targetName, _
     if skill ~= "" then F.rawBy[skill] = (F.rawBy[skill] or 0) + raw end
     local window = math.floor((now - F.startMs) / WINDOW_MS) + 1
     F.rawWin[window] = (F.rawWin[window] or 0) + raw
+    if skill ~= "" then
+        local by = F.winBy[window]
+        if not by then
+            by = {}
+            F.winBy[window] = by
+        end
+        by[skill] = (by[skill] or 0) + raw
+    end
     -- Kept by name ("Name^Mx" made plain, the same way Review reads the group's names); a heal
     -- with no target name (2026.12.21.08) still counts, but its list is kept for no one
     local target = Clean(targetName)
@@ -457,6 +468,7 @@ local function Sample()
             if target then ReadTarget(F.x, now - F.startMs, target) end
         end
         if DoesUnitExist("boss1") and (HT.SV().summaryOn or HT.Test.Running()) then Members() end
+        if F.trk then HT.Trk.Sample(F.trk, now - F.startMs) end
         F.samples = F.samples + 1
         for key in pairs(up) do F.up[key] = (F.up[key] or 0) + 1 end
     end
@@ -494,7 +506,7 @@ local function Start()
         startMs = now, time = os.time(), zone = zo_strformat("<<1>>", GetUnitZone("player")),
         casts = 0, woven = 0, lightAt = 0, castAt = 0, early = 0, healing = 0, overheal = 0, syn = {}, heals = {}, health = {}, deaths = {},
         ticks = 0, samples = 0, up = {}, dryMs = 0, fullMs = 0, backTicks = 0,
-        rawBy = {}, rawWin = {}, castBy = {}, activeWin = {}, members = {},
+        rawBy = {}, rawWin = {}, winBy = {}, castBy = {}, activeWin = {}, members = {}, trk = HT.Trk.NewFight(),
         took = HT.SV().keepSynTaken and {} or nil, synOfferAt = 0,
         low = { [POWERTYPE_MAGICKA] = 1, [POWERTYPE_STAMINA] = 1 },
         oh = { verve = 0, crux = 0, cure = 0, cureAt = {}, flow = 0, flowAt = {}, mael = 0, maelAt = -MAELSTROM_CD },
@@ -582,6 +594,16 @@ local function Record(fight, skills, ms)
             dipMs = dipMs + WINDOW_MS
         end
     end
+    -- The healing graph: every window's raw healing and the skill that healed most in it.
+    local graph = { v = {}, top = {} }
+    for w = 1, windows do
+        graph.v[w] = zo_round(fight.rawWin[w] or 0)
+        local best, most = "", 0
+        for name, raw in pairs(fight.winBy[w] or {}) do
+            if raw > most then best, most = name, raw end
+        end
+        graph.top[w] = best
+    end
     local bySkill = {}
     for name, raw in pairs(fight.rawBy) do
         local by = fight.castBy[name]
@@ -616,6 +638,7 @@ local function Record(fight, skills, ms)
         rawHps = ms > 0 and total * 1000 / ms or 0, active = active / windows, dips = dips, dipMs = dipMs,
         fullMs = fight.fullMs, back = fight.ticks > 0 and fight.backTicks / fight.ticks or 0,
         skills = bySkill, members = members, extra = fight.x and Extra(fight, skills, minutes) or nil,
+        graph = graph, trk = fight.trk and HT.Trk.Finish(fight.trk, ms, fight.boss or fight.zone, fight.time) or nil,
     }
 end
 
@@ -710,7 +733,7 @@ end
 
 function FI.Refresh()
     local sv = HT.SV()
-    local on = (sv.keepOn or sv.summaryOn or sv.alertsOn or HT.Test.Running()) == true
+    local on = (sv.keepOn or sv.summaryOn or sv.alertsOn or sv.trkOn or HT.Test.Running()) == true
     Listen(on)
     local facts = on and sv.summaryOn
     ListenFeed("playerHit", on and sv.keepSynTaken)

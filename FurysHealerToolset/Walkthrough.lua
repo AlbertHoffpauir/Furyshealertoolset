@@ -8,7 +8,7 @@ local HT = FurysHealerToolset
 
 -- The place of the "Place your boxes" step in the list in HT.ShowWalkthrough: its button puts the
 -- guide away while the boxes are dragged and brings it back on the same step.
-local MOVE_STEP = 13
+local MOVE_STEP = 14
 local walk
 
 -- The same switch or slider as on the settings page (it reads and writes the same saved setting).
@@ -119,6 +119,11 @@ local function StepDebuffs()
         controls = { O("debOn"), O("debCombatOnly"), O("debHealerOnly", true), O("debStay"), O("debScale") } }
 end
 
+local function StepTrackers()
+    return { title = GetString(SI_FURYSHEALERTOOLSET_TRK_TITLE), intro = GetString(SI_FURYSHEALERTOOLSET_TRK_TIP),
+        controls = { O("trkOn"), O("trkCombatOnly"), O("trkHealerOnly", true), O("trkStay"), O("trkScale") } }
+end
+
 local function StepSets()
     return { title = GetString(SI_FURYSHEALERTOOLSET_SETS_TITLE), intro = GetString(SI_FURYSHEALERTOOLSET_SHOW_SETS_TIP),
         controls = { O("setsOn"), O("setsCombatOnly"), O("setsHealerOnly", true), O("setsStay"), O("setsScale") } }
@@ -214,7 +219,7 @@ function HT.ShowWalkthrough()
             title = GetString(SI_FURYSHEALERTOOLSET_WALK_TITLE), version = HT.version,
             -- MOVE_STEP (top of the file) is the place of StepMove here.
             steps = { StepWelcome(), StepWhere(), StepAlerts(), StepHeavy(), StepKeep(), StepOverheal(),
-                StepGrid(), StepDebuffs(), StepHorn(), StepSets(), StepSummary(), StepFacts(), StepMove(), StepTest(), StepDone() },
+                StepGrid(), StepDebuffs(), StepTrackers(), StepHorn(), StepSets(), StepSummary(), StepFacts(), StepMove(), StepTest(), StepDone() },
         })
     end
     walk:Show(1)

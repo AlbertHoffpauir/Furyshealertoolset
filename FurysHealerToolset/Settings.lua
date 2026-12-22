@@ -214,6 +214,16 @@ function HT.InitSettings()
               Slider("debScale", GetString(SI_FURYSHEALERTOOLSET_SIZE), GetString(SI_FURYSHEALERTOOLSET_SIZE_TIP), 50, 150, 5, Off("debOn")) },
         }, "debOn"),
 
+        Box(GetString(SI_FURYSHEALERTOOLSET_TRK_TITLE), GetString(SI_FURYSHEALERTOOLSET_TRK_TIP), {
+            { heading = GetString(SI_FURYSHEALERTOOLSET_WHAT_IT_SHOWS),
+              Switch("trkOn", GetString(SI_FURYSHEALERTOOLSET_TRK_SHOW), GetString(SI_FURYSHEALERTOOLSET_TRK_SHOW_TIP)),
+              { type = "button", name = GetString(SI_FURYSHEALERTOOLSET_TRK_PICK), tooltip = GetString(SI_FURYSHEALERTOOLSET_TRK_PICK_TIP),
+                func = function() HT.ShowPage("trackers") end, width = "half" } },
+            When("trk"),
+            { heading = GetString(SI_LIBFURY_W_LOOK),
+              Slider("trkScale", GetString(SI_FURYSHEALERTOOLSET_SIZE), GetString(SI_FURYSHEALERTOOLSET_SIZE_TIP), 50, 150, 5, Off("trkOn")) },
+        }, "trkOn"),
+
         Box(GetString(SI_FURYSHEALERTOOLSET_HORN), GetString(SI_FURYSHEALERTOOLSET_SHOW_HORN_TIP), {
             { heading = GetString(SI_FURYSHEALERTOOLSET_WHAT_IT_SHOWS),
               Switch("resOn", GetString(SI_FURYSHEALERTOOLSET_SHOW_HORN), GetString(SI_FURYSHEALERTOOLSET_SHOW_HORN_TIP)) },

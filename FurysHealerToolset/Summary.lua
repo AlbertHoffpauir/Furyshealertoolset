@@ -8,6 +8,10 @@
 --   synergies      the synergies you cast (the game doesn't tell addons who took them)
 --   overheal       the overheal trackers you turned on
 --   resources      your lowest magicka and stamina, and time spent dry
+--   healing graph  (2026.12.22.03, at the top) one bar per 5 seconds of raw healing; dips under
+--                  half your average in gold, deaths as red lines; a bar's tip names its time and
+--                  the skill that healed most in it
+--   your trackers  each tracker's time up (Trackers.lua). Shown, never judged.
 
 local HT = FurysHealerToolset
 
@@ -23,12 +27,81 @@ local function Seconds(ms)
     return string.format(GetString(SI_FURYSHEALERTOOLSET_SECONDS_SHORT), tostring(zo_round(ms / 100) / 10))
 end
 
+local WINDOW_SECONDS = 5   -- the graph's windows (Fight.lua WINDOW_MS)
+
 local function Pct(share) return zo_round((share or 0) * 100) .. "%" end
 
 local KIND = {
     hot = SI_FURYSHEALERTOOLSET_KIND_HOT, buff = SI_FURYSHEALERTOOLSET_KIND_BUFF, debuff = SI_FURYSHEALERTOOLSET_KIND_DEBUFF,
     synergy = SI_FURYSHEALERTOOLSET_KIND_SYNERGY, set = SI_FURYSHEALERTOOLSET_KIND_SET,
 }
+
+-- The healing graph, one canvas per window (the Fights tab, and a card's page 2).
+local charts = {}
+local GRAPH_H = 210
+local function Graph(L, f)
+    local g = f.graph
+    local win = L.win
+    if not g or #g.v < 2 or not win or not win.child then return end
+    local T = HT.Theme
+    local most, sum = 0, 0
+    for _, v in ipairs(g.v) do
+        if v > most then most = v end
+        sum = sum + v
+    end
+    if most <= 0 then return end
+    L.Add(GetString(SI_FURYSHEALERTOOLSET_GRAPH_TITLE), "title")
+    local chart = charts[win]
+    if not chart then
+        chart = LibFury.Chart.New(win:GetName() .. "Graph", win.child, T)
+        charts[win] = chart
+    end
+    local W = win.lineWidth
+    chart.control:SetDimensions(W, GRAPH_H)
+    chart:Clear()
+    local box = { x = 60, y = 14, w = W - 70, h = GRAPH_H - 50 }
+    local scale = chart:Grid(box, 0, most, most / 2, LibFury.Chart.Short)
+    local n = #g.v
+    local avg = sum / n
+    local slot = box.w / n
+    local bw = slot > 4 and slot - 2 or slot
+    local base = box.y + box.h
+    local secs = WINDOW_SECONDS
+    for w, v in ipairs(g.v) do
+        local x = box.x + (w - 1) * slot
+        local top = zo_round(scale(v))
+        local from, to = Clock((w - 1) * secs * 1000), Clock(math.min(w * secs * 1000, f.ms))
+        local tip
+        if v > 0 then
+            tip = string.format(GetString(SI_FURYSHEALERTOOLSET_GRAPH_TIP), from, to, HT.Theme.Short(v), g.top[w] ~= "" and g.top[w] or "-")
+        else
+            tip = string.format(GetString(SI_FURYSHEALERTOOLSET_GRAPH_TIP_NONE), from, to)
+        end
+        local dip = w < n and v < avg / 2
+        -- an empty window still gets a thin bar to point at
+        chart:Rect(zo_round(x), math.min(top, base - 2), math.max(1, bw), math.max(2, base - top), dip and T.WARN or T.VIOLET, 0.85, tip)
+    end
+    -- Your average: a dashed line.
+    local ya = zo_round(scale(avg))
+    local x = box.x
+    while x < box.x + box.w do
+        chart:Rect(x, ya, math.min(8, box.x + box.w - x), 1, T.TEXT, 0.8)
+        x = x + 14
+    end
+    chart:Text(box.x + box.w, ya - 20, GetString(SI_FURYSHEALERTOOLSET_GRAPH_AVG), { color = T.SUB, align = "right", font = LibFury.FONT_14 })
+    -- Deaths: a red line where each one fell.
+    for _, d in ipairs(f.deaths or {}) do
+        local dx = zo_round(box.x + math.min(1, d.at / math.max(f.ms, 1)) * box.w)
+        chart:Rect(dx - 1, box.y, 2, box.h, T.BAD, 1, string.format(GetString(SI_FURYSHEALERTOOLSET_DIED_AT), d.who, Clock(d.at)))
+        chart:Text(dx + 4, box.y, d.who, { color = T.BAD, font = LibFury.FONT_14, width = 160 })
+    end
+    -- Time along the bottom.
+    for k = 0, 4 do
+        chart:Text(zo_round(box.x + box.w * k / 4), base + 6, Clock(f.ms * k / 4), { color = T.SUB, align = "center", font = LibFury.FONT_14 })
+    end
+    L.Control(chart.control, 8)
+    L.Add(GetString(SI_FURYSHEALERTOOLSET_GRAPH_NOTE), "sub")
+end
 
 -- The Fights tab of the Healer Toolset window (Page.lua) draws these lines. Page.lua owns the
 -- Older and Newer buttons and asks HT.Fights for the place in the list.
@@ -49,6 +122,7 @@ function HT.Fights.Fill(L, given)
     end
     L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_FIGHT_HEAD), f.boss or f.zone, Clock(f.ms), HT.Theme.DateTime(f.time)), "sub")
     if f.build then L.Add(string.format(GetString(SI_LIBFURY_ARMORY_BUILD), f.build), "sub") end
+    Graph(L, f)
 
     L.Add(GetString(SI_FURYSHEALERTOOLSET_YOUR_CASTING), "title")
     L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_CPM_LINE), zo_round(f.cpm)))
@@ -120,6 +194,15 @@ function HT.Fights.Fill(L, given)
         L.Add(GetString(SI_FURYSHEALERTOOLSET_KEEP_TOOK_TITLE), "title")
         if #f.took == 0 then L.Add(GetString(SI_FURYSHEALERTOOLSET_TOOK_NONE), "sub") end
         for _, t in ipairs(f.took) do L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_TOOK_LINE), t.name, t.n)) end
+    end
+
+    if f.trk then
+        L.Add(GetString(SI_FURYSHEALERTOOLSET_TRK_TITLE), "title")
+        for _, t in ipairs(f.trk) do
+            L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_TRK_REPORT_LINE), t.name, HT.Trk.SideName(t.side),
+                t.read and Pct(t.pct) or "-"))
+        end
+        L.Add(GetString(SI_FURYSHEALERTOOLSET_TRK_REPORT_NOTE), "sub")
     end
 
     local sv = HT.SV()
