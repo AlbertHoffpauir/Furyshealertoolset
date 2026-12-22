@@ -2,7 +2,7 @@
 
 [CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [URL="https://www.esoui.com/downloads/info5106.html"]Account Sync[/URL]   |   [URL="https://www.esoui.com/downloads/info5236-FurysArmory.html"]Armory Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5131.html"]Command Center[/URL]   |   [URL="https://www.esoui.com/downloads/info5271-FurysDPSToolset.html"]DPS Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [COLOR="#A08CFF"][B]Healer Toolset[/B][/COLOR]   |   [URL="https://www.esoui.com/downloads/info5099.html"]Inventory Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5115.html"]Quality of Life[/URL]   |   [URL="https://www.esoui.com/downloads/info5134.html"]Tank Toolset[/URL][/SIZE][/CENTER]
 
-[CENTER][IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/banner.png[/IMG][/CENTER]
+[CENTER][IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/banner2.png[/IMG][/CENTER]
 
 [CENTER][COLOR="#FFB347"][B]Alpha test:[/B][/COLOR] this addon is still under development. If something is wrong, missing or gets in your way, please tell me in the comments.[/CENTER]
 
@@ -27,8 +27,10 @@ Healing in ESO means watching a lot of things at once. This addon puts what a he
 
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/icon-star.png[/IMG] [COLOR="#A08CFF"][B]Healer Qualification Card.[/B][/COLOR] A 10 minute test, three levels, and a code others can verify.
 
-[CENTER][IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/overview.png[/IMG]
-[SIZE="1"][I]The Healer Toolset window: Overview, Setup check, Fights, Test and Learn.[/I][/SIZE][/CENTER]
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]See it in game[/B][/COLOR][/FONT][/SIZE]
+[CENTER][URL="https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/see-1.jpg"][IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/see-1-small.jpg[/IMG][/URL] [URL="https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/see-2.jpg"][IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/see-2-small.jpg[/IMG][/URL]
+[URL="https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/see-3.jpg"][IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/see-3-small.jpg[/IMG][/URL] [URL="https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/see-4.jpg"][IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/see-4-small.jpg[/IMG][/URL]
+[SIZE="1"][I]Click a picture to see it full size. More pictures are at the top of this page.[/I][/SIZE][/CENTER]
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Start in one minute[/B][/COLOR][/FONT][/SIZE]
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/divider.png[/IMG]
