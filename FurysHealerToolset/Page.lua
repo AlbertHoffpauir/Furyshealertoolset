@@ -20,8 +20,8 @@ local tab = "overview"   -- the tab you are on: overview, setup, fights, test or
 local tabs, tabButtons = {}, {}
 
 local KIND = {
-    hot = FURYSHEALERTOOLSET_KIND_HOT, buff = FURYSHEALERTOOLSET_KIND_BUFF, debuff = FURYSHEALERTOOLSET_KIND_DEBUFF,
-    synergy = FURYSHEALERTOOLSET_KIND_SYNERGY, set = FURYSHEALERTOOLSET_KIND_SET,
+    hot = SI_FURYSHEALERTOOLSET_KIND_HOT, buff = SI_FURYSHEALERTOOLSET_KIND_BUFF, debuff = SI_FURYSHEALERTOOLSET_KIND_DEBUFF,
+    synergy = SI_FURYSHEALERTOOLSET_KIND_SYNERGY, set = SI_FURYSHEALERTOOLSET_KIND_SET,
 }
 
 local STATS = {
@@ -47,20 +47,20 @@ local function FillOverview(L, line)
     local sv = HT.SV()
 
     -- You
-    L.Add(GetString(FURYSHEALERTOOLSET_PAGE_YOU), "title")
-    L.Add(string.format(line, GetString(LIBFURY_W_GROUP_ROLE), RoleName()))
+    L.Add(GetString(SI_FURYSHEALERTOOLSET_PAGE_YOU), "title")
+    L.Add(string.format(line, GetString(SI_LIBFURY_W_GROUP_ROLE), RoleName()))
     local stepName
     for _, step in ipairs(HT.STEPS) do
         if step.key == sv.step then stepName = step.name end
     end
     if stepName then
-        L.Add(string.format(line, GetString(FURYSHEALERTOOLSET_WHERE_ARE_YOU), stepName))
+        L.Add(string.format(line, GetString(SI_FURYSHEALERTOOLSET_WHERE_ARE_YOU), stepName))
     else
-        L.Add(GetString(FURYSHEALERTOOLSET_PAGE_NO_STEP), "sub")
+        L.Add(GetString(SI_FURYSHEALERTOOLSET_PAGE_NO_STEP), "sub")
     end
 
     -- Your stats
-    L.Add(GetString(FURYSHEALERTOOLSET_PAGE_STATS), "title")
+    L.Add(GetString(SI_FURYSHEALERTOOLSET_PAGE_STATS), "title")
     for _, stat in ipairs(STATS) do
         local name = zo_strformat("<<1>>", GetString("SI_DERIVEDSTATS", stat))
         if stat == STAT_HEALING_DONE then
@@ -73,7 +73,7 @@ local function FillOverview(L, line)
     end
 
     -- What you give
-    L.Add(GetString(FURYSHEALERTOOLSET_PAGE_GIVES), "title")
+    L.Add(GetString(SI_FURYSHEALERTOOLSET_PAGE_GIVES), "title")
     local _, current = HT.Fight.Current()
     -- out of a fight the bars are read again every 10 s, not on every one-second refresh
     local nowMs = GetFrameTimeMilliseconds()
@@ -81,17 +81,17 @@ local function FillOverview(L, line)
         HT.pageScan, HT.pageScanAt = HT.Skills.Cached(), nowMs
     end
     local sk = current or HT.pageScan
-    if #sk.rows == 0 then L.Add(GetString(FURYSHEALERTOOLSET_NOTHING_FOUND_ON_BARS), "sub") end
+    if #sk.rows == 0 then L.Add(GetString(SI_FURYSHEALERTOOLSET_NOTHING_FOUND_ON_BARS), "sub") end
     for _, row in ipairs(sk.rows) do
         L.Add(string.format(line, row.name, GetString(KIND[row.kind])))
     end
 
     -- Parts
-    L.Add(GetString(FURYSHEALERTOOLSET_PAGE_PARTS), "title")
+    L.Add(GetString(SI_FURYSHEALERTOOLSET_PAGE_PARTS), "title")
     local parts = {
-        { sv.alertsOn, FURYSHEALERTOOLSET_ALERTS }, { sv.keepOn, FURYSHEALERTOOLSET_KEEP_TITLE },
-        { sv.gridOn, FURYSHEALERTOOLSET_GRID_TITLE }, { sv.resOn, FURYSHEALERTOOLSET_HORN },
-        { sv.summaryOn, FURYSHEALERTOOLSET_FIGHT_SUMMARY },
+        { sv.alertsOn, SI_FURYSHEALERTOOLSET_ALERTS }, { sv.keepOn, SI_FURYSHEALERTOOLSET_KEEP_TITLE },
+        { sv.gridOn, SI_FURYSHEALERTOOLSET_GRID_TITLE }, { sv.resOn, SI_FURYSHEALERTOOLSET_HORN },
+        { sv.summaryOn, SI_FURYSHEALERTOOLSET_FIGHT_SUMMARY },
     }
     for _, part in ipairs(parts) do
         L.Add(string.format(line, GetString(part[2]), GetString(part[1] and SI_CHECK_BUTTON_ON or SI_CHECK_BUTTON_OFF)),
@@ -99,33 +99,33 @@ local function FillOverview(L, line)
     end
 
     -- Last fight
-    L.Add(GetString(FURYSHEALERTOOLSET_PAGE_LAST_FIGHT), "title")
+    L.Add(GetString(SI_FURYSHEALERTOOLSET_PAGE_LAST_FIGHT), "title")
     local f = sv.fights[1]
     if f then
-        L.Add(string.format(GetString(FURYSHEALERTOOLSET_FIGHT_HEAD), f.boss or f.zone, Clock(f.ms), T.DateTime(f.time)), "sub")
-        L.Add(string.format(GetString(FURYSHEALERTOOLSET_CPM_LINE), zo_round(f.cpm)))
-        L.Add(string.format(GetString(FURYSHEALERTOOLSET_HEALING_LINE), T.Short(f.healing), T.Short(f.hps)))
-        L.Add(string.format(GetString(FURYSHEALERTOOLSET_OVERHEAL_LINE), Pct(f.overPct)))
-        L.Add(string.format(GetString(FURYSHEALERTOOLSET_DEATHS_N), #f.deaths), #f.deaths > 0 and "bad" or nil)
+        L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_FIGHT_HEAD), f.boss or f.zone, Clock(f.ms), T.DateTime(f.time)), "sub")
+        L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_CPM_LINE), zo_round(f.cpm)))
+        L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_HEALING_LINE), T.Short(f.healing), T.Short(f.hps)))
+        L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_OVERHEAL_LINE), Pct(f.overPct)))
+        L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_DEATHS_N), #f.deaths), #f.deaths > 0 and "bad" or nil)
     else
-        L.Add(sv.summaryOn and GetString(FURYSHEALERTOOLSET_NO_FIGHTS_YET) or GetString(FURYSHEALERTOOLSET_SUMMARY_OFF), "sub")
+        L.Add(sv.summaryOn and GetString(SI_FURYSHEALERTOOLSET_NO_FIGHTS_YET) or GetString(SI_FURYSHEALERTOOLSET_SUMMARY_OFF), "sub")
     end
 
     -- Healer test
-    L.Add(GetString(FURYSHEALERTOOLSET_HEALER_TEST), "title")
+    L.Add(GetString(SI_FURYSHEALERTOOLSET_HEALER_TEST), "title")
     local card = sv.cards and sv.cards[1]
     if card then
-        local tiers = { GetString(LIBFURY_W_BASIC), GetString(LIBFURY_W_ADVANCED), GetString(LIBFURY_W_EXPERT) }
-        L.Add(string.format(GetString(FURYSHEALERTOOLSET_CARD_LEVEL), tiers[card.tier] or "", card.number or 0), "good")
+        local tiers = { GetString(SI_LIBFURY_W_BASIC), GetString(SI_LIBFURY_W_ADVANCED), GetString(SI_LIBFURY_W_EXPERT) }
+        L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_CARD_LEVEL), tiers[card.tier] or "", card.number or 0), "good")
         L.Add(T.DateTime(card.time), "sub")
     else
-        L.Add(GetString(FURYSHEALERTOOLSET_PAGE_NO_CARD), "sub")
+        L.Add(GetString(SI_FURYSHEALERTOOLSET_PAGE_NO_CARD), "sub")
     end
 end
 
 local function Fill()
     local L = HT.Lines(win)
-    local line = GetString(FURYSHEALERTOOLSET_PAGE_LINE)
+    local line = GetString(SI_FURYSHEALERTOOLSET_PAGE_LINE)
     if tab == "setup" then
         HT.Setup.Fill(L, line)
     elseif tab == "fights" then
@@ -134,7 +134,7 @@ local function Fill()
         win.prev:SetEnabled(shown < count)
         win.next:SetEnabled(shown > 1)
         local text = ""
-        if count > 0 then text = string.format(GetString(FURYSHEALERTOOLSET_FIGHT_N_OF), shown, count) end
+        if count > 0 then text = string.format(GetString(SI_FURYSHEALERTOOLSET_FIGHT_N_OF), shown, count) end
         win.count:SetText(text)
     elseif tab == "test" then
         HT.Test.Fill(L)
@@ -178,24 +178,24 @@ local function Build()
     local title = win:GetNamedChild("Title")
     T.SetTitle(win, HT.title, HT.version)
     local close = win:GetNamedChild("Close")
-    local start = T.StartButton(win, function() HT.ShowWalkthrough() end, GetString(FURYSHEALERTOOLSET_START_HERE_TIP), title)
-    local gear = T.Gear(win, close, HT.OpenSettings, GetString(FURYSHEALERTOOLSET_SETTINGS_TIP))
+    local start = T.StartButton(win, function() HT.ShowWalkthrough() end, GetString(SI_FURYSHEALERTOOLSET_START_HERE_TIP), title)
+    local gear = T.Gear(win, close, HT.OpenSettings, GetString(SI_FURYSHEALERTOOLSET_SETTINGS_TIP))
     T.TitleIcons(win, gear, start)
 
-    local summary = Button("Summary", GetString(FURYSHEALERTOOLSET_FIGHT_SUMMARY), GetString(FURYSHEALERTOOLSET_FIGHT_SUMMARY_TIP),
+    local summary = Button("Summary", GetString(SI_FURYSHEALERTOOLSET_FIGHT_SUMMARY), GetString(SI_FURYSHEALERTOOLSET_FIGHT_SUMMARY_TIP),
         function() HT.ShowSummary() end)
     summary:SetAnchor(BOTTOMLEFT, win, BOTTOMLEFT, 20, -16)
-    local cards = Button("Cards", GetString(FURYSHEALERTOOLSET_MY_CARDS), GetString(FURYSHEALERTOOLSET_MY_CARDS_TIP),
+    local cards = Button("Cards", GetString(SI_FURYSHEALERTOOLSET_MY_CARDS), GetString(SI_FURYSHEALERTOOLSET_MY_CARDS_TIP),
         function() HT.Test.ShowLastCard() end)
     cards:SetAnchor(LEFT, summary, RIGHT, 10, 0)
-    local move = Button("Move", GetString(FURYSHEALERTOOLSET_MOVE_BOXES), GetString(FURYSHEALERTOOLSET_MOVE_BOXES_TIP),
+    local move = Button("Move", GetString(SI_FURYSHEALERTOOLSET_MOVE_BOXES), GetString(SI_FURYSHEALERTOOLSET_MOVE_BOXES_TIP),
         function() HT.Theme.StartMoving() end)
     move:SetAnchor(LEFT, cards, RIGHT, 10, 0)
 
     -- Tabs under the title bar; the page scrolls below them.
-    local TABS = { { "overview", FURYSHEALERTOOLSET_TAB_OVERVIEW }, { "setup", FURYSHEALERTOOLSET_TAB_SETUP },
-        { "fights", FURYSHEALERTOOLSET_FIGHT_SUMMARY }, { "test", FURYSHEALERTOOLSET_TAB_TEST },
-        { "learn", FURYSHEALERTOOLSET_TAB_LEARN } }
+    local TABS = { { "overview", SI_FURYSHEALERTOOLSET_TAB_OVERVIEW }, { "setup", SI_FURYSHEALERTOOLSET_TAB_SETUP },
+        { "fights", SI_FURYSHEALERTOOLSET_FIGHT_SUMMARY }, { "test", SI_FURYSHEALERTOOLSET_TAB_TEST },
+        { "learn", SI_FURYSHEALERTOOLSET_TAB_LEARN } }
     local previous
     for _, t in ipairs(TABS) do
         local key = t[1]
@@ -217,29 +217,29 @@ local function Build()
     body:SetAnchor(TOPLEFT, win, TOPLEFT, 20, 98)
     body:SetAnchor(BOTTOMRIGHT, win, BOTTOMRIGHT, -16, -64)
 
-    local again = Button("Again", GetString(FURYSHEALERTOOLSET_SETUP_AGAIN), GetString(FURYSHEALERTOOLSET_SETUP_AGAIN_TIP), Fill)
+    local again = Button("Again", GetString(SI_FURYSHEALERTOOLSET_SETUP_AGAIN), GetString(SI_FURYSHEALERTOOLSET_SETUP_AGAIN_TIP), Fill)
     again:SetAnchor(BOTTOMLEFT, win, BOTTOMLEFT, 20, -16)
-    local copy = Button("Copy", GetString(FURYSHEALERTOOLSET_SETUP_COPY), GetString(FURYSHEALERTOOLSET_SETUP_COPY_TIP), function()
-        HT.ShowText(GetString(FURYSHEALERTOOLSET_TAB_SETUP), GetString(FURYSHEALERTOOLSET_SETUP_COPY_HINT), HT.Setup.Text(), true)
+    local copy = Button("Copy", GetString(SI_FURYSHEALERTOOLSET_SETUP_COPY), GetString(SI_FURYSHEALERTOOLSET_SETUP_COPY_TIP), function()
+        HT.ShowText(GetString(SI_FURYSHEALERTOOLSET_TAB_SETUP), GetString(SI_FURYSHEALERTOOLSET_SETUP_COPY_HINT), HT.Setup.Text(), true)
     end)
     copy:SetAnchor(LEFT, again, RIGHT, 10, 0)
 
     -- Fights tab: Older, Newer and the place in the list
-    win.prev = Button("Prev", GetString(FURYSHEALERTOOLSET_OLDER), GetString(FURYSHEALERTOOLSET_OLDER_TIP),
+    win.prev = Button("Prev", GetString(SI_FURYSHEALERTOOLSET_OLDER), GetString(SI_FURYSHEALERTOOLSET_OLDER_TIP),
         function() HT.Fights.Step(1); Fill() end)
     win.prev:SetAnchor(BOTTOMLEFT, win, BOTTOMLEFT, 20, -16)
-    win.next = Button("Next", GetString(FURYSHEALERTOOLSET_NEWER), GetString(FURYSHEALERTOOLSET_NEWER_TIP),
+    win.next = Button("Next", GetString(SI_FURYSHEALERTOOLSET_NEWER), GetString(SI_FURYSHEALERTOOLSET_NEWER_TIP),
         function() HT.Fights.Step(-1); Fill() end)
     win.next:SetAnchor(LEFT, win.prev, RIGHT, 10, 0)
     win.count = HT.Label(NAME .. "Count", win, 16, T.SUB, TEXT_ALIGN_RIGHT)
     win.count:SetAnchor(BOTTOMRIGHT, win, BOTTOMRIGHT, -24, -20)
 
     -- Test tab: Start the test and My cards
-    win.start = Button("Start", GetString(FURYSHEALERTOOLSET_START_TEST), GetString(FURYSHEALERTOOLSET_START_TEST_TIP),
+    win.start = Button("Start", GetString(SI_FURYSHEALERTOOLSET_START_TEST), GetString(SI_FURYSHEALERTOOLSET_START_TEST_TIP),
         function() HT.Test.Start() end)
     win.start:SetDimensions(200, 30)
     win.start:SetAnchor(BOTTOMLEFT, win, BOTTOMLEFT, 20, -16)
-    local testCards = Button("TestCards", GetString(FURYSHEALERTOOLSET_MY_CARDS), GetString(FURYSHEALERTOOLSET_MY_CARDS_TIP),
+    local testCards = Button("TestCards", GetString(SI_FURYSHEALERTOOLSET_MY_CARDS), GetString(SI_FURYSHEALERTOOLSET_MY_CARDS_TIP),
         function() HT.Test.ShowLastCard() end)
     testCards:SetAnchor(LEFT, win.start, RIGHT, 10, 0)
 

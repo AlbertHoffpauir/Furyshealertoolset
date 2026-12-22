@@ -686,5 +686,5 @@ local debugOn = false
 function HT.Debug() return debugOn end
 function HT.ToggleDebug()
     debugOn = not debugOn
-    HT.Msg(debugOn and GetString(FURYSHEALERTOOLSET_DEBUG_ON) or GetString(FURYSHEALERTOOLSET_DEBUG_OFF))
+    HT.Msg(debugOn and GetString(SI_FURYSHEALERTOOLSET_DEBUG_ON) or GetString(SI_FURYSHEALERTOOLSET_DEBUG_OFF))
 end

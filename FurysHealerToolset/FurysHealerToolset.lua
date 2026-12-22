@@ -17,7 +17,7 @@ local HT = FurysHealerToolset
 
 HT.name    = "FurysHealerToolset"
 HT.title   = "Fury's Healer Toolset"
-HT.version = "2026.12.21.15"
+HT.version = "2026.12.21.16"
 
 local defaults = {
     welcomed = false,
@@ -368,7 +368,7 @@ function HT.ResetPlaces()
         sv[key] = defaults[key]
     end
     HT.RefreshAll()
-    HT.Msg(GetString(FURYSHEALERTOOLSET_BOXES_ARE_BACK_IN_THEIR_FIRST_PLACES))
+    HT.Msg(GetString(SI_FURYSHEALERTOOLSET_BOXES_ARE_BACK_IN_THEIR_FIRST_PLACES))
 end
 
 ------------------------------------------------------------------------------
@@ -377,14 +377,14 @@ end
 -- in the steps before it.
 ------------------------------------------------------------------------------
 HT.STEPS = {
-    { key = "start",   name = GetString(FURYSHEALERTOOLSET_STEP_STARTING_OUT),
-      text = GetString(FURYSHEALERTOOLSET_STEP_STARTING_OUT_TEXT),
+    { key = "start",   name = GetString(SI_FURYSHEALERTOOLSET_STEP_STARTING_OUT),
+      text = GetString(SI_FURYSHEALERTOOLSET_STEP_STARTING_OUT_TEXT),
       on = { "alertsOn", "heavySelf", "keepOn", "keepLapse", "resOn", "summaryOn", "summaryOpen" } },
-    { key = "dungeon", name = GetString(FURYSHEALERTOOLSET_STEP_DUNGEONS),
-      text = GetString(FURYSHEALERTOOLSET_STEP_DUNGEONS_TEXT),
+    { key = "dungeon", name = GetString(SI_FURYSHEALERTOOLSET_STEP_DUNGEONS),
+      text = GetString(SI_FURYSHEALERTOOLSET_STEP_DUNGEONS_TEXT),
       on = { "gridOn", "debOn", "keepCasting" } },
-    { key = "trial",   name = GetString(LIBFURY_W_TRIALS),
-      text = GetString(FURYSHEALERTOOLSET_STEP_TRIALS_TEXT),
+    { key = "trial",   name = GetString(SI_LIBFURY_W_TRIALS),
+      text = GetString(SI_FURYSHEALERTOOLSET_STEP_TRIALS_TEXT),
       on = { "heavyGroup", "setsOn", "keepPotion" } },
 }
 
@@ -396,7 +396,7 @@ function HT.PickStep(index)
     sv.step = step.key
     HT.RefreshPage("overview")
     HT.RefreshPage("learn")
-    HT.Msg(string.format(GetString(FURYSHEALERTOOLSET_STEP_DONE), step.name))
+    HT.Msg(string.format(GetString(SI_FURYSHEALERTOOLSET_STEP_DONE), step.name))
 end
 
 -- True when the step you picked (or an earlier one) suggests this switch. Before you pick, the
@@ -427,33 +427,33 @@ end
 -- Start here itself is the walkthrough in Walkthrough.lua.
 ------------------------------------------------------------------------------
 HT.START_SECTIONS = {
-    { title = GetString(FURYSHEALERTOOLSET_GUIDE_1_TITLE), lines = {
-        GetString(FURYSHEALERTOOLSET_GUIDE_1_A), GetString(FURYSHEALERTOOLSET_GUIDE_1_B), GetString(FURYSHEALERTOOLSET_GUIDE_1_C) } },
-    { title = GetString(FURYSHEALERTOOLSET_GUIDE_2_TITLE), lines = {
-        GetString(FURYSHEALERTOOLSET_GUIDE_2_A), GetString(FURYSHEALERTOOLSET_GUIDE_2_B), GetString(FURYSHEALERTOOLSET_GUIDE_2_C) } },
-    { title = GetString(FURYSHEALERTOOLSET_GUIDE_3_TITLE), lines = {
-        GetString(FURYSHEALERTOOLSET_GUIDE_3_A), GetString(FURYSHEALERTOOLSET_GUIDE_3_B), GetString(FURYSHEALERTOOLSET_GUIDE_3_C) } },
-    { title = GetString(FURYSHEALERTOOLSET_GUIDE_4_TITLE), lines = {
-        GetString(FURYSHEALERTOOLSET_GUIDE_4_A), GetString(FURYSHEALERTOOLSET_GUIDE_4_B) } },
-    { title = GetString(FURYSHEALERTOOLSET_GUIDE_5_TITLE), lines = {
-        GetString(FURYSHEALERTOOLSET_GUIDE_5_A) } },
-    { title = GetString(FURYSHEALERTOOLSET_GUIDE_6_TITLE), lines = {
-        GetString(FURYSHEALERTOOLSET_GUIDE_6_A), GetString(FURYSHEALERTOOLSET_GUIDE_6_B), GetString(FURYSHEALERTOOLSET_GUIDE_6_C) } },
-    { title = GetString(FURYSHEALERTOOLSET_GUIDE_7_TITLE), lines = {
-        GetString(FURYSHEALERTOOLSET_GUIDE_7_A), GetString(FURYSHEALERTOOLSET_GUIDE_7_B) } },
-    { title = GetString(FURYSHEALERTOOLSET_GUIDE_8_TITLE), lines = {
-        GetString(FURYSHEALERTOOLSET_GUIDE_8_A) } },
+    { title = GetString(SI_FURYSHEALERTOOLSET_GUIDE_1_TITLE), lines = {
+        GetString(SI_FURYSHEALERTOOLSET_GUIDE_1_A), GetString(SI_FURYSHEALERTOOLSET_GUIDE_1_B), GetString(SI_FURYSHEALERTOOLSET_GUIDE_1_C) } },
+    { title = GetString(SI_FURYSHEALERTOOLSET_GUIDE_2_TITLE), lines = {
+        GetString(SI_FURYSHEALERTOOLSET_GUIDE_2_A), GetString(SI_FURYSHEALERTOOLSET_GUIDE_2_B), GetString(SI_FURYSHEALERTOOLSET_GUIDE_2_C) } },
+    { title = GetString(SI_FURYSHEALERTOOLSET_GUIDE_3_TITLE), lines = {
+        GetString(SI_FURYSHEALERTOOLSET_GUIDE_3_A), GetString(SI_FURYSHEALERTOOLSET_GUIDE_3_B), GetString(SI_FURYSHEALERTOOLSET_GUIDE_3_C) } },
+    { title = GetString(SI_FURYSHEALERTOOLSET_GUIDE_4_TITLE), lines = {
+        GetString(SI_FURYSHEALERTOOLSET_GUIDE_4_A), GetString(SI_FURYSHEALERTOOLSET_GUIDE_4_B) } },
+    { title = GetString(SI_FURYSHEALERTOOLSET_GUIDE_5_TITLE), lines = {
+        GetString(SI_FURYSHEALERTOOLSET_GUIDE_5_A) } },
+    { title = GetString(SI_FURYSHEALERTOOLSET_GUIDE_6_TITLE), lines = {
+        GetString(SI_FURYSHEALERTOOLSET_GUIDE_6_A), GetString(SI_FURYSHEALERTOOLSET_GUIDE_6_B), GetString(SI_FURYSHEALERTOOLSET_GUIDE_6_C) } },
+    { title = GetString(SI_FURYSHEALERTOOLSET_GUIDE_7_TITLE), lines = {
+        GetString(SI_FURYSHEALERTOOLSET_GUIDE_7_A), GetString(SI_FURYSHEALERTOOLSET_GUIDE_7_B) } },
+    { title = GetString(SI_FURYSHEALERTOOLSET_GUIDE_8_TITLE), lines = {
+        GetString(SI_FURYSHEALERTOOLSET_GUIDE_8_A) } },
 }
 
 local startReady = false
 function HT.ShowGuide()
     local win = FurysHealerToolset_StartHere
     local T = HT.Theme
-    T.StartPage(win, GetString(FURYSHEALERTOOLSET_GUIDE_INTRO), HT.START_SECTIONS)
+    T.StartPage(win, GetString(SI_FURYSHEALERTOOLSET_GUIDE_INTRO), HT.START_SECTIONS)
     if not startReady then
         startReady = true
         T.SetTitle(win, HT.title, HT.version)
-        local gear = T.Gear(win, win:GetNamedChild("Close"), HT.OpenSettings, GetString(FURYSHEALERTOOLSET_SETTINGS_TIP))
+        local gear = T.Gear(win, win:GetNamedChild("Close"), HT.OpenSettings, GetString(SI_FURYSHEALERTOOLSET_SETTINGS_TIP))
         T.TitleIcons(win, gear)
     end
 end
@@ -478,8 +478,8 @@ function HT.ShowAlpha()
     local function Next()
         if HT.SV().walkthroughPending then HT.ShowWalkthrough() end
     end
-    HT.Theme.Confirm(GetString(FURYSHEALERTOOLSET_ALPHA_TITLE), GetString(FURYSHEALERTOOLSET_ALPHA_TEXT),
-        GetString(FURYSHEALERTOOLSET_ALPHA_OPEN),
+    HT.Theme.Confirm(GetString(SI_FURYSHEALERTOOLSET_ALPHA_TITLE), GetString(SI_FURYSHEALERTOOLSET_ALPHA_TEXT),
+        GetString(SI_FURYSHEALERTOOLSET_ALPHA_OPEN),
         function() RequestOpenUnsafeURL(HT.COMMENTS_URL) Next() end, Next)
 end
 
@@ -491,10 +491,10 @@ end
 -- Slash commands: /furyheal, and /fheal when no other addon has it.
 ------------------------------------------------------------------------------
 local function Help()
-    HT.Msg(string.format(GetString(LIBFURY_W_N_VN_COMMANDS_2), HT.title, HT.version))
-    for _, id in ipairs({ FURYSHEALERTOOLSET_HELP_MAIN, FURYSHEALERTOOLSET_HELP_GUIDE, FURYSHEALERTOOLSET_HELP_PAGE, FURYSHEALERTOOLSET_HELP_SETTINGS, FURYSHEALERTOOLSET_HELP_FIGHT,
-        FURYSHEALERTOOLSET_HELP_TEST, FURYSHEALERTOOLSET_HELP_CARD, FURYSHEALERTOOLSET_HELP_VERIFY,
-        FURYSHEALERTOOLSET_HELP_MOVE, FURYSHEALERTOOLSET_HELP_SKILLS, FURYSHEALERTOOLSET_HELP_IDS, FURYSHEALERTOOLSET_HELP_DEBUG }) do
+    HT.Msg(string.format(GetString(SI_LIBFURY_W_N_VN_COMMANDS_2), HT.title, HT.version))
+    for _, id in ipairs({ SI_FURYSHEALERTOOLSET_HELP_MAIN, SI_FURYSHEALERTOOLSET_HELP_GUIDE, SI_FURYSHEALERTOOLSET_HELP_PAGE, SI_FURYSHEALERTOOLSET_HELP_SETTINGS, SI_FURYSHEALERTOOLSET_HELP_FIGHT,
+        SI_FURYSHEALERTOOLSET_HELP_TEST, SI_FURYSHEALERTOOLSET_HELP_CARD, SI_FURYSHEALERTOOLSET_HELP_VERIFY,
+        SI_FURYSHEALERTOOLSET_HELP_MOVE, SI_FURYSHEALERTOOLSET_HELP_SKILLS, SI_FURYSHEALERTOOLSET_HELP_IDS, SI_FURYSHEALERTOOLSET_HELP_DEBUG }) do
         HT.Msg(GetString(id))
     end
 end
@@ -548,7 +548,7 @@ local function LogOff()
         sv.logByUs = nil
         if IsEncounterLogEnabled() then
             SetEncounterLogEnabled(false)
-            HT.Msg(GetString(FURYSHEALERTOOLSET_ENCLOG_OFF))
+            HT.Msg(GetString(SI_FURYSHEALERTOOLSET_ENCLOG_OFF))
         end
     end
 end
@@ -568,7 +568,7 @@ local function EncounterLog()
         if not IsEncounterLogEnabled() then
             SetEncounterLogEnabled(true)
             sv.logByUs = true
-            HT.Msg(GetString(FURYSHEALERTOOLSET_ENCLOG_ON))
+            HT.Msg(GetString(SI_FURYSHEALERTOOLSET_ENCLOG_ON))
         end
     else
         logZone = nil
@@ -597,7 +597,7 @@ end)
 ------------------------------------------------------------------------------
 local function OnPlayerActivated()
     EVENT_MANAGER:UnregisterForEvent(HT.name, EVENT_PLAYER_ACTIVATED)
-    HT.Theme.Welcome(sv, "welcomed", GetString(FURYSHEALERTOOLSET_WELCOME))
+    HT.Theme.Welcome(sv, "welcomed", GetString(SI_FURYSHEALERTOOLSET_WELCOME))
     -- 2026.12.21.04 (Command Center review B1): the "Before the pull" tile in Fury's Command Center
     -- (an optional addon), shared with Tank Toolset through LibFury: food, mundus, empty skill and
     -- champion slots, only while you queue or are grouped in a dungeon or trial.

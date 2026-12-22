@@ -1,5 +1,8 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.21.16
+- Text ids now start with SI_ like the game's own (thanks to Baertram). Nothing you see changes. Needs LibFury 2026.12.21.30.
+
 ## 2026.12.21.15
 - The jump icons to your other Fury addons now show in the title bar of the Healer Toolset window.
 
