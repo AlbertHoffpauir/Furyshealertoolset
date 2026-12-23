@@ -1,5 +1,8 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.23.03
+- Setup check, mundus line: the Divines bonus is read right on German, French, Spanish and Russian clients (a "9,1 %" was read as 91).
+
 ## 2026.12.23.02
 - Set timers: your gear and skills are no longer read in full (about 7 ms) each time the box asks; the kept copy is used until bars or gear change.
 - Group buffs, What to keep up, Trackers and Resources do no reading or drawing while they cannot show (Only in combat, other role, not grouped).
