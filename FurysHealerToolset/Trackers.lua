@@ -122,6 +122,13 @@ end
 local function Update()
     local T = HT.Theme
     local sv = HT.SV()
+    -- 2026.12.23.02 (full review C2): a box that cannot show does no reading and no drawing.
+    -- What was up is forgotten, so no drop sound plays when the box comes back.
+    if not sv.moving and not HT.WhenOk("trk") then
+        if next(wasUp) then wasUp = {} end
+        b.Show(false)
+        return
+    end
     local fighting = IsUnitInCombat("player")
     local n = 0
     for _, t in ipairs(List()) do

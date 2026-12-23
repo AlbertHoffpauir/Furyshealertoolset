@@ -341,7 +341,10 @@ end
 HT.Fight.OnEnd(function(record)
     local sv = HT.SV()
     HT.NoteFightEnded()
-    if record.kept and sv.summaryOpen and not HT.Test.Running() then
+    -- 2026.12.23.02 (full review C9): the report does not open by itself (and take the mouse)
+    -- while you are fighting again or dead. It is saved either way: /fheal, Fights tab.
+    if record.kept and sv.summaryOpen and not HT.Test.Running()
+       and not IsUnitInCombat("player") and not IsUnitDead("player") then
         HT.ShowSummary(1)
     else
         HT.RefreshPage("fights")

@@ -1,5 +1,10 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.23.02
+- Set timers: your gear and skills are no longer read in full (about 7 ms) each time the box asks; the kept copy is used until bars or gear change.
+- Group buffs, What to keep up, Trackers and Resources do no reading or drawing while they cannot show (Only in combat, other role, not grouped).
+- The fight report no longer opens by itself while you are in the next fight or dead. It is saved as before.
+
 ## 2026.12.23.01
 - Faster first minute after a login or /reloadui: the window is made ahead of time only when this character opened it in the last 7 days (needs LibFury 2026.12.23.03).
 
