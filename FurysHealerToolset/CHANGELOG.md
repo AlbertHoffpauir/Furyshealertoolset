@@ -1,5 +1,8 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.23.01
+- Faster first minute after a login or /reloadui: the window is made ahead of time only when this character opened it in the last 7 days (needs LibFury 2026.12.23.03).
+
 ## 2026.12.22.04
 - Shorter freeze when the world shows after a login: the boxes you have turned on are made one at a time right after the load instead of during it.
 
