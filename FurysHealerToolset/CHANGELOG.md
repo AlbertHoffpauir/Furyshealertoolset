@@ -1,5 +1,8 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.23.04
+- A death during a fight no longer reads as running dry: lowest magicka and stamina, time dry and the "Magicka at 0%" alert leave out the time you were dead.
+
 ## 2026.12.23.03
 - Setup check, mundus line: the Divines bonus is read right on German, French, Spanish and Russian clients (a "9,1 %" was read as 91).
 
