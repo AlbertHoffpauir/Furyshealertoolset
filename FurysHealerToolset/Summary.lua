@@ -18,10 +18,7 @@ local HT = FurysHealerToolset
 local NAME = "FurysHealerToolset_Summary"
 local shown = 1
 
-local function Clock(ms)
-    local s = math.floor(math.max(ms, 0) / 1000)
-    return string.format("%d:%02d", math.floor(s / 60), s % 60)
-end
+local Clock = LibFury.Clock
 
 local function Seconds(ms)
     return string.format(GetString(SI_FURYSHEALERTOOLSET_SECONDS_SHORT), tostring(zo_round(ms / 100) / 10))

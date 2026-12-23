@@ -1,5 +1,8 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.23.05
+- The qualification test's verify-code maths, card trimming and clock text now come from LibFury, shared with the other role toolsets. Codes of old cards read as before (checked on 20,000 made-up cards). Needs LibFury 2026.12.23.07.
+
 ## 2026.12.23.04
 - A death during a fight no longer reads as running dry: lowest magicka and stamina, time dry and the "Magicka at 0%" alert leave out the time you were dead.
 

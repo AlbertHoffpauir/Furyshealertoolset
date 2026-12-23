@@ -366,10 +366,7 @@ local function SeenRow(win, i)
     return row
 end
 
-local function Clock(ms)
-    local sec = math.floor(math.max(ms or 0, 0) / 1000)
-    return string.format("%d:%02d", math.floor(sec / 60), sec % 60)
-end
+local Clock = LibFury.Clock
 
 local function Pct(share) return zo_round((share or 0) * 100) .. "%" end
 

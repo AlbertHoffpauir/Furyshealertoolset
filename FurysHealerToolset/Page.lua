@@ -31,10 +31,7 @@ local STATS = {
     STAT_STAMINA_MAX, STAT_STAMINA_REGEN_COMBAT,
 }
 
-local function Clock(ms)
-    local s = math.floor(math.max(ms or 0, 0) / 1000)
-    return string.format("%d:%02d", math.floor(s / 60), s % 60)
-end
+local Clock = LibFury.Clock
 
 local function Pct(share) return zo_round((share or 0) * 100) .. "%" end
 
