@@ -1,5 +1,8 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.22.04
+- Shorter freeze when the world shows after a login: the boxes you have turned on are made one at a time right after the load instead of during it.
+
 ## 2026.12.22.03
 - **Your trackers**: a new Trackers tab lists the effects the game showed in your last fight, on you, on the group or on the enemy. Tick one to track it (up to 12). Each tracker can show only when missing, count only yours, play a sound when it drops, or show only in combat. A new **Your trackers** box shows them in the fight (seconds left, a red x when missing, how many group members have a group effect), and the Fights tab lists each one's time up. `/fheal trackers` opens the tab.
 - **Healing graph** at the top of the Fights tab: one bar per 5 seconds of raw healing, dips in gold, deaths as red lines. Point at a bar for its time and the skill that healed most. Fights saved before this build have no graph.
