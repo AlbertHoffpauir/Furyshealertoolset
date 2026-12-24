@@ -1,5 +1,5 @@
 Fury's Healer Toolset: notes for translators, one per text id (id, a tab, then the note).
 The texts themselves are in the addon folder: lang/strings.lua (English) and lang/<language>.lua.
 Note format: where it shows | length limit | what it is about.
-
-
+SI_BINDING_NAME_FURYSHEALERTOOLSET_GUIDE	key binding | ~40 chars | opens What each part does
+SI_BINDING_NAME_FURYSHEALERTOOLSET_CLOSE	key binding | ~50 chars | same as the close command
