@@ -39,7 +39,6 @@ SI_FURYSHEALERTOOLSET_HELP_SKILLS = "/fheal skills  вывести, что ад�
 SI_FURYSHEALERTOOLSET_KIND_HOT = "исцеление со временем",
 SI_FURYSHEALERTOOLSET_KIND_BUFF = "положительный эффект",
 SI_FURYSHEALERTOOLSET_KIND_DEBUFF = "отрицательный эффект",
-SI_FURYSHEALERTOOLSET_KIND_SYNERGY = "синергия",
 SI_FURYSHEALERTOOLSET_KIND_SET = "комплект",
 SI_FURYSHEALERTOOLSET_FIGHT_SUMMARY_TIP = "Ваши последние бои: применения, смерти с разбором, что вы поддерживали, синергии и ресурсы.",
 SI_FURYSHEALERTOOLSET_PLAYERS = "Игроки",

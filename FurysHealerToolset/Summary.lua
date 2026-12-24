@@ -16,7 +16,7 @@ local function Pct(share) return zo_round((share or 0) * 100) .. "%" end
 
 local KIND = {
     hot = SI_FURYSHEALERTOOLSET_KIND_HOT, buff = SI_FURYSHEALERTOOLSET_KIND_BUFF, debuff = SI_FURYSHEALERTOOLSET_KIND_DEBUFF,
-    synergy = SI_FURYSHEALERTOOLSET_KIND_SYNERGY, set = SI_FURYSHEALERTOOLSET_KIND_SET,
+    synergy = SI_LIBFURY_KIND_SYNERGY, set = SI_FURYSHEALERTOOLSET_KIND_SET,
 }
 
 -- The healing graph, one canvas per window (the Fights tab, and a card's page 2).

@@ -39,7 +39,6 @@ SI_FURYSHEALERTOOLSET_HELP_SKILLS = "/fheal skills  afficher ce que l'addon a lu
 SI_FURYSHEALERTOOLSET_KIND_HOT = "soin sur la durée",
 SI_FURYSHEALERTOOLSET_KIND_BUFF = "bonus",
 SI_FURYSHEALERTOOLSET_KIND_DEBUFF = "malus",
-SI_FURYSHEALERTOOLSET_KIND_SYNERGY = "synergie",
 SI_FURYSHEALERTOOLSET_KIND_SET = "ensemble",
 SI_FURYSHEALERTOOLSET_FIGHT_SUMMARY_TIP = "Vos derniers combats : lancements, morts avec analyse, ce que vous avez maintenu, synergies et ressources.",
 SI_FURYSHEALERTOOLSET_PLAYERS = "Joueurs",

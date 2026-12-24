@@ -39,7 +39,6 @@ SI_FURYSHEALERTOOLSET_HELP_SKILLS = "/fheal skills  mostrar lo que el addon ley�
 SI_FURYSHEALERTOOLSET_KIND_HOT = "curación en el tiempo",
 SI_FURYSHEALERTOOLSET_KIND_BUFF = "ventaja",
 SI_FURYSHEALERTOOLSET_KIND_DEBUFF = "desventaja",
-SI_FURYSHEALERTOOLSET_KIND_SYNERGY = "sinergia",
 SI_FURYSHEALERTOOLSET_KIND_SET = "conjunto",
 SI_FURYSHEALERTOOLSET_FIGHT_SUMMARY_TIP = "Tus últimos combates: lanzamientos, muertes con repaso, lo que mantuviste, sinergias y recursos.",
 SI_FURYSHEALERTOOLSET_PLAYERS = "Jugadores",

@@ -41,7 +41,6 @@ SI_FURYSHEALERTOOLSET_HELP_SKILLS = "/fheal skills  print what the addon read fr
 SI_FURYSHEALERTOOLSET_KIND_HOT = "heal over time",
 SI_FURYSHEALERTOOLSET_KIND_BUFF = "buff",
 SI_FURYSHEALERTOOLSET_KIND_DEBUFF = "debuff",
-SI_FURYSHEALERTOOLSET_KIND_SYNERGY = "synergy",
 SI_FURYSHEALERTOOLSET_KIND_SET = "set",
 SI_FURYSHEALERTOOLSET_FIGHT_SUMMARY_TIP = "Your last fights: casting, deaths with a review, what you kept up, synergies and resources.",
 SI_FURYSHEALERTOOLSET_PLAYERS = "Players",
