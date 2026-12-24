@@ -270,7 +270,8 @@ local function Build()
     local trkReset = ResetButton("TrkReset", trkMove)
 
     tabButtons = { overview = { summary, cards, move, reset }, setup = { again, copy },
-        fights = { win.prev, win.next, win.count }, test = { win.start, testCards }, trackers = { win.trkBox, trkMove, trkReset }, learn = {} }
+        fights = { win.prev, win.next, win.count }, test = { win.start, testCards },
+        trackers = { win.trkBox, trkMove, trkReset }, learn = {} }
 
     -- Under a name of their own. Without a name these replaced the handler that T.TitleIcons (above)
     -- uses to draw the jump icons, so the title bar never got them.
