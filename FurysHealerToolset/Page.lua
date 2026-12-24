@@ -9,7 +9,6 @@ local HT = FurysHealerToolset
 local NAME = "FurysHealerToolset_Page"
 local TICK = 1000
 local win
-local looping = false
 local tab = "overview"   -- the tab you are on: overview, setup, fights, test, trackers or learn
 local tabs, tabButtons = {}, {}
 
@@ -146,19 +145,7 @@ local function Tick()
     if tab == "overview" or tab == "test" then Fill() end
 end
 
-local function StopLoop()
-    if looping then
-        looping = false
-        EVENT_MANAGER:UnregisterForUpdate(NAME)
-    end
-end
-
-local function StartLoop()
-    if not looping then
-        looping = true
-        EVENT_MANAGER:RegisterForUpdate(NAME, TICK, Tick)
-    end
-end
+local Loop = LibFury.Fight.Every(TICK, Tick)
 
 local function Button(suffix, text, tip, onClick)
     local button = HT.Theme.Button(NAME .. suffix, win, text, onClick, tip)
@@ -273,8 +260,8 @@ local function Build()
 
     -- Under a name of their own. Without a name these replaced the handler that T.TitleIcons (above)
     -- uses to draw the jump icons, so the title bar never got them.
-    win:SetHandler("OnEffectivelyShown", function() HT.PageTab(tab); StartLoop() end, NAME)
-    win:SetHandler("OnEffectivelyHidden", StopLoop, NAME)
+    win:SetHandler("OnEffectivelyShown", function() HT.PageTab(tab); Loop(true) end, NAME)
+    win:SetHandler("OnEffectivelyHidden", function() Loop(false) end, NAME)
     -- With another Fury role toolset installed, a row of role tabs on top.
     LibFury.Roles.Row(T, win, "healer")
 end

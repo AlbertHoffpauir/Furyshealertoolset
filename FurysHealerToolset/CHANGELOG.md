@@ -7,6 +7,7 @@
 - **After a fight** is now a choice in every box that shows only in combat: hide right away, stay up 1 to 10 minutes, or stay until you close it. A box that stays up has a small X above it; `/fheal close` works too. A box with "Stay up after a fight" on is set to "Until I close it", so nothing changes until you change it.
 - A box that stays up no longer blinks away for 3 seconds after your first fight. Boxes appear and hide right as a fight starts and ends.
 - The window, Start here and the settings page now run on the frame Tank, Healer and DPS Toolset share in LibFury. `/fheal guide` a second time closes the page again.
+- Every repeating check of the addon now runs on one game timer that Tank, Healer and DPS Toolset share, spread over frames, so several boxes no longer update in the same frame.
 
 ## 2026.12.24.01
 - The test card window can be made taller and the copy text window resized by dragging an edge; the size is remembered.
