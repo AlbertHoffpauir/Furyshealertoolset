@@ -148,7 +148,7 @@ local function FillCard(L, card, win)
     if cardPage == 2 then
         Q.AddLevel(L, card)
         if card.rec then
-            HT.Fights.Fill(L, card.rec)
+            HT.Fights.Draw(L, card.rec)
         else
             L.Add(GetString(SI_FURYSHEALERTOOLSET_CARD_NO_PAGE_2), "sub")
         end
@@ -163,7 +163,7 @@ local function FillCard(L, card, win)
     L.Add(Mark(card.tier >= 2) .. string.format(GetString(SI_FURYSHEALERTOOLSET_EFFECTS_AT), ADV_N, "50%"))
     L.Add(GetString(SI_FURYSHEALERTOOLSET_EXPERT_LINE), "title")
     L.Add(Mark(card.tier >= 3) .. string.format(GetString(SI_FURYSHEALERTOOLSET_EFFECTS_AT), EXP_N, "80%"))
-    L.Add(GetString(SI_FURYSHEALERTOOLSET_EFFECTS_YOU_KEPT_UP), "title")
+    L.Add(GetString(SI_LIBFURY_KEPT_UP), "title")
     for _, e in ipairs(card.effects) do
         L.Add(string.format("%s   %s", e.name, Pct(e.pct)), e.pct >= EXP_PCT and "good" or (e.pct < ADV_PCT and "sub" or nil))
     end

@@ -72,7 +72,7 @@ local function Pct(share) return zo_round(share * 100) .. "%" end
 
 local KIND_TITLE = {
     hot = SI_FURYSHEALERTOOLSET_KEEP_HOTS, buff = SI_FURYSHEALERTOOLSET_KEEP_BUFFS, debuff = SI_FURYSHEALERTOOLSET_KEEP_DEBUFFS,
-    synergy = SI_FURYSHEALERTOOLSET_KEEP_SYNERGIES, set = SI_FURYSHEALERTOOLSET_KEEP_SETS,
+    synergy = SI_LIBFURY_SYNERGIES, set = SI_FURYSHEALERTOOLSET_KEEP_SETS,
 }
 
 -- One kind's title and its rows, when you have any of that kind.
@@ -157,14 +157,14 @@ local function Update()
         local link = GetSlotItemLink(slot, HOTBAR_CATEGORY_QUICKSLOT_WHEEL)
         local potion = link ~= "" and GetItemLinkItemType(link) == ITEMTYPE_POTION
         local ready = potion and GetSlotCooldownInfo(slot, HOTBAR_CATEGORY_QUICKSLOT_WHEEL) <= 0
-        if ready and Add(GetString(SI_FURYSHEALERTOOLSET_KEEP_POTION)) then
+        if ready and Add(GetString(SI_LIBFURY_POTION_READY)) then
             T.Paint(lines[n].name, T.GOLD)
             lines[n].name:SetWidth(WIDTH - PAD * 2)
         end
     end
     -- Synergies you take: each one's 20 second wait, and how many times you took it this fight.
     if F and F.took and next(F.took) then
-        Add(GetString(SI_FURYSHEALERTOOLSET_KEEP_TOOK_TITLE), nil, nil, nil, nil, true)
+        Add(GetString(SI_LIBFURY_SYNERGIES_YOU_TOOK), nil, nil, nil, nil, true)
         local names = {}
         for name in pairs(F.took) do names[#names + 1] = name end
         table.sort(names)
