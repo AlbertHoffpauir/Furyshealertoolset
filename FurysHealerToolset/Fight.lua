@@ -231,7 +231,7 @@ end
 local function Members()
     local cols = {}
     for _, buff in ipairs(HT.GRID_BUFFS) do
-        if HT.GridColOn(buff) then cols[#cols + 1] = HT.EffectName(buff.name) end
+        if HT.GridColOn(buff) then cols[#cols + 1] = LibFury.Roles.EffectName(buff.name) end
     end
     if #cols == 0 then return end
     F.cols = cols
@@ -459,7 +459,7 @@ local function NewExtra()
         targetSamples = 0, ob = 0, obMine = 0, obName = Norm(GetAbilityName(OFF_BALANCE_ID)), ench = {}, enchants = {},
         buffs = {}, open = {}, reach = {}, hp = {}, spikes = 0, spikeMag = 0, spikeLow = 1, spikeAt = -SPIKE_GAP,
         top = {}, mending = {}, stacks = {}, armorSum = 0, armorMax = 0,
-        breach = { [HT.EffectName("Major Breach")] = 5948, [HT.EffectName("Minor Breach")] = 2974 },
+        breach = { [LibFury.Roles.EffectName("Major Breach")] = 5948, [LibFury.Roles.EffectName("Minor Breach")] = 2974 },
     }
     for _, weapon in ipairs(LibFury.Loadout.Weapons()) do
         if weapon.enchant ~= "" then x.enchants[#x.enchants + 1] = zo_strlower(weapon.enchant) end
@@ -467,7 +467,7 @@ local function NewExtra()
     for _, row in ipairs(sk.rows) do
         if row.kind == "buff" then x.buffs[row.name] = true end
     end
-    for _, english in ipairs(MENDING) do x.mending[HT.EffectName(english)] = true end
+    for _, english in ipairs(MENDING) do x.mending[LibFury.Roles.EffectName(english)] = true end
     return x
 end
 
@@ -506,7 +506,7 @@ Extra = function(fight, skills, minutes)
     table.sort(reach, function(a, b) return a.name < b.name end)
     local big = {}
     for _, english in ipairs(MENDING) do
-        local name = HT.EffectName(english)
+        local name = LibFury.Roles.EffectName(english)
         local n = 0
         for _, heal in ipairs(x.top) do if heal.on[name] then n = n + 1 end end
         big[#big + 1] = { name = name, n = n }

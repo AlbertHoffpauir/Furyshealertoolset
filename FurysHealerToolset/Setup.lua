@@ -94,7 +94,7 @@ local function DrawGives(L, sk)
     for _, buff in ipairs(HT.GRID_BUFFS) do
         -- Major and Minor effects only: a set name here would read as advice to wear it.
         local effect = string.find(buff.name, "^Major ") or string.find(buff.name, "^Minor ")
-        local name = HT.EffectName(buff.name)
+        local name = LibFury.Roles.EffectName(buff.name)
         if effect and HT.GridColOn(buff) and not mine[name] then missing[#missing + 1] = name end
     end
     if #missing > 0 then
@@ -201,7 +201,7 @@ local function DrawChampion(L, kindsOf)
             local points = GetNumPointsSpentOnChampionSkill(id)
             local bonus = LibFury.Text.Plain(GetChampionSkillCurrentBonusText(id, points))
             local about = LibFury.Text.Plain(GetChampionSkillDescription(id, 0))
-            local n = LibFury.Text.HasWord(zo_strlower(about), SI_FURYSHEALERTOOLSET_MATCH_HEAL) and HealsFor(about, kindsOf)
+            local n = LibFury.Text.HasWord(zo_strlower(about), SI_LIBFURY_MATCH_HEAL) and HealsFor(about, kindsOf)
             if n and n > 0 then
                 L.Add(CHECK .. name, "good")
                 L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_SETUP_STAR_BOOSTS), n), "sub", 2)

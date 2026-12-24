@@ -9,7 +9,7 @@ local MAX_MEMBERS = 12
 local ROW_H, NAME_W, COL_W, PAD, HEAD_H = 20, 120, 40, 6, 20
 
 -- English effect names (also the saved key), with a short header each. Matched by the name the
--- game client gives (HT.EffectName, from the ability ids in Skills.lua).
+-- game client gives (LibFury.Roles.EffectName, from the ability ids in Skills.lua).
 HT.GRID_BUFFS = {
     { name = "Major Courage", short = SI_FURYSHEALERTOOLSET_GRID_MAJ_COURAGE, on = true },
     { name = "Minor Courage", short = SI_FURYSHEALERTOOLSET_GRID_MIN_COURAGE, on = true },
@@ -46,7 +46,7 @@ local function Build()
         head:SetDimensions(COL_W, HEAD_H)
         head:SetText(GetString(buff.short))
         head:SetMouseEnabled(true)
-        T.Tip(head, HT.EffectName(buff.name))
+        T.Tip(head, LibFury.Roles.EffectName(buff.name))
         heads[c] = head
     end
     for r = 1, MAX_MEMBERS do
@@ -97,7 +97,7 @@ end
 -- True when the member lacks one of the shown buffs.
 local function MissingAny(has, cols)
     for _, c in ipairs(cols) do
-        if not has[HT.EffectName(HT.GRID_BUFFS[c].name)] then return true end
+        if not has[LibFury.Roles.EffectName(HT.GRID_BUFFS[c].name)] then return true end
     end
     return false
 end
@@ -119,7 +119,7 @@ local function DrawMember(r, tag, cols, read, now)
         local cell = cells[r][c]
         cell:ClearAnchors()
         cell:SetAnchor(TOPLEFT, b.box, TOPLEFT, PAD + NAME_W + (i - 1) * COL_W, PAD + HEAD_H + (r - 1) * ROW_H)
-        local effect = HT.EffectName(HT.GRID_BUFFS[c].name)
+        local effect = LibFury.Roles.EffectName(HT.GRID_BUFFS[c].name)
         local state = has[effect]
         if dead or not near then
             cell:SetText("-")

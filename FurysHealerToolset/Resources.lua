@@ -40,7 +40,7 @@ end
 -- Major Force on you from someone else: seconds left, or nil.
 local function OthersForce()
     local now = GetFrameTimeSeconds()
-    local force = HT.EffectName("Major Force")
+    local force = LibFury.Roles.EffectName("Major Force")
     for _, e in ipairs(LibFury.Fight.Buffs("player")) do
         if not e.byMe and e.name == force and e.ending > now then return e.ending - now end
     end

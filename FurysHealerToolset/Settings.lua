@@ -86,16 +86,16 @@ local function KeepBox()
     }, { heading = GetString(SI_FURYSHEALERTOOLSET_KEEP_OVERHEAL),
         { type = "description", text = GetString(SI_FURYSHEALERTOOLSET_OVERHEAL_INTRO) },
         Switch("ohVerve", GetString(SI_FURYSHEALERTOOLSET_VERVE), GetString(SI_FURYSHEALERTOOLSET_VERVE_TIP), off),
-        Switch("ohCure", HT.SetName(HT.SET_SPELL_POWER_CURE), GetString(SI_FURYSHEALERTOOLSET_CURE_TIP), off),
-        Switch("ohMaelstrom", HT.SetName(HT.SET_MALIGALIG), GetString(SI_FURYSHEALERTOOLSET_MAELSTROM_TIP), off),
+        Switch("ohCure", LibFury.Roles.SetName(LibFury.Roles.SET_SPELL_POWER_CURE), GetString(SI_FURYSHEALERTOOLSET_CURE_TIP), off),
+        Switch("ohMaelstrom", LibFury.Roles.SetName(LibFury.Roles.SET_MALIGALIG), GetString(SI_FURYSHEALERTOOLSET_MAELSTROM_TIP), off),
         Switch("ohOverflow", GetString(SI_FURYSHEALERTOOLSET_OVERFLOW), GetString(SI_FURYSHEALERTOOLSET_OVERFLOW_TIP), off) })
 end
 
 local function GridBox()
     local off, columns = Off("gridOn"), {}
     for _, buff in ipairs(HT.GRID_BUFFS) do
-        columns[#columns + 1] = { type = "checkbox", name = HT.EffectName(buff.name),
-            tooltip = string.format(GetString(SI_FURYSHEALERTOOLSET_GRID_COL_TIP), HT.EffectName(buff.name)),
+        columns[#columns + 1] = { type = "checkbox", name = LibFury.Roles.EffectName(buff.name),
+            tooltip = string.format(GetString(SI_FURYSHEALERTOOLSET_GRID_COL_TIP), LibFury.Roles.EffectName(buff.name)),
             getFunc = function() return HT.GridColOn(buff) end,
             setFunc = function(value)
                 HT.SV().gridCols[buff.name] = value

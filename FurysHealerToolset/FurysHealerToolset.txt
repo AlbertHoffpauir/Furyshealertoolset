@@ -12,7 +12,6 @@ lang/$(language).lua
 FurysHealerToolset.lua
 Fury.lua
 StartHere.xml
-Skills.lua
 Fight.lua
 Alerts.lua
 Keep.lua

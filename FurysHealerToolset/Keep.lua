@@ -186,20 +186,20 @@ local function Update()
                 string.format(GetString(SI_FURYSHEALERTOOLSET_CRUX_COUNT), oh.crux), T.VIOLET)
         end
         if sv.ohCure then
-            local text = (worn and not HT.Skills.WearsSet(worn, HT.SET_SPELL_POWER_CURE, 5))
+            local text = (worn and not HT.Skills.WearsSet(worn, LibFury.Roles.SET_SPELL_POWER_CURE, 5))
                 and GetString(SI_FURYSHEALERTOOLSET_NOT_WORN) or string.format(GetString(SI_FURYSHEALERTOOLSET_GIVEN_COUNT), oh.cure)
-            Add(HT.SetName(HT.SET_SPELL_POWER_CURE), nil, text)
+            Add(LibFury.Roles.SetName(LibFury.Roles.SET_SPELL_POWER_CURE), nil, text)
         end
         if sv.ohMaelstrom then
             local text
-            if worn and not HT.Skills.WearsSet(worn, HT.SET_MALIGALIG, 5) then
+            if worn and not HT.Skills.WearsSet(worn, LibFury.Roles.SET_MALIGALIG, 5) then
                 text = GetString(SI_FURYSHEALERTOOLSET_NOT_WORN)
             elseif oh.maelLeft > 0 then
                 text = string.format(GetString(SI_FURYSHEALERTOOLSET_COOLDOWN_COUNT), math.ceil(oh.maelLeft / 1000), oh.mael)
             else
                 text = string.format(GetString(SI_FURYSHEALERTOOLSET_READY_COUNT), oh.mael)
             end
-            Add(HT.SetName(HT.SET_MALIGALIG), nil, text)
+            Add(LibFury.Roles.SetName(LibFury.Roles.SET_MALIGALIG), nil, text)
         end
         if sv.ohOverflow then
             Add(GetString(SI_FURYSHEALERTOOLSET_OVERFLOW), nil, string.format(GetString(SI_FURYSHEALERTOOLSET_GIVEN_COUNT), oh.flow))

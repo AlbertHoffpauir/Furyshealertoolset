@@ -185,8 +185,8 @@ LibFury.Roles.Toolset(HT, {
         test = function() HT.Test.ShowTest() end,
         card = function() HT.Test.ShowLastCard() end,
         verify = function(rest) HT.Test.Verify(rest) end,
-        skills = function() HT.PrintSkills() end,
-        ids = function() HT.CheckEffectIds() end,
+        skills = function() HT.Skills.Print(HT.Msg) end,
+        ids = function() HT.Skills.PrintIds(HT.Msg) end,
         debug = function() HT.ToggleDebug() end,
     },
     -- The "Before the pull" tile in Fury's Command Center (an optional addon), shared with Tank Toolset
