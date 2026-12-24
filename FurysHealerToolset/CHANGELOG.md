@@ -1,5 +1,9 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.24.05
+- **Your shields count.** The damage your shields absorb, on you and your group, was not counted anywhere. The report of a fight now shows it, and healing and shields together. **Healing done** itself is still only the healing that landed.
+- The Battle Box has the same two numbers as lines: **Shields you gave** and **Healing and shields** (Battle Box in the settings, Lines for Healer).
+
 ## 2026.12.24.04
 - **Every box works in every role.** Healer Toolset now has all 13 boxes of the role toolsets: the ones you know, plus Meter, Rhythm, Taunt list, Target warning and Combat warning. Each box has its own list of lines (**Lines for Healer**), and it can show lines of the other roles, such as your DPS or how long your taunt lasts. New boxes are off until you turn them on. The boxes you use stay on with the lines you had, in the same place and size.
 - Two lines moved to where the other roles have them: **An effect is off** and **Potion ready** are Alerts now, and **Time casting** is a line of the Rhythm box. If you had them on, they are on there.

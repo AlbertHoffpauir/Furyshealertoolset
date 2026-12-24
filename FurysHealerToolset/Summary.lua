@@ -87,11 +87,20 @@ local function Graph(L, f)
     L.Add(GetString(SI_FURYSHEALERTOOLSET_GRAPH_NOTE), "sub")
 end
 
+-- What your shields absorbed; fights of older versions don't know it.
+local function Shielded(L, f)
+    if (f.shielded or 0) <= 0 then return end
+    local Short = HT.Theme.Short
+    L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_SHIELDED_LINE), Short(f.shielded), Short(f.shieldPs)))
+    L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_WITH_SHIELDS), Short(f.hps + f.shieldPs)))
+end
+
 local function Casting(L, f)
     L.Add(GetString(SI_FURYSHEALERTOOLSET_YOUR_CASTING), "title")
     L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_CPM_LINE), zo_round(f.cpm)))
     L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_EARLY_LINE), f.early))
     L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_HEALING_LINE), HT.Theme.Short(f.healing), HT.Theme.Short(f.hps)))
+    Shielded(L, f)
     L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_OVERHEAL_LINE), Pct(f.overPct)))
     if not f.skills then return end        -- fights of older versions have no more than that
     L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_REP_RAW), HT.Theme.Short(f.rawHps)))
@@ -289,6 +298,7 @@ end
 local function Brief(L, f)
     L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_CPM_LINE), zo_round(f.cpm)))
     L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_HEALING_LINE), HT.Theme.Short(f.healing), HT.Theme.Short(f.hps)))
+    Shielded(L, f)
     L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_OVERHEAL_LINE), Pct(f.overPct)))
     L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_DEATHS_N), #f.deaths), #f.deaths > 0 and "bad" or nil)
 end

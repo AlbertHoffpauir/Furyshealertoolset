@@ -121,6 +121,11 @@ local function OnHeal(_, result, isError, abilityName, _, _, _, _, targetName, _
     end
 end
 
+-- Damage your shields absorbed, on you and your group.
+local function OnShield(amount)
+    if F then F.shielded = F.shielded + amount end
+end
+
 local function OnSlotUsed(_, slot)
     if not F then return end
     local now = GetFrameTimeMilliseconds()
@@ -436,7 +441,8 @@ local function Start()
     local now = GetFrameTimeMilliseconds()
     F = {
         startMs = now, time = os.time(), zone = zo_strformat("<<1>>", GetUnitZone("player")),
-        casts = 0, woven = 0, lightAt = 0, castAt = 0, early = 0, healing = 0, overheal = 0, syn = {}, heals = {}, health = {}, deaths = {},
+        casts = 0, woven = 0, lightAt = 0, castAt = 0, early = 0, healing = 0, overheal = 0, shielded = 0,
+        syn = {}, heals = {}, health = {}, deaths = {},
         ticks = 0, samples = 0, up = {}, dryMs = 0, fullMs = 0, backTicks = 0,
         rawBy = {}, rawWin = {}, winBy = {}, castBy = {}, activeWin = {}, members = {},
         took = CountsTaken() and {} or nil,
@@ -564,6 +570,7 @@ local function Record(fight, skills, ms)
     return LibFury.Fight.Record({
         time = fight.time, casts = fight.casts, woven = fight.woven, cpm = minutes > 0 and fight.casts / minutes or 0, early = fight.early,
         healing = fight.healing, overheal = fight.overheal, hps = ms > 0 and fight.healing * 1000 / ms or 0,
+        shielded = fight.shielded, shieldPs = ms > 0 and fight.shielded * 1000 / ms or 0,
         overPct = total > 0 and fight.overheal / total or 0,
         rows = FI.Rows(fight, skills), syn = syn, took = took, deaths = deaths,
         lowMag = fight.low[POWERTYPE_MAGICKA], lowStam = fight.low[POWERTYPE_STAMINA], dryMs = fight.dryMs,
@@ -626,6 +633,7 @@ local FEEDS = {
     death = function(tag, isDead) OnDeath(nil, tag, isDead) end,
     bars = Rescan,
     playerHeal = function(...) OnHeal(nil, ...) end,
+    shieldGiven = OnShield,
 }
 local EXTRA_FEEDS = {
     groupEffect = function(...) OnGroupEffect(nil, ...) end,
