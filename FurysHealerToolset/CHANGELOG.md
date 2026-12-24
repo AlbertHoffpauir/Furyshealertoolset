@@ -1,5 +1,8 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.23.14
+- Settings: Reset places now also sits next to Move my boxes at the top of the page.
+
 ## 2026.12.23.13
 - Reset places now also sits next to Move my boxes (Overview and Trackers tabs), and asks before it puts the boxes back.
 

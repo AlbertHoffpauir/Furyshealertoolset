@@ -6,7 +6,7 @@ local HT = FurysHealerToolset
 
 HT.name    = "FurysHealerToolset"
 HT.title   = "Fury's Healer Toolset"
-HT.version = "2026.12.23.13"
+HT.version = "2026.12.23.14"
 
 local defaults = {
     welcomed = false,
