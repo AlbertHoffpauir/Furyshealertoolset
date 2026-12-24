@@ -6,6 +6,7 @@
 local HT = FurysHealerToolset
 local S = {}
 HT.Skills = S
+local Plain, Words, HasWord = LibFury.Text.Plain, LibFury.Text.Words, LibFury.Text.HasWord
 
 local SYNERGY_MS = 20000
 local HORNS = { [38563] = true, [40223] = true, [40220] = true }   -- War Horn, Aggressive Horn, Sturdy Horn
@@ -75,33 +76,8 @@ function HT.CheckEffectIds()
     HT.Msg(string.format("%d of %d wrong", bad, #HT.EFFECTS))
 end
 
--- The match words for this client (MATCH_* ids in the language files): comma-separated, lower case.
-local words = {}
-local function Words(id)
-    local list = words[id]
-    if list then return list end
-    list = {}
-    for word in string.gmatch(GetString(id), "[^,]+") do list[#list + 1] = word end
-    words[id] = list
-    return list
-end
-
-local function HasWord(low, id)
-    for _, word in ipairs(Words(id)) do
-        if string.find(low, word, 1, true) then return true end
-    end
-    return false
-end
-
 local ENGLISH = LibFury.LANG == "en"
 local BARS = { HOTBAR_CATEGORY_PRIMARY, HOTBAR_CATEGORY_BACKUP }
-
-local function Plain(text)
-    return (string.gsub(string.gsub(text or "", "|c%x%x%x%x%x%x", ""), "|r", ""))
-end
-S.Plain = Plain
-
-S.HasWord = HasWord
 
 local function ReachesGroup(low)
     return HasWord(low, SI_FURYSHEALERTOOLSET_MATCH_GROUP)

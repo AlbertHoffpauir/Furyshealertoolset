@@ -60,7 +60,7 @@ function TR.Read(t)
         return have > 0, have / total, have, total
     end
     local tag = "player"
-    if t.side == "enemy" then tag = HT.TargetUnit() end
+    if t.side == "enemy" then tag = LibFury.Fight.Target() end
     if not tag then return nil end
     local e = Match(LibFury.Fight.Buffs(tag), t)
     if not e then return false, 0, 0 end
@@ -711,7 +711,7 @@ function TR.Sample(w, at)
         end
         if any then w.n.group = w.n.group + 1 end
     end
-    local target = HT.TargetUnit()
+    local target = LibFury.Fight.Target()
     if target then
         Look(w.seen.enemy, LibFury.Fight.Buffs(target), w.stamp, at)
         w.n.enemy = w.n.enemy + 1

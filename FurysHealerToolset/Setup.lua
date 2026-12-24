@@ -215,9 +215,9 @@ local function DrawChampion(L, kindsOf)
             tree.filled = tree.filled + 1
             local points = GetNumPointsSpentOnChampionSkill(id)
             local name = zo_strformat(SI_CHAMPION_STAR_NAME, GetChampionSkillName(id))
-            local bonus = HT.Skills.Plain(GetChampionSkillCurrentBonusText(id, points))
-            local about = HT.Skills.Plain(GetChampionSkillDescription(id, 0))
-            local n = HT.Skills.HasWord(zo_strlower(about), SI_FURYSHEALERTOOLSET_MATCH_HEAL) and HealsFor(about, kindsOf)
+            local bonus = LibFury.Text.Plain(GetChampionSkillCurrentBonusText(id, points))
+            local about = LibFury.Text.Plain(GetChampionSkillDescription(id, 0))
+            local n = LibFury.Text.HasWord(zo_strlower(about), SI_FURYSHEALERTOOLSET_MATCH_HEAL) and HealsFor(about, kindsOf)
             if n and n > 0 then
                 L.Add(CHECK .. name, "good")
                 L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_SETUP_STAR_BOOSTS), n), "sub", 2)

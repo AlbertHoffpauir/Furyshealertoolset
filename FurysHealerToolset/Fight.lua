@@ -38,7 +38,7 @@ local F           -- the fight now (nil out of a fight)
 local sk          -- what your skills and sets give (Skills.Scan), read at the fight's start
 local endListeners = {}
 
-local function Clean(name) return zo_strformat("<<1>>", name) end
+local Clean = LibFury.Text.Clean
 local ENGLISH = LibFury.LANG == "en"
 local ENEMY_ARMOR = 18200   -- an instanced (dungeon and trial) enemy's physical and spell resistance
 local function Norm(name) return (string.gsub(zo_strlower(name or ""), "%-", " ")) end
@@ -46,20 +46,6 @@ local function Norm(name) return (string.gsub(zo_strlower(name or ""), "%-", " "
 -- The skill scan only while a fight runs; between fights Alerts and Resources rescan on their own.
 function FI.Current() return F, F and sk or nil end
 function FI.OnEnd(fn) endListeners[#endListeners + 1] = fn end
-
--- The enemy to read your debuffs on: the first living boss, or a hostile enemy under the crosshair.
-local BOSS_TAGS = {}
-for i = 1, BOSS_RANK_ITERATION_END do BOSS_TAGS[i] = "boss" .. i end
-function HT.TargetUnit()
-    for _, tag in ipairs(BOSS_TAGS) do
-        if DoesUnitExist(tag) and not IsUnitDead(tag) then return tag end
-    end
-    if DoesUnitExist("reticleover") and not IsUnitPlayer("reticleover") and not IsUnitDead("reticleover")
-        and GetUnitReaction("reticleover") == UNIT_REACTION_HOSTILE then
-        return "reticleover"
-    end
-    return nil
-end
 
 -- Uptime: share of the fight a row was up, judged against the most a limited set effect can be.
 function FI.Rows(fight, skills)
@@ -453,7 +439,7 @@ local function Sample()
     end
     if GetActiveHotbarCategory() == HOTBAR_CATEGORY_BACKUP then F.backTicks = F.backTicks + 1 end
     if not F.boss then
-        for _, tag in ipairs(BOSS_TAGS) do
+        for _, tag in ipairs(LibFury.Fight.BOSSES) do
             if DoesUnitExist(tag) then
                 F.boss = Clean(GetUnitName(tag))
                 break
@@ -461,12 +447,12 @@ local function Sample()
         end
     end
     if F.ticks % UPTIME_EVERY == 0 then
-        local up = HT.Skills.Up(sk, now, HT.TargetUnit())
+        local up = HT.Skills.Up(sk, now, LibFury.Fight.Target())
         F.nowUp = up                  -- what is up right now (the lapse warning reads it)
         for key in pairs(F.x and up or {}) do
             if not F.x.first[key] then F.x.first[key] = now - F.startMs end
         end
-        local target = F.x and HT.TargetUnit()
+        local target = F.x and LibFury.Fight.Target()
         if target then ReadTarget(F.x, now - F.startMs, target) end
         if DoesUnitExist("boss1") and (HT.SV().summaryOn or HT.Test.Running()) then Members() end
         if F.trk then HT.Trk.Sample(F.trk, now - F.startMs) end
