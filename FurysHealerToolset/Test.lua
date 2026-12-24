@@ -95,6 +95,7 @@ local function ShowText(title, hint, text, selectable)
         end, GetString(SI_LIBFURY_W_SELECTS_ALL_THE_TEXT_THEN_PRESS))
         select:SetAnchor(BOTTOMRIGHT, win, BOTTOMRIGHT, -20, -18)
         textWin = { win = win, title = win:GetNamedChild("Title"), hint = hintLabel, box = box, select = select }
+        T.KeepSize(win)
     end
     textWin.title:SetText(title)
     textWin.hint:SetText(hint)
@@ -458,6 +459,7 @@ function Q.ShowCard(index)
     if not cardWin then
         cardWin = HT.NewWindow(NAME .. "Card", 700, 760, GetString(SI_FURYSHEALERTOOLSET_CARD_TITLE), 64)
         HT.Theme.Paint(cardWin:GetNamedChild("Title"), HT.Theme.GOLD)
+        T.KeepSize(cardWin, { sides = "height" })
         cardWin.copy = T.Button(NAME .. "CardCopy", cardWin, GetString(SI_LIBFURY_W_COPY_FOR_DISCORD), function()
             local card = SV().cards[shownCard]
             if card then

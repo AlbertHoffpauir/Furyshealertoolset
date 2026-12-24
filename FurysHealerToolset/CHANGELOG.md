@@ -1,5 +1,8 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.24.01
+- The test card window can be made taller and the copy text window resized by dragging an edge; the size is remembered.
+
 ## 2026.12.23.15
 - **Live numbers**: a new small box with your healing as the fight goes: fight time, healing per second, the same with overheal, and the overheal share. Each line has its own switch, as a column or a strip (Healer Toolset settings > Live numbers).
 - Your trackers: a trigger can also be an effect of yours from your last fight, on the enemy or on you, so a tracker can follow what sets off a passive.
