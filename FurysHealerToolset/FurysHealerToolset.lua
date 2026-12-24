@@ -6,7 +6,7 @@ local HT = FurysHealerToolset
 
 HT.name    = "FurysHealerToolset"
 HT.title   = "Fury's Healer Toolset"
-HT.version = "2026.12.24.02"
+HT.version = "2026.12.24.03"
 
 HT.defaults = {
     welcomed = false,
@@ -62,18 +62,6 @@ HT.defaults = {
     debScale = 100,
     debX = -510, debY = -200,
 
-    -- Your trackers: effects you pick on the Trackers tab
-    trkOn = false,
-    trkCombatOnly = false, trkStay = false,
-    trkHealerOnly = false,
-    trkScale = 100,
-    trkLook = "rows",           -- "rows", or "narrow" for a slim column of icons and numbers
-    trkX = 740, trkY = 350,
-    trackers = {},              -- { side = "self"/"group"/"enemy", name, icon, missing, mine, sound, combat,
-                                --   trig, trigIcon = the trigger you picked: a skill, or with trigSide
-                                --   ("self"/"enemy") an effect of yours }
-                                -- trkSeen: the effects of the last fight (Trackers.lua), nil at first
-
     -- Set timers
     setsOn = false,
     setsCombatOnly = false, setsStay = false,
@@ -87,15 +75,6 @@ HT.defaults = {
     resHealerOnly = false,
     resScale = 100,
     resX = -510, resY = 100,
-
-    -- Live numbers
-    liveOn = false,
-    liveTime = true, liveHps = true, liveRaw = true, liveOver = true,
-    liveLook = "column",        -- "column" or "strip"
-    liveCombatOnly = false, liveStay = false,
-    liveHealerOnly = false,
-    liveScale = 100,
-    liveX = -510, liveY = 200,
 
     -- Fight summary
     summaryOn = false,          -- keep fights for the summary
@@ -133,15 +112,7 @@ function HT.Who(tag)
     return account
 end
 
--- The group's tags, or just "player" when you are alone.
-local SOLO = { "player" }
-function HT.GroupTags()
-    local n = GetGroupSize()
-    if n == 0 then return SOLO end
-    local tags = {}
-    for i = 1, n do tags[i] = GetGroupUnitTagByIndex(i) end
-    return tags
-end
+HT.GroupTags = LibFury.Fight.GroupTags
 
 function HT.IsTank(tag)
     return GetGroupMemberSelectedRole(tag) == LFG_ROLE_TANK
@@ -154,7 +125,7 @@ local STEPS = {
       on = { "alertsOn", "heavySelf", "keepOn", "keepLapse", "resOn", "summaryOn", "summaryOpen" } },
     { key = "dungeon", name = GetString(SI_FURYSHEALERTOOLSET_STEP_DUNGEONS),
       text = GetString(SI_FURYSHEALERTOOLSET_STEP_DUNGEONS_TEXT),
-      on = { "gridOn", "debOn", "keepCasting" } },
+      on = { "gridOn", "debOn", "keepCasting", "liveOn" } },
     { key = "trial",   name = GetString(SI_LIBFURY_W_TRIALS),
       text = GetString(SI_FURYSHEALERTOOLSET_STEP_TRIALS_TEXT),
       on = { "heavyGroup", "setsOn", "keepPotion", "keepSynTaken", "trkOn" } },
@@ -187,7 +158,14 @@ HT.START_SECTIONS = {
 -- The boxes on the game screen, by the start of their saved fields (alertsOn, alertsX, ...).
 local BOXES = { "alerts", "keep", "grid", "deb", "trk", "sets", "res", "live" }
 
-local function Fights() HT.ShowSummary() end
+-- The effects of the last fight are kept once for all role toolsets (LibFury's Trackers.lua).
+local function Upgrade(sv)
+    local saved = LibFury.sv
+    if sv.trkSeen and saved then
+        saved.trkSeen = saved.trkSeen or sv.trkSeen
+        sv.trkSeen = nil
+    end
+end
 
 -- Boxes, windows, moving, when a box shows, steps, Start here, slash command, settings page and load are
 -- the same in Fury's Tank, Healer and DPS Toolset: LibFury.Roles.Toolset adds them to HT.
@@ -196,7 +174,9 @@ LibFury.Roles.Toolset(HT, {
     slash = "/fheal", longSlash = "/furyheal", saved = "FurysHealerToolset_SV", cards = "cards",
     welcome = SI_FURYSHEALERTOOLSET_WELCOME,
     only = "HealerOnly", onlyText = SI_FURYSHEALERTOOLSET_ONLY_HEALER_ROLE, onlyTip = SI_FURYSHEALERTOOLSET_ONLY_HEALER_ROLE_TIP,
-    boxes = BOXES, places = BOXES, steps = STEPS,
+    boxes = BOXES, places = BOXES, steps = STEPS, upgrade = Upgrade,
+    fields = { fights = { "summaryOn" }, bossOnly = { "summaryBossOnly" } },
+    trkSound = function() HT.PlayHeavySound() end,
     stepPicked = function()
         HT.RefreshPage("overview")
         HT.RefreshPage("learn")
@@ -207,16 +187,13 @@ LibFury.Roles.Toolset(HT, {
     fight = function(from, to) return HT.Fights.Side(from, to) end,
     open = function(from, to) return HT.Fights.Open(from, to) end,
     check = function(code, account) return HT.Test.CheckText(code, account) end,
-    help = { SI_FURYSHEALERTOOLSET_HELP_MAIN, SI_FURYSHEALERTOOLSET_HELP_FIGHT, SI_FURYSHEALERTOOLSET_HELP_TEST,
-        SI_FURYSHEALERTOOLSET_HELP_TRACKERS, SI_FURYSHEALERTOOLSET_HELP_CARD, SI_FURYSHEALERTOOLSET_HELP_VERIFY,
+    help = { SI_FURYSHEALERTOOLSET_HELP_TEST, SI_FURYSHEALERTOOLSET_HELP_CARD, SI_FURYSHEALERTOOLSET_HELP_VERIFY,
         SI_FURYSHEALERTOOLSET_HELP_SKILLS, SI_FURYSHEALERTOOLSET_HELP_IDS, SI_FURYSHEALERTOOLSET_HELP_DEBUG },
     commands = {
-        [""] = function() HT.ShowStart() end,
-        fight = Fights, fights = Fights, summary = Fights,
+        summary = function() HT.ShowSummary() end,
         test = function() HT.Test.ShowTest() end,
         card = function() HT.Test.ShowLastCard() end,
         verify = function(rest) HT.Test.Verify(rest) end,
-        trackers = function() HT.ShowPage("trackers") end,
         skills = function() HT.PrintSkills() end,
         ids = function() HT.CheckEffectIds() end,
         debug = function() HT.ToggleDebug() end,

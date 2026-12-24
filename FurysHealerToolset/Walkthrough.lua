@@ -54,15 +54,6 @@ local function StepDebuffs()
     return W.Step(SI_FURYSHEALERTOOLSET_SETUP_DEBUFFS, SI_FURYSHEALERTOOLSET_SHOW_DEB_TIP, W.Box("deb"))
 end
 
-local function StepTrackers()
-    return W.Step(SI_FURYSHEALERTOOLSET_TRK_TITLE, SI_FURYSHEALERTOOLSET_TRK_TIP, W.Box("trk", "trkLook"))
-end
-
-local function StepLive()
-    return W.Step(SI_FURYSHEALERTOOLSET_LIVE_TITLE, SI_FURYSHEALERTOOLSET_LIVE_TIP,
-        W.Box("live", "liveTime", "liveHps", "liveRaw", "liveOver", "liveLook"))
-end
-
 local function StepSets()
     return W.Step(SI_FURYSHEALERTOOLSET_SETS_TITLE, SI_FURYSHEALERTOOLSET_SHOW_SETS_TIP, W.Box("sets"))
 end
@@ -104,7 +95,8 @@ local function StepDone()
                 { "alertsOn", GetString(SI_FURYSHEALERTOOLSET_ALERTS) }, { Heavy, GetString(SI_FURYSHEALERTOOLSET_HEAVY_HITS) },
                 { "keepOn", GetString(SI_FURYSHEALERTOOLSET_KEEP_TITLE) }, { "gridOn", GetString(SI_FURYSHEALERTOOLSET_GRID_TITLE) },
                 { "debOn", GetString(SI_FURYSHEALERTOOLSET_SETUP_DEBUFFS) }, { "resOn", GetString(SI_FURYSHEALERTOOLSET_HORN) },
-                { "setsOn", GetString(SI_FURYSHEALERTOOLSET_SETS_TITLE) }, { "liveOn", GetString(SI_FURYSHEALERTOOLSET_LIVE_TITLE) },
+                { "setsOn", GetString(SI_FURYSHEALERTOOLSET_SETS_TITLE) }, { "liveOn", GetString(SI_LIBFURY_LIVE_TITLE) },
+                { "trkOn", GetString(SI_LIBFURY_TRK_TITLE) },
                 { "summaryOn", GetString(SI_FURYSHEALERTOOLSET_FIGHT_SUMMARY) },
             }),
             W.WhatEach(),
@@ -114,6 +106,6 @@ end
 
 HT.WALK = {
     title = GetString(SI_FURYSHEALERTOOLSET_WALK_TITLE), where = SI_FURYSHEALERTOOLSET_WHERE_ARE_YOU,
-    steps = { StepWelcome, W.Where, StepAlerts, StepHeavy, StepKeep, StepOverheal, StepGrid, StepDebuffs, StepTrackers,
-        StepLive, StepHorn, StepSets, StepSummary, StepFacts, W.Move, StepTest, StepDone },
+    steps = { StepWelcome, W.Where, StepAlerts, StepHeavy, StepKeep, StepOverheal, StepGrid, StepDebuffs, HT.Trk.Step,
+        HT.BattleBoxStep, StepHorn, StepSets, StepSummary, StepFacts, W.Move, StepTest, StepDone },
 }

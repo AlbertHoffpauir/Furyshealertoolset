@@ -215,14 +215,7 @@ function HT.Fights.Fill(L, given)
         for _, t in ipairs(f.took) do L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_TOOK_LINE), t.name, t.n)) end
     end
 
-    if f.trk then
-        L.Add(GetString(SI_FURYSHEALERTOOLSET_TRK_TITLE), "title")
-        for _, t in ipairs(f.trk) do
-            L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_TRK_REPORT_LINE), t.name, HT.Trk.SideName(t.side),
-                t.read and Pct(t.pct) or "-"))
-        end
-        L.Add(GetString(SI_FURYSHEALERTOOLSET_TRK_REPORT_NOTE), "sub")
-    end
+    HT.Trk.AddReport(f.trk, L.Add)
 
     local sv = HT.SV()
     if sv.ohVerve or sv.ohCure or sv.ohMaelstrom or sv.ohOverflow then

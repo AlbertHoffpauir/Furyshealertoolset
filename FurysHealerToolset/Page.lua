@@ -81,7 +81,7 @@ local function FillOverview(L, line)
     local parts = {
         { sv.alertsOn, SI_FURYSHEALERTOOLSET_ALERTS }, { sv.keepOn, SI_FURYSHEALERTOOLSET_KEEP_TITLE },
         { sv.gridOn, SI_FURYSHEALERTOOLSET_GRID_TITLE }, { sv.resOn, SI_FURYSHEALERTOOLSET_HORN },
-        { sv.trkOn, SI_FURYSHEALERTOOLSET_TRK_TITLE }, { sv.liveOn, SI_FURYSHEALERTOOLSET_LIVE_TITLE },
+        { sv.trkOn, SI_LIBFURY_TRK_TITLE }, { sv.liveOn, SI_LIBFURY_LIVE_TITLE },
         { sv.summaryOn, SI_FURYSHEALERTOOLSET_FIGHT_SUMMARY },
     }
     for _, part in ipairs(parts) do
@@ -131,7 +131,7 @@ local function Fill()
         win.start:SetEnabled(HT.Test.CanStart())
     elseif tab == "trackers" then
         HT.Trk.Fill(L)
-        win.trkBox:SetText(GetString(HT.SV().trkOn and SI_FURYSHEALERTOOLSET_TRK_BOX_TURN_OFF or SI_FURYSHEALERTOOLSET_TRK_BOX_TURN_ON))
+        win.TrkBoxText()
     elseif tab == "learn" then
         HT.Learn.Fill(L)
     else
@@ -150,13 +150,6 @@ local Loop = LibFury.Fight.Every(TICK, Tick)
 local function Button(suffix, text, tip, onClick)
     local button = HT.Theme.Button(NAME .. suffix, win, text, onClick, tip)
     button:SetDimensions(150, 30)
-    return button
-end
-
--- Reset places, right of a Move my boxes button.
-local function ResetButton(suffix, move)
-    local button = Button(suffix, GetString(SI_LIBFURY_TOOL_RESET_PLACES), HT.resetTip, HT.ResetPlaces)
-    button:SetAnchor(LEFT, move, RIGHT, 10, 0)
     return button
 end
 
@@ -179,12 +172,13 @@ local function Build()
     local move = Button("Move", GetString(SI_LIBFURY_TOOL_MOVE), GetString(SI_LIBFURY_TOOL_MOVE_TIP),
         function() HT.Theme.StartMoving() end)
     move:SetAnchor(LEFT, cards, RIGHT, 10, 0)
-    local reset = ResetButton("Reset", move)
+    local reset = Button("Reset", GetString(SI_LIBFURY_TOOL_RESET_PLACES), HT.resetTip, HT.ResetPlaces)
+    reset:SetAnchor(LEFT, move, RIGHT, 10, 0)
 
     -- Tabs under the title bar; the page scrolls below them.
     local TABS = { { "overview", SI_FURYSHEALERTOOLSET_TAB_OVERVIEW }, { "setup", SI_FURYSHEALERTOOLSET_TAB_SETUP },
         { "fights", SI_FURYSHEALERTOOLSET_FIGHT_SUMMARY }, { "test", SI_FURYSHEALERTOOLSET_TAB_TEST },
-        { "trackers", SI_FURYSHEALERTOOLSET_TAB_TRACKERS },
+        { "trackers", SI_LIBFURY_TAB_TRACKERS },
         { "learn", SI_FURYSHEALERTOOLSET_TAB_LEARN } }
     local previous
     for _, t in ipairs(TABS) do
@@ -240,23 +234,10 @@ local function Build()
         function() HT.Test.ShowLastCard() end)
     testCards:SetAnchor(LEFT, win.start, RIGHT, 10, 0)
 
-    -- Trackers tab: the Your trackers box on or off, and Move my boxes
-    win.trkBox = Button("TrkBox", "", GetString(SI_FURYSHEALERTOOLSET_TRK_BOX_TIP), function()
-        local sv = HT.SV()
-        sv.trkOn = not sv.trkOn
-        HT.RefreshAll()
-        Fill()
-    end)
-    win.trkBox:SetDimensions(200, 30)
-    win.trkBox:SetAnchor(BOTTOMLEFT, win, BOTTOMLEFT, 20, -16)
-    local trkMove = Button("TrkMove", GetString(SI_LIBFURY_TOOL_MOVE), GetString(SI_LIBFURY_TOOL_MOVE_TIP),
-        function() HT.Theme.StartMoving() end)
-    trkMove:SetAnchor(LEFT, win.trkBox, RIGHT, 10, 0)
-    local trkReset = ResetButton("TrkReset", trkMove)
-
     tabButtons = { overview = { summary, cards, move, reset }, setup = { again, copy },
         fights = { win.prev, win.next, win.count }, test = { win.start, testCards },
-        trackers = { win.trkBox, trkMove, trkReset }, learn = {} }
+        learn = {} }
+    tabButtons.trackers, win.TrkBoxText = HT.Trk.Buttons(win)
 
     -- Under a name of their own. Without a name these replaced the handler that T.TitleIcons (above)
     -- uses to draw the jump icons, so the title bar never got them.

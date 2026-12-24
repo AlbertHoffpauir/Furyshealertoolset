@@ -23,18 +23,6 @@ local function SoundTest()
         tooltip = GetString(SI_LIBFURY_W_PLAYS_THE_CHOSEN_SOUND_ONCE_SO), func = function() HT.PlayHeavySound() end })
 end
 
-local function TrackerLook()
-    return Choice("trkLook", GetString(SI_FURYSHEALERTOOLSET_TRK_LOOK), GetString(SI_FURYSHEALERTOOLSET_TRK_LOOK_TIP),
-        { GetString(SI_FURYSHEALERTOOLSET_TRK_LOOK_ROWS), GetString(SI_FURYSHEALERTOOLSET_TRK_LOOK_NARROW) }, { "rows", "narrow" },
-        Off("trkOn"))
-end
-
-local function LiveLook()
-    return Choice("liveLook", GetString(SI_FURYSHEALERTOOLSET_TRK_LOOK), GetString(SI_FURYSHEALERTOOLSET_LIVE_LOOK_TIP),
-        { GetString(SI_FURYSHEALERTOOLSET_LIVE_LOOK_COLUMN), GetString(SI_FURYSHEALERTOOLSET_LIVE_LOOK_STRIP) }, { "column", "strip" },
-        Off("liveOn"))
-end
-
 -- More facts (information only): one switch per line. Fight summary lines need the summary on;
 -- the mundus line shows in Setup check.
 local FACTS = {
@@ -167,26 +155,8 @@ function HT.SettingsPage()
             Look("deb"),
         }, "debOn"),
 
-        Box(GetString(SI_FURYSHEALERTOOLSET_TRK_TITLE), GetString(SI_FURYSHEALERTOOLSET_TRK_TIP), {
-            { heading = GetString(SI_FURYSHEALERTOOLSET_WHAT_IT_SHOWS),
-              Switch("trkOn", GetString(SI_FURYSHEALERTOOLSET_TRK_SHOW), GetString(SI_FURYSHEALERTOOLSET_TRK_SHOW_TIP)),
-              { type = "button", name = GetString(SI_FURYSHEALERTOOLSET_TRK_PICK), tooltip = GetString(SI_FURYSHEALERTOOLSET_TRK_PICK_TIP),
-                func = function() HT.ShowPage("trackers") end, width = "half" } },
-            When("trk"),
-            Look("trk", TrackerLook()),
-        }, "trkOn"),
-
-        Box(GetString(SI_FURYSHEALERTOOLSET_LIVE_TITLE), GetString(SI_FURYSHEALERTOOLSET_LIVE_TIP), {
-            { heading = GetString(SI_FURYSHEALERTOOLSET_WHAT_IT_SHOWS),
-              Switch("liveOn", GetString(SI_FURYSHEALERTOOLSET_LIVE_SHOW), GetString(SI_FURYSHEALERTOOLSET_LIVE_SHOW_TIP)),
-              Switch("liveTime", GetString(SI_FURYSHEALERTOOLSET_LIVE_TIME), GetString(SI_FURYSHEALERTOOLSET_LIVE_TIME_TIP), Off("liveOn")),
-              Switch("liveHps", GetString(SI_FURYSHEALERTOOLSET_LIVE_HPS), GetString(SI_FURYSHEALERTOOLSET_LIVE_HPS_TIP), Off("liveOn")),
-              Switch("liveRaw", GetString(SI_FURYSHEALERTOOLSET_LIVE_RAW), GetString(SI_FURYSHEALERTOOLSET_LIVE_RAW_TIP), Off("liveOn")),
-              Switch("liveOver", GetString(SI_FURYSHEALERTOOLSET_KEEP_OVERHEAL), GetString(SI_FURYSHEALERTOOLSET_LIVE_OVER_TIP),
-                  Off("liveOn")) },
-            When("live"),
-            Look("live", LiveLook()),
-        }, "liveOn"),
+        HT.Trk.Settings(),
+        HT.BattleBoxSettings(),
 
         Box(GetString(SI_FURYSHEALERTOOLSET_HORN), GetString(SI_FURYSHEALERTOOLSET_SHOW_HORN_TIP), {
             { heading = GetString(SI_FURYSHEALERTOOLSET_WHAT_IT_SHOWS),
