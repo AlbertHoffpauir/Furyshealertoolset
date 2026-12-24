@@ -56,7 +56,7 @@ The 17 steps:
 7. **Group buffs**: the grid and its columns.
 8. **Enemy debuffs**: the boss and your target.
 9. **Your trackers**: the box with the effects you picked, and its layout.
-10. **Live numbers**: your healing as the fight goes, and which numbers show.
+10. **Battle Box**: your healing as the fight goes, and which numbers show.
 11. **Horn**: your War Horn, and someone else's Major Force.
 12. **Set timers**: when the sets you wear can fire again.
 13. **Fights**: keep your fights, boss fights only, and the encounter log switch.
@@ -111,7 +111,7 @@ Overheal trackers, each with its own switch: Ink-Scribe's Verve (Arcanist), Spel
 
 **Horn.** With a War Horn slotted: whether it is ready, and when someone else's Major Force is already up. No magicka, stamina or ultimate bars, since the game already shows them.
 
-**Live numbers.** Your healing as the fight goes: fight time, healing per second, the same with overheal, and the overheal share. Each line has its own switch, as a column or a strip. After the fight, the last numbers stay until the next one starts.
+**Battle Box.** Your healing as the fight goes: fight time, healing per second, the same with overheal, and the overheal share. Each line has its own switch, as a column or a strip. After the fight, the last numbers stay until the next one starts.
 
 **Set timers.** A line for each set you wear whose bonus has a cooldown: ready, or the seconds until it can fire again. What you wear decides what shows. On a non-English game client the cooldown can't be read, so the line shows how long ago the set last fired.
 
@@ -153,6 +153,20 @@ Your 10 newest cards are kept under **My cards**. The code catches an edited car
 
 **Your cards in every role.** With another of Fury's role toolsets installed, the Test tab lists the newest card of each role with its level, date and check command.
 
+## The same in every role
+
+Fury's Tank, Healer and DPS Toolset have the same window, the same tabs, the same names and the same settings, so you know where to look whatever you play.
+
+- **Battle Box**: your numbers for the fight you are in. Tank: taunt and block uptime, damage taken, healing in. Healer: healing per second and overheal. DPS: damage per second and boss damage.
+- **Your trackers**: pick effects from your last fight on the **Trackers** tab: on you, on the group or on the enemy. Each gets a row in its own box with the seconds left, and its uptime shows on the **Fights** tab. Up to 12 per role. You can copy the list of another role.
+
+With two or more of the three installed:
+
+- Each toolset shows its boxes only while you play its role. **Follow my group role** turns that off.
+- `/frole` opens the toolset of the role you have selected. The other words work too: `/frole fights`, `/frole setup` and so on.
+- **All role toolsets** is the first box on the settings page. Each shared box and switch has a list there: tick Tank, Healer or DPS.
+- **Same places in these roles**: the boxes that every role has sit in the same place in the roles you tick. Move one and it moves in the others.
+
 ## Commands and keys
 
 - `/fheal` opens the Healer Toolset window: your role and stats, what your bars, class passives and gear give, which parts are on, your last fight and your last Healer card.
@@ -160,6 +174,8 @@ Your 10 newest cards are kept under **My cards**. The code catches an edited car
 - `/fheal guide` opens one page on what each part does.
 - `/fheal close` puts away the boxes that stay up after a fight.
 - `/fheal fights` opens the Fights tab. `/fheal test` opens the Test tab. `/fheal card` shows your last card.
+- `/fheal overview`, `/fheal setup`, `/fheal trackers` and `/fheal learn` open the other tabs.
+- `/frole` opens the toolset of the role you have selected (with Tank or DPS Toolset installed too).
 - `/fheal settings` opens the settings. `/fheal options` does the same.
 - `/fheal move` lets you drag the boxes. Type it again to lock them.
 - `/fheal verify CODE @account` checks someone's card.

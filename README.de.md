@@ -148,6 +148,20 @@ Deine 10 neuesten Karten bleiben unter **Meine Karten** erhalten. Der Code erken
 
 **Deine Karten in jeder Rolle.** Ist ein weiteres Rollen-Toolset von Fury installiert, listet der Reiter Test die neueste Karte jeder Rolle mit Stufe, Datum und Prüfbefehl.
 
+## In jeder Rolle gleich
+
+Fury's Tank, Healer und DPS Toolset haben dasselbe Fenster, dieselben Reiter, dieselben Namen und dieselben Einstellungen. So weißt du immer, wo du nachsehen musst, egal was du spielst.
+
+- **Battle Box**: deine Zahlen für den laufenden Kampf. Tank: Spott- und Block-Zeit, erlittener Schaden, erhaltene Heilung. Heiler: Heilung pro Sekunde und Überheilung. DPS: Schaden pro Sekunde und Boss-Schaden.
+- **Deine Tracker**: Wähle im Reiter **Tracker** Effekte aus deinem letzten Kampf: auf dir, auf der Gruppe oder auf dem Gegner. Jeder bekommt eine Zeile in einer eigenen Box mit den Restsekunden, und wie lange er aktiv war, steht im Reiter **Kämpfe**. Bis zu 12 pro Rolle. Du kannst die Liste einer anderen Rolle kopieren.
+
+Wenn zwei oder mehr der drei installiert sind:
+
+- Jedes Toolset zeigt seine Boxen nur, solange du seine Rolle spielst. **Meiner Gruppenrolle folgen** schaltet das ab.
+- `/frole` öffnet das Toolset der Rolle, die du gewählt hast. Die anderen Wörter gehen auch: `/frole fights`, `/frole setup` und so weiter.
+- **Alle Rollen-Toolsets** ist die erste Box auf der Einstellungsseite. Jede gemeinsame Box und jeder gemeinsame Schalter hat dort eine Liste: Hake Tank, Heiler oder DPS an.
+- **Gleiche Positionen in diesen Rollen**: Die Boxen, die jede Rolle hat, stehen in den angehakten Rollen am selben Platz. Verschiebst du eine, verschiebt sie sich auch in den anderen.
+
 ## Befehle und Tasten
 
 - `/fheal` öffnet das Healer-Toolset-Fenster: deine Rolle und Werte, was deine Leisten, passiven Klassenfähigkeiten und Ausrüstung geben, welche Teile an sind, dein letzter Kampf und deine letzte Heilerkarte.

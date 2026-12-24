@@ -1,5 +1,14 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.24.03
+- **Live numbers** is now called **Battle Box**, the same name in every role. Your settings for it are kept.
+- **Same words in every role.** The box, tab, settings and test names now match Tank and DPS Toolset: Fights (was Fight summary), Alerts, Where are you as a healer?, Healer test. Nothing you set is lost.
+- **All role toolsets**: with two or more role toolsets installed, a first settings box sets things for all of them at once. Shared boxes have a list with Tank, Healer and DPS to tick.
+- **Same places in these roles**: the boxes that every role has can share their place and size.
+- With Tank or DPS Toolset installed too, the boxes now show only while you play the healer, unless you turn off **Follow my group role**. If you turned that off yourself, it stays off.
+- Your trackers run on the code all three roles share now. Your list is kept, and **Copy from** takes over the list of another role.
+- `/fheal` a second time closes the window. `/fheal overview`, `setup`, `trackers` and `learn` open that tab. `/frole` opens the toolset of the role you have selected.
+
 ## 2026.12.24.02
 - The Qualification test and its cards now run on the code Tank, Healer and DPS Toolset share in LibFury. Your cards and codes stay valid. The buttons under a card are in the same order in all three.
 - With no boss, the toolset reads any enemy you aim at that you can attack, as DPS Toolset does. Before, the enemy had to be hostile already.

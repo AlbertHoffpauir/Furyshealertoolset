@@ -55,7 +55,7 @@ Healing in ESO means watching a lot of things at once. This addon puts what a he
 [*][B]Group buffs:[/B] the grid and its columns.
 [*][B]Enemy debuffs:[/B] the boss and your target.
 [*][B]Your trackers:[/B] the box with the effects you picked, and its layout.
-[*][B]Live numbers:[/B] your healing as the fight goes, and which numbers show.
+[*][B]Battle Box:[/B] your healing as the fight goes, and which numbers show.
 [*][B]Horn:[/B] your War Horn, and someone else's Major Force.
 [*][B]Set timers:[/B] when the sets you wear can fire again.
 [*][B]Fights:[/B] keep your fights, boss fights only, and the encounter log switch.
@@ -117,11 +117,25 @@ The boss and your current target, each with its name: every Major and Minor debu
 [COLOR="#A08CFF"][B]Horn (War Horn and Major Force timing)[/B][/COLOR]
 With a War Horn slotted: whether it is ready, and when someone else's Major Force is already up. No magicka, stamina or ultimate bars, since the game already shows them. The box hides when there is nothing to show.
 
-[COLOR="#A08CFF"][B]Live numbers[/B][/COLOR]
+[COLOR="#A08CFF"][B]Battle Box[/B][/COLOR]
 Your healing as the fight goes: fight time, healing per second, the same with overheal, and the overheal share. Each line has its own switch, as a column or a strip. After the fight, the last numbers stay until the next one starts.
 
 [COLOR="#A08CFF"][B]Set timers[/B][/COLOR]
 A line for each set you wear whose bonus has a cooldown: ready, or the seconds until it can fire again. What you wear decides what shows. On a non-English game client the cooldown can't be read, so the line shows how long ago the set last fired.
+
+[COLOR="#A08CFF"][B]The same in every role[/B][/COLOR]
+Fury's Tank, Healer and DPS Toolset have the same window, the same tabs, the same names and the same settings, so you know where to look whatever you play.
+[LIST]
+[*][B]Battle Box[/B]: your numbers for the fight you are in, made for your role.
+[*][B]Your trackers[/B]: pick effects from your last fight on the [B]Trackers[/B] tab, on you, on the group or on the enemy. Each gets a row in its own box with the seconds left. Up to 12 per role.
+[/LIST]
+With two or more of the three installed:
+[LIST]
+[*]Each toolset shows its boxes only while you play its role. [B]Follow my group role[/B] turns that off.
+[*][FONT="Courier New"][B]/frole[/B][/FONT] opens the toolset of the role you have selected.
+[*][B]All role toolsets[/B] is the first box on the settings page. Each shared box and switch has a list there: tick Tank, Healer or DPS.
+[*][B]Same places in these roles[/B]: the boxes that every role has sit in the same place in the roles you tick.
+[/LIST]
 
 [COLOR="#A08CFF"][B]When a box shows[/B][/COLOR]
 Every box has the same three settings: [B]Only in combat[/B], [B]Only when my group role is Healer[/B] (so it stays quiet when you play damage or tank), and [B]After a fight[/B]: the box hides right away, stays up 1 to 10 minutes so you can read it, or stays until you close it with the small X above it (or [FONT="Courier New"][B]/fheal close[/B][/FONT]).
