@@ -28,7 +28,6 @@ local SPIKE_DROP = 0.2      -- a fast drop: average group health down 20 points 
 local SPIKE_GAP = 5000      -- one drop at most every 5 seconds
 local TOP_HEALS = 5         -- More facts: your biggest heals
 local MENDING = { "Major Mending", "Minor Mending" }
-local ENCHANT_SLOTS = { EQUIP_SLOT_MAIN_HAND, EQUIP_SLOT_OFF_HAND, EQUIP_SLOT_BACKUP_MAIN, EQUIP_SLOT_BACKUP_OFF }
 
 local DIRECT = { [ACTION_RESULT_HEAL] = true, [ACTION_RESULT_CRITICAL_HEAL] = true }
 
@@ -148,7 +147,7 @@ local function OnSlotUsed(_, slot)
     local now = GetFrameTimeMilliseconds()
     if slot == 1 then F.lightAt = now return end   -- a light attack
     if slot < LibFury.FIRST_SKILL_SLOT or slot > LibFury.ULT_SLOT then return end
-    local id = HT.Skills.SlotAbility(slot, GetActiveHotbarCategory())
+    local id = LibFury.Loadout.Slot(slot, GetActiveHotbarCategory())
     if not id or id == 0 then return end
     if F.x then
         if slot == LibFury.ULT_SLOT then F.x.ults = F.x.ults + 1 end
@@ -470,12 +469,8 @@ local function NewExtra()
         top = {}, mending = {}, stacks = {}, armorSum = 0, armorMax = 0,
         breach = { [HT.EffectName("Major Breach")] = 5948, [HT.EffectName("Minor Breach")] = 2974 },
     }
-    for _, slot in ipairs(ENCHANT_SLOTS) do
-        local link = GetItemLink(BAG_WORN, slot)
-        if link ~= "" then
-            local _, header = GetItemLinkEnchantInfo(link)
-            if header and header ~= "" then x.enchants[#x.enchants + 1] = zo_strlower(header) end
-        end
+    for _, weapon in ipairs(LibFury.Loadout.Weapons()) do
+        if weapon.enchant ~= "" then x.enchants[#x.enchants + 1] = zo_strlower(weapon.enchant) end
     end
     for _, row in ipairs(sk.rows) do
         if row.kind == "buff" then x.buffs[row.name] = true end

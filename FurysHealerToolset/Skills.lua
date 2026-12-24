@@ -77,7 +77,6 @@ function HT.CheckEffectIds()
 end
 
 local ENGLISH = LibFury.LANG == "en"
-local BARS = { HOTBAR_CATEGORY_PRIMARY, HOTBAR_CATEGORY_BACKUP }
 
 local function ReachesGroup(low)
     return HasWord(low, SI_FURYSHEALERTOOLSET_MATCH_GROUP)
@@ -121,14 +120,6 @@ end
 local function Seconds(text, pattern)
     local n = tonumber(string.match(text, pattern))
     return n and n * 1000 or nil
-end
-
--- The ability on a slot, or 0 (scribed skills give their real ability).
-function S.SlotAbility(slot, bar)
-    local kind, id = GetSlotType(slot, bar), GetSlotBoundId(slot, bar)
-    if kind == ACTION_TYPE_CRAFTED_ABILITY then return GetAbilityIdForCraftedAbilityId(id) end
-    if kind ~= ACTION_TYPE_ABILITY then return 0 end
-    return id
 end
 
 local function NewRow(sk, key, name, kind, dur, icon)
@@ -259,94 +250,49 @@ function S.Kinds(id)
     return k
 end
 
--- Worn sets (pieces counted over both bars, perfected and normal together), as Tank Toolset does.
-local WORN_SLOTS = {
-    EQUIP_SLOT_HEAD, EQUIP_SLOT_SHOULDERS, EQUIP_SLOT_CHEST, EQUIP_SLOT_HAND, EQUIP_SLOT_WAIST,
-    EQUIP_SLOT_LEGS, EQUIP_SLOT_FEET, EQUIP_SLOT_NECK, EQUIP_SLOT_RING1, EQUIP_SLOT_RING2,
-    EQUIP_SLOT_MAIN_HAND, EQUIP_SLOT_OFF_HAND, EQUIP_SLOT_BACKUP_MAIN, EQUIP_SLOT_BACKUP_OFF,
-}
-local FRONT = { [EQUIP_SLOT_MAIN_HAND] = true, [EQUIP_SLOT_OFF_HAND] = true }
-local BACK = { [EQUIP_SLOT_BACKUP_MAIN] = true, [EQUIP_SLOT_BACKUP_OFF] = true }
-
--- One worn piece added to its set's count (a perfected piece counts for the plain set too).
-local function CountWorn(found, order, slot)
-    local link = GetItemLink(BAG_WORN, slot)
-    if link == "" then return end
-    local hasSet, setName, numBonuses, _, _, setId = GetItemLinkSetInfo(link, true)
-    if not hasSet then return end
-    local base = GetItemSetUnperfectedSetId(setId)
-    local perfected = base > 0
-    local key = perfected and base or setId
-    local f = found[key]
-    if not f then
-        local name = setName
-        if perfected then name = GetItemSetName(base) end
-        f = { link = link, bonuses = numBonuses, name = zo_strformat("<<1>>", name), id = key,
-              n = { body = 0, front = 0, back = 0 }, p = { body = 0, front = 0, back = 0 } }
-        found[key] = f
-        order[#order + 1] = f
-    end
-    local weight = GetItemLinkEquipType(link) == EQUIP_TYPE_TWO_HAND and 2 or 1
-    local part = FRONT[slot] and "front" or BACK[slot] and "back" or "body"
-    f.n[part] = f.n[part] + weight
-    if perfected then f.p[part] = f.p[part] + weight end
-end
-
--- One bonus of a worn set: one-bar note, timer, limit and the effects it gives the group.
-local function ReadBonus(sk, f, index, all, perf, least)
-    local need, text, perfectedBonus = GetItemLinkSetBonusInfo(f.link, true, index)
-    -- Setup check: a bonus you reach on one bar only (the weapons make the difference).
-    if need and not perfectedBonus and need > least and need <= all and not f.oneBar then
-        f.oneBar = true
-        sk.oneBarSets[#sk.oneBarSets + 1] = { name = f.name, bar = f.n.front > f.n.back and "front" or "back" }
-    end
-    if not (text and (perfectedBonus and perf or all) >= need) then return end
-    text = Plain(text)
-    local low = zo_strlower(text)
-    -- The "for N seconds, once every M seconds" limit is read from English text only.
-    local cd = ENGLISH and tonumber(string.match(low, "once every (%d+%.?%d*) second"))
-    local dur = ENGLISH and tonumber(string.match(low, "for (%d+%.?%d*) second"))
-    local limit = (cd and dur and dur < cd) and { dur = dur, cd = cd } or nil
-    -- Set timers: a bonus with a cooldown (other clients: any bonus that names seconds).
-    if not f.timed and (cd or (not ENGLISH and AnySeconds(low))) then
-        f.timed = true
-        sk.timedSets[#sk.timedSets + 1] = { name = f.name, cd = cd }
-    end
-    if limit then sk.limits[f.name] = limit end
-    if not ReachesGroup(low) then return end
-    NewRow(sk, f.name, f.name, "set", 0, nil)
-    EachEffect(text, function(effect, isDebuff)
+-- One reached bonus of a worn set: its limit and the effects it gives the group.
+local function ReadBonus(sk, set, bonus)
+    local limited = bonus.every and bonus.lasts and bonus.lasts < bonus.every
+    local limit = limited and { dur = bonus.lasts, cd = bonus.every } or nil
+    if limit then sk.limits[set.name] = limit end
+    if not ReachesGroup(bonus.low) then return end
+    NewRow(sk, set.name, set.name, "set", 0, nil)
+    EachEffect(bonus.text, function(effect, isDebuff)
         NewRow(sk, effect, effect, isDebuff and "debuff" or "buff", 0, nil)
         if limit then sk.limits[effect] = limit end
     end)
 end
 
+-- Setup check: a bonus you reach on one bar only (the weapons make the difference).
+local function OneBar(set)
+    for _, bonus in ipairs(set.bonuses) do
+        if not bonus.perfected and bonus.need > set.least and bonus.need <= set.worn then return true end
+    end
+    return false
+end
+
 local function ReadSets(sk)
-    local found, order = {}, {}
-    for _, slot in ipairs(WORN_SLOTS) do CountWorn(found, order, slot) end
-    for _, f in ipairs(order) do
-        sk.setNames[f.name] = true
-        sk.worn[f.name] = f.n.body + math.max(f.n.front, f.n.back)
-        sk.wornById[f.id] = sk.worn[f.name]
-        local all = f.n.body + math.max(f.n.front, f.n.back)
-        local perf = f.p.body + math.max(f.p.front, f.p.back)
-        local least = f.n.body + math.min(f.n.front, f.n.back)
-        for index = 1, f.bonuses do ReadBonus(sk, f, index, all, perf, least) end
+    for _, set in ipairs(LibFury.Loadout.Sets()) do
+        sk.setNames[set.name] = true
+        sk.wornById[set.id] = set.worn
+        if OneBar(set) then
+            local bar = set.all.front > set.all.back and "front" or "back"
+            sk.oneBarSets[#sk.oneBarSets + 1] = { name = set.name, bar = bar }
+        end
+        for _, bonus in ipairs(set.bonuses) do
+            if bonus.active then ReadBonus(sk, set, bonus) end
+        end
     end
 end
 
 -- Everything your bars and gear give right now.
 function S.Scan()
-    local sk = { rows = {}, byKey = {}, byAbility = {}, setNames = {}, worn = {}, wornById = {}, limits = {}, oneBarSets = {},
-        timedSets = {}, hasCleanse = false }
-    for _, bar in ipairs(BARS) do
-        for slot = LibFury.FIRST_SKILL_SLOT, LibFury.ULT_SLOT do
-            local id = S.SlotAbility(slot, bar)
-            local slotted = id and id > 0
-            if slotted then ReadSkill(sk, id) end
-            if slotted and slot == LibFury.ULT_SLOT and HORNS[id] then sk.horn = { id = id, bar = bar } end
-        end
-    end
+    local sk = { rows = {}, byKey = {}, byAbility = {}, setNames = {}, wornById = {}, limits = {}, oneBarSets = {},
+        hasCleanse = false }
+    LibFury.Loadout.EachSkill(function(id, slot, bar)
+        ReadSkill(sk, id)
+        if slot == LibFury.ULT_SLOT and HORNS[id] then sk.horn = { id = id, bar = bar } end
+    end)
     ReadPassives(sk)
     ReadSets(sk)
     return sk
@@ -354,24 +300,7 @@ end
 
 -- One shared copy for read-only users, read again only when bars, worn gear or skill points changed.
 -- Fight start still takes its own fresh Scan (S.Cast writes to it).
-local cache, cacheSig = nil, nil
-local sigParts = {}
-function S.Cached()
-    local n = 0
-    for _, bar in ipairs(BARS) do
-        for slot = LibFury.FIRST_SKILL_SLOT, LibFury.ULT_SLOT do
-            n = n + 1; sigParts[n] = GetSlotBoundId(slot, bar)
-        end
-    end
-    for slot = 0, GetBagSize(BAG_WORN) - 1 do
-        n = n + 1; sigParts[n] = GetItemId(BAG_WORN, slot)
-    end
-    n = n + 1; sigParts[n] = GetAvailableSkillPoints()
-    for i = #sigParts, n + 1, -1 do sigParts[i] = nil end
-    local sig = table.concat(sigParts, ",")
-    if not cache or sig ~= cacheSig then cache, cacheSig = S.Scan(), sig end
-    return cache
-end
+S.Cached = LibFury.Loadout.Cached(S.Scan)
 
 -- Wears at least `pieces` of the set with id `setId` (perfected pieces count too).
 function S.WearsSet(sk, setId, pieces)

@@ -2,6 +2,8 @@
 
 ## 2026.12.24.02
 - The Qualification test and its cards now run on the code Tank, Healer and DPS Toolset share in LibFury. Your cards and codes stay valid. The buttons under a card are in the same order in all three.
+- With no boss, the toolset reads any enemy you aim at that you can attack, as DPS Toolset does. Before, the enemy had to be hostile already.
+- The food line on the Setup tab no longer takes an experience scroll or drink for food. A new enchant on a weapon is noticed right away.
 
 ## 2026.12.24.01
 - The test card window can be made taller and the copy text window resized by dragging an edge; the size is remembered.

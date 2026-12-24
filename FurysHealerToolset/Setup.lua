@@ -23,17 +23,13 @@ end
 -- Every slotted ability once, with the bars it is on: id -> { front = bool, back = bool }.
 local function Slotted()
     local out, order = {}, {}
-    for b, bar in ipairs(BARS) do
-        for slot = LibFury.FIRST_SKILL_SLOT, LibFury.ULT_SLOT do
-            local id = HT.Skills.SlotAbility(slot, bar)
-            local slotted = id and id > 0
-            if slotted and not out[id] then
-                out[id] = {}
-                order[#order + 1] = id
-            end
-            if slotted then out[id][b == 1 and "front" or "back"] = true end
+    LibFury.Loadout.EachSkill(function(id, _, bar)
+        if not out[id] then
+            out[id] = {}
+            order[#order + 1] = id
         end
-    end
+        out[id][bar == HOTBAR_CATEGORY_PRIMARY and "front" or "back"] = true
+    end)
     return out, order
 end
 
@@ -139,16 +135,16 @@ local function DrawMundus(L)
         end
     end
     local found = false
-    for _, index in ipairs({ GetUnitActiveMundusStoneBuffIndices("player") }) do
-        local name, _, _, _, _, _, _, _, _, _, id = GetUnitBuffInfo("player", index)
-        local base, isPct = FirstNumber(GetAbilityDescription(id))
+    local names, ids = LibFury.Loadout.Mundus()
+    for i, name in ipairs(names) do
+        local base, isPct = FirstNumber(GetAbilityDescription(ids[i]))
         if base then
             found = true
             local value = base * (1 + divines / 100)
             local shown = isPct and (tostring(zo_round(value * 10) / 10) .. "%") or HT.Theme.Num(zo_round(value))
             local from = isPct and (tostring(base) .. "%") or HT.Theme.Num(base)
-            L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_X_MUNDUS_LINE), zo_strformat(SI_ABILITY_NAME, name), from,
-                pieces, tostring(zo_round(divines * 10) / 10) .. "%", shown))
+            L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_X_MUNDUS_LINE), name, from, pieces,
+                tostring(zo_round(divines * 10) / 10) .. "%", shown))
         end
     end
     if not found then L.Add(GetString(SI_FURYSHEALERTOOLSET_SETUP_NO_MUNDUS), "sub") end
@@ -196,25 +192,13 @@ end
 
 local function DrawChampion(L, kindsOf)
     L.Add(GetString(SI_FURYSHEALERTOOLSET_SETUP_CHAMPION), "title")
-    local first, last = GetAssignableChampionBarStartAndEndSlots()
-    local trees, treeOrder = {}, {}
+    local stars, trees = LibFury.Loadout.Stars()
     local any = false
-    for slot = first, last do
-        local discipline = GetRequiredChampionDisciplineIdForSlot(slot, HOTBAR_CATEGORY_CHAMPION)
-        local tree = trees[discipline]
-        if not tree then
-            tree = { name = zo_strformat(SI_CHAMPION_CONSTELLATION_NAME_FORMAT, GetChampionDisciplineName(discipline)), slots = 0,
-                filled = 0 }
-            trees[discipline] = tree
-            treeOrder[#treeOrder + 1] = tree
-        end
-        tree.slots = tree.slots + 1
-        local id = GetSlotBoundId(slot, HOTBAR_CATEGORY_CHAMPION)
-        if id and id ~= 0 then
+    for _, star in ipairs(stars) do
+        local id, name = star.id, star.name
+        if id > 0 then
             any = true
-            tree.filled = tree.filled + 1
             local points = GetNumPointsSpentOnChampionSkill(id)
-            local name = zo_strformat(SI_CHAMPION_STAR_NAME, GetChampionSkillName(id))
             local bonus = LibFury.Text.Plain(GetChampionSkillCurrentBonusText(id, points))
             local about = LibFury.Text.Plain(GetChampionSkillDescription(id, 0))
             local n = LibFury.Text.HasWord(zo_strlower(about), SI_FURYSHEALERTOOLSET_MATCH_HEAL) and HealsFor(about, kindsOf)
@@ -231,7 +215,7 @@ local function DrawChampion(L, kindsOf)
         end
     end
     if not any then L.Add(GetString(SI_FURYSHEALERTOOLSET_SETUP_NO_STARS), "sub") end
-    for _, tree in ipairs(treeOrder) do
+    for _, tree in ipairs(trees) do
         if tree.filled < tree.slots then
             L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_SETUP_STAR_SLOTS), tree.name, tree.filled, tree.slots))
         end
@@ -243,46 +227,24 @@ local WORN = {
     EQUIP_SLOT_HEAD, EQUIP_SLOT_SHOULDERS, EQUIP_SLOT_CHEST, EQUIP_SLOT_HAND, EQUIP_SLOT_WAIST,
     EQUIP_SLOT_LEGS, EQUIP_SLOT_FEET, EQUIP_SLOT_MAIN_HAND, EQUIP_SLOT_OFF_HAND, EQUIP_SLOT_BACKUP_MAIN, EQUIP_SLOT_BACKUP_OFF,
 }
-local LONG_MIN, LONG_MAX = 20 * 60, 3 * 60 * 60   -- food and drink last 30 min to 2 h
 
 -- Your gear: generic lines only (counts, never a named set or piece), the same in every Fury role toolset.
-local GEAR_SLOTS = {
-    EQUIP_SLOT_HEAD, EQUIP_SLOT_SHOULDERS, EQUIP_SLOT_CHEST, EQUIP_SLOT_HAND, EQUIP_SLOT_WAIST,
-    EQUIP_SLOT_LEGS, EQUIP_SLOT_FEET, EQUIP_SLOT_NECK, EQUIP_SLOT_RING1, EQUIP_SLOT_RING2,
-    EQUIP_SLOT_MAIN_HAND, EQUIP_SLOT_OFF_HAND, EQUIP_SLOT_BACKUP_MAIN, EQUIP_SLOT_BACKUP_OFF,
-}
-
 local function DrawGear(L)
     L.Add(GetString(SI_FURYSHEALERTOOLSET_SETUP_GEAR), "title")
-    local cap = GetChampionPointsPlayerProgressionCap()
-    local capped = GetPlayerChampionPointsEarned() >= cap
-    local total, notGold, under, noEnchant, noTrait = 0, 0, 0, 0, 0
-    for _, slot in ipairs(GEAR_SLOTS) do
-        local link = GetItemLink(BAG_WORN, slot)
-        if link ~= "" then
-            total = total + 1
-            if GetItemLinkFunctionalQuality(link) < ITEM_FUNCTIONAL_QUALITY_LEGENDARY then
-                notGold = notGold + 1
-            end
-            if capped and GetItemLinkRequiredChampionPoints(link) < cap then under = under + 1 end
-            local _, header = GetItemLinkEnchantInfo(link)
-            if not header or header == "" then noEnchant = noEnchant + 1 end
-            if GetItemLinkTraitInfo(link) == ITEM_TRAIT_TYPE_NONE then noTrait = noTrait + 1 end
-        end
-    end
+    local n = LibFury.Loadout.GearCounts()
     local lines = {
-        { notGold, SI_FURYSHEALERTOOLSET_GEAR_NOT_GOLD }, { under, SI_FURYSHEALERTOOLSET_GEAR_UNDER_LEVEL },
-        { noEnchant, SI_FURYSHEALERTOOLSET_GEAR_NO_ENCHANT }, { noTrait, SI_FURYSHEALERTOOLSET_GEAR_NO_TRAIT },
+        { n.notGold, SI_FURYSHEALERTOOLSET_GEAR_NOT_GOLD }, { n.under, SI_FURYSHEALERTOOLSET_GEAR_UNDER_LEVEL },
+        { n.noEnchant, SI_FURYSHEALERTOOLSET_GEAR_NO_ENCHANT }, { n.noTrait, SI_FURYSHEALERTOOLSET_GEAR_NO_TRAIT },
     }
     local any = false
     for _, l in ipairs(lines) do
         if l[1] > 0 then
             any = true
-            L.Add(string.format(GetString(l[2]), l[1], total), "warn")
+            L.Add(string.format(GetString(l[2]), l[1], n.total), "warn")
         end
     end
     if not any then
-        L.Add(CHECK .. string.format(GetString(SI_FURYSHEALERTOOLSET_GEAR_GOOD), total), "good")
+        L.Add(CHECK .. string.format(GetString(SI_FURYSHEALERTOOLSET_GEAR_GOOD), n.total), "good")
     end
 end
 
@@ -294,26 +256,13 @@ end
 
 local function DrawReady(L, slottedCount)
     L.Add(GetString(SI_FURYSHEALERTOOLSET_SETUP_READY), "title")
-    -- Your longest timed effect between 20 minutes and 3 hours: food or drink, most of the time.
-    local now = GetFrameTimeSeconds()
-    local best, bestLeft
-    for i = 1, GetNumBuffs("player") do
-        local name, started, ends, _, _, _, _, effectType = GetUnitBuffInfo("player", i)
-        local length = ends - started
-        if effectType == BUFF_EFFECT_TYPE_BUFF and length >= LONG_MIN and length <= LONG_MAX and ends - now > 0 then
-            if not bestLeft or ends - now > bestLeft then best, bestLeft = name, ends - now end
-        end
-    end
-    if best then
-        L.Add(CHECK .. string.format(GetString(SI_FURYSHEALERTOOLSET_SETUP_FOOD), zo_strformat(SI_ABILITY_NAME, best), Left(bestLeft)),
-            "good")
+    local left, food = LibFury.Ready.Food()
+    if food then
+        L.Add(CHECK .. string.format(GetString(SI_FURYSHEALERTOOLSET_SETUP_FOOD), food, Left(left)), "good")
     else
         L.Add(GetString(SI_FURYSHEALERTOOLSET_SETUP_NO_FOOD), "warn")
     end
-    local mundus = {}
-    for _, index in ipairs({ GetUnitActiveMundusStoneBuffIndices("player") }) do
-        mundus[#mundus + 1] = zo_strformat(SI_ABILITY_NAME, (GetUnitBuffInfo("player", index)))
-    end
+    local mundus = LibFury.Loadout.Mundus()
     if #mundus > 0 then
         L.Add(CHECK .. string.format(GetString(SI_FURYSHEALERTOOLSET_SETUP_MUNDUS), Join(mundus)), "good")
     else

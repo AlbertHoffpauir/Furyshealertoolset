@@ -73,7 +73,6 @@ end
 
 -- Triggers: the skills on both of your bars by name, each with the seconds and the whole time the game
 -- shows for it on the bar (0 = run out). A skill on both bars counts with its longer time.
-local BARS = { HOTBAR_CATEGORY_PRIMARY, HOTBAR_CATEGORY_BACKUP }
 local skillNames = {}            -- ability id -> name
 local function SkillName(id)
     local name = skillNames[id]
@@ -84,9 +83,7 @@ local function SkillName(id)
     return name
 end
 
-local function AddSkill(skills, slot, bar)
-    local id = HT.Skills.SlotAbility(slot, bar)
-    if id <= 0 then return end
+local function AddSkill(skills, id, slot, bar)
     local name = SkillName(id)
     local left = GetActionSlotEffectTimeRemaining(slot, bar) / 1000
     if skills[name] and left <= skills[name].left then return end
@@ -95,9 +92,7 @@ end
 
 function TR.BarSkills()
     local skills = {}
-    for _, bar in ipairs(BARS) do
-        for slot = LibFury.FIRST_SKILL_SLOT, LibFury.ULT_SLOT do AddSkill(skills, slot, bar) end
-    end
+    LibFury.Loadout.EachSkill(function(id, slot, bar) AddSkill(skills, id, slot, bar) end)
     return skills
 end
 
