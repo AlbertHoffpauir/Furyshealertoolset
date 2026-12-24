@@ -6,7 +6,7 @@ local HT = FurysHealerToolset
 
 HT.name    = "FurysHealerToolset"
 HT.title   = "Fury's Healer Toolset"
-HT.version = "2026.12.23.09"
+HT.version = "2026.12.23.10"
 
 local defaults = {
     welcomed = false,
@@ -34,7 +34,7 @@ local defaults = {
     alertsHealerOnly = false,   -- only while your group role is Healer
     alertsCombatOnly = false, alertsStay = false,
     alertsScale = 100,
-    alertsX = 0, alertsY = -260,
+    alertsX = 0, alertsY = -400,
 
     -- What you keep up
     keepOn = false,
@@ -44,7 +44,7 @@ local defaults = {
     keepLapse = false, keepCasting = false, keepPotion = false, keepSynTaken = false,
     ohVerve = false, ohCure = false, ohMaelstrom = false, ohOverflow = false,   -- overheal trackers
     keepScale = 100,
-    keepX = 420, keepY = 60,
+    keepX = 740, keepY = 130,
 
     -- Group buffs
     gridOn = false,
@@ -53,22 +53,24 @@ local defaults = {
     gridCombatOnly = false, gridStay = false,
     gridOnlyMissing = false,   -- show only the members missing a buff (or out of range)
     gridScale = 100,
-    gridX = 420, gridY = -200,
+    gridX = 740, gridY = -90,
 
     -- Enemy debuffs
     debOn = false,
     debHealerOnly = false,
     debCombatOnly = false, debStay = false,
     debScale = 100,
-    debX = -420, debY = -200,
+    debX = -510, debY = -200,
 
     -- Your trackers: effects you pick on the Trackers tab
     trkOn = false,
     trkCombatOnly = false, trkStay = false,
     trkHealerOnly = false,
     trkScale = 100,
-    trkX = 0, trkY = 200,
-    trackers = {},              -- { side = "self"/"group"/"enemy", name, icon, missing, mine, sound, combat }
+    trkLook = "rows",           -- "rows", or "narrow" for a slim column of icons and numbers
+    trkX = 740, trkY = 300,
+    trackers = {},              -- { side = "self"/"group"/"enemy", name, icon, missing, mine, sound, combat,
+                                --   trig, trigIcon = the skill you picked as its trigger }
                                 -- trkSeen: the effects of the last fight (Trackers.lua), nil at first
 
     -- Set timers
@@ -76,14 +78,14 @@ local defaults = {
     setsCombatOnly = false, setsStay = false,
     setsHealerOnly = false,
     setsScale = 100,
-    setsX = -420, setsY = 40,
+    setsX = -510, setsY = 0,
 
     -- Resources
     resOn = false,
     resCombatOnly = false, resStay = false,
     resHealerOnly = false,
     resScale = 100,
-    resX = -420, resY = 200,
+    resX = -510, resY = 100,
 
     -- Fight summary
     summaryOn = false,          -- keep fights for the summary

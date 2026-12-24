@@ -1,5 +1,12 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.23.10
+- Your trackers: each tracker can have a trigger, the skill you use to bring the effect up. Its icon and seconds left show next to the effect. Pick it on the Trackers tab.
+- Your trackers: a new Narrow column layout with only icons and numbers (Healer Toolset settings > Your trackers > Look).
+- Move my boxes: drag a box's corner to size it. The Size sliders still work.
+- The boxes start at the sides instead of around the middle of the screen. Boxes you already have stay where they are; Reset places uses the new spots.
+- Thanks to the healer whose feedback this came from.
+
 ## 2026.12.23.09
 - Code tidy only: code this addon shared word for word with another Fury addon now lives once in LibFury. Needs LibFury 2026.12.23.11. Nothing changes in game.
 

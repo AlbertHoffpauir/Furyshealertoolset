@@ -45,6 +45,20 @@ local function SoundPick(disabled)
     return walkOptions.heavySoundKey
 end
 
+local function TrackerLook()
+    walkOptions.trkLook = { type = "dropdown", name = GetString(SI_FURYSHEALERTOOLSET_TRK_LOOK),
+             tooltip = GetString(SI_FURYSHEALERTOOLSET_TRK_LOOK_TIP),
+             choices = { GetString(SI_FURYSHEALERTOOLSET_TRK_LOOK_ROWS), GetString(SI_FURYSHEALERTOOLSET_TRK_LOOK_NARROW) },
+             choicesValues = { "rows", "narrow" },
+             getFunc = function() return HT.SV().trkLook end,
+             setFunc = function(value)
+                 HT.SV().trkLook = value
+                 HT.RefreshAll()
+             end,
+             default = HT.defaults.trkLook, disabled = function() return not HT.SV().trkOn end }
+    return walkOptions.trkLook
+end
+
 local function SoundTest()
     walkOptions.heavySoundTest = { type = "button", name = GetString(SI_LIBFURY_W_TEST),
              tooltip = GetString(SI_LIBFURY_W_PLAYS_THE_CHOSEN_SOUND_ONCE_SO),
@@ -240,6 +254,7 @@ function HT.InitSettings()
                 func = function() HT.ShowPage("trackers") end, width = "half" } },
             When("trk"),
             { heading = GetString(SI_LIBFURY_W_LOOK),
+              TrackerLook(),
               Slider("trkScale", GetString(SI_FURYSHEALERTOOLSET_SIZE), GetString(SI_FURYSHEALERTOOLSET_SIZE_TIP), 50, 150, 5,
                   Off("trkOn")) },
         }, "trkOn"),

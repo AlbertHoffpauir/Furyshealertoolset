@@ -121,7 +121,7 @@ end
 
 local function StepTrackers()
     return { title = GetString(SI_FURYSHEALERTOOLSET_TRK_TITLE), intro = GetString(SI_FURYSHEALERTOOLSET_TRK_TIP),
-        controls = { O("trkOn"), O("trkCombatOnly"), O("trkHealerOnly", true), O("trkStay"), O("trkScale") } }
+        controls = { O("trkOn"), O("trkCombatOnly"), O("trkHealerOnly", true), O("trkStay"), O("trkLook"), O("trkScale") } }
 end
 
 local function StepSets()

@@ -13,6 +13,14 @@ TR.MAX = MAX
 local ROW_H, WIDTH, PAD = 20, 330, 6
 local ICON, NAME_W, BAR_W = 18, 120, 120
 local SOON = 3                   -- seconds: gold under this
+local TRIG_SOON = 2              -- the same for a trigger skill
+-- The narrow column: icon, value, trigger icon, trigger seconds.
+local SLIM_VALUE_W, SLIM_TRIG_W = 46, 34
+local SLIM_TRIG_X = PAD + ICON + 4 + SLIM_VALUE_W + 4
+local SLIM_W, SLIM_TRIG_BOX_W = PAD + ICON + 4 + SLIM_VALUE_W + PAD, SLIM_TRIG_X + ICON + 4 + SLIM_TRIG_W + PAD
+-- A full row with a trigger: icon, name, value, trigger icon, trigger bar, trigger seconds.
+local TRIG_NAME_W, TRIG_VALUE_W, TRIG_BAR_W = 108, 44, 62
+local TRIG_X = PAD + ICON + 6 + TRIG_NAME_W + TRIG_VALUE_W + 6
 
 local SIDES = { "self", "group", "enemy" }
 TR.SIDES = SIDES
@@ -62,6 +70,43 @@ function TR.Read(t)
     return true, whole > 0 and left / whole or 1, left
 end
 
+-- Triggers: the skills on both of your bars by name, each with the seconds and the whole time the game
+-- shows for it on the bar (0 = run out). A skill on both bars counts with its longer time.
+local BARS = { HOTBAR_CATEGORY_PRIMARY, HOTBAR_CATEGORY_BACKUP }
+local skillNames = {}            -- ability id -> name
+local function SkillName(id)
+    local name = skillNames[id]
+    if not name then
+        name = zo_strformat(SI_ABILITY_NAME, GetAbilityName(id))
+        skillNames[id] = name
+    end
+    return name
+end
+
+local function AddSkill(skills, slot, bar)
+    local id = HT.Skills.SlotAbility(slot, bar)
+    if id <= 0 then return end
+    local name = SkillName(id)
+    local left = GetActionSlotEffectTimeRemaining(slot, bar) / 1000
+    if skills[name] and left <= skills[name].left then return end
+    skills[name] = { id = id, left = left, whole = GetActionSlotEffectDuration(slot, bar) / 1000 }
+end
+
+function TR.BarSkills()
+    local skills = {}
+    for _, bar in ipairs(BARS) do
+        for slot = LibFury.FIRST_SKILL_SLOT, LibFury.ULT_SLOT do AddSkill(skills, slot, bar) end
+    end
+    return skills
+end
+
+local function AnyTrigger()
+    for _, t in ipairs(List()) do
+        if t.trig then return true end
+    end
+    return false
+end
+
 -- The box
 local b
 local rows = {}
@@ -87,8 +132,72 @@ local function Build()
         row.value = HT.Label(NAME .. "Value" .. i, b.box, 15, T.SUB, TEXT_ALIGN_RIGHT)
         row.value:SetAnchor(TOPRIGHT, b.box, TOPRIGHT, -PAD, y)
         row.value:SetDimensions(50, ROW_H)
+        row.trigIcon = WINDOW_MANAGER:CreateControl(NAME .. "TrigIcon" .. i, b.box, CT_TEXTURE)
+        row.trigIcon:SetDimensions(ICON, ICON)
+        row.trigBar = HT.Bar(NAME .. "TrigBar" .. i, b.box, TRIG_BAR_W, 10)
+        row.trigValue = HT.Label(NAME .. "TrigValue" .. i, b.box, 15, T.SUB)
+        row.trigValue:SetDimensions(SLIM_TRIG_W, ROW_H)
+        row.y, row.look = y, "plain"
         rows[i] = row
     end
+end
+
+-- Puts a row's parts in place for its look: "plain" (no trigger), "trigger" or "narrow".
+local function Place(row, look)
+    if row.look == look then return end
+    row.look = look
+    local slim = look == "narrow"
+    row.value:ClearAnchors()
+    if look == "plain" then
+        row.value:SetAnchor(TOPRIGHT, b.box, TOPRIGHT, -PAD, row.y)
+        row.value:SetDimensions(50, ROW_H)
+        return
+    end
+    row.value:SetAnchor(TOPLEFT, b.box, TOPLEFT, slim and PAD + ICON + 4 or PAD + ICON + 6 + TRIG_NAME_W, row.y)
+    row.value:SetDimensions(slim and SLIM_VALUE_W or TRIG_VALUE_W, ROW_H)
+    local x = slim and SLIM_TRIG_X or TRIG_X
+    row.trigIcon:ClearAnchors()
+    row.trigIcon:SetAnchor(TOPLEFT, b.box, TOPLEFT, x, row.y + 1)
+    row.trigBar.back:ClearAnchors()
+    row.trigBar.back:SetAnchor(TOPLEFT, b.box, TOPLEFT, x + ICON + 6, row.y + 6)
+    row.trigValue:ClearAnchors()
+    row.trigValue:SetAnchor(TOPLEFT, b.box, TOPLEFT, x + ICON + (slim and 4 or 10 + TRIG_BAR_W), row.y)
+end
+
+local function HideTrigger(row)
+    row.trigIcon:SetHidden(true)
+    row.trigBar.SetHidden(true)
+    row.trigValue:SetHidden(true)
+end
+
+local function HideRow(row)
+    row.icon:SetHidden(true)
+    row.name:SetHidden(true)
+    row.bar.SetHidden(true)
+    row.value:SetHidden(true)
+    HideTrigger(row)
+end
+
+-- The trigger's part of a row: seconds left, gold when nearly out, "x" run out, "-" not on your bars.
+local function SetTrigger(row, t, skill, narrow)
+    local T = HT.Theme
+    local left = skill and skill.left or 0
+    local color, text = T.GOOD, "-"
+    if not skill then
+        color = T.SUB
+    elseif left <= 0 then
+        color, text = T.BAD, "x"
+    else
+        if left < TRIG_SOON then color = T.WARN end
+        text = string.format(GetString(SI_FURYSHEALERTOOLSET_SECONDS_SHORT), tostring(math.ceil(left)))
+    end
+    row.trigIcon:SetHidden(false)
+    row.trigIcon:SetTexture(t.trigIcon)
+    row.trigBar.SetHidden(narrow)
+    if not narrow then row.trigBar.Set(left > 0 and left / math.max(skill.whole, left) or 0, color) end
+    row.trigValue:SetHidden(false)
+    row.trigValue:SetText(text)
+    T.Paint(row.trigValue, color)
 end
 
 local function SetRow(i, icon, name, nameColor, share, barColor, value, valueColor, wide)
@@ -125,6 +234,15 @@ local function DrawRow(n, t, up, share, a, total)
     end
 end
 
+-- Fits a drawn row to the box's look and adds its trigger.
+local function FinishRow(row, t, skills, narrow)
+    Place(row, (narrow and "narrow") or (t.trig and "trigger") or "plain")
+    if narrow then row.name:SetHidden(true) end
+    if t.trig and not narrow then row.name:SetWidth(TRIG_NAME_W) end
+    if narrow or t.trig then row.bar.SetHidden(true) end
+    if t.trig then SetTrigger(row, t, skills[t.trig], narrow) else HideTrigger(row) end
+end
+
 local function Update()
     local T = HT.Theme
     local sv = HT.SV()
@@ -136,6 +254,11 @@ local function Update()
         return
     end
     local fighting = IsUnitInCombat("player")
+    local anyTrigger = AnyTrigger()
+    local skills = anyTrigger and TR.BarSkills() or nil
+    local narrow = sv.trkLook == "narrow"
+    local width = WIDTH
+    if narrow then width = anyTrigger and SLIM_TRIG_BOX_W or SLIM_W end
     local n = 0
     for _, t in ipairs(List()) do
         if n >= MAX then break end
@@ -148,21 +271,18 @@ local function Update()
             if not (t.missing and up ~= false) then
                 n = n + 1
                 DrawRow(n, t, up, share, a, total)
+                FinishRow(rows[n], t, skills, narrow)
             end
         end
     end
     local empty = #List() == 0
     if empty then
-        n = 1
+        n, width = 1, WIDTH
+        HideTrigger(rows[1])
         SetRow(1, nil, GetString(SI_FURYSHEALERTOOLSET_TRK_BOX_EMPTY), T.SUB, nil, nil, nil, nil, true)
     end
-    for i = n + 1, MAX + 1 do
-        local row = rows[i]
-        row.icon:SetHidden(true)
-        row.name:SetHidden(true)
-        row.bar.SetHidden(true)
-        row.value:SetHidden(true)
-    end
+    for i = n + 1, MAX + 1 do HideRow(rows[i]) end
+    b.win:SetWidth(width)
     b.win:SetHeight(PAD * 2 + math.max(n, 1) * ROW_H)
     b.Show(n > 0 and HT.WhenOk("trk"))
 end
@@ -246,18 +366,41 @@ local function Remove(side, name)
     Redraw()
 end
 
--- One row per tracker: Remove, then its four options.
+-- The trigger drop-down: none, then the skills on both bars, A to Z. A picked skill that is not on
+-- your bars now stays in the list.
+local function TriggerChoices(t)
+    local choices = { { id = "", label = GetString(SI_FURYSHEALERTOOLSET_TRK_TRIGGER_NONE) } }
+    local skills = TR.BarSkills()
+    for name in pairs(skills) do choices[#choices + 1] = { id = name, label = name } end
+    if t.trig and not skills[t.trig] then choices[#choices + 1] = { id = t.trig, label = t.trig } end
+    return HT.Theme.SortChoices(choices, "")
+end
+
+local function PickTrigger(t, name)
+    local skill = TR.BarSkills()[name]
+    if name == "" then
+        t.trig, t.trigIcon = nil, nil
+    elseif skill then
+        t.trig, t.trigIcon = name, GetAbilityIcon(skill.id)
+    end
+    HT.RefreshAll()
+    Redraw()
+end
+
+-- One row per tracker: Remove and its four options, then its trigger.
 local function TrackerRow(win, i, t)
     local T = HT.Theme
     local row = trkRows[i]
     if not row then
         local name = win:GetName() .. "Trk" .. i
         row = WINDOW_MANAGER:CreateControl(name, win.child, CT_CONTROL)
-        row:SetDimensions(win.lineWidth, 30)
+        row:SetDimensions(win.lineWidth, 64)
         row.remove = T.Button(name .. "Remove", row, GetString(SI_FURYSHEALERTOOLSET_TRK_REMOVE),
             function(self) Remove(self.furySide, self.furyName) end)
         row.remove:SetDimensions(100, 26)
-        row.remove:SetAnchor(LEFT, row, LEFT, 24, 0)
+        row.remove:SetAnchor(TOPLEFT, row, TOPLEFT, 24, 2)
+        row.trigger = T.DropDown(name .. "Trigger", row)
+        row.trigger:SetAnchor(TOPLEFT, row.remove, BOTTOMLEFT, 0, 6)
         row.checks = {}
         local previous
         for k, o in ipairs(OPTIONS) do
@@ -284,6 +427,9 @@ local function TrackerRow(win, i, t)
         check.furySide, check.furyName = t.side, t.name
         ZO_CheckButton_SetCheckState(check, t[o.key] == true)
     end
+    T.SetDrop(row.trigger, { prefix = GetString(SI_FURYSHEALERTOOLSET_TRK_TRIGGER), choices = TriggerChoices(t),
+        value = t.trig or "", allId = "", min = 200, tip = GetString(SI_FURYSHEALERTOOLSET_TRK_TRIGGER_TIP),
+        onPick = function(id) PickTrigger(t, id) end })
     return row
 end
 

@@ -82,7 +82,7 @@ Type `/fheal`. It works right away, with nothing turned on. Six tabs. Nothing in
 - **Your gear** (in Setup check), in general terms only: how many pieces can still be upgraded to gold, are under your level, or have no enchant or no trait. It never names a set.
 - **Fights**: your saved fights, one at a time, with **Older** and **Newer** at the bottom. At the top, a **healing graph**: one bar per 5 seconds of raw healing, dips under half your average in gold, deaths as red lines. Point at a bar for its time and the skill that healed most.
 - **Test**: the Healer test: what it needs, the levels, your last result, **Start the test** and **My cards**.
-- **Trackers**: your own trackers, picked from the effects the game showed in your last fight: on you, on the group or on the enemy. No ids to type. Tick an effect to track it (up to 12); each tracker can show only when missing, count only yours, play a sound when it drops, or show only in combat. They show in the **Your trackers** box (seconds left, gold under 3 seconds, a red x when missing, how many group members have a group effect), and the Fights tab lists each one's time up.
+- **Trackers**: your own trackers, picked from the effects the game showed in your last fight: on you, on the group or on the enemy. No ids to type. Tick an effect to track it (up to 12); each tracker can show only when missing, count only yours, play a sound when it drops, or show only in combat. Each tracker can also have a **trigger**, the skill you use to bring the effect up, with its own seconds left. They show in the **Your trackers** box (seconds left, gold under 3 seconds, a red x when missing, how many group members have a group effect), and the Fights tab lists each one's time up.
 - **Learn**: what healing guides agree on (the outcomes, with where the addon shows each one), the growth path from Starting out to Trials, and short Why cards behind the numbers.
 
 **Start here** and the settings gear are at the top of the window.
@@ -110,6 +110,8 @@ Overheal trackers, each with its own switch: Ink-Scribe's Verve (Arcanist), Spel
 **Horn.** With a War Horn slotted: whether it is ready, and when someone else's Major Force is already up. No magicka, stamina or ultimate bars, since the game already shows them.
 
 **Set timers.** A line for each set you wear whose bonus has a cooldown: ready, or the seconds until it can fire again. What you wear decides what shows. On a non-English game client the cooldown can't be read, so the line shows how long ago the set last fired.
+
+**Moving and sizing.** Click **Move my boxes** (or type `/fheal move`), drag a box to move it, and drag its corner to size it. **Your trackers** also has a **Narrow column** layout with only icons and numbers.
 
 **When a box shows.** Every box has the same three switches: **Only in combat**, **Only when my group role is Healer** (so it stays quiet when you play damage or tank), and **Stay up after a fight** (the box keeps its last numbers until the next fight starts).
 
