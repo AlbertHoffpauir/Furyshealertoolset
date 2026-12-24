@@ -11,7 +11,7 @@ local shown = 1
 local Clock = LibFury.Clock
 
 local function Seconds(ms)
-    return string.format(GetString(SI_FURYSHEALERTOOLSET_SECONDS_SHORT), tostring(zo_round(ms / 100) / 10))
+    return string.format(GetString(SI_LIBFURY_SECONDS_SHORT), tostring(zo_round(ms / 100) / 10))
 end
 
 local WINDOW_SECONDS = 5   -- the graph's windows (Fight.lua WINDOW_MS)
@@ -37,7 +37,7 @@ local function Graph(L, f)
         sum = sum + v
     end
     if most <= 0 then return end
-    L.Add(GetString(SI_FURYSHEALERTOOLSET_GRAPH_TITLE), "title")
+    L.Add(GetString(SI_LIBFURY_FIGHT_GRAPH), "title")
     local chart = charts[win]
     if not chart then
         chart = LibFury.Chart.New(win:GetName() .. "Graph", win.child, T)
@@ -96,11 +96,10 @@ end
 -- Older and Newer buttons and asks HT.Fights for the place in the list.
 HT.Fights = {}
 
-function HT.Fights.Shown() return shown end
+function HT.Fights.Index() return shown end
 function HT.Fights.Count() return #HT.SV().fights end
 function HT.Fights.Step(delta) shown = shown + delta end
 
--- given: a fight record to draw instead of the saved fight the tab is on (a card's page 2).
 -- More facts about the enemy you fought: off balance, enchants, stacks and armor taken off.
 local function EnemyFacts(L, x, On)
     if On("xOffBalance") and x.obFirst then
@@ -127,15 +126,9 @@ local function EnemyFacts(L, x, On)
     end
 end
 
-function HT.Fights.Fill(L, given)
-    local fights = HT.SV().fights
-    shown = zo_clamp(shown, 1, math.max(#fights, 1))
-    local f = given or fights[shown]
-    if not f then
-        L.Add(HT.SV().summaryOn and GetString(SI_FURYSHEALERTOOLSET_NO_FIGHTS_YET) or GetString(SI_FURYSHEALERTOOLSET_SUMMARY_OFF), "sub")
-        return
-    end
-    L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_FIGHT_HEAD), f.boss or f.zone, Clock(f.ms), HT.Theme.DateTime(f.time)), "sub")
+-- The lines of one fight: the Fights tab, and a card's page 2.
+function HT.Fights.Draw(L, f)
+    L.Add(string.format(GetString(SI_LIBFURY_TRK_FIGHT_HEAD), f.boss or f.zone, Clock(f.ms), HT.Theme.DateTime(f.time)), "sub")
     if f.build then L.Add(string.format(GetString(SI_LIBFURY_ARMORY_BUILD), f.build), "sub") end
     Graph(L, f)
 
@@ -174,7 +167,7 @@ function HT.Fights.Fill(L, given)
         end
     end
 
-    L.Add(GetString(SI_FURYSHEALERTOOLSET_WHAT_YOU_KEPT_UP), "title")
+    L.Add(GetString(SI_LIBFURY_KEPT_UP), "title")
     if #f.rows == 0 then L.Add(GetString(SI_FURYSHEALERTOOLSET_NOTHING_FOUND_ON_BARS), "sub") end
     for _, r in ipairs(f.rows) do
         L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_ROW_LINE), r.name, GetString(KIND[r.kind]), Pct(r.pct)),
@@ -203,14 +196,14 @@ function HT.Fights.Fill(L, given)
         end
     end
 
-    L.Add(GetString(SI_FURYSHEALERTOOLSET_SYNERGIES_YOU_GAVE), "title")
+    L.Add(GetString(SI_LIBFURY_SYNERGIES_YOU_GAVE), "title")
     if #f.syn == 0 then L.Add(GetString(SI_FURYSHEALERTOOLSET_NO_SYNERGIES), "sub") end
     for _, s in ipairs(f.syn) do
         L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_SYN_LINE), s.name, s.casts))
     end
     if #f.syn > 0 then L.Add(GetString(SI_FURYSHEALERTOOLSET_SYN_WHO_NOTE), "sub") end
     if f.took then
-        L.Add(GetString(SI_FURYSHEALERTOOLSET_KEEP_TOOK_TITLE), "title")
+        L.Add(GetString(SI_LIBFURY_SYNERGIES_YOU_TOOK), "title")
         if #f.took == 0 then L.Add(GetString(SI_FURYSHEALERTOOLSET_TOOK_NONE), "sub") end
         for _, t in ipairs(f.took) do L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_TOOK_LINE), t.name, t.n)) end
     end
@@ -237,7 +230,7 @@ function HT.Fights.Fill(L, given)
         if On("xFirst") and #x.first > 0 then
             L.Add(GetString(SI_FURYSHEALERTOOLSET_X_FIRST))
             for _, r in ipairs(x.first) do
-                L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_PAGE_LINE), r.name,
+                L.Add(string.format(GetString(SI_LIBFURY_PAGE_LINE), r.name,
                     r.at and Seconds(r.at) or GetString(SI_FURYSHEALERTOOLSET_X_NOT_UP)), "sub", 2)
             end
         end
@@ -274,8 +267,19 @@ function HT.Fights.Fill(L, given)
     L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_LOWEST_LINE), Pct(f.lowMag), Pct(f.lowStam)))
     L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_DRY_LINE), Seconds(f.dryMs)))
     if f.fullMs then L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_REP_FULL), Seconds(f.fullMs))) end
-    -- What the other role toolsets you have saved about the same fight.
-    for _, side in ipairs(given and {} or LibFury.Roles.Sides("healer", f.ended or (f.time + zo_round(f.ms / 1000)))) do
+end
+
+-- The Fights tab: the fight you picked, and what the other role toolsets you have saved about it.
+function HT.Fights.Fill(L)
+    local fights = HT.SV().fights
+    shown = zo_clamp(shown, 1, math.max(#fights, 1))
+    local f = fights[shown]
+    if not f then
+        HT.NoFights(L)
+        return
+    end
+    HT.Fights.Draw(L, f)
+    for _, side in ipairs(LibFury.Roles.Sides("healer", f.ended or (f.time + zo_round(f.ms / 1000)))) do
         L.Add(side.title, "title")
         for _, text in ipairs(side.lines) do L.Add(text) end
     end

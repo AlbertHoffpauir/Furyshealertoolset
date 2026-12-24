@@ -76,7 +76,7 @@ local function DrawGives(L, sk)
         mine[row.name] = true
     end
     local heads = {
-        { "buff", SI_FURYSHEALERTOOLSET_SETUP_BUFFS }, { "debuff", SI_FURYSHEALERTOOLSET_SETUP_DEBUFFS },
+        { "buff", SI_FURYSHEALERTOOLSET_SETUP_BUFFS }, { "debuff", SI_LIBFURY_BOX_DEBUFFS },
         { "synergy", SI_FURYSHEALERTOOLSET_SETUP_SYNERGIES }, { "set", SI_FURYSHEALERTOOLSET_SETUP_SETS },
     }
     local any = false
@@ -147,12 +147,12 @@ local function DrawMundus(L)
                 tostring(zo_round(divines * 10) / 10) .. "%", shown))
         end
     end
-    if not found then L.Add(GetString(SI_FURYSHEALERTOOLSET_SETUP_NO_MUNDUS), "sub") end
+    if not found then L.Add(GetString(SI_LIBFURY_SETUP_NO_MUNDUS), "sub") end
 end
 
 local function DrawNumbers(L, line)
     local T = HT.Theme
-    L.Add(GetString(SI_FURYSHEALERTOOLSET_SETUP_NUMBERS), "title")
+    L.Add(GetString(SI_LIBFURY_YOUR_NUMBERS), "title")
     for _, stat in ipairs(NUMBERS) do
         local name = zo_strformat("<<1>>", GetString("SI_DERIVEDSTATS", stat))
         if stat == STAT_HEALING_DONE then
@@ -219,82 +219,6 @@ local function DrawChampion(L, kindsOf)
         if tree.filled < tree.slots then
             L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_SETUP_STAR_SLOTS), tree.name, tree.filled, tree.slots))
         end
-    end
-end
-
--- Ready to go
-local WORN = {
-    EQUIP_SLOT_HEAD, EQUIP_SLOT_SHOULDERS, EQUIP_SLOT_CHEST, EQUIP_SLOT_HAND, EQUIP_SLOT_WAIST,
-    EQUIP_SLOT_LEGS, EQUIP_SLOT_FEET, EQUIP_SLOT_MAIN_HAND, EQUIP_SLOT_OFF_HAND, EQUIP_SLOT_BACKUP_MAIN, EQUIP_SLOT_BACKUP_OFF,
-}
-
--- Your gear: generic lines only (counts, never a named set or piece), the same in every Fury role toolset.
-local function DrawGear(L)
-    L.Add(GetString(SI_FURYSHEALERTOOLSET_SETUP_GEAR), "title")
-    local n = LibFury.Loadout.GearCounts()
-    local lines = {
-        { n.notGold, SI_FURYSHEALERTOOLSET_GEAR_NOT_GOLD }, { n.under, SI_FURYSHEALERTOOLSET_GEAR_UNDER_LEVEL },
-        { n.noEnchant, SI_FURYSHEALERTOOLSET_GEAR_NO_ENCHANT }, { n.noTrait, SI_FURYSHEALERTOOLSET_GEAR_NO_TRAIT },
-    }
-    local any = false
-    for _, l in ipairs(lines) do
-        if l[1] > 0 then
-            any = true
-            L.Add(string.format(GetString(l[2]), l[1], n.total), "warn")
-        end
-    end
-    if not any then
-        L.Add(CHECK .. string.format(GetString(SI_FURYSHEALERTOOLSET_GEAR_GOOD), n.total), "good")
-    end
-end
-
-local function Left(seconds)
-    local m = math.floor(seconds / 60)
-    if m >= 60 then return string.format("%d h %02d m", math.floor(m / 60), m % 60) end
-    return string.format("%d m", m)
-end
-
-local function DrawReady(L, slottedCount)
-    L.Add(GetString(SI_FURYSHEALERTOOLSET_SETUP_READY), "title")
-    local left, food = LibFury.Ready.Food()
-    if food then
-        L.Add(CHECK .. string.format(GetString(SI_FURYSHEALERTOOLSET_SETUP_FOOD), food, Left(left)), "good")
-    else
-        L.Add(GetString(SI_FURYSHEALERTOOLSET_SETUP_NO_FOOD), "warn")
-    end
-    local mundus = LibFury.Loadout.Mundus()
-    if #mundus > 0 then
-        L.Add(CHECK .. string.format(GetString(SI_FURYSHEALERTOOLSET_SETUP_MUNDUS), Join(mundus)), "good")
-    else
-        L.Add(GetString(SI_FURYSHEALERTOOLSET_SETUP_NO_MUNDUS), "warn")
-    end
-    local condition, charge = 100, 100
-    for _, slot in ipairs(WORN) do
-        if DoesItemHaveDurability(BAG_WORN, slot) then
-            condition = math.min(condition, GetItemCondition(BAG_WORN, slot))
-        end
-        if IsItemChargeable(BAG_WORN, slot) then
-            local charges, maxCharges = GetChargeInfoForItem(BAG_WORN, slot)
-            if maxCharges > 0 then charge = math.min(charge, zo_round(charges / maxCharges * 100)) end
-        end
-    end
-    L.Add((condition >= 25 and CHECK or "") .. string.format(GetString(SI_FURYSHEALERTOOLSET_SETUP_CONDITION), condition), condition >= 25
-        and "good" or "warn")
-    L.Add((charge >= 10 and CHECK or "") .. string.format(GetString(SI_FURYSHEALERTOOLSET_SETUP_CHARGE), charge), charge >= 10 and "good"
-        or "warn")
-    local empty = 12 - slottedCount
-    if empty > 0 then
-        L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_SETUP_EMPTY_SLOTS), empty), "warn")
-    end
-    local cp = 0
-    for index = 1, GetNumChampionDisciplines() do cp = cp + GetNumUnspentChampionPoints(GetChampionDisciplineId(index)) end
-    local unspent = {
-        { GetAvailableSkillPoints(), SI_FURYSHEALERTOOLSET_SETUP_SKILL_POINTS },
-        { GetAttributeUnspentPoints(), SI_FURYSHEALERTOOLSET_SETUP_ATTRIBUTE_POINTS },
-        { cp, SI_FURYSHEALERTOOLSET_SETUP_CHAMPION_POINTS },
-    }
-    for _, u in ipairs(unspent) do
-        if u[1] > 0 then L.Add(string.format(GetString(u[2]), u[1])) end
     end
 end
 
@@ -393,27 +317,9 @@ function SU.Fill(L, line)
             if GetSlotType(slot, bar) ~= ACTION_TYPE_NOTHING then count = count + 1 end
         end
     end
-    DrawGear(L)
-    -- Compare gear: the shared part of Fury's role toolsets (LibFury.Compare), kept per character.
-    local sv, id = HT.SV(), GetCurrentCharacterId()
-    LibFury.Compare.Fill({ T = HT.Theme, L = L, role = "healer", name = "FurysHealerToolset_Compare",
-        parent = HT.PageWindow() and HT.PageWindow().child,
-        get = function() return sv.compare and sv.compare[id] end,
-        set = function(saved)
-            sv.compare = sv.compare or {}
-            sv.compare[id] = saved
-        end,
-        redraw = function() HT.RefreshPage("setup") end })
-    DrawReady(L, count)
+    HT.Check.Gear(L)
+    HT.Check.Compare(L)
+    HT.Check.Ready(L, count)
     DrawSwap(L, sk, slotted)
     DrawLookUp(L, order, sk)
-end
-
--- Copy as text: the same lines, one per row, for pasting.
-function SU.Text()
-    local out = {}
-    local L = { copying = true }
-    function L.Add(text) out[#out + 1] = (string.gsub(text, "|t[^|]*|t ?", "")) end
-    SU.Fill(L, GetString(SI_FURYSHEALERTOOLSET_PAGE_LINE))
-    return table.concat(out, "\n")
 end

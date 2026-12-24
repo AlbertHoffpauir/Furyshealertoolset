@@ -84,7 +84,7 @@ end
 
 -- The first "N seconds" in a text (in the client's own word for seconds), in ms.
 local function AnySeconds(low)
-    for _, word in ipairs(Words(SI_FURYSHEALERTOOLSET_MATCH_SECONDS)) do
+    for _, word in ipairs(Words(SI_LIBFURY_BOX_MATCH_SECONDS)) do
         local n = tonumber(string.match(low, "(%d+[%.,]?%d*)%s*" .. word))
         if not n then
             local s = string.match(low, "(%d+[%.,]%d+)%s*" .. word)

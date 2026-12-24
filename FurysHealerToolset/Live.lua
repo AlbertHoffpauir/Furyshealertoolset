@@ -12,7 +12,7 @@ end
 
 local LINES = {
     { "liveTime", SI_LIBFURY_LIVE_TIME, SI_LIBFURY_LIVE_TIME_TIP, function(now) return LibFury.Clock(now.ms) end },
-    { "liveHps", SI_FURYSHEALERTOOLSET_LIVE_HPS, SI_FURYSHEALERTOOLSET_LIVE_HPS_TIP, PerSecond("hps") },
+    { "liveHps", SI_LIBFURY_HEALING, SI_FURYSHEALERTOOLSET_LIVE_HPS_TIP, PerSecond("hps") },
     { "liveRaw", SI_FURYSHEALERTOOLSET_LIVE_RAW, SI_FURYSHEALERTOOLSET_LIVE_RAW_TIP, PerSecond("rawHps") },
     { "liveOver", SI_FURYSHEALERTOOLSET_KEEP_OVERHEAL, SI_FURYSHEALERTOOLSET_LIVE_OVER_TIP,
         function(now) return zo_round(now.overPct * 100) .. "%" end },

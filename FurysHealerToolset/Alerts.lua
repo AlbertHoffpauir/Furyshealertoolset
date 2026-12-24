@@ -23,7 +23,7 @@ local seenDebug = {}
 local function SV() return HT.SV() end
 
 local function Clock(ms)
-    return string.format(GetString(SI_FURYSHEALERTOOLSET_SECONDS_SHORT), tostring(zo_round(math.max(ms, 0) / 100) / 10))
+    return string.format(GetString(SI_LIBFURY_SECONDS_SHORT), tostring(zo_round(math.max(ms, 0) / 100) / 10))
 end
 
 local function Build()
@@ -117,7 +117,7 @@ local function AddLow(out, sv, tag, isSelf)
     local share = max > 0 and cur / max or 1
     local limit = (isSelf and sv.lowSelf) or (HT.IsTank(tag) and sv.lowTank) or sv.lowOther
     if share * 100 >= limit then return end
-    local who = isSelf and GetString(SI_FURYSHEALERTOOLSET_YOU) or HT.Who(tag)
+    local who = isSelf and GetString(SI_LIBFURY_PAGE_YOU) or HT.Who(tag)
     if not isSelf and HT.IsTank(tag) then
         who = string.format(GetString(SI_FURYSHEALERTOOLSET_WHO_TANK), who)
     end
@@ -204,7 +204,7 @@ local function Update()
     local inCombat = IsUnitInCombat("player")
     local list
     if SV().moving then
-        list = { { text = GetString(SI_FURYSHEALERTOOLSET_ALERTS), tag = "", level = "note" } }
+        list = { { text = GetString(SI_LIBFURY_ALERTS), tag = "", level = "note" } }
     elseif HT.WhenOk("alerts") then
         list = Collect(now, inCombat)
     else

@@ -120,10 +120,10 @@ end
 
 -- "Where are you as a healer?"
 local STEPS = {
-    { key = "start",   name = GetString(SI_FURYSHEALERTOOLSET_STEP_STARTING_OUT),
+    { key = "start",   name = GetString(SI_LIBFURY_STEP_STARTING_OUT),
       text = GetString(SI_FURYSHEALERTOOLSET_STEP_STARTING_OUT_TEXT),
       on = { "alertsOn", "heavySelf", "keepOn", "keepLapse", "resOn", "summaryOn", "summaryOpen" } },
-    { key = "dungeon", name = GetString(SI_FURYSHEALERTOOLSET_STEP_DUNGEONS),
+    { key = "dungeon", name = GetString(SI_LIBFURY_STEP_DUNGEONS),
       text = GetString(SI_FURYSHEALERTOOLSET_STEP_DUNGEONS_TEXT),
       on = { "gridOn", "debOn", "keepCasting", "liveOn" } },
     { key = "trial",   name = GetString(SI_LIBFURY_W_TRIALS),
@@ -172,23 +172,19 @@ end
 LibFury.Roles.Toolset(HT, {
     key = "healer", role = LFG_ROLE_HEAL, short = "Healer Toolset",
     slash = "/fheal", longSlash = "/furyheal", saved = "FurysHealerToolset_SV", cards = "cards",
-    welcome = SI_FURYSHEALERTOOLSET_WELCOME,
-    only = "HealerOnly", onlyText = SI_FURYSHEALERTOOLSET_ONLY_HEALER_ROLE, onlyTip = SI_FURYSHEALERTOOLSET_ONLY_HEALER_ROLE_TIP,
+    only = "HealerOnly", test = SI_FURYSHEALERTOOLSET_HEALER_TEST, testTip = SI_FURYSHEALERTOOLSET_HEALER_TEST_TIP,
+    fightsTip = SI_FURYSHEALERTOOLSET_FIGHT_SUMMARY_TIP,
     boxes = BOXES, places = BOXES, steps = STEPS, upgrade = Upgrade,
     fields = { fights = { "summaryOn" }, bossOnly = { "summaryBossOnly" } },
     trkSound = function() HT.PlayHeavySound() end,
-    stepPicked = function()
-        HT.RefreshPage("overview")
-        HT.RefreshPage("learn")
-    end,
+    stepPicked = function() HT.RefreshPage() end,
     guide = { intro = GetString(SI_FURYSHEALERTOOLSET_GUIDE_INTRO), sections = HT.START_SECTIONS },
     alpha = { text = GetString(SI_FURYSHEALERTOOLSET_ALPHA_TEXT),
         url = "https://www.esoui.com/downloads/info5265-FurysHealerToolset.html#comments" },
     fight = function(from, to) return HT.Fights.Side(from, to) end,
     open = function(from, to) return HT.Fights.Open(from, to) end,
     check = function(code, account) return HT.Test.CheckText(code, account) end,
-    help = { SI_FURYSHEALERTOOLSET_HELP_TEST, SI_FURYSHEALERTOOLSET_HELP_CARD, SI_FURYSHEALERTOOLSET_HELP_VERIFY,
-        SI_FURYSHEALERTOOLSET_HELP_SKILLS, SI_FURYSHEALERTOOLSET_HELP_IDS, SI_FURYSHEALERTOOLSET_HELP_DEBUG },
+    help = { SI_FURYSHEALERTOOLSET_HELP_TEST, SI_FURYSHEALERTOOLSET_HELP_SKILLS, SI_FURYSHEALERTOOLSET_HELP_IDS, SI_FURYSHEALERTOOLSET_HELP_DEBUG },
     commands = {
         summary = function() HT.ShowSummary() end,
         test = function() HT.Test.ShowTest() end,
