@@ -23,7 +23,7 @@ Everything starts turned off. Nothing shows until you turn it on.
 You need these free libraries. In Minion, search for each one and install it.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (version 43 or newer). It makes the settings page.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.22 or newer). It holds the look, pop-ups and settings windows that all Fury addons share.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.24.06 or newer). It holds the look, pop-ups and settings windows that all Fury addons share.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 or newer), by votan, Sharlikran and Dack. LibFury needs it.
 
 The addon is made for keyboard and mouse. It is not built or tested for gamepad mode.
@@ -45,33 +45,15 @@ Start here is a walkthrough in its own window, one part per step. Every switch i
 - Nothing turns on by itself. Some switches say **(suggested)**, but each one stays off until you click it.
 - Want it again? Click **Start here** at the top of the Healer Toolset window, or type `/fheal start`.
 
-The 17 steps:
-
-1. **Welcome**: what the addon does.
-2. **Where are you as a healer?**: pick Starting out, Dungeons or Trials. It only decides which switches say (suggested).
-3. **Alerts**: the alerts box, a switch for each alert, and the health limits.
-4. **Heavy hits**: warnings when an enemy starts a long cast at you or a group member, with a sound if you want one.
-5. **What you keep up**: the box and the lines in it.
-6. **Overheal**: the four overheal trackers.
-7. **Group buffs**: the grid and its columns.
-8. **Enemy debuffs**: the boss and your target.
-9. **Your trackers**: the box with the effects you picked, and its layout.
-10. **Battle Box**: your healing as the fight goes, and which numbers show.
-11. **Horn**: your War Horn, and someone else's Major Force.
-12. **Set timers**: when the sets you wear can fire again.
-13. **Fights**: keep your fights, boss fights only, and the encounter log switch.
-14. **More facts (information only)**: one switch for each extra line.
-15. **Place your boxes**: **Move my boxes** and **Reset places**.
-16. **Healer test**: buttons that open the test and **My cards**.
-17. **You're set**: which parts are on, and a button to the page on what each part does.
+There is one step for each box, then your fights, the extra facts, placing your boxes, the Healer test, and which parts are on.
 
 ![The Start here guide](docs/images/start-here.png)
 
 ## The three steps
 
-- **Starting out**: alerts, a warning for heavy hits on you, what you keep up (heals over time first) with a warning when something drops, the horn, and your fights with the death review.
-- **Dungeons**: all of that, plus the group buff grid, the enemy debuffs box and your casting rhythm.
-- **Trials**: all of that, plus heavy-hit warnings for group members, set timers, a potion reminder, the synergies you take and your own trackers.
+- **Starting out**: alerts, what you keep up, resources and horn, and your fights with the death review.
+- **Dungeons**: all of that, plus group buffs, enemy debuffs, your casting rhythm and the Battle Box.
+- **Trials**: all of that, plus set timers and your own trackers.
 
 Picking a step turns nothing on. It only marks that step's switches with **(suggested)** in Start here. Every switch is your own click, and what you already turned on stays as it is.
 
@@ -82,7 +64,7 @@ Type `/fheal`. It works right away, with nothing turned on. Six tabs. Nothing in
 - **Overview**: your role and stats, what your bars, class passives and gear give, which parts are on, your last fight and your last Healer card.
 - **Setup check**: the kinds of healing on your bars (burst, over time, ground, damage shield, more than one player, single target), what your setup gives the group, the buffs in your Group buffs box that nothing of yours gives, your numbers, what your slotted champion stars do for the heals on your bars (checked and shown, never recommended, as in Tank Toolset), whether you are ready (food, mundus, gear, weapon charge, empty slots, unspent points), and set bonuses or effects that only work from one bar. **Look it up** (English game): click a slotted skill or worn set to open its page on ESO-Skillbook or ESO-Sets, after the game asks. **Copy as text** for asking advice.
 - **Your gear** (in Setup check), in general terms only: how many pieces can still be upgraded to gold, are under your level, or have no enchant or no trait. It never names a set.
-- **Fights**: your saved fights, one at a time, with **Older** and **Newer** at the bottom. At the top, a **healing graph**: one bar per 5 seconds of raw healing, dips under half your average in gold, deaths as red lines. Point at a bar for its time and the skill that healed most.
+- **Fights**: your kept fights, picked from a list. At the top, a **healing graph**: one bar per 5 seconds of raw healing, dips under half your average in gold, deaths as red lines. Point at a bar for its time and the skill that healed most.
 - **Test**: the Healer test: what it needs, the levels, your last result, **Start the test** and **My cards**.
 - **Trackers**: your own trackers, picked from the effects the game showed in your last fight: on you, on the group or on the enemy. No ids to type. Tick an effect to track it (up to 12); each tracker can show only when missing, count only yours, play a sound when it drops, or show only in combat. Each tracker can also have a **trigger**, a skill on your bars or an effect of yours from your last fight (for passives), with its own seconds left. They show in the **Your trackers** box (seconds left, gold under 3 seconds, a red x when missing, how many group members have a group effect), and the Fights tab lists each one's time up.
 - **Learn**: what healing guides agree on (the outcomes, with where the addon shows each one), the growth path from Starting out to Trials, and short Why cards behind the numbers.
@@ -93,35 +75,37 @@ Type `/fheal`. It works right away, with nothing turned on. Six tabs. Nothing in
 
 ![The Learn tab](docs/images/learn.png)
 
-**With more than one role toolset.** If you use two or more of Fury's Tank, Healer and DPS Toolsets, a row of role tabs (Tank, Healer, DPS) sits above the window and switches between them. Next to it, **Follow my group role** makes every "only when I am a ..." switch follow the role you picked for your group.
-
-**Working with the other role toolsets.** **Enemy debuffs** and **Set timers** are the same boxes in every Fury role toolset. With several installed, each box shows once, from the toolset of your group role first. The warning for a heavy hit on you stays quiet while Tank Toolset's combat warning is on. Cards earned in more than one role share one check code, which any role toolset's verify command reads. **Compare gear** on the Setup check tab saves your numbers, then shows what went up or down after you change gear.
+**Compare gear** on the Setup check tab saves your numbers, then shows what went up or down after you change gear.
 
 ## The boxes
 
-**Alerts.** What needs you right now, most urgent first: heavy hits coming, low health (you, the tank, then the others), harmful effects you can cleanse, dead group members, running dry, a buff about to drop, and how many are out of your heal range. Heavy-hit warnings name the attack and count down. They can play a sound; pick which game sound and hit Test to hear it. They never tell you what to do. Block, dodge or walk out is your call.
+Every box is off until you turn it on. The same 13 boxes are in Fury's Tank, Healer and DPS Toolset, and all of them work in every role, also when you have only one of the three.
 
-**What you keep up.** How much of the fight each thing you give was up: heals over time, buffs for the group, debuffs on the boss, synergies and set effects. They are read from your bars, class passives and gear, so there is nothing to set up. A synergy counts as up for 20 seconds after each cast, because each player can take a synergy once every 20 seconds. Channeled heals are not counted as heals over time. Optional lines: a red warning when something you keep up has dropped, your skills per minute with how many had a light attack before them,, a gold line when your quickslot potion is ready, and the synergies you take with each one's 20 second wait (also listed in the fight summary).
+- **Battle Box**: your numbers for the fight you are in. For a tank: fight time, taunt and block uptime, damage taken, biggest hit, healing in, shields, hits blocked, missed blocks, your average health, stamina and magicka, **If base only** (the damage with only your resistances), and Breach, Minor Vulnerability and Off Balance on your target. For a healer: healing per second, the same with overheal, and the overheal share. For a damage dealer: DPS and boss DPS.
+- **Alerts**: short lines that come up when something needs you and go away by themselves: low health, a dead group member, a buff about to drop, an effect that is off, ultimate ready, running dry, potion ready, heavy hits on you or your group, a target nobody has taunted, your taunt running out, something to cleanse, who is out of your heal range, and your finisher.
+- **Target warning**: an icon by the crosshair while one of the alerts you pick is true. For a tank that is an enemy nobody has taunted. An enemy another tank has taunted shows nothing.
+- **Combat warning**: a big word in the middle of the screen: the game's own combat tips (Block, Dodge, Interrupt, Break free) or any of the alerts. The tips need the game's own setting: Settings > Combat > **Active Combat Tips** on **Always**.
+- **What you keep up**: one row for everything on your bars that lasts, with the seconds left. Heals over time, group buffs, debuffs on the boss, set effects, the synergies you give and the ones you take, and four overheal trackers (Ink-Scribe's Verve, Spell Power Cure, Maligalig's Maelstrom, Enlivening Overflow).
+- **Enemy debuffs**: the boss and your current target, with the seconds left on each Major and Minor debuff and on yours. A red "off" is a debuff of yours that is not on it. The game hides some effects other players apply, so a few rows may show only your own.
+- **Set timers**: a line for each set you wear whose bonus has a cooldown: ready, or the seconds until it can fire again. Outside the English game the cooldown can't be read, so the line shows how long ago the set last fired.
+- **Group buffs**: one row per group member, one column per buff. A green number is from you, blue is from someone else, a red x is missing, a grey - is out of your heal range. **Only who is missing something** hides everyone who is covered.
+- **Meter**: your resistances against the cap, max health, critical resistance, block mitigation and cost, how much of a hit you stop, what a 100,000 hit becomes, and your regen. Green is at the cap, yellow and red are wasted points.
+- **Resources and horn**: magicka, stamina, ultimate, whether your War Horn is ready, and Major Force on you.
+- **Rhythm**: skills a minute, how many had a light attack before them, and the share of the time you were casting, each with its aim.
+- **Taunt list**: one row per enemy with the time left on its taunt, the taunt counter and immunity. It flashes red when your taunt is lost and orange when your taunt did not land. It can also flash blue when another tank took it, show the taunts of other tanks, how many enemies an area taunt would take now, and play a sound when a taunt has 5 seconds left.
+- **Your trackers**: the effects you picked on the Trackers tab, with the seconds left.
 
-Overheal trackers, each with its own switch: Ink-Scribe's Verve (Arcanist), Spell Power Cure, Maligalig's Maelstrom and Enlivening Overflow.
+**Pick what a box shows.** In the settings of a box, **Lines for Healer** is a list you tick. The lines made for your role come first, then the ones of the other roles. So a healer who also does damage can put DPS in the Battle Box, and a damage dealer who holds adds can have the taunt list.
 
-**Group buffs.** One row per group member, one column per buff, with the seconds left. A green number is from you, blue is from someone else, a red x is missing, a grey - is out of your heal range. **Only who is missing something** hides everyone who is covered. Pick the columns in Start here. It works in every zone.
+**When a box shows.** Every box has the same choices: **Only in combat**, only when your group role is Healer, and **After a fight**: hide right away, stay up 1 to 10 minutes, or stay until you close it with the small X above it (or `/fheal close`).
 
-**Enemy debuffs.** The boss and your current target, each with its name: every Major and Minor debuff and every debuff of yours with the seconds left, gold under 3 seconds, and a red x for a debuff your bars give that is not on it. The game hides some effects other players apply, so a few rows may show only your own.
+**Moving and sizing.** Click **Move my boxes** (or type `/fheal move`), drag a box to move it, and drag its corner to size it. Click **Done** or press Esc. **Reset places** puts them all back.
 
-**Horn.** With a War Horn slotted: whether it is ready, and when someone else's Major Force is already up. No magicka, stamina or ultimate bars, since the game already shows them.
-
-**Battle Box.** Your healing as the fight goes: fight time, healing per second, the same with overheal, and the overheal share. Each line has its own switch, as a column or a strip. After the fight, the last numbers stay until the next one starts.
-
-**Set timers.** A line for each set you wear whose bonus has a cooldown: ready, or the seconds until it can fire again. What you wear decides what shows. On a non-English game client the cooldown can't be read, so the line shows how long ago the set last fired.
-
-**Moving and sizing.** Click **Move my boxes** (or type `/fheal move`), drag a box to move it, and drag its corner to size it. **Your trackers** also has a **Narrow column** layout with only icons and numbers.
-
-**When a box shows.** Every box has the same three settings: **Only in combat**, **Only when my group role is Healer** (so it stays quiet when you play damage or tank), and **After a fight**: the box hides right away, stays up 1 to 10 minutes so you can read it, or stays until you close it with the small X above it (or `/fheal close`).
+**Outline in your role's color.** A soft glow around your boxes: blue for Tank, green for Healer, red for DPS. You can change each color. It is off until you turn it on.
 
 ## Fights
 
-Click the **Fights** tab, or type `/fheal fights`. Turn on **Keep fights** first (Healer Toolset settings > Fights, or the Fights step of Start here). Your last 10 fights: casts per minute, early recasts, healing done and overheal, raw healing per second (overheal included), active time, dips under half your average, how many skills had a light attack before them, time on your back bar, healing by skill with each skill's longest gap, your group buffs on each player during the boss, what you kept up, the synergies you gave, and your resources (lowest, time dry, time full). Every number depends on the fight: none of them is a pass mark.
+Click the **Fights** tab, or type `/fheal fights`. Turn on **Keep fights** first (Healer Toolset settings > Fights, or the Fights step of Start here). Your last 10 fights, and up to 50 more that you mark with **Keep**. **Name** gives a fight a name, **Post** puts a short summary in your chat box, **Delete** removes it. What a fight shows: casts per minute, early recasts, healing done and overheal, raw healing per second (overheal included), active time, dips under half your average, how many skills had a light attack before them, time on your back bar, healing by skill with each skill's longest gap, your group buffs on each player during the boss, what you kept up, the synergies you gave, and your resources (lowest, time dry, time full). Every number depends on the fight: none of them is a pass mark.
 
 **More facts (information only)**: one switch per line, for players who want them: burst heal share, first up after the pull, Off Balance on the enemy, your weapon enchants on the enemy, stacks of your stacking debuffs, enemy armor taken off by the group's debuffs and enchants (an instanced enemy has 18,200), players reached per cast for your group buffs, your magicka when group health dropped fast, ultimate gained and cast, the healing-done effects on you at your biggest heals, and (in Setup check) your mundus stone's number with your Divines pieces. None of it is judged or counted in the Healer test.
 
@@ -131,9 +115,9 @@ The death review shows, for each death, the last 5 seconds of that player's heal
 
 Healing done is shown so you can compare your own fights. It is never graded.
 
-Other switches: **Boss fights only**, **Shortest fight to keep**, **Open the fight when it ends**, and **Only when my group role is Healer**.
+**Parts of a fight** turns each part on or off, and adds the parts of the other roles when their toolset is installed. Other switches: **Boss fights only**, the shortest fight to keep, **Open the fight when it ends**, and **Only when my group role is Healer**.
 
-**Shared between toolsets.** With two or more of Fury's role toolsets, each Fights tab also shows what the others saved about the same fight, under **The same fight: <role>**. Fights and cards also remember the build you had loaded in Fury's Armory Toolset, shown as **Armory Toolset build: <name>**.
+Fights and cards also remember the build you had loaded in Fury's Armory Toolset, shown as **Armory Toolset build: <name>**.
 
 ## The Healer test
 
@@ -155,17 +139,18 @@ Your 10 newest cards are kept under **My cards**. The code catches an edited car
 
 ## The same in every role
 
-Fury's Tank, Healer and DPS Toolset have the same window, the same tabs, the same names and the same settings, so you know where to look whatever you play.
-
-- **Battle Box**: your numbers for the fight you are in. Tank: taunt and block uptime, damage taken, healing in. Healer: healing per second and overheal. DPS: damage per second and boss damage.
-- **Your trackers**: pick effects from your last fight on the **Trackers** tab: on you, on the group or on the enemy. Each gets a row in its own box with the seconds left, and its uptime shows on the **Fights** tab. Up to 12 per role. You can copy the list of another role.
+Fury's Tank, Healer and DPS Toolset have the same window, the same tabs, the same boxes, the same names, the same settings and the same five keys, so you know where to look whatever you play.
 
 With two or more of the three installed:
 
 - Each toolset shows its boxes only while you play its role. **Follow my group role** turns that off.
+- A row of role tabs (Tank, Healer, DPS) sits above the window and switches between them.
 - `/frole` opens the toolset of the role you have selected. The other words work too: `/frole fights`, `/frole setup` and so on.
-- **All role toolsets** is the first box on the settings page. Each shared box and switch has a list there: tick Tank, Healer or DPS.
-- **Same places in these roles**: the boxes that every role has sit in the same place in the roles you tick. Move one and it moves in the others.
+- In the settings of a box, **Show it in** picks the roles it is on in, and there is a **Lines for** list for each role.
+- **All role toolsets** is the first box on the settings page. It has every shared box and switch in one place.
+- **Same places in these roles**: a box sits in the same place and size in the roles you tick. Move one and it moves in the others.
+- Each **Fights** tab also shows what the others saved about the same fight. With **Parts of a fight** you can add the parts of the other roles to yours, such as the DPS sheets on a healer.
+- Trackers can be copied from another role. Cards earned in more than one role share one check code.
 
 ## Commands and keys
 
@@ -173,7 +158,7 @@ With two or more of the three installed:
 - `/fheal start` opens Start here.
 - `/fheal guide` opens one page on what each part does.
 - `/fheal close` puts away the boxes that stay up after a fight.
-- `/fheal fights` opens the Fights tab. `/fheal test` opens the Test tab. `/fheal card` shows your last card.
+- `/fheal fights` opens the Fights tab. `/fheal test` opens the Test tab. `/fheal card` shows your last card, `/fheal cards` lists your cards.
 - `/fheal overview`, `/fheal setup`, `/fheal trackers` and `/fheal learn` open the other tabs.
 - `/frole` opens the toolset of the role you have selected (with Tank or DPS Toolset installed too).
 - `/fheal settings` opens the settings. `/fheal options` does the same.
@@ -184,7 +169,7 @@ With two or more of the three installed:
 - `/fheal help` lists them all.
 - `/furyheal` does the same, in case another addon uses `/fheal`.
 
-**Keys:** press Esc, click **Controls**, then click **Fury's Addons**. Under **Fury's Healer Toolset** you can set keys for opening the window, **Move my boxes**, and opening the Healer test. They start with no key.
+**Keys:** press Esc, click **Controls**, then click **Fury's Addons**. Under **Fury's Healer Toolset** you can set keys for the window, the page on what each part does, **Move my boxes**, the test, and putting the boxes away after a fight. They start with no key.
 
 ## Good to know
 
