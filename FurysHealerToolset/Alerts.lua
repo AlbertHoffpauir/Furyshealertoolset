@@ -13,7 +13,6 @@ local HEAVY_MAX = 10000      -- longer "casts" are channels and the like, not a 
 
 local b                      -- the box (built at first use)
 local rows = {}
-local looping = false
 local heavyOn = false
 local heavy = {}             -- { text, endsAt, self, key }
 local ticks = 0
@@ -29,7 +28,7 @@ end
 
 local function Build()
     local T = HT.Theme
-    b = HT.MakeBox(NAME, "alertsX", "alertsY", "alertsScale")
+    b = HT.MakeBox(NAME, "alerts")
     b.win:SetDimensions(WIDTH, PAD * 2 + ROWS * ROW_H)
     for i = 1, ROWS do
         local row = {}
@@ -45,6 +44,7 @@ local function Build()
         row.tag:SetDimensions(100, ROW_H)
         rows[i] = row
     end
+    return b
 end
 
 -- The player's display name for a character name from a combat event.
@@ -228,36 +228,20 @@ local function Update()
     b.Show(#list > 0)
 end
 
-local function Refresh()
+-- Watches for heavy hits only while a warning for them is on.
+local function Listen(on)
     local sv = SV()
-    local on = sv.alertsOn == true
-    if on and not b then Build() end
-    if b then b.Place() end
-    local wantHeavy = on and (sv.heavySelf or sv.heavyGroup) == true
-    if wantHeavy ~= heavyOn then
-        heavyOn = wantHeavy
-        if wantHeavy then
-            LibFury.Fight.On(NAME, "castBegin", function(...) OnBegin(nil, ...) end)
-        else
-            LibFury.Fight.Off(NAME, "castBegin")
-            heavy = {}
-        end
-    end
-    local wantLoop = on
-    if wantLoop and not looping then
-        looping = true
-        EVENT_MANAGER:RegisterForUpdate(NAME, TICK, Update)
-    elseif not wantLoop and looping then
-        looping = false
-        EVENT_MANAGER:UnregisterForUpdate(NAME)
-    end
-    if b and not wantLoop then
-        b.Show(false)
-    elseif b then
-        Update()
+    local want = on and (sv.heavySelf or sv.heavyGroup) == true
+    if want == heavyOn then return end
+    heavyOn = want
+    if want then
+        LibFury.Fight.On(NAME, "castBegin", function(...) OnBegin(nil, ...) end)
+    else
+        LibFury.Fight.Off(NAME, "castBegin")
+        heavy = {}
     end
 end
-HT.OnRefresh(Refresh)
+HT.LiveBox("alerts", TICK, Build, Update, Listen)
 
 -- Heavy-hit sound: the game's own sounds; the list keeps only the ones this game version has.
 local SOUND_CHOICES = {

@@ -124,7 +124,7 @@ Your healing as the fight goes: fight time, healing per second, the same with ov
 A line for each set you wear whose bonus has a cooldown: ready, or the seconds until it can fire again. What you wear decides what shows. On a non-English game client the cooldown can't be read, so the line shows how long ago the set last fired.
 
 [COLOR="#A08CFF"][B]When a box shows[/B][/COLOR]
-Every box has the same three switches: [B]Only in combat[/B], [B]Only when my group role is Healer[/B] (so it stays quiet when you play damage or tank), and [B]Stay up after a fight[/B] (the box keeps its last numbers until the next fight starts).
+Every box has the same three settings: [B]Only in combat[/B], [B]Only when my group role is Healer[/B] (so it stays quiet when you play damage or tank), and [B]After a fight[/B]: the box hides right away, stays up 1 to 10 minutes so you can read it, or stays until you close it with the small X above it (or [FONT="Courier New"][B]/fheal close[/B][/FONT]).
 
 [COLOR="#A08CFF"][B]Fights[/B][/COLOR]
 Click the [B]Fights[/B] tab, or type [FONT="Courier New"][B]/fheal fights[/B][/FONT]. Turn on [B]Keep fights[/B] first (Healer Toolset settings > Fights, or the Fights step of Start here). Your last 10 fights: casts per minute, early recasts, healing done and overheal, raw healing per second (overheal included), active time, dips under half your average, how many skills had a light attack before them, time on your back bar, healing by skill with each skill's longest gap, your group buffs on each player during the boss, what you kept up, the synergies you gave, and your resources (lowest, time dry, time full). Every number depends on the fight: none of them is a pass mark.
@@ -158,6 +158,7 @@ Press Esc, click [B]Settings[/B], click [B]Addons[/B], then click [B]Fury's Heal
 [SPOILER][LIST]
 [*][FONT="Courier New"][B]/fheal[/B][/FONT] opens the Healer Toolset window.
 [*][FONT="Courier New"][B]/fheal start[/B][/FONT] opens Start here. [FONT="Courier New"][B]/fheal guide[/B][/FONT] opens one page on what each part does.
+[*][FONT="Courier New"][B]/fheal close[/B][/FONT] puts away the boxes that stay up after a fight.
 [*][FONT="Courier New"][B]/fheal fights[/B][/FONT] opens the Fights tab. [FONT="Courier New"][B]/fheal test[/B][/FONT] opens the Test tab. [FONT="Courier New"][B]/fheal card[/B][/FONT] shows your last card.
 [*][FONT="Courier New"][B]/fheal settings[/B][/FONT] opens the settings. [FONT="Courier New"][B]/fheal options[/B][/FONT] does the same.
 [*][FONT="Courier New"][B]/fheal move[/B][/FONT] lets you drag the boxes. Type it again to lock them.

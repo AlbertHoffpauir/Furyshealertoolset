@@ -337,7 +337,6 @@ end
 
 HT.Fight.OnEnd(function(record)
     local sv = HT.SV()
-    HT.NoteFightEnded()
     -- The report does not open by itself (and take the mouse) while you are fighting again or dead. It
     -- is saved either way: /fheal, Fights tab.
     if record.kept and sv.summaryOpen and not HT.Test.Running()

@@ -121,12 +121,11 @@ end
 -- The box
 local b
 local rows = {}
-local looping = false
 local wasUp = {}
 
 local function Build()
     local T = HT.Theme
-    b = HT.MakeBox(NAME, "trkX", "trkY", "trkScale")
+    b = HT.MakeBox(NAME, "trk")
     b.win:SetDimensions(WIDTH, PAD * 2 + ROW_H)
     for i = 1, MAX + 1 do
         local y = PAD + (i - 1) * ROW_H
@@ -151,6 +150,7 @@ local function Build()
         row.y, row.look = y, "plain"
         rows[i] = row
     end
+    return b
 end
 
 -- Puts a row's parts in place for its look: "plain" (no trigger), "trigger" or "narrow".
@@ -308,22 +308,7 @@ local function Update()
     b.Show(n > 0 and HT.WhenOk("trk"))
 end
 
-local function Refresh()
-    local want = HT.SV().trkOn == true
-    if want and not b then Build() end
-    if b then b.Place() end
-    if want and not looping then
-        looping = true
-        EVENT_MANAGER:RegisterForUpdate(NAME, TICK, Update)
-    elseif not want and looping then
-        looping = false
-        EVENT_MANAGER:UnregisterForUpdate(NAME)
-    end
-    if b then
-        if want then Update() else b.Show(false) end
-    end
-end
-HT.OnRefresh(Refresh)
+HT.LiveBox("trk", TICK, Build, Update)
 
 -- The Trackers tab (Page.lua draws the window; this fills its lines).
 local view = { side = "self", from = 0, search = "", sort = "pct", desc = true }

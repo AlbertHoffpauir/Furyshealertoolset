@@ -3,106 +3,36 @@
 
 local HT = FurysHealerToolset
 
-local panel
--- Every switch and slider by its saved field, so Start here (Walkthrough.lua) shows the same ones.
-local walkOptions = {}
-function HT.WalkOption(field) return walkOptions[field] end
-
-local function Switch(field, name, tooltip, disabled)
-    walkOptions[field] = { type = "checkbox", name = name, tooltip = tooltip,
-             getFunc = function() return HT.SV()[field] end,
-             setFunc = function(value)
-                 HT.SV()[field] = value
-                 HT.RefreshAll()
-             end,
-             default = HT.defaults[field], disabled = disabled }
-    return walkOptions[field]
-end
-
-local function Slider(field, name, tooltip, low, high, step, disabled)
-    walkOptions[field] = { type = "slider", name = name, tooltip = tooltip, min = low, max = high, step = step,
-             getFunc = function() return HT.SV()[field] end,
-             setFunc = function(value)
-                 HT.SV()[field] = value
-                 HT.RefreshAll()
-             end,
-             default = HT.defaults[field], disabled = disabled }
-    return walkOptions[field]
-end
+local Switch, Slider, Choice = HT.Switch, HT.Slider, HT.Choice
+local Box, Off, When, Look = HT.OptionBox, HT.Off, HT.When, HT.Look
 
 -- Heavy-hit sound: which one, and a button to hear it.
 local function SoundPick(disabled)
     local names, keys = HT.HeavySoundChoices()
-    walkOptions.heavySoundKey = { type = "dropdown", name = GetString(SI_LIBFURY_W_SOUND),
-             tooltip = GetString(SI_LIBFURY_W_WHICH_GAME_SOUND_PLAYS_PICKING_ONE),
-             choices = names, choicesValues = keys,
-             getFunc = function() return HT.SV().heavySoundKey end,
-             setFunc = function(value)
-                 HT.SV().heavySoundKey = value
-                 HT.PlayHeavySound(value)
-             end,
-             default = HT.DEFAULT_HEAVY_SOUND, disabled = disabled }
-    return walkOptions.heavySoundKey
-end
-
-local function TrackerLook()
-    walkOptions.trkLook = { type = "dropdown", name = GetString(SI_FURYSHEALERTOOLSET_TRK_LOOK),
-             tooltip = GetString(SI_FURYSHEALERTOOLSET_TRK_LOOK_TIP),
-             choices = { GetString(SI_FURYSHEALERTOOLSET_TRK_LOOK_ROWS), GetString(SI_FURYSHEALERTOOLSET_TRK_LOOK_NARROW) },
-             choicesValues = { "rows", "narrow" },
-             getFunc = function() return HT.SV().trkLook end,
-             setFunc = function(value)
-                 HT.SV().trkLook = value
-                 HT.RefreshAll()
-             end,
-             default = HT.defaults.trkLook, disabled = function() return not HT.SV().trkOn end }
-    return walkOptions.trkLook
-end
-
-local function LiveLook()
-    walkOptions.liveLook = { type = "dropdown", name = GetString(SI_FURYSHEALERTOOLSET_TRK_LOOK),
-             tooltip = GetString(SI_FURYSHEALERTOOLSET_LIVE_LOOK_TIP),
-             choices = { GetString(SI_FURYSHEALERTOOLSET_LIVE_LOOK_COLUMN), GetString(SI_FURYSHEALERTOOLSET_LIVE_LOOK_STRIP) },
-             choicesValues = { "column", "strip" },
-             getFunc = function() return HT.SV().liveLook end,
-             setFunc = function(value)
-                 HT.SV().liveLook = value
-                 HT.RefreshAll()
-             end,
-             default = HT.defaults.liveLook, disabled = function() return not HT.SV().liveOn end }
-    return walkOptions.liveLook
+    local pick = Choice("heavySoundKey", GetString(SI_LIBFURY_W_SOUND), GetString(SI_LIBFURY_W_WHICH_GAME_SOUND_PLAYS_PICKING_ONE),
+        names, keys, disabled)
+    pick.setFunc = function(value)
+        HT.SV().heavySoundKey = value
+        HT.PlayHeavySound(value)
+    end
+    return pick
 end
 
 local function SoundTest()
-    walkOptions.heavySoundTest = { type = "button", name = GetString(SI_LIBFURY_W_TEST),
-             tooltip = GetString(SI_LIBFURY_W_PLAYS_THE_CHOSEN_SOUND_ONCE_SO),
-             func = function() HT.PlayHeavySound() end, width = "half" }
-    return walkOptions.heavySoundTest
+    return HT.Option("heavySoundTest", { type = "button", name = GetString(SI_LIBFURY_W_TEST), width = "half",
+        tooltip = GetString(SI_LIBFURY_W_PLAYS_THE_CHOSEN_SOUND_ONCE_SO), func = function() HT.PlayHeavySound() end })
 end
 
-local function Box(name, tip, groups, state, fixed)
-    local controls = {}
-    for _, group in ipairs(groups) do
-        if group.heading then controls[#controls + 1] = { type = "header", name = group.heading } end
-        for _, control in ipairs(group) do controls[#controls + 1] = control end
-    end
-    return { type = "submenu", name = name, controls = controls, fixed = fixed,
-             state = state and function() return HT.SV()[state] == true end or nil,
-             tooltip = string.format(GetString(SI_FURYSHEALERTOOLSET_BOX_TIP), name, tip) }
+local function TrackerLook()
+    return Choice("trkLook", GetString(SI_FURYSHEALERTOOLSET_TRK_LOOK), GetString(SI_FURYSHEALERTOOLSET_TRK_LOOK_TIP),
+        { GetString(SI_FURYSHEALERTOOLSET_TRK_LOOK_ROWS), GetString(SI_FURYSHEALERTOOLSET_TRK_LOOK_NARROW) }, { "rows", "narrow" },
+        Off("trkOn"))
 end
 
-local function Off(field) return function() return not HT.SV()[field] end end
-
--- The same "When it shows" group on every box: Only in combat, Only when my group role is
--- Healer, Stay up after a fight (only means something with Only in combat on).
-local function When(key)
-    local off = Off(key .. "On")
-    return { heading = GetString(SI_FURYSHEALERTOOLSET_WHEN_IT_SHOWS),
-        Switch(key .. "CombatOnly", GetString(SI_LIBFURY_W_ONLY_IN_COMBAT), GetString(SI_FURYSHEALERTOOLSET_COMBAT_ONLY_TIP), off),
-        Switch(key .. "HealerOnly", GetString(SI_FURYSHEALERTOOLSET_ONLY_HEALER_ROLE), GetString(SI_FURYSHEALERTOOLSET_ONLY_HEALER_ROLE_TIP),
-            off),
-        Switch(key .. "Stay", GetString(SI_FURYSHEALERTOOLSET_STAY), GetString(SI_FURYSHEALERTOOLSET_STAY_TIP),
-            function() return not HT.SV()[key .. "On"] or not HT.SV()[key .. "CombatOnly"] end) }
+local function LiveLook()
+    return Choice("liveLook", GetString(SI_FURYSHEALERTOOLSET_TRK_LOOK), GetString(SI_FURYSHEALERTOOLSET_LIVE_LOOK_TIP),
+        { GetString(SI_FURYSHEALERTOOLSET_LIVE_LOOK_COLUMN), GetString(SI_FURYSHEALERTOOLSET_LIVE_LOOK_STRIP) }, { "column", "strip" },
+        Off("liveOn"))
 end
 
 -- More facts (information only): one switch per line. Fight summary lines need the summary on;
@@ -123,19 +53,7 @@ local function FactSwitches()
     return list
 end
 
-function HT.InitSettings()
-    local LAM = LibAddonMenu2
-    panel = LAM:RegisterAddonPanel("FurysHealerToolset_Settings", {
-        type = "panel",
-        name = HT.title,
-        displayName = "|c" .. HT.Theme.HEX.VIOLET .. HT.title .. "|r",
-        author = "Furyous",
-        version = HT.version,
-        registerForRefresh = true,
-        registerForDefaults = true,
-    })
-    HT.settingsPanel = panel
-
+function HT.SettingsPage()
     local alertsOff, keepOff = Off("alertsOn"), Off("keepOn")
     local function HeavyOff()
         local sv = HT.SV()
@@ -155,26 +73,19 @@ function HT.InitSettings()
     end
     HT.gridColOptions = gridCols
 
-    local steps = { type = "description", text = GetString(SI_FURYSHEALERTOOLSET_STEPS_INTRO) }
-    local options = {
+    local move, reset = HT.PlaceButtons()
+    return {
         { type = "description", text = GetString(SI_FURYSHEALERTOOLSET_SETTINGS_INTRO) },
         { type = "button", name = GetString(SI_FURYSHEALERTOOLSET_START_HERE), width = "half",
           tooltip = GetString(SI_FURYSHEALERTOOLSET_START_HERE_TIP), func = function() HT.ShowWalkthrough() end },
         { type = "button", name = GetString(SI_FURYSHEALERTOOLSET_FIGHT_SUMMARY), width = "half",
           tooltip = GetString(SI_FURYSHEALERTOOLSET_FIGHT_SUMMARY_TIP), func = function() HT.ShowSummary() end },
-        { type = "button", name = GetString(SI_FURYSHEALERTOOLSET_MOVE_BOXES), width = "half",
-          tooltip = GetString(SI_FURYSHEALERTOOLSET_MOVE_BOXES_TIP), func = function() HT.Theme.StartMoving(HT.OpenSettings) end },
-        { type = "button", name = GetString(SI_FURYSHEALERTOOLSET_RESET_PLACES), width = "half",
-          tooltip = GetString(SI_FURYSHEALERTOOLSET_RESET_PLACES_TIP), func = function() HT.ResetPlaces() end },
+        move, reset,
         { type = "button", name = GetString(SI_FURYSHEALERTOOLSET_HEALER_TEST), width = "half",
           tooltip = GetString(SI_FURYSHEALERTOOLSET_HEALER_TEST_TIP), func = function() HT.Test.ShowTest() end },
 
         Box(GetString(SI_FURYSHEALERTOOLSET_WHERE_ARE_YOU), GetString(SI_FURYSHEALERTOOLSET_WHERE_ARE_YOU_TIP), {
-            { steps,
-              { type = "button", name = HT.STEPS[1].name, tooltip = HT.STEPS[1].text, width = "full", func = function() HT.PickStep(1) end },
-              { type = "button", name = HT.STEPS[2].name, tooltip = HT.STEPS[2].text, width = "full", func = function() HT.PickStep(2) end },
-              { type = "button", name = HT.STEPS[3].name, tooltip = HT.STEPS[3].text, width = "full",
-                  func = function() HT.PickStep(3) end } },
+            HT.StepButtons(),
         }, nil, true),
 
         Box(GetString(SI_FURYSHEALERTOOLSET_ALERTS), GetString(SI_FURYSHEALERTOOLSET_ALERTS_TIP), {
@@ -208,9 +119,7 @@ function HT.InitSettings()
               SoundPick(function() return HeavyOff() or not HT.SV().heavySound end),
               SoundTest() },
             When("alerts"),
-            { heading = GetString(SI_LIBFURY_W_LOOK),
-              Slider("alertsScale", GetString(SI_FURYSHEALERTOOLSET_SIZE), GetString(SI_FURYSHEALERTOOLSET_SIZE_TIP), 50, 150, 5,
-                  alertsOff) },
+            Look("alerts"),
         }, "alertsOn"),
 
         Box(GetString(SI_LIBFURY_W_CHARACTERS), GetString(SI_LIBFURY_CHAR_BOX_TIP), { HT.chars.Controls() }),
@@ -238,8 +147,7 @@ function HT.InitSettings()
               Switch("ohMaelstrom", HT.SetName(HT.SET_MALIGALIG), GetString(SI_FURYSHEALERTOOLSET_MAELSTROM_TIP), keepOff),
               Switch("ohOverflow", GetString(SI_FURYSHEALERTOOLSET_OVERFLOW), GetString(SI_FURYSHEALERTOOLSET_OVERFLOW_TIP), keepOff) },
             When("keep"),
-            { heading = GetString(SI_LIBFURY_W_LOOK),
-              Slider("keepScale", GetString(SI_FURYSHEALERTOOLSET_SIZE), GetString(SI_FURYSHEALERTOOLSET_SIZE_TIP), 50, 150, 5, keepOff) },
+            Look("keep"),
         }, "keepOn"),
 
         Box(GetString(SI_FURYSHEALERTOOLSET_GRID_TITLE), GetString(SI_FURYSHEALERTOOLSET_GRID_TIP), {
@@ -249,18 +157,14 @@ function HT.InitSettings()
                   GetString(SI_FURYSHEALERTOOLSET_GRID_ONLY_MISSING_TIP), Off("gridOn")) },
             { heading = GetString(SI_FURYSHEALERTOOLSET_GRID_COLUMNS), unpack(gridCols) },
             When("grid"),
-            { heading = GetString(SI_LIBFURY_W_LOOK),
-              Slider("gridScale", GetString(SI_FURYSHEALERTOOLSET_SIZE), GetString(SI_FURYSHEALERTOOLSET_SIZE_TIP), 50, 150, 5,
-                  Off("gridOn")) },
+            Look("grid"),
         }, "gridOn"),
 
         Box(GetString(SI_FURYSHEALERTOOLSET_SETUP_DEBUFFS), GetString(SI_FURYSHEALERTOOLSET_DEB_TIP), {
             { heading = GetString(SI_FURYSHEALERTOOLSET_WHAT_IT_SHOWS),
               Switch("debOn", GetString(SI_FURYSHEALERTOOLSET_SHOW_DEB), GetString(SI_FURYSHEALERTOOLSET_SHOW_DEB_TIP)) },
             When("deb"),
-            { heading = GetString(SI_LIBFURY_W_LOOK),
-              Slider("debScale", GetString(SI_FURYSHEALERTOOLSET_SIZE), GetString(SI_FURYSHEALERTOOLSET_SIZE_TIP), 50, 150, 5,
-                  Off("debOn")) },
+            Look("deb"),
         }, "debOn"),
 
         Box(GetString(SI_FURYSHEALERTOOLSET_TRK_TITLE), GetString(SI_FURYSHEALERTOOLSET_TRK_TIP), {
@@ -269,10 +173,7 @@ function HT.InitSettings()
               { type = "button", name = GetString(SI_FURYSHEALERTOOLSET_TRK_PICK), tooltip = GetString(SI_FURYSHEALERTOOLSET_TRK_PICK_TIP),
                 func = function() HT.ShowPage("trackers") end, width = "half" } },
             When("trk"),
-            { heading = GetString(SI_LIBFURY_W_LOOK),
-              TrackerLook(),
-              Slider("trkScale", GetString(SI_FURYSHEALERTOOLSET_SIZE), GetString(SI_FURYSHEALERTOOLSET_SIZE_TIP), 50, 150, 5,
-                  Off("trkOn")) },
+            Look("trk", TrackerLook()),
         }, "trkOn"),
 
         Box(GetString(SI_FURYSHEALERTOOLSET_LIVE_TITLE), GetString(SI_FURYSHEALERTOOLSET_LIVE_TIP), {
@@ -284,28 +185,21 @@ function HT.InitSettings()
               Switch("liveOver", GetString(SI_FURYSHEALERTOOLSET_KEEP_OVERHEAL), GetString(SI_FURYSHEALERTOOLSET_LIVE_OVER_TIP),
                   Off("liveOn")) },
             When("live"),
-            { heading = GetString(SI_LIBFURY_W_LOOK),
-              LiveLook(),
-              Slider("liveScale", GetString(SI_FURYSHEALERTOOLSET_SIZE), GetString(SI_FURYSHEALERTOOLSET_SIZE_TIP), 50, 150, 5,
-                  Off("liveOn")) },
+            Look("live", LiveLook()),
         }, "liveOn"),
 
         Box(GetString(SI_FURYSHEALERTOOLSET_HORN), GetString(SI_FURYSHEALERTOOLSET_SHOW_HORN_TIP), {
             { heading = GetString(SI_FURYSHEALERTOOLSET_WHAT_IT_SHOWS),
               Switch("resOn", GetString(SI_FURYSHEALERTOOLSET_SHOW_HORN), GetString(SI_FURYSHEALERTOOLSET_SHOW_HORN_TIP)) },
             When("res"),
-            { heading = GetString(SI_LIBFURY_W_LOOK),
-              Slider("resScale", GetString(SI_FURYSHEALERTOOLSET_SIZE), GetString(SI_FURYSHEALERTOOLSET_SIZE_TIP), 50, 150, 5,
-                  Off("resOn")) },
+            Look("res"),
         }, "resOn"),
 
         Box(GetString(SI_FURYSHEALERTOOLSET_SETS_TITLE), GetString(SI_FURYSHEALERTOOLSET_SETS_TIP), {
             { heading = GetString(SI_FURYSHEALERTOOLSET_WHAT_IT_SHOWS),
               Switch("setsOn", GetString(SI_FURYSHEALERTOOLSET_SHOW_SETS), GetString(SI_FURYSHEALERTOOLSET_SHOW_SETS_TIP)) },
             When("sets"),
-            { heading = GetString(SI_LIBFURY_W_LOOK),
-              Slider("setsScale", GetString(SI_FURYSHEALERTOOLSET_SIZE), GetString(SI_FURYSHEALERTOOLSET_SIZE_TIP), 50, 150, 5,
-                  Off("setsOn")) },
+            Look("sets"),
         }, "setsOn"),
 
         Box(GetString(SI_FURYSHEALERTOOLSET_FIGHT_SUMMARY), GetString(SI_FURYSHEALERTOOLSET_FIGHT_SUMMARY_TIP), {
@@ -318,41 +212,19 @@ function HT.InitSettings()
               Slider("summaryMinSeconds", GetString(SI_FURYSHEALERTOOLSET_MIN_SECONDS), GetString(SI_FURYSHEALERTOOLSET_MIN_SECONDS_TIP), 5,
                   120, 5, Off("summaryOn")) },
             { heading = GetString(SI_FURYSHEALERTOOLSET_X_HEADING), unpack(FactSwitches()) },
-            { heading = GetString(SI_FURYSHEALERTOOLSET_WHEN_IT_SHOWS),
+            { heading = GetString(SI_LIBFURY_TOOL_WHEN),
               Switch("summaryOpen", GetString(SI_FURYSHEALERTOOLSET_OPEN_AFTER), GetString(SI_FURYSHEALERTOOLSET_OPEN_AFTER_TIP),
                   Off("summaryOn")),
               Switch("encounterLog", GetString(SI_FURYSHEALERTOOLSET_LOG_SWITCH), GetString(SI_FURYSHEALERTOOLSET_LOG_SWITCH_TIP)) },
             { heading = GetString(SI_FURYSHEALERTOOLSET_PLAYERS),
-              { type = "dropdown", name = GetString(SI_FURYSHEALERTOOLSET_SHOW_PLAYERS_AS),
-                  tooltip = GetString(SI_FURYSHEALERTOOLSET_SHOW_PLAYERS_AS_TIP),
-                choices = { GetString(SI_FURYSHEALERTOOLSET_ACCOUNT), GetString(SI_FURYSHEALERTOOLSET_CHARACTER) },
-                choicesValues = { "account", "character" },
-                getFunc = function() return HT.SV().namesAs end,
-                setFunc = function(value) HT.SV().namesAs = value end, default = "account" },
+              Choice("namesAs", GetString(SI_FURYSHEALERTOOLSET_SHOW_PLAYERS_AS), GetString(SI_FURYSHEALERTOOLSET_SHOW_PLAYERS_AS_TIP),
+                  { GetString(SI_FURYSHEALERTOOLSET_ACCOUNT), GetString(SI_FURYSHEALERTOOLSET_CHARACTER) }, { "account", "character" }),
               { type = "button", name = GetString(SI_LIBFURY_W_DELETE_ALL_FIGHTS),
                   tooltip = GetString(SI_FURYSHEALERTOOLSET_DELETE_FIGHTS_TIP),
                 isDangerous = true, warning = GetString(SI_FURYSHEALERTOOLSET_DELETE_FIGHTS_TIP),
                 func = function() HT.SV().fights = {} end, width = "half" } },
         }, "summaryOn"),
 
-        Box(GetString(SI_FURYSHEALERTOOLSET_PLACES), GetString(SI_FURYSHEALERTOOLSET_PLACES_TIP), {
-            { { type = "button", name = GetString(SI_FURYSHEALERTOOLSET_MOVE_BOXES),
-                tooltip = GetString(SI_FURYSHEALERTOOLSET_MOVE_BOXES_TIP),
-                func = function() HT.Theme.StartMoving(HT.OpenSettings) end, width = "half" },
-              { type = "button", name = GetString(SI_FURYSHEALERTOOLSET_RESET_PLACES),
-                  tooltip = GetString(SI_FURYSHEALERTOOLSET_RESET_PLACES_TIP),
-                func = function() HT.ResetPlaces() end, width = "half" } },
-        }),
+        Box(GetString(SI_FURYSHEALERTOOLSET_PLACES), GetString(SI_FURYSHEALERTOOLSET_PLACES_TIP), { { HT.PlaceButtons() } }),
     }
-    for _, o in ipairs(HT.Theme.ChatOptions()) do options[#options + 1] = o end
-    for _, o in ipairs(HT.Theme.ThemeOptions()) do options[#options + 1] = o end
-    options = HT.Theme.Boxes(options)
-    HT.Theme.MoreOptions(options)
-    LAM:RegisterOptionControls("FurysHealerToolset_Settings", options)
-    HT.Theme.StylePanel(panel)
-end
-
-function HT.OpenSettings()
-    HT.HideGuide()
-    LibAddonMenu2:OpenToPanel(panel)
 end

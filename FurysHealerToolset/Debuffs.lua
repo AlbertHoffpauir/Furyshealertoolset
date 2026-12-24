@@ -23,7 +23,7 @@ local Box = LibFury.RoleBox.Debuffs({
     on = function() return HT.SV().debOn == true end,
     when = function() return HT.WhenOk("deb") end,
     moving = function() return HT.SV().moving == true end,
-    makeBox = function(name) return HT.MakeBox(name, "debX", "debY", "debScale") end,
+    makeBox = function(name) return HT.MakeBox(name, "deb") end,
     label = HT.Label,
     own = function()
         local own = {}

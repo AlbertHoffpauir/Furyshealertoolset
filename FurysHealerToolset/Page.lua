@@ -168,8 +168,7 @@ end
 
 -- Reset places, right of a Move my boxes button.
 local function ResetButton(suffix, move)
-    local button = Button(suffix, GetString(SI_FURYSHEALERTOOLSET_RESET_PLACES), GetString(SI_FURYSHEALERTOOLSET_RESET_PLACES_TIP),
-        function() HT.ResetPlaces() end)
+    local button = Button(suffix, GetString(SI_LIBFURY_TOOL_RESET_PLACES), HT.resetTip, HT.ResetPlaces)
     button:SetAnchor(LEFT, move, RIGHT, 10, 0)
     return button
 end
@@ -190,7 +189,7 @@ local function Build()
     local cards = Button("Cards", GetString(SI_FURYSHEALERTOOLSET_MY_CARDS), GetString(SI_FURYSHEALERTOOLSET_MY_CARDS_TIP),
         function() HT.Test.ShowLastCard() end)
     cards:SetAnchor(LEFT, summary, RIGHT, 10, 0)
-    local move = Button("Move", GetString(SI_FURYSHEALERTOOLSET_MOVE_BOXES), GetString(SI_FURYSHEALERTOOLSET_MOVE_BOXES_TIP),
+    local move = Button("Move", GetString(SI_LIBFURY_TOOL_MOVE), GetString(SI_LIBFURY_TOOL_MOVE_TIP),
         function() HT.Theme.StartMoving() end)
     move:SetAnchor(LEFT, cards, RIGHT, 10, 0)
     local reset = ResetButton("Reset", move)
@@ -263,7 +262,7 @@ local function Build()
     end)
     win.trkBox:SetDimensions(200, 30)
     win.trkBox:SetAnchor(BOTTOMLEFT, win, BOTTOMLEFT, 20, -16)
-    local trkMove = Button("TrkMove", GetString(SI_FURYSHEALERTOOLSET_MOVE_BOXES), GetString(SI_FURYSHEALERTOOLSET_MOVE_BOXES_TIP),
+    local trkMove = Button("TrkMove", GetString(SI_LIBFURY_TOOL_MOVE), GetString(SI_LIBFURY_TOOL_MOVE_TIP),
         function() HT.Theme.StartMoving() end)
     trkMove:SetAnchor(LEFT, win.trkBox, RIGHT, 10, 0)
     local trkReset = ResetButton("TrkReset", trkMove)

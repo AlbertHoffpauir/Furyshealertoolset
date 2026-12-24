@@ -10,6 +10,6 @@ HT.OnRefresh(LibFury.RoleBox.Sets({
     on = function() return HT.SV().setsOn == true end,
     when = function() return HT.WhenOk("sets") end,
     moving = function() return HT.SV().moving == true end,
-    makeBox = function(name) return HT.MakeBox(name, "setsX", "setsY", "setsScale") end,
+    makeBox = function(name) return HT.MakeBox(name, "sets") end,
     label = HT.Label,
 }))

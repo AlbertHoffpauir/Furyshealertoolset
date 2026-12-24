@@ -112,7 +112,7 @@ Compteurs de soins en excès, chacun avec son propre interrupteur : Ink-Scribe's
 
 **Minuteurs d'ensemble.** Une ligne pour chaque ensemble porté dont le bonus a un temps de recharge : prêt, ou les secondes avant qu'il puisse se déclencher à nouveau. Ce que vous portez décide de ce qui s'affiche. Sur un client de jeu non anglais, le temps de recharge ne peut pas être lu ; la ligne montre alors depuis combien de temps l'ensemble s'est déclenché.
 
-**Quand un cadre s'affiche.** Chaque cadre a les trois mêmes interrupteurs : **Seulement en combat**, **Seulement si mon rôle de groupe est Soins** (pour rester discret quand vous faites des dégâts ou du tank), et **Rester affiché après un combat** (le cadre garde ses derniers chiffres jusqu'au début du combat suivant).
+**Quand un cadre s'affiche.** Chaque cadre a les trois mêmes réglages : **Seulement en combat**, **Seulement si mon rôle de groupe est Soins** (pour rester discret quand vous faites des dégâts ou du tank), et **Après un combat** : le cadre disparaît aussitôt, reste affiché de 1 à 10 minutes pour que vous puissiez le lire, ou reste jusqu'à ce que vous le fermiez avec le petit X au-dessus (ou `/fheal close`).
 
 ## Combats
 
@@ -153,6 +153,7 @@ Vos 10 cartes les plus récentes sont gardées sous **Mes cartes**. Le code rep�
 - `/fheal` ouvre la fenêtre du Healer Toolset : votre rôle et vos statistiques, ce que donnent vos barres, vos passifs de classe et votre équipement, les parties actives, votre dernier combat et votre dernière carte de soigneur.
 - `/fheal start` ouvre Commencer ici.
 - `/fheal guide` ouvre une page sur ce que fait chaque partie.
+- `/fheal close` range les cadres qui restent affichés après un combat.
 - `/fheal fights` ouvre l'onglet Combats. `/fheal test` ouvre l'onglet Test. `/fheal card` montre votre dernière carte.
 - `/fheal settings` ouvre les paramètres. `/fheal options` fait la même chose.
 - `/fheal move` vous laisse faire glisser les cadres. Tapez-le de nouveau pour les verrouiller.

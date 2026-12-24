@@ -35,13 +35,12 @@ end
 
 local b
 local heads, cells, names = {}, {}, {}
-local looping = false
 
 local function SV() return HT.SV() end
 
 local function Build()
     local T = HT.Theme
-    b = HT.MakeBox(NAME, "gridX", "gridY", "gridScale")
+    b = HT.MakeBox(NAME, "grid")
     for c, buff in ipairs(HT.GRID_BUFFS) do
         local head = HT.Label(NAME .. "Head" .. c, b.box, 13, T.BLUE, TEXT_ALIGN_CENTER)
         head:SetDimensions(COL_W, HEAD_H)
@@ -63,6 +62,7 @@ local function Build()
             cells[r][c] = cell
         end
     end
+    return b
 end
 
 local function Columns()
@@ -182,20 +182,4 @@ local function Update()
     b.Show(#tags > 0 and HT.WhenOk("grid"))
 end
 
-local function Refresh()
-    local sv = SV()
-    local want = sv.gridOn == true
-    if want and not b then Build() end
-    if b then b.Place() end
-    if want and not looping then
-        looping = true
-        EVENT_MANAGER:RegisterForUpdate(NAME, TICK, Update)
-    elseif not want and looping then
-        looping = false
-        EVENT_MANAGER:UnregisterForUpdate(NAME)
-    end
-    if b then
-        if want then Update() else b.Show(false) end
-    end
-end
-HT.OnRefresh(Refresh)
+HT.LiveBox("grid", TICK, Build, Update)

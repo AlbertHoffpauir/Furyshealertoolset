@@ -112,7 +112,7 @@ Gib `/fheal` ein. Das funktioniert sofort, auch wenn nichts eingeschaltet ist. F
 
 **Set-Timer.** Eine Zeile für jedes Set, das du trägst und dessen Bonus eine Abklingzeit hat: bereit, oder die Sekunden, bis es wieder auslösen kann. Was du trägst, entscheidet, was erscheint. In einem nicht englischen Spielclient lässt sich die Abklingzeit nicht lesen; dann zeigt die Zeile, wie lange das letzte Auslösen her ist.
 
-**Wann eine Box erscheint.** Jede Box hat dieselben drei Schalter: **Nur im Kampf**, **Nur wenn meine Gruppenrolle Heilung ist** (damit sie still bleibt, wenn du Schaden machst oder tankst) und **Nach einem Kampf stehen lassen** (die Box behält ihre letzten Zahlen, bis der nächste Kampf beginnt).
+**Wann eine Box erscheint.** Jede Box hat dieselben drei Einstellungen: **Nur im Kampf**, **Nur wenn meine Gruppenrolle Heilung ist** (damit sie still bleibt, wenn du Schaden machst oder tankst) und **Nach einem Kampf**: Die Box verschwindet sofort, bleibt 1 bis 10 Minuten offen, damit du sie lesen kannst, oder bleibt, bis du sie mit dem kleinen X darüber (oder `/fheal close`) schließt.
 
 ## Kämpfe
 
@@ -153,6 +153,7 @@ Deine 10 neuesten Karten bleiben unter **Meine Karten** erhalten. Der Code erken
 - `/fheal` öffnet das Healer-Toolset-Fenster: deine Rolle und Werte, was deine Leisten, passiven Klassenfähigkeiten und Ausrüstung geben, welche Teile an sind, dein letzter Kampf und deine letzte Heilerkarte.
 - `/fheal start` öffnet Hier starten.
 - `/fheal guide` öffnet eine Seite dazu, was jeder Teil macht.
+- `/fheal close` räumt die Boxen weg, die nach einem Kampf offen bleiben.
 - `/fheal fights` öffnet den Reiter Kämpfe. `/fheal test` öffnet den Reiter Test. `/fheal card` zeigt deine letzte Karte.
 - `/fheal settings` öffnet die Einstellungen. `/fheal options` macht dasselbe.
 - `/fheal move` lässt dich die Boxen ziehen. Gib es noch einmal ein, um sie zu sperren.

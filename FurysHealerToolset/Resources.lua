@@ -11,14 +11,13 @@ local ROW_H, WIDTH, PAD = 22, 300, 6
 
 local b
 local lines = {}
-local looping = false
 local skills, skillsAt = nil, -100000
 
 local function SV() return HT.SV() end
 
 local function Build()
     local T = HT.Theme
-    b = HT.MakeBox(NAME, "resX", "resY", "resScale")
+    b = HT.MakeBox(NAME, "res")
     for i = 1, 2 do
         local line = {}
         line.name = HT.Label(NAME .. "Name" .. i, b.box, 15, T.TEXT)
@@ -28,6 +27,7 @@ local function Build()
         lines[i] = line
     end
     b.win:SetWidth(WIDTH)
+    return b
 end
 
 local function Skills(now)
@@ -85,20 +85,4 @@ local function Update()
     b.Show(n > 0 and HT.WhenOk("res"))
 end
 
-local function Refresh()
-    local sv = SV()
-    local want = sv.resOn == true
-    if want and not b then Build() end
-    if b then b.Place() end
-    if want and not looping then
-        looping = true
-        EVENT_MANAGER:RegisterForUpdate(NAME, TICK, Update)
-    elseif not want and looping then
-        looping = false
-        EVENT_MANAGER:UnregisterForUpdate(NAME)
-    end
-    if b then
-        if want then Update() else b.Show(false) end
-    end
-end
-HT.OnRefresh(Refresh)
+HT.LiveBox("res", TICK, Build, Update)

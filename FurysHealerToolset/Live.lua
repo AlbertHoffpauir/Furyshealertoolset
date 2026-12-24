@@ -19,12 +19,11 @@ local LINES = {
 
 local b
 local rows = {}
-local looping = false
 local numbers = { ms = 0, hps = 0, rawHps = 0, overPct = 0 }
 
 local function Build()
     local T = HT.Theme
-    b = HT.MakeBox(NAME, "liveX", "liveY", "liveScale")
+    b = HT.MakeBox(NAME, "live")
     for i, line in ipairs(LINES) do
         local row = { key = line.key, value = line.value }
         row.label = HT.Label(NAME .. "Name" .. i, b.box, 15, T.SUB)
@@ -36,6 +35,7 @@ local function Build()
         row.label:SetMaxLineCount(1)
         rows[i] = row
     end
+    return b
 end
 
 local function PlaceRow(row, x, y, labelWidth)
@@ -99,22 +99,6 @@ HT.Fight.OnEnd(function(record)
     numbers.ms, numbers.hps, numbers.rawHps, numbers.overPct = record.ms, record.hps, record.rawHps, record.overPct
 end)
 
-local function Refresh()
-    local want = HT.SV().liveOn == true
-    if want and not b then Build() end
-    if b then
-        b.Place()
-        Layout()
-    end
-    if want and not looping then
-        looping = true
-        EVENT_MANAGER:RegisterForUpdate(NAME, TICK, Update)
-    elseif not want and looping then
-        looping = false
-        EVENT_MANAGER:UnregisterForUpdate(NAME)
-    end
-    if b then
-        if want then Update() else b.Show(false) end
-    end
-end
-HT.OnRefresh(Refresh)
+HT.LiveBox("live", TICK, Build, Update, function()
+    if b then Layout() end
+end)

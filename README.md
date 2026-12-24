@@ -117,7 +117,7 @@ Overheal trackers, each with its own switch: Ink-Scribe's Verve (Arcanist), Spel
 
 **Moving and sizing.** Click **Move my boxes** (or type `/fheal move`), drag a box to move it, and drag its corner to size it. **Your trackers** also has a **Narrow column** layout with only icons and numbers.
 
-**When a box shows.** Every box has the same three switches: **Only in combat**, **Only when my group role is Healer** (so it stays quiet when you play damage or tank), and **Stay up after a fight** (the box keeps its last numbers until the next fight starts).
+**When a box shows.** Every box has the same three settings: **Only in combat**, **Only when my group role is Healer** (so it stays quiet when you play damage or tank), and **After a fight**: the box hides right away, stays up 1 to 10 minutes so you can read it, or stays until you close it with the small X above it (or `/fheal close`).
 
 ## Fights
 
@@ -158,6 +158,7 @@ Your 10 newest cards are kept under **My cards**. The code catches an edited car
 - `/fheal` opens the Healer Toolset window: your role and stats, what your bars, class passives and gear give, which parts are on, your last fight and your last Healer card.
 - `/fheal start` opens Start here.
 - `/fheal guide` opens one page on what each part does.
+- `/fheal close` puts away the boxes that stay up after a fight.
 - `/fheal fights` opens the Fights tab. `/fheal test` opens the Test tab. `/fheal card` shows your last card.
 - `/fheal settings` opens the settings. `/fheal options` does the same.
 - `/fheal move` lets you drag the boxes. Type it again to lock them.

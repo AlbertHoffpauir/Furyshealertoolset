@@ -21,14 +21,13 @@ local KINDS = {
 
 local b
 local lines = {}
-local looping = false
 local last                   -- the last fight's record
 
 local function SV() return HT.SV() end
 
 local function Build()
     local T = HT.Theme
-    b = HT.MakeBox(NAME, "keepX", "keepY", "keepScale")
+    b = HT.MakeBox(NAME, "keep")
     b.win:SetDimensions(WIDTH, PAD * 2 + ROW_H)
     for i = 1, MAX_ROWS do
         local y = PAD + (i - 1) * ROW_H
@@ -50,6 +49,7 @@ local function Build()
         line.pct:SetDimensions(PCT_W + 40, ROW_H)
         lines[i] = line
     end
+    return b
 end
 
 local function SetLine(i, name, share, pctText, color, ticks, heading)
@@ -223,20 +223,4 @@ end
 
 HT.Fight.OnEnd(function(record) last = record end)
 
-local function Refresh()
-    local sv = SV()
-    local want = sv.keepOn == true
-    if want and not b then Build() end
-    if b then b.Place() end
-    if want and not looping then
-        looping = true
-        EVENT_MANAGER:RegisterForUpdate(NAME, TICK, Update)
-    elseif not want and looping then
-        looping = false
-        EVENT_MANAGER:UnregisterForUpdate(NAME)
-    end
-    if b then
-        if want then Update() else b.Show(false) end
-    end
-end
-HT.OnRefresh(Refresh)
+HT.LiveBox("keep", TICK, Build, Update)

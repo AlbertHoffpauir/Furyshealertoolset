@@ -112,7 +112,7 @@ Contadores de sobrecuración, cada uno con su propio interruptor: Ink-Scribe's V
 
 **Temporizadores de conjunto.** Una línea por cada conjunto que llevas cuya bonificación tiene tiempo de recarga: listo, o los segundos hasta que pueda activarse de nuevo. Lo que llevas decide lo que aparece. Con un cliente del juego que no está en inglés no se puede leer el tiempo de recarga, así que la línea muestra cuánto hace que se activó el conjunto.
 
-**Cuándo se muestra un cuadro.** Todos los cuadros tienen los mismos tres interruptores: **Solo en combate**, **Solo cuando mi rol de grupo es Sanación** (para que no moleste cuando haces daño o tanqueas) y **Dejarlo a la vista tras un combate** (el cuadro conserva sus últimos números hasta que empieza el siguiente combate).
+**Cuándo se muestra un cuadro.** Todos los cuadros tienen los mismos tres ajustes: **Solo en combate**, **Solo cuando mi rol de grupo es Sanación** (para que no moleste cuando haces daño o tanqueas) y **Después de un combate**: el cuadro se oculta enseguida, se queda de 1 a 10 minutos para que puedas leerlo, o se queda hasta que lo cierres con la pequeña X de encima (o `/fheal close`).
 
 ## Combates
 
@@ -153,6 +153,7 @@ Tus 10 tarjetas más recientes se guardan en **Mis tarjetas**. El código detect
 - `/fheal` abre la ventana del Healer Toolset: tu rol y tus estadísticas, lo que dan tus barras, tus pasivas de clase y tu equipo, qué partes están activas, tu último combate y tu última tarjeta de sanador.
 - `/fheal start` abre Empieza aquí.
 - `/fheal guide` abre una página sobre lo que hace cada parte.
+- `/fheal close` guarda los cuadros que se quedan visibles tras un combate.
 - `/fheal fights` abre la pestaña Combates. `/fheal test` abre la pestaña Examen. `/fheal card` muestra tu última tarjeta.
 - `/fheal settings` abre los ajustes. `/fheal options` hace lo mismo.
 - `/fheal move` te deja arrastrar los cuadros. Escríbelo otra vez para fijarlos.

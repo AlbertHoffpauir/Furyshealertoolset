@@ -89,6 +89,9 @@ Tools for healers, each one a switch on the settings page. Nothing runs until yo
   Settings.lua   the settings page
 ```
 
+What the three role toolsets do the same way (saved settings, role, when a box shows, moving, Start here,
+the settings page, the slash command) is LibFury's Toolset.lua: see docs/CODE-NOTES.md of LibFury.
+
 ## Grid.lua
 
 Above `local HT = FurysHealerToolset`:
