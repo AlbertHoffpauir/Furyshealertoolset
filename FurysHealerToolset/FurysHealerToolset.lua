@@ -6,7 +6,7 @@ local HT = FurysHealerToolset
 
 HT.name    = "FurysHealerToolset"
 HT.title   = "Fury's Healer Toolset"
-HT.version = "2026.12.23.11"
+HT.version = "2026.12.23.12"
 
 local defaults = {
     welcomed = false,
@@ -44,7 +44,7 @@ local defaults = {
     keepLapse = false, keepCasting = false, keepPotion = false, keepSynTaken = false,
     ohVerve = false, ohCure = false, ohMaelstrom = false, ohOverflow = false,   -- overheal trackers
     keepScale = 100,
-    keepX = 740, keepY = 130,
+    keepX = 740, keepY = 40,
 
     -- Group buffs
     gridOn = false,
@@ -53,7 +53,7 @@ local defaults = {
     gridCombatOnly = false, gridStay = false,
     gridOnlyMissing = false,   -- show only the members missing a buff (or out of range)
     gridScale = 100,
-    gridX = 740, gridY = -90,
+    gridX = 740, gridY = -290,
 
     -- Enemy debuffs
     debOn = false,
@@ -68,7 +68,7 @@ local defaults = {
     trkHealerOnly = false,
     trkScale = 100,
     trkLook = "rows",           -- "rows", or "narrow" for a slim column of icons and numbers
-    trkX = 740, trkY = 300,
+    trkX = 740, trkY = 350,
     trackers = {},              -- { side = "self"/"group"/"enemy", name, icon, missing, mine, sound, combat,
                                 --   trig, trigIcon = the skill you picked as its trigger }
                                 -- trkSeen: the effects of the last fight (Trackers.lua), nil at first

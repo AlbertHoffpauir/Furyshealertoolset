@@ -207,7 +207,8 @@ local function SetRow(i, icon, name, nameColor, share, barColor, value, valueCol
     if icon then row.icon:SetTexture(icon) end
     row.name:SetHidden(false)
     row.name:SetText(name)
-    row.name:SetWidth(wide and (WIDTH - PAD * 2 - ICON - 6) or NAME_W)
+    row.name:SetDimensions(wide and (WIDTH - PAD * 2 - ICON - 6) or NAME_W, wide and ROW_H * 2 or ROW_H)
+    row.name:SetMaxLineCount(wide and 2 or 1)
     T.Paint(row.name, nameColor or T.TEXT)
     row.bar.SetHidden(share == nil)
     if share then row.bar.Set(share, barColor) end
@@ -283,7 +284,7 @@ local function Update()
     end
     for i = n + 1, MAX + 1 do HideRow(rows[i]) end
     b.win:SetWidth(width)
-    b.win:SetHeight(PAD * 2 + math.max(n, 1) * ROW_H)
+    b.win:SetHeight(PAD * 2 + (empty and 2 or math.max(n, 1)) * ROW_H)   -- the empty line wraps
     b.Show(n > 0 and HT.WhenOk("trk"))
 end
 

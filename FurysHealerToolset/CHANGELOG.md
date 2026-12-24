@@ -1,5 +1,9 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.23.12
+- The first places of the boxes on the right leave room for long lists, so a full What you keep up box no longer covers Your trackers. Boxes you already have stay where they are; Reset places uses the new spots.
+- Your trackers: the "No trackers yet" line is shown in full.
+
 ## 2026.12.23.11
 - README: the ZeniMax disclaimer the Add-On Terms ask for. Nothing changes in game.
 
