@@ -4,6 +4,7 @@
 -- of combat.
 
 local HT = FurysHealerToolset
+local Now = LibFury.Roles.Now
 local FI = {}
 HT.Fight = FI
 
@@ -16,11 +17,6 @@ local WINDOW_MS = 5000      -- report: raw healing and activity in 5 second wind
 local FULL = 0.99           -- report: main resource counts as full at 99%
 local MAX_SKILLS = 12       -- report: skills listed in healing by skill
 local DRY = 0.02
-local MAX_FIGHTS = 10
-local VERVE_TOTAL = 100000  -- Ink-Scribe's Verve: heal or overheal this much for a Crux
-local CURE_MS = 5000        -- Spell Power Cure: Major Courage for 5 seconds
-local MAELSTROM_CD = 10000  -- Maligalig's Maelstrom: once every 10 seconds
-local OVERFLOW_MS = 6000    -- Enlivening Overflow: recovery for 6 seconds
 local OFF_BALANCE_ID = 62988 -- Off Balance (LibCombat's id; the name is matched too)
 local REACH_MS = 1000       -- More facts: gains of one buff within 1 second are one cast
 local SPIKE_BACK = 10       -- More facts: group health compared with 10 samples (2 seconds) ago
@@ -42,7 +38,7 @@ local ENGLISH = LibFury.LANG == "en"
 local ENEMY_ARMOR = 18200   -- an instanced (dungeon and trial) enemy's physical and spell resistance
 local function Norm(name) return (string.gsub(zo_strlower(name or ""), "%-", " ")) end
 
--- The skill scan only while a fight runs; between fights Alerts and Resources rescan on their own.
+-- The skill scan only while a fight runs.
 function FI.Current() return F, F and sk or nil end
 function FI.OnEnd(fn) endListeners[#endListeners + 1] = fn end
 
@@ -68,23 +64,6 @@ function FI.Rows(fight, skills)
 end
 
 -- Events
-local function Overheal(o, now, target, overflow, direct, amount)
-    o.verve = o.verve + amount
-    while o.verve >= VERVE_TOTAL do
-        o.verve = o.verve - VERVE_TOTAL
-        o.crux = o.crux + 1
-    end
-    if overflow <= 0 then return end
-    if now - (o.cureAt[target] or -CURE_MS) >= CURE_MS then o.cure = o.cure + 1 end
-    o.cureAt[target] = now
-    if now - (o.flowAt[target] or -OVERFLOW_MS) >= OVERFLOW_MS then o.flow = o.flow + 1 end
-    o.flowAt[target] = now
-    if direct and now - o.maelAt >= MAELSTROM_CD then
-        o.maelAt = now
-        o.mael = o.mael + 1
-    end
-end
-
 local healNames = {}         -- raw ability name -> its formatted name (formatted once)
 -- The big-heal buffs (Major and Minor Mending and the like) you carry right now.
 local function MendingOn(x)
@@ -131,7 +110,7 @@ local function OnHeal(_, result, isError, abilityName, _, _, _, _, targetName, _
         list[#list + 1] = { t = now, v = hitValue }
         while #list > 0 and now - list[1].t > KEEP_MS do table.remove(list, 1) end
     end
-    Overheal(F.oh, now, target, overflow, DIRECT[result] == true, hitValue + overflow)
+    Now.Overheal(F.oh, now, target, overflow, DIRECT[result] == true, hitValue + overflow)
     if F.x then
         local top = F.x.top
         if #top < TOP_HEALS or raw > top[#top].v then
@@ -230,12 +209,12 @@ end
 
 local function Members()
     local cols = {}
-    for _, buff in ipairs(HT.GRID_BUFFS) do
-        if HT.GridColOn(buff) then cols[#cols + 1] = HT.EffectName(buff.name) end
+    for _, line in ipairs(HT.HudLines("grid")) do
+        if HT.LineOn("grid", line.key) then cols[#cols + 1] = LibFury.Roles.EffectName(line.key) end
     end
     if #cols == 0 then return end
     F.cols = cols
-    for _, tag in ipairs(HT.GroupTags()) do
+    for _, tag in ipairs(LibFury.Fight.GroupTags()) do
         local who = HT.Who(tag)
         local m = F.members[who]
         if not m then
@@ -371,43 +350,23 @@ local function OnUltimate(_, _, _, _, value)
     F.x.ultLast = value
 end
 
--- Synergies you take: the game offers one synergy at a time (GetSynergyInfo). When a hit or heal
--- of yours carries that synergy's name within a moment of the offer, you took it. Taking the same
--- synergy again has a 20 second wait, so hits inside that wait are the same use.
-local SYN_WAIT = 20000
-local SYN_OFFER_MS = 1500
-local function OnHit(_, _, isError, abilityName)
-    if isError or not F or not F.took or not F.synOffer then return end
-    local now = GetFrameTimeMilliseconds()
-    if now - F.synOfferAt > SYN_OFFER_MS then return end
-    local name = healNames[abilityName]
-    if not name then
-        name = zo_strformat(SI_ABILITY_NAME, abilityName)
-        healNames[abilityName] = name
-    end
-    if name ~= F.synOffer then return end
-    local t = F.took[name]
-    if t and now - t.at < SYN_WAIT then return end
-    if not t then
-        t = { n = 0 }
-        F.took[name] = t
-    end
-    t.n, t.at = t.n + 1, now
-end
-FI.SYN_WAIT = SYN_WAIT
+-- Synergies you take: LibFury's fight counter tells them apart.
+local function CountsTaken() return listening and HT.SV().fightsOn and HT.LineOn("keep", "took") end
+Now.User(function(Want)
+    if not CountsTaken() then return false end
+    Want("took")
+    return true
+end)
+Now.OnSynergy(function(name)
+    if F and F.took then F.took[name] = (F.took[name] or 0) + 1 end
+end)
 
 local function Sample()
     if not F then return end
     local now = GetFrameTimeMilliseconds()
-    if F.took then
-        local offer = GetSynergyInfo()
-        if type(offer) == "string" and offer ~= "" then
-            F.synOffer, F.synOfferAt = zo_strformat(SI_ABILITY_NAME, offer), now
-        end
-    end
     F.ticks = F.ticks + 1
     local hpSum, hpN = 0, 0
-    for _, tag in ipairs(HT.GroupTags()) do
+    for _, tag in ipairs(LibFury.Fight.GroupTags()) do
         local cur, max = GetUnitPower(tag, POWERTYPE_HEALTH)
         local key = Clean(GetUnitName(tag))
         local list = F.health[key]
@@ -440,13 +399,12 @@ local function Sample()
     F.boss = F.boss or LibFury.Fight.BossName()
     if F.ticks % UPTIME_EVERY == 0 then
         local up = HT.Skills.Up(sk, now, LibFury.Fight.Target())
-        F.nowUp = up                  -- what is up right now (the lapse warning reads it)
         for key in pairs(F.x and up or {}) do
             if not F.x.first[key] then F.x.first[key] = now - F.startMs end
         end
         local target = F.x and LibFury.Fight.Target()
         if target then ReadTarget(F.x, now - F.startMs, target) end
-        if DoesUnitExist("boss1") and (HT.SV().summaryOn or HT.Test.Running()) then Members() end
+        if DoesUnitExist("boss1") and (HT.SV().fightsOn or HT.Test.Running()) then Members() end
         F.samples = F.samples + 1
         for key in pairs(up) do F.up[key] = (F.up[key] or 0) + 1 end
     end
@@ -459,7 +417,7 @@ local function NewExtra()
         targetSamples = 0, ob = 0, obMine = 0, obName = Norm(GetAbilityName(OFF_BALANCE_ID)), ench = {}, enchants = {},
         buffs = {}, open = {}, reach = {}, hp = {}, spikes = 0, spikeMag = 0, spikeLow = 1, spikeAt = -SPIKE_GAP,
         top = {}, mending = {}, stacks = {}, armorSum = 0, armorMax = 0,
-        breach = { [HT.EffectName("Major Breach")] = 5948, [HT.EffectName("Minor Breach")] = 2974 },
+        breach = { [LibFury.Roles.EffectName("Major Breach")] = 5948, [LibFury.Roles.EffectName("Minor Breach")] = 2974 },
     }
     for _, weapon in ipairs(LibFury.Loadout.Weapons()) do
         if weapon.enchant ~= "" then x.enchants[#x.enchants + 1] = zo_strlower(weapon.enchant) end
@@ -467,7 +425,7 @@ local function NewExtra()
     for _, row in ipairs(sk.rows) do
         if row.kind == "buff" then x.buffs[row.name] = true end
     end
-    for _, english in ipairs(MENDING) do x.mending[HT.EffectName(english)] = true end
+    for _, english in ipairs(MENDING) do x.mending[LibFury.Roles.EffectName(english)] = true end
     return x
 end
 
@@ -481,11 +439,11 @@ local function Start()
         casts = 0, woven = 0, lightAt = 0, castAt = 0, early = 0, healing = 0, overheal = 0, syn = {}, heals = {}, health = {}, deaths = {},
         ticks = 0, samples = 0, up = {}, dryMs = 0, fullMs = 0, backTicks = 0,
         rawBy = {}, rawWin = {}, winBy = {}, castBy = {}, activeWin = {}, members = {},
-        took = HT.SV().keepSynTaken and {} or nil, synOfferAt = 0,
+        took = CountsTaken() and {} or nil,
         low = { [POWERTYPE_MAGICKA] = 1, [POWERTYPE_STAMINA] = 1 },
-        oh = { verve = 0, crux = 0, cure = 0, cureAt = {}, flow = 0, flowAt = {}, mael = 0, maelAt = -MAELSTROM_CD },
+        oh = Now.NewOverheal(),
     }
-    if HT.SV().summaryOn and HT.AnyFacts() then F.x = NewExtra() end
+    if HT.Fights.Needed() and HT.AnyFacts() then F.x = NewExtra() end
     Loop(true)
 end
 
@@ -506,7 +464,7 @@ Extra = function(fight, skills, minutes)
     table.sort(reach, function(a, b) return a.name < b.name end)
     local big = {}
     for _, english in ipairs(MENDING) do
-        local name = HT.EffectName(english)
+        local name = LibFury.Roles.EffectName(english)
         local n = 0
         for _, heal in ipairs(x.top) do if heal.on[name] then n = n + 1 end end
         big[#big + 1] = { name = name, n = n }
@@ -548,7 +506,7 @@ local function Record(fight, skills, ms)
     local took
     if fight.took then
         took = {}
-        for name, t in pairs(fight.took) do took[#took + 1] = { name = name, n = t.n } end
+        for name, n in pairs(fight.took) do took[#took + 1] = { name = name, n = n } end
         table.sort(took, function(a, b) return a.name < b.name end)
     end
     local deaths = {}
@@ -625,12 +583,6 @@ local function Finish(endMs)
     local ms = (endMs or GetFrameTimeMilliseconds()) - fight.startMs
     if ms < 3000 then return end
     local record = Record(fight, skills, ms)
-    local sv = HT.SV()
-    if sv.summaryOn and (fight.boss or not sv.summaryBossOnly) and ms >= sv.summaryMinSeconds * 1000
-        and HT.RoleOk("summaryHealerOnly") then
-        LibFury.Fight.Keep(sv.fights, record, MAX_FIGHTS)
-        record.kept = true
-    end
     for _, fn in ipairs(endListeners) do fn(record, fight, skills) end
     return record
 end
@@ -676,7 +628,6 @@ local FEEDS = {
     playerHeal = function(...) OnHeal(nil, ...) end,
 }
 local EXTRA_FEEDS = {
-    playerHit = function(...) OnHit(nil, ...) end,
     groupEffect = function(...) OnGroupEffect(nil, ...) end,
     ultimate = function(...) OnUltimate(nil, ...) end,
 }
@@ -707,19 +658,9 @@ end
 
 function FI.Refresh()
     local sv = HT.SV()
-    local on = (sv.keepOn or sv.summaryOn or sv.alertsOn or sv.trkOn or sv.liveOn or HT.Test.Running()) == true
-    Listen(on)
-    local facts = on and sv.summaryOn
-    ListenFeed("playerHit", on and sv.keepSynTaken)
+    local facts = HT.Fights.Needed()
+    Listen(facts or HT.Test.Running())
     ListenFeed("groupEffect", facts and sv.xReach)
     ListenFeed("ultimate", facts and sv.xUlt)
 end
 HT.OnRefresh(FI.Refresh)
-
--- /fheal debug: a chat line for each heavy-hit warning, cleanse alert and death review.
-local debugOn = false
-function HT.Debug() return debugOn end
-function HT.ToggleDebug()
-    debugOn = not debugOn
-    HT.Msg(debugOn and GetString(SI_FURYSHEALERTOOLSET_DEBUG_ON) or GetString(SI_LIBFURY_DEBUG_OFF))
-end

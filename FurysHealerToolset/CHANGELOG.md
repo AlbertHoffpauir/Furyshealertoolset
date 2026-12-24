@@ -1,5 +1,17 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.24.04
+- **Every box works in every role.** Healer Toolset now has all 13 boxes of the role toolsets: the ones you know, plus Meter, Rhythm, Taunt list, Target warning and Combat warning. Each box has its own list of lines (**Lines for Healer**), and it can show lines of the other roles, such as your DPS or how long your taunt lasts. New boxes are off until you turn them on. The boxes you use stay on with the lines you had, in the same place and size.
+- Two lines moved to where the other roles have them: **An effect is off** and **Potion ready** are Alerts now, and **Time casting** is a line of the Rhythm box. If you had them on, they are on there.
+- **An effect is off** stays up for 30 seconds, or until you cast it again.
+- **Fights tab**: Name, Post, Keep and Delete for each fight, as in the other roles. Turn parts of the report off, or add the parts of the other roles, such as the DPS sheets. The last fight shows even when your settings don't keep it.
+- The overheal part of a fight lists only the sets that gave something.
+- The Healer test: Start turns the encounter log on for you. The list of your cards works as in the other roles (`/fheal cards`).
+- An outline in your role's color around the boxes (All role toolsets or Places in the settings). Off until you turn it on.
+- Keys for the guide and for putting boxes away, as in Tank Toolset.
+- `/fheal debug` is gone. It was for testing.
+- Needs one full game restart.
+
 ## 2026.12.24.03
 - **Live numbers** is now called **Battle Box**, the same name in every role. Your settings for it are kept.
 - **Same words in every role.** The box, tab, settings and test names now match Tank and DPS Toolset: Fights (was Fight summary), Alerts, Where are you as a healer?, Healer test. Nothing you set is lost.
