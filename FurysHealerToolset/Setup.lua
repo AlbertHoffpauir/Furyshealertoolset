@@ -307,10 +307,9 @@ function SU.Fill(L, line)
     L.Add(GetString(SI_FURYSHEALERTOOLSET_SETUP_INTRO), "sub", 0)
     local slotted, order = Slotted()
     local sk = HT.Skills.Scan()
+    DrawNumbers(L, line)
     local kindsOf = DrawKinds(L, order)
     DrawGives(L, sk)
-    DrawNumbers(L, line)
-    DrawChampion(L, kindsOf)
     local count = 0
     for _, bar in ipairs(BARS) do
         for slot = LibFury.FIRST_SKILL_SLOT, LibFury.ULT_SLOT do
@@ -318,8 +317,9 @@ function SU.Fill(L, line)
         end
     end
     HT.Check.Gear(L)
-    HT.Check.Compare(L)
+    DrawChampion(L, kindsOf)
     HT.Check.Ready(L, count)
+    HT.Check.Compare(L)
     DrawSwap(L, sk, slotted)
     DrawLookUp(L, order, sk)
 end

@@ -148,6 +148,7 @@ local function FillCard(L, card, win)
     if cardPage == 2 then
         Q.AddLevel(L, card)
         if card.rec then
+            HT.Fights.Head(L, card.rec)
             HT.Fights.Draw(L, card.rec)
         else
             L.Add(GetString(SI_FURYSHEALERTOOLSET_CARD_NO_PAGE_2), "sub")
@@ -187,7 +188,7 @@ end
 Q = RoleTest.New(HT, {
     name = "FurysHealerToolset_Test", key = "FurysHealerToolset-Qualify-1", command = "/fheal",
     cards = "cards", count = "cardCount", kept = "kept", boxPos = "testBoxPos",
-    checks = { RoleTest.House(SI_FURYSHEALERTOOLSET_NOT_IN_A_HOUSE), RoleTest.ALONE, RoleTest.Log(SI_FURYSHEALERTOOLSET_LOG_OFF) },
+    checks = { RoleTest.House(SI_FURYSHEALERTOOLSET_NOT_IN_A_HOUSE), RoleTest.ALONE, RoleTest.LOG },
     tick = Tick,
     elapsed = function(run) return run.startMs and GetFrameTimeMilliseconds() - run.startMs or 0 end,
     texts = {
@@ -207,6 +208,10 @@ Q = RoleTest.New(HT, {
     width = 700,
     buttons = { { key = "Page", text = SI_FURYSHEALERTOOLSET_CARD_PAGE_2, width = 100, tip = SI_FURYSHEALERTOOLSET_CARD_PAGE_TIP,
         click = TurnPage } },
+    result = function(card)
+        return string.format(GetString(SI_FURYSHEALERTOOLSET_CPM_LINE), zo_round(card.cpm)) .. ", "
+            .. string.format(GetString(SI_FURYSHEALERTOOLSET_DISCORD_EFFECTS), card.count, card.tier == 3 and "80%" or "50%")
+    end,
     fill = FillCard,
     discord = AddDiscord,
 })

@@ -1,12 +1,7 @@
--- Fury's Healer Toolset - Fights (/fheal fights): the Fights tab of the Healer Toolset window.
--- Your last fights (up to 10, boss fights only unless you pick all), one at a time:
---   your casting   casts per minute, early recasts, healing done and per second, overheal
---   deaths         for each death the last 5 seconds: the player's health and your heals on
---                  them, when your last heal landed, and whether they were in your heal range.
+-- Fury's Healer Toolset - what a fight looks like on the Fights tab. The tab itself is LibFury's (Fights.lua there),
+-- the same for every role; the parts here can show in the other role toolsets too, and make page 2 of a card.
 
 local HT = FurysHealerToolset
-
-local shown = 1
 
 local Clock = LibFury.Clock
 
@@ -15,6 +10,7 @@ local function Seconds(ms)
 end
 
 local WINDOW_SECONDS = 5   -- the graph's windows (Fight.lua WINDOW_MS)
+local EARLY_SHARE, KEPT_LOW, FAR = 0.1, 0.5, 0.2      -- What to fix: early recasts, uptime, out of your range
 
 local function Pct(share) return zo_round((share or 0) * 100) .. "%" end
 
@@ -27,9 +23,8 @@ local KIND = {
 local charts = {}
 local GRAPH_H = 210
 local function Graph(L, f)
-    local g = f.graph
-    local win = L.win
-    if not g or #g.v < 2 or not win or not win.child then return end
+    local g, win = f.graph, L.win
+    if not g or #g.v < 2 then return end
     local T = HT.Theme
     local most, sum = 0, 0
     for _, v in ipairs(g.v) do
@@ -40,7 +35,7 @@ local function Graph(L, f)
     L.Add(GetString(SI_LIBFURY_FIGHT_GRAPH), "title")
     local chart = charts[win]
     if not chart then
-        chart = LibFury.Chart.New(win:GetName() .. "Graph", win.child, T)
+        chart = LibFury.Chart.New(win:GetName() .. "HealGraph", win.child, T)
         charts[win] = chart
     end
     local W = win.lineWidth
@@ -92,13 +87,101 @@ local function Graph(L, f)
     L.Add(GetString(SI_FURYSHEALERTOOLSET_GRAPH_NOTE), "sub")
 end
 
--- The Fights tab of the Healer Toolset window (Page.lua) draws these lines. Page.lua owns the
--- Older and Newer buttons and asks HT.Fights for the place in the list.
-HT.Fights = {}
+local function Casting(L, f)
+    L.Add(GetString(SI_FURYSHEALERTOOLSET_YOUR_CASTING), "title")
+    L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_CPM_LINE), zo_round(f.cpm)))
+    L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_EARLY_LINE), f.early))
+    L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_HEALING_LINE), HT.Theme.Short(f.healing), HT.Theme.Short(f.hps)))
+    L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_OVERHEAL_LINE), Pct(f.overPct)))
+    if not f.skills then return end        -- fights of older versions have no more than that
+    L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_REP_RAW), HT.Theme.Short(f.rawHps)))
+    L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_REP_ACTIVE), Pct(f.active)))
+    if f.dips > 0 then
+        L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_REP_DIPS), f.dips, Seconds(f.dipMs)), "warn")
+    end
+    L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_REP_WOVEN), Pct(f.casts > 0 and f.woven / f.casts or 0)))
+    L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_REP_BACK), Pct(f.back)))
+    L.Add(GetString(SI_FURYSHEALERTOOLSET_REP_DEPENDS), "sub")
+end
 
-function HT.Fights.Index() return shown end
-function HT.Fights.Count() return #HT.SV().fights end
-function HT.Fights.Step(delta) shown = shown + delta end
+-- One death: the player's health and your heals on them in the last 5 seconds.
+local function Death(L, d)
+    L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_DIED_AT), d.who, Clock(d.at)), "bad", 10)
+    if not d.inRange then L.Add(GetString(SI_FURYSHEALERTOOLSET_WAS_OUT_OF_RANGE), "warn") end
+    for _, line in ipairs(d.lines) do
+        if line.heal then
+            L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_REVIEW_HEAL), Seconds(line.t), HT.Theme.Num(line.heal)), "good")
+        else
+            L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_REVIEW_HEALTH), Seconds(line.t), Pct(line.hp)), "sub")
+        end
+    end
+    if d.healAgo then
+        L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_LAST_HEAL_AGO), Seconds(d.healAgo)))
+    else
+        L.Add(GetString(SI_FURYSHEALERTOOLSET_NO_HEAL_ON_THEM))
+    end
+end
+
+local function Deaths(L, f)
+    L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_DEATHS_N), #f.deaths), "title")
+    for _, d in ipairs(f.deaths) do Death(L, d) end
+end
+
+local function KeptUp(L, f)
+    L.Add(GetString(SI_LIBFURY_KEPT_UP), "title")
+    if #f.rows == 0 then L.Add(GetString(SI_FURYSHEALERTOOLSET_NOTHING_FOUND_ON_BARS), "sub") end
+    for _, r in ipairs(f.rows) do
+        L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_ROW_LINE), r.name, GetString(KIND[r.kind]), Pct(r.pct)),
+            r.pct >= 0.8 and "good" or (r.pct < KEPT_LOW and "warn" or nil))
+    end
+end
+
+local function BySkill(L, f)
+    if not f.skills or #f.skills == 0 then return end
+    L.Add(GetString(SI_FURYSHEALERTOOLSET_REP_BY_SKILL), "title")
+    for _, k in ipairs(f.skills) do
+        L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_REP_SKILL_LINE), k.name, k.casts, Pct(k.share),
+            k.casts > 1 and Seconds(k.gap) or "-"))
+    end
+end
+
+local function Members(L, f)
+    if not f.members or #f.members == 0 then return end
+    L.Add(GetString(SI_FURYSHEALERTOOLSET_REP_MEMBERS), "title")
+    for _, m in ipairs(f.members) do
+        local parts = {}
+        for _, b in ipairs(m.buffs) do
+            parts[#parts + 1] = string.format(GetString(SI_FURYSHEALERTOOLSET_REP_MEMBER_BUFF), b.name, Pct(b.pct), Pct(b.mine))
+        end
+        L.Add(m.who .. ": " .. table.concat(parts, "; "))
+        if m.far >= FAR then L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_REP_FAR), m.who, Pct(m.far)), "warn") end
+    end
+end
+
+local function Synergies(L, f)
+    L.Add(GetString(SI_LIBFURY_SYNERGIES_YOU_GAVE), "title")
+    if #f.syn == 0 then L.Add(GetString(SI_FURYSHEALERTOOLSET_NO_SYNERGIES), "sub") end
+    for _, s in ipairs(f.syn) do L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_SYN_LINE), s.name, s.casts)) end
+    if #f.syn > 0 then L.Add(GetString(SI_FURYSHEALERTOOLSET_SYN_WHO_NOTE), "sub") end
+    if not f.took then return end
+    L.Add(GetString(SI_LIBFURY_SYNERGIES_YOU_TOOK), "title")
+    if #f.took == 0 then L.Add(GetString(SI_FURYSHEALERTOOLSET_TOOK_NONE), "sub") end
+    for _, t in ipairs(f.took) do L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_TOOK_LINE), t.name, t.n)) end
+end
+
+-- What the sets that work with overheal gave: only the ones that did.
+local OVERHEAL = { crux = SI_FURYSHEALERTOOLSET_OH_VERVE_LINE, cure = SI_FURYSHEALERTOOLSET_OH_CURE_LINE,
+    mael = SI_FURYSHEALERTOOLSET_OH_MAEL_LINE, flow = SI_FURYSHEALERTOOLSET_OH_FLOW_LINE }
+local function Overheal(L, f)
+    local head = false
+    for _, field in ipairs({ "crux", "cure", "mael", "flow" }) do
+        if (f[field] or 0) > 0 then
+            if not head then L.Add(GetString(SI_LIBFURY_OVERHEAL), "title") end
+            head = true
+            L.Add(string.format(GetString(OVERHEAL[field]), f[field]))
+        end
+    end
+end
 
 -- More facts about the enemy you fought: off balance, enchants, stacks and armor taken off.
 local function EnemyFacts(L, x, On)
@@ -126,220 +209,101 @@ local function EnemyFacts(L, x, On)
     end
 end
 
--- The lines of one fight: the Fights tab, and a card's page 2.
-function HT.Fights.Draw(L, f)
-    L.Add(string.format(GetString(SI_LIBFURY_TRK_FIGHT_HEAD), f.boss or f.zone, Clock(f.ms), HT.Theme.DateTime(f.time)), "sub")
-    if f.build then L.Add(string.format(GetString(SI_LIBFURY_ARMORY_BUILD), f.build), "sub") end
-    Graph(L, f)
-
-    L.Add(GetString(SI_FURYSHEALERTOOLSET_YOUR_CASTING), "title")
-    L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_CPM_LINE), zo_round(f.cpm)))
-    L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_EARLY_LINE), f.early))
-    L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_HEALING_LINE), HT.Theme.Short(f.healing), HT.Theme.Short(f.hps)))
-    L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_OVERHEAL_LINE), Pct(f.overPct)))
-    if f.skills then
-        -- Report: raw healing, activity, weaving, back bar.
-        L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_REP_RAW), HT.Theme.Short(f.rawHps)))
-        L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_REP_ACTIVE), Pct(f.active)))
-        if f.dips > 0 then
-            L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_REP_DIPS), f.dips, Seconds(f.dipMs)), "warn")
-        end
-        L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_REP_WOVEN), Pct(f.casts > 0 and f.woven / f.casts or 0)))
-        L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_REP_BACK), Pct(f.back)))
-        L.Add(GetString(SI_FURYSHEALERTOOLSET_REP_DEPENDS), "sub")
-    end
-
-    L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_DEATHS_N), #f.deaths), "title")
-    for _, d in ipairs(f.deaths) do
-        L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_DIED_AT), d.who, Clock(d.at)), "bad", 10)
-        if not d.inRange then L.Add(GetString(SI_FURYSHEALERTOOLSET_WAS_OUT_OF_RANGE), "warn") end
-        for _, line in ipairs(d.lines) do
-            if line.heal then
-                L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_REVIEW_HEAL), Seconds(line.t), HT.Theme.Num(line.heal)), "good")
-            else
-                L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_REVIEW_HEALTH), Seconds(line.t), Pct(line.hp)), "sub")
-            end
-        end
-        if d.healAgo then
-            L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_LAST_HEAL_AGO), Seconds(d.healAgo)))
-        else
-            L.Add(GetString(SI_FURYSHEALERTOOLSET_NO_HEAL_ON_THEM))
-        end
-    end
-
-    L.Add(GetString(SI_LIBFURY_KEPT_UP), "title")
-    if #f.rows == 0 then L.Add(GetString(SI_FURYSHEALERTOOLSET_NOTHING_FOUND_ON_BARS), "sub") end
-    for _, r in ipairs(f.rows) do
-        L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_ROW_LINE), r.name, GetString(KIND[r.kind]), Pct(r.pct)),
-            r.pct >= 0.8 and "good" or (r.pct < 0.5 and "warn" or nil))
-    end
-
-    if f.skills and #f.skills > 0 then
-        L.Add(GetString(SI_FURYSHEALERTOOLSET_REP_BY_SKILL), "title")
-        for _, k in ipairs(f.skills) do
-            L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_REP_SKILL_LINE), k.name, k.casts, Pct(k.share),
-                k.casts > 1 and Seconds(k.gap) or "-"))
-        end
-    end
-
-    if f.members and #f.members > 0 then
-        L.Add(GetString(SI_FURYSHEALERTOOLSET_REP_MEMBERS), "title")
-        for _, m in ipairs(f.members) do
-            local parts = {}
-            for _, b in ipairs(m.buffs) do
-                parts[#parts + 1] = string.format(GetString(SI_FURYSHEALERTOOLSET_REP_MEMBER_BUFF), b.name, Pct(b.pct), Pct(b.mine))
-            end
-            L.Add(m.who .. ": " .. table.concat(parts, "; "), nil)
-            if m.far >= 0.2 then
-                L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_REP_FAR), m.who, Pct(m.far)), "warn")
-            end
-        end
-    end
-
-    L.Add(GetString(SI_LIBFURY_SYNERGIES_YOU_GAVE), "title")
-    if #f.syn == 0 then L.Add(GetString(SI_FURYSHEALERTOOLSET_NO_SYNERGIES), "sub") end
-    for _, s in ipairs(f.syn) do
-        L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_SYN_LINE), s.name, s.casts))
-    end
-    if #f.syn > 0 then L.Add(GetString(SI_FURYSHEALERTOOLSET_SYN_WHO_NOTE), "sub") end
-    if f.took then
-        L.Add(GetString(SI_LIBFURY_SYNERGIES_YOU_TOOK), "title")
-        if #f.took == 0 then L.Add(GetString(SI_FURYSHEALERTOOLSET_TOOK_NONE), "sub") end
-        for _, t in ipairs(f.took) do L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_TOOK_LINE), t.name, t.n)) end
-    end
-
-    HT.Trk.AddReport(f.trk, L.Add)
-
-    local sv = HT.SV()
-    if sv.ohVerve or sv.ohCure or sv.ohMaelstrom or sv.ohOverflow then
-        L.Add(GetString(SI_LIBFURY_OVERHEAL), "title")
-        if sv.ohVerve then L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_OH_VERVE_LINE), f.crux)) end
-        if sv.ohCure then L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_OH_CURE_LINE), f.cure)) end
-        if sv.ohMaelstrom then L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_OH_MAEL_LINE), f.mael)) end
-        if sv.ohOverflow then L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_OH_FLOW_LINE), f.flow)) end
-    end
-
+-- More facts (information only): each line only when its own switch was on for that fight.
+local function MoreFacts(L, f)
     local x = f.extra
-    if x then
-        -- More facts (information only): each line only when its own switch was on for that fight.
-        local on = x.on or {}
-        local function On(key) return x.on == nil or on[key] end
-        L.Add(GetString(SI_FURYSHEALERTOOLSET_X_TITLE), "title")
-        L.Add(GetString(SI_FURYSHEALERTOOLSET_X_NOTE), "sub")
-        if On("xBurst") then L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_X_BURST), Pct(x.burst))) end
-        if On("xFirst") and #x.first > 0 then
-            L.Add(GetString(SI_FURYSHEALERTOOLSET_X_FIRST))
-            for _, r in ipairs(x.first) do
-                L.Add(string.format(GetString(SI_LIBFURY_PAGE_LINE), r.name,
-                    r.at and Seconds(r.at) or GetString(SI_FURYSHEALERTOOLSET_X_NOT_UP)), "sub", 2)
-            end
-        end
-        local onEnemy = On("xOffBalance") or On("xEnchant") or On("xStacks") or On("xArmor")
-        if onEnemy and not x.target then
-            L.Add(GetString(SI_FURYSHEALERTOOLSET_X_NO_TARGET), "sub")
-        elseif onEnemy then
-            EnemyFacts(L, x, On)
-        end
-        if On("xReach") then
-            if #x.reach == 0 then L.Add(GetString(SI_FURYSHEALERTOOLSET_X_REACH_NONE)) end
-            for _, r in ipairs(x.reach) do
-                L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_X_REACH), r.name, tostring(zo_round(r.avg * 10) / 10), r.casts))
-            end
-        end
-        if On("xSpike") then
-            if x.spikes > 0 then
-                L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_X_SPIKE), x.spikes, Pct(x.spikeAvg), Pct(x.spikeLow)))
-            else
-                L.Add(GetString(SI_FURYSHEALERTOOLSET_X_SPIKE_NONE))
-            end
-        end
-        if On("xUlt") then
-            L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_X_ULT), tostring(zo_round(x.ultPm)), x.ults))
-        end
-        if On("xBig") and x.bigN > 0 then
-            for _, b in ipairs(x.big) do
-                L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_X_BIG), x.bigN, b.name, b.n))
-            end
+    if not x then return end
+    local on = x.on or {}
+    local function On(key) return x.on == nil or on[key] end
+    L.Add(GetString(SI_FURYSHEALERTOOLSET_X_TITLE), "title")
+    L.Add(GetString(SI_FURYSHEALERTOOLSET_X_NOTE), "sub")
+    if On("xBurst") then L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_X_BURST), Pct(x.burst))) end
+    if On("xFirst") and #x.first > 0 then
+        L.Add(GetString(SI_FURYSHEALERTOOLSET_X_FIRST))
+        for _, r in ipairs(x.first) do
+            L.Add(string.format(GetString(SI_LIBFURY_PAGE_LINE), r.name,
+                r.at and Seconds(r.at) or GetString(SI_FURYSHEALERTOOLSET_X_NOT_UP)), "sub", 2)
         end
     end
+    local onEnemy = On("xOffBalance") or On("xEnchant") or On("xStacks") or On("xArmor")
+    if onEnemy and not x.target then
+        L.Add(GetString(SI_FURYSHEALERTOOLSET_X_NO_TARGET), "sub")
+    elseif onEnemy then
+        EnemyFacts(L, x, On)
+    end
+    if On("xReach") and #x.reach == 0 then L.Add(GetString(SI_FURYSHEALERTOOLSET_X_REACH_NONE)) end
+    for _, r in ipairs(On("xReach") and x.reach or {}) do
+        L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_X_REACH), r.name, tostring(zo_round(r.avg * 10) / 10), r.casts))
+    end
+    if On("xSpike") and x.spikes > 0 then
+        L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_X_SPIKE), x.spikes, Pct(x.spikeAvg), Pct(x.spikeLow)))
+    elseif On("xSpike") then
+        L.Add(GetString(SI_FURYSHEALERTOOLSET_X_SPIKE_NONE))
+    end
+    if On("xUlt") then L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_X_ULT), tostring(zo_round(x.ultPm)), x.ults)) end
+    for _, b in ipairs(On("xBig") and x.bigN > 0 and x.big or {}) do
+        L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_X_BIG), x.bigN, b.name, b.n))
+    end
+end
 
+local function Resources(L, f)
     L.Add(GetString(SI_LIBFURY_W_RESOURCES), "title")
     L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_LOWEST_LINE), Pct(f.lowMag), Pct(f.lowStam)))
     L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_DRY_LINE), Seconds(f.dryMs)))
     if f.fullMs then L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_REP_FULL), Seconds(f.fullMs))) end
 end
 
--- The Fights tab: the fight you picked, and what the other role toolsets you have saved about it.
-function HT.Fights.Fill(L)
-    local fights = HT.SV().fights
-    shown = zo_clamp(shown, 1, math.max(#fights, 1))
-    local f = fights[shown]
-    if not f then
-        HT.NoFights(L)
-        return
-    end
-    HT.Fights.Draw(L, f)
-    for _, side in ipairs(LibFury.Roles.Sides("healer", f.ended or (f.time + zo_round(f.ms / 1000)))) do
-        L.Add(side.title, "title")
-        for _, text in ipairs(side.lines) do L.Add(text) end
-    end
-end
-
--- One fight, every side (LibFury.Roles): the lines of the saved fight in a time window, for
--- another role toolset's Fights tab (the healing in short and every death with its review);
--- and opening that fight here.
-function HT.Fights.Side(from, to)
-    local f = LibFury.Roles.Pick(HT.SV().fights, from, to, "ended")
-    if not f then return nil end
-    local lines = {
-        string.format(GetString(SI_FURYSHEALERTOOLSET_HEALING_LINE), HT.Theme.Short(f.healing), HT.Theme.Short(f.hps)),
-        string.format(GetString(SI_FURYSHEALERTOOLSET_OVERHEAL_LINE), Pct(f.overPct)),
-        string.format(GetString(SI_FURYSHEALERTOOLSET_DEATHS_N), #f.deaths),
-    }
+-- What to fix: what happened, never which skill or set to use.
+local function Fix(L, f)
+    L.Add(GetString(SI_LIBFURY_WHAT_TO_FIX), "title")
+    local fixes = {}
+    local function Add(level, title, detail) fixes[#fixes + 1] = { level = level, title = title, detail = detail } end
     for _, d in ipairs(f.deaths) do
-        lines[#lines + 1] = string.format(GetString(SI_FURYSHEALERTOOLSET_DIED_AT), d.who, Clock(d.at))
-        if not d.inRange then lines[#lines + 1] = GetString(SI_FURYSHEALERTOOLSET_WAS_OUT_OF_RANGE) end
-        for _, line in ipairs(d.lines) do
-            if line.heal then
-                lines[#lines + 1] = string.format(GetString(SI_FURYSHEALERTOOLSET_REVIEW_HEAL), Seconds(line.t), HT.Theme.Num(line.heal))
-            else
-                lines[#lines + 1] = string.format(GetString(SI_FURYSHEALERTOOLSET_REVIEW_HEALTH), Seconds(line.t), Pct(line.hp))
-            end
-        end
-        if d.healAgo then
-            lines[#lines + 1] = string.format(GetString(SI_FURYSHEALERTOOLSET_LAST_HEAL_AGO), Seconds(d.healAgo))
-        else
-            lines[#lines + 1] = GetString(SI_FURYSHEALERTOOLSET_NO_HEAL_ON_THEM)
+        if not d.healAgo then
+            Add("bad", string.format(GetString(SI_FURYSHEALERTOOLSET_DIED_AT), d.who, Clock(d.at)),
+                GetString(d.inRange and SI_FURYSHEALERTOOLSET_NO_HEAL_ON_THEM or SI_FURYSHEALERTOOLSET_WAS_OUT_OF_RANGE))
         end
     end
-    return lines
-end
-
-function HT.Fights.Open(from, to)
-    local fights = HT.SV().fights
-    local f = LibFury.Roles.Pick(fights, from, to, "ended")
-    if not f then return false end
-    for index, other in ipairs(fights) do
-        if other == f then shown = index end
+    if f.dryMs > 0 then
+        Add("bad", GetString(SI_LIBFURY_FIX_DRY), string.format(GetString(SI_FURYSHEALERTOOLSET_DRY_LINE), Seconds(f.dryMs)))
     end
-    HT.ShowPage("fights")
-    return true
-end
-
--- Opens the Healer Toolset window on its Fights tab, on the newest fight or the one you name.
-function HT.ShowSummary(index)
-    shown = index or 1
-    HT.ShowPage("fights")
-end
-
-HT.Fight.OnEnd(function(record)
-    local sv = HT.SV()
-    -- The report does not open by itself (and take the mouse) while you are fighting again or dead. It
-    -- is saved either way: /fheal, Fights tab.
-    if record.kept and sv.fightsOpen and not HT.Test.Running()
-       and not IsUnitInCombat("player") and not IsUnitDead("player") then
-        HT.ShowSummary(1)
-    else
-        HT.RefreshPage("fights")
+    if (f.dips or 0) > 0 then Add("warn", string.format(GetString(SI_FURYSHEALERTOOLSET_REP_DIPS), f.dips, Seconds(f.dipMs))) end
+    if f.early > f.casts * EARLY_SHARE then Add("warn", string.format(GetString(SI_FURYSHEALERTOOLSET_WORK_EARLY), f.early)) end
+    for _, r in ipairs(f.rows) do
+        if r.pct < KEPT_LOW then Add("warn", string.format(GetString(SI_LIBFURY_FIX_DOWN), r.name, Pct(1 - r.pct))) end
     end
-end)
+    LibFury.Roles.FixLines(L, LibFury.Roles.SortFixes(fixes))
+end
+
+-- The short version of a fight.
+local function Brief(L, f)
+    L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_CPM_LINE), zo_round(f.cpm)))
+    L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_HEALING_LINE), HT.Theme.Short(f.healing), HT.Theme.Short(f.hps)))
+    L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_OVERHEAL_LINE), Pct(f.overPct)))
+    L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_DEATHS_N), #f.deaths), #f.deaths > 0 and "bad" or nil)
+end
+
+LibFury.Roles.Fights(HT, {
+    head = function(f)
+        return string.format(GetString(SI_LIBFURY_TRK_FIGHT_HEAD), f.boss or f.zone, Clock(f.ms), HT.Theme.DateTime(f.ended or f.time))
+    end,
+    brief = Brief,
+    post = function(f)
+        return string.format(GetString(SI_FURYSHEALERTOOLSET_HEALING_LINE), HT.Theme.Short(f.healing), HT.Theme.Short(f.hps)) .. ", "
+            .. string.format(GetString(SI_FURYSHEALERTOOLSET_DEATHS_N), #f.deaths)
+    end,
+    parts = {
+        { key = "fix", name = SI_LIBFURY_WHAT_TO_FIX, draw = Fix },
+        { key = "graph", name = SI_LIBFURY_FIGHT_GRAPH, draw = Graph },
+        { key = "casting", name = SI_FURYSHEALERTOOLSET_YOUR_CASTING, draw = Casting },
+        { key = "deaths", name = SI_LIBFURY_DEATHS, draw = Deaths },
+        { key = "kept", name = SI_LIBFURY_KEPT_UP, draw = KeptUp },
+        { key = "skills", name = SI_FURYSHEALERTOOLSET_REP_BY_SKILL, draw = BySkill },
+        { key = "members", name = SI_FURYSHEALERTOOLSET_REP_MEMBERS, draw = Members },
+        { key = "synergies", name = SI_LIBFURY_SYNERGIES, draw = Synergies },
+        { key = "overheal", name = SI_LIBFURY_OVERHEAL, draw = Overheal },
+        { key = "facts", name = SI_FURYSHEALERTOOLSET_X_HEADING, draw = MoreFacts },
+        { key = "resources", name = SI_LIBFURY_W_RESOURCES, draw = Resources },
+    },
+})
+HT.Fight.OnEnd(HT.Fights.Ended)

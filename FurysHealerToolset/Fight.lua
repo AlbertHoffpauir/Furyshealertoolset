@@ -17,7 +17,6 @@ local WINDOW_MS = 5000      -- report: raw healing and activity in 5 second wind
 local FULL = 0.99           -- report: main resource counts as full at 99%
 local MAX_SKILLS = 12       -- report: skills listed in healing by skill
 local DRY = 0.02
-local MAX_FIGHTS = 10
 local OFF_BALANCE_ID = 62988 -- Off Balance (LibCombat's id; the name is matched too)
 local REACH_MS = 1000       -- More facts: gains of one buff within 1 second are one cast
 local SPIKE_BACK = 10       -- More facts: group health compared with 10 samples (2 seconds) ago
@@ -444,7 +443,7 @@ local function Start()
         low = { [POWERTYPE_MAGICKA] = 1, [POWERTYPE_STAMINA] = 1 },
         oh = Now.NewOverheal(),
     }
-    if HT.SV().fightsOn and HT.AnyFacts() then F.x = NewExtra() end
+    if HT.Fights.Needed() and HT.AnyFacts() then F.x = NewExtra() end
     Loop(true)
 end
 
@@ -584,12 +583,6 @@ local function Finish(endMs)
     local ms = (endMs or GetFrameTimeMilliseconds()) - fight.startMs
     if ms < 3000 then return end
     local record = Record(fight, skills, ms)
-    local sv = HT.SV()
-    if sv.fightsOn and (fight.boss or not sv.fightsBossOnly) and ms >= sv.fightsMinSeconds * 1000
-        and HT.RoleOk("fightsHealerOnly") then
-        LibFury.Fight.Keep(sv.fights, record, MAX_FIGHTS)
-        record.kept = true
-    end
     for _, fn in ipairs(endListeners) do fn(record, fight, skills) end
     return record
 end
@@ -665,9 +658,8 @@ end
 
 function FI.Refresh()
     local sv = HT.SV()
-    local on = sv.fightsOn == true or HT.Test.Running() == true
-    Listen(on)
-    local facts = on and sv.fightsOn
+    local facts = HT.Fights.Needed()
+    Listen(facts or HT.Test.Running())
     ListenFeed("groupEffect", facts and sv.xReach)
     ListenFeed("ultimate", facts and sv.xUlt)
 end

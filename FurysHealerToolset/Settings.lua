@@ -22,8 +22,7 @@ local function FactSwitches()
 end
 
 function HT.SettingsPage()
-    return HT.PageOptions(SI_FURYSHEALERTOOLSET_SETTINGS_INTRO, nil, HT.FightsBox("fights", nil,
-        { HT.Switch("encounterLog", GetString(SI_FURYSHEALERTOOLSET_LOG_SWITCH), GetString(SI_FURYSHEALERTOOLSET_LOG_SWITCH_TIP)) },
+    return HT.PageOptions(SI_FURYSHEALERTOOLSET_SETTINGS_INTRO, nil, HT.FightsBox(nil, nil,
         { heading = GetString(SI_FURYSHEALERTOOLSET_X_HEADING), unpack(FactSwitches()) },
         { heading = GetString(SI_FURYSHEALERTOOLSET_PLAYERS), HT.NamesOption() }))
 end
