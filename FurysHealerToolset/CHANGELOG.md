@@ -1,5 +1,8 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.23.11
+- README: the ZeniMax disclaimer the Add-On Terms ask for. Nothing changes in game.
+
 ## 2026.12.23.10
 - Your trackers: each tracker can have a trigger, the skill you use to bring the effect up. Its icon and seconds left show next to the effect. Pick it on the Trackers tab.
 - Your trackers: a new Narrow column layout with only icons and numbers (Healer Toolset settings > Your trackers > Look).
