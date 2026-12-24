@@ -82,7 +82,7 @@ local function FillOverview(L, line)
     local parts = {
         { sv.alertsOn, SI_FURYSHEALERTOOLSET_ALERTS }, { sv.keepOn, SI_FURYSHEALERTOOLSET_KEEP_TITLE },
         { sv.gridOn, SI_FURYSHEALERTOOLSET_GRID_TITLE }, { sv.resOn, SI_FURYSHEALERTOOLSET_HORN },
-        { sv.trkOn, SI_FURYSHEALERTOOLSET_TRK_TITLE },
+        { sv.trkOn, SI_FURYSHEALERTOOLSET_TRK_TITLE }, { sv.liveOn, SI_FURYSHEALERTOOLSET_LIVE_TITLE },
         { sv.summaryOn, SI_FURYSHEALERTOOLSET_FIGHT_SUMMARY },
     }
     for _, part in ipairs(parts) do

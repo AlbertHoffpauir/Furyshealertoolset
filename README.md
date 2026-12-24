@@ -45,7 +45,7 @@ Start here is a walkthrough in its own window, one part per step. Every switch i
 - Nothing turns on by itself. Some switches say **(suggested)**, but each one stays off until you click it.
 - Want it again? Click **Start here** at the top of the Healer Toolset window, or type `/fheal start`.
 
-The 15 steps:
+The 17 steps:
 
 1. **Welcome**: what the addon does.
 2. **Where are you as a healer?**: pick Starting out, Dungeons or Trials. It only decides which switches say (suggested).
@@ -55,13 +55,15 @@ The 15 steps:
 6. **Overheal**: the four overheal trackers.
 7. **Group buffs**: the grid and its columns.
 8. **Enemy debuffs**: the boss and your target.
-9. **Horn**: your War Horn, and someone else's Major Force.
-10. **Set timers**: when the sets you wear can fire again.
-11. **Fights**: keep your fights, boss fights only, and the encounter log switch.
-12. **More facts (information only)**: one switch for each extra line.
-13. **Place your boxes**: **Move my boxes** and **Reset places**.
-14. **Healer test**: buttons that open the test and **My cards**.
-15. **You're set**: which parts are on, and a button to the page on what each part does.
+9. **Your trackers**: the box with the effects you picked, and its layout.
+10. **Live numbers**: your healing as the fight goes, and which numbers show.
+11. **Horn**: your War Horn, and someone else's Major Force.
+12. **Set timers**: when the sets you wear can fire again.
+13. **Fights**: keep your fights, boss fights only, and the encounter log switch.
+14. **More facts (information only)**: one switch for each extra line.
+15. **Place your boxes**: **Move my boxes** and **Reset places**.
+16. **Healer test**: buttons that open the test and **My cards**.
+17. **You're set**: which parts are on, and a button to the page on what each part does.
 
 ![The Start here guide](docs/images/start-here.png)
 
@@ -82,7 +84,7 @@ Type `/fheal`. It works right away, with nothing turned on. Six tabs. Nothing in
 - **Your gear** (in Setup check), in general terms only: how many pieces can still be upgraded to gold, are under your level, or have no enchant or no trait. It never names a set.
 - **Fights**: your saved fights, one at a time, with **Older** and **Newer** at the bottom. At the top, a **healing graph**: one bar per 5 seconds of raw healing, dips under half your average in gold, deaths as red lines. Point at a bar for its time and the skill that healed most.
 - **Test**: the Healer test: what it needs, the levels, your last result, **Start the test** and **My cards**.
-- **Trackers**: your own trackers, picked from the effects the game showed in your last fight: on you, on the group or on the enemy. No ids to type. Tick an effect to track it (up to 12); each tracker can show only when missing, count only yours, play a sound when it drops, or show only in combat. Each tracker can also have a **trigger**, the skill you use to bring the effect up, with its own seconds left. They show in the **Your trackers** box (seconds left, gold under 3 seconds, a red x when missing, how many group members have a group effect), and the Fights tab lists each one's time up.
+- **Trackers**: your own trackers, picked from the effects the game showed in your last fight: on you, on the group or on the enemy. No ids to type. Tick an effect to track it (up to 12); each tracker can show only when missing, count only yours, play a sound when it drops, or show only in combat. Each tracker can also have a **trigger**, a skill on your bars or an effect of yours from your last fight (for passives), with its own seconds left. They show in the **Your trackers** box (seconds left, gold under 3 seconds, a red x when missing, how many group members have a group effect), and the Fights tab lists each one's time up.
 - **Learn**: what healing guides agree on (the outcomes, with where the addon shows each one), the growth path from Starting out to Trials, and short Why cards behind the numbers.
 
 **Start here** and the settings gear are at the top of the window.
@@ -108,6 +110,8 @@ Overheal trackers, each with its own switch: Ink-Scribe's Verve (Arcanist), Spel
 **Enemy debuffs.** The boss and your current target, each with its name: every Major and Minor debuff and every debuff of yours with the seconds left, gold under 3 seconds, and a red x for a debuff your bars give that is not on it. The game hides some effects other players apply, so a few rows may show only your own.
 
 **Horn.** With a War Horn slotted: whether it is ready, and when someone else's Major Force is already up. No magicka, stamina or ultimate bars, since the game already shows them.
+
+**Live numbers.** Your healing as the fight goes: fight time, healing per second, the same with overheal, and the overheal share. Each line has its own switch, as a column or a strip. After the fight, the last numbers stay until the next one starts.
 
 **Set timers.** A line for each set you wear whose bonus has a cooldown: ready, or the seconds until it can fire again. What you wear decides what shows. On a non-English game client the cooldown can't be read, so the line shows how long ago the set last fired.
 

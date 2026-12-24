@@ -734,7 +734,7 @@ end
 
 function FI.Refresh()
     local sv = HT.SV()
-    local on = (sv.keepOn or sv.summaryOn or sv.alertsOn or sv.trkOn or HT.Test.Running()) == true
+    local on = (sv.keepOn or sv.summaryOn or sv.alertsOn or sv.trkOn or sv.liveOn or HT.Test.Running()) == true
     Listen(on)
     local facts = on and sv.summaryOn
     ListenFeed("playerHit", on and sv.keepSynTaken)

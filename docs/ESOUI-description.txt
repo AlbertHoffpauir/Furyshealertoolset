@@ -54,6 +54,8 @@ Healing in ESO means watching a lot of things at once. This addon puts what a he
 [*][B]Overheal:[/B] the four overheal trackers.
 [*][B]Group buffs:[/B] the grid and its columns.
 [*][B]Enemy debuffs:[/B] the boss and your target.
+[*][B]Your trackers:[/B] the box with the effects you picked, and its layout.
+[*][B]Live numbers:[/B] your healing as the fight goes, and which numbers show.
 [*][B]Horn:[/B] your War Horn, and someone else's Major Force.
 [*][B]Set timers:[/B] when the sets you wear can fire again.
 [*][B]Fights:[/B] keep your fights, boss fights only, and the encounter log switch.
@@ -81,7 +83,7 @@ Type [FONT="Courier New"][B]/fheal[/B][/FONT]. It works right away, with nothing
 [*][B]Setup check[/B]: the kinds of healing on your bars (burst, over time, ground, damage shield, more than one player, single target), what your setup gives the group, the buffs in your Group buffs box that nothing of yours gives, your numbers, what your slotted champion stars do for the heals on your bars (checked and shown, never recommended), whether you are ready (food, mundus, gear, weapon charge, empty slots, unspent points), and what only works from one bar. [B]Your gear[/B] says, in general terms only, how many pieces can still be upgraded to gold, are under your level, or have no enchant or no trait. It never names a set. [B]Look it up[/B] (English game): click a slotted skill or worn set to open its page on ESO-Skillbook or ESO-Sets, after the game asks. [B]Copy as text[/B] for asking advice.
 [*][B]Fights[/B]: your saved fights, one at a time, with Older and Newer at the bottom. At the top, a [B]healing graph[/B]: one bar per 5 seconds of raw healing, dips in gold, deaths as red lines; point at a bar for the skill that healed most.
 [*][B]Test[/B]: the Healer test: what it needs, the levels, your last result, Start the test and My cards.
-[*][B]Trackers[/B]: your own trackers, picked from the effects the game showed in your last fight (on you, on the group, on the enemy). No ids to type. Up to 12, each with Only when missing, Only mine, Sound when it drops and Only in combat. They show in the [B]Your trackers[/B] box, and the Fights tab lists each one's time up.
+[*][B]Trackers[/B]: your own trackers, picked from the effects the game showed in your last fight (on you, on the group, on the enemy). No ids to type. Up to 12, each with Only when missing, Only mine, Sound when it drops and Only in combat, and each with its own trigger: a skill on your bars, or an effect of yours for a passive. They show in the [B]Your trackers[/B] box, and the Fights tab lists each one's time up.
 [*][B]Learn[/B]: what healing guides agree on (the outcomes, with where the addon shows each one), the growth path from Starting out to Trials, and short Why cards behind the numbers.
 [/LIST]
 [B]With more than one role toolset:[/B] if you use two or more of Fury's Tank, Healer and DPS Toolsets, a row of role tabs (Tank, Healer, DPS) sits above the window and switches between them. Next to it, [B]Follow my group role[/B] makes every "only when I am a ..." switch follow the role you picked for your group.
@@ -114,6 +116,9 @@ The boss and your current target, each with its name: every Major and Minor debu
 
 [COLOR="#A08CFF"][B]Horn (War Horn and Major Force timing)[/B][/COLOR]
 With a War Horn slotted: whether it is ready, and when someone else's Major Force is already up. No magicka, stamina or ultimate bars, since the game already shows them. The box hides when there is nothing to show.
+
+[COLOR="#A08CFF"][B]Live numbers[/B][/COLOR]
+Your healing as the fight goes: fight time, healing per second, the same with overheal, and the overheal share. Each line has its own switch, as a column or a strip. After the fight, the last numbers stay until the next one starts.
 
 [COLOR="#A08CFF"][B]Set timers[/B][/COLOR]
 A line for each set you wear whose bonus has a cooldown: ready, or the seconds until it can fire again. What you wear decides what shows. On a non-English game client the cooldown can't be read, so the line shows how long ago the set last fired.

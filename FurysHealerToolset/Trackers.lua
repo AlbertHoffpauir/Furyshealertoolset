@@ -59,7 +59,8 @@ function TR.Read(t)
         if total == 0 then return nil end
         return have > 0, have / total, have, total
     end
-    local tag = t.side == "enemy" and HT.TargetUnit() or "player"
+    local tag = "player"
+    if t.side == "enemy" then tag = HT.TargetUnit() end
     if not tag then return nil end
     local e = Match(LibFury.Fight.Buffs(tag), t)
     if not e then return false, 0, 0 end
@@ -105,6 +106,21 @@ local function AnyTrigger()
         if t.trig then return true end
     end
     return false
+end
+
+-- An effect of yours as a trigger (Chilled for a passive that chilling an enemy sets off). The same
+-- shape as a skill, with lasting = true for one with no end time; nil with no enemy to read.
+local function EffectNow(t)
+    local up, share, left = TR.Read({ side = t.trigSide, name = t.trig, mine = true })
+    if up == nil then return nil end
+    if not up then return { left = 0, whole = 0 } end
+    if left <= 0 then return { left = 0, whole = 0, lasting = true } end
+    return { left = left, whole = left / share }
+end
+
+local function TriggerNow(t, skills)
+    if t.trigSide then return EffectNow(t) end
+    return skills[t.trig]
 end
 
 -- The box
@@ -178,13 +194,22 @@ local function HideRow(row)
     HideTrigger(row)
 end
 
--- The trigger's part of a row: seconds left, gold when nearly out, "x" run out, "-" not on your bars.
+local function TriggerShare(skill)
+    if not skill then return 0 end
+    if skill.lasting then return 1 end
+    return skill.left > 0 and skill.left / math.max(skill.whole, skill.left) or 0
+end
+
+-- The trigger's part of a row: seconds left, gold when nearly out, "+" no end time, "x" run
+-- out, "-" not on your bars or no enemy to read.
 local function SetTrigger(row, t, skill, narrow)
     local T = HT.Theme
     local left = skill and skill.left or 0
     local color, text = T.GOOD, "-"
     if not skill then
         color = T.SUB
+    elseif skill.lasting then
+        text = "+"
     elseif left <= 0 then
         color, text = T.BAD, "x"
     else
@@ -194,7 +219,7 @@ local function SetTrigger(row, t, skill, narrow)
     row.trigIcon:SetHidden(false)
     row.trigIcon:SetTexture(t.trigIcon)
     row.trigBar.SetHidden(narrow)
-    if not narrow then row.trigBar.Set(left > 0 and left / math.max(skill.whole, left) or 0, color) end
+    if not narrow then row.trigBar.Set(TriggerShare(skill), color) end
     row.trigValue:SetHidden(false)
     row.trigValue:SetText(text)
     T.Paint(row.trigValue, color)
@@ -241,7 +266,7 @@ local function FinishRow(row, t, skills, narrow)
     if narrow then row.name:SetHidden(true) end
     if t.trig and not narrow then row.name:SetWidth(TRIG_NAME_W) end
     if narrow or t.trig then row.bar.SetHidden(true) end
-    if t.trig then SetTrigger(row, t, skills[t.trig], narrow) else HideTrigger(row) end
+    if t.trig then SetTrigger(row, t, TriggerNow(t, skills), narrow) else HideTrigger(row) end
 end
 
 local function Update()
@@ -367,23 +392,65 @@ local function Remove(side, name)
     Redraw()
 end
 
--- The trigger drop-down: none, then the skills on both bars, A to Z. A picked skill that is not on
--- your bars now stays in the list.
-local function TriggerChoices(t)
-    local choices = { { id = "", label = GetString(SI_FURYSHEALERTOOLSET_TRK_TRIGGER_NONE) } }
-    local skills = TR.BarSkills()
-    for name in pairs(skills) do choices[#choices + 1] = { id = name, label = name } end
-    if t.trig and not skills[t.trig] then choices[#choices + 1] = { id = t.trig, label = t.trig } end
-    return HT.Theme.SortChoices(choices, "")
+-- Effects that can be a trigger: yours, on the enemy or on you, from the last fight, most time up
+-- first. One that never left you (food, a mundus stone) sets nothing off.
+local TRIGGER_SIDES = { "enemy", "self" }
+local EFFECTS_PER_SIDE = 15      -- the menu has to fit the screen
+local ALWAYS_UP = 0.99
+local FROM_OTHERS = 2
+
+local function CanTrigger(side, e)
+    return e.from ~= FROM_OTHERS and (side == "enemy" or e.pct < ALWAYS_UP)
 end
 
-local function PickTrigger(t, name)
-    local skill = TR.BarSkills()[name]
-    if name == "" then
-        t.trig, t.trigIcon = nil, nil
-    elseif skill then
-        t.trig, t.trigIcon = name, GetAbilityIcon(skill.id)
+local function EffectLabel(side, name)
+    return string.format(GetString(SI_FURYSHEALERTOOLSET_TRK_ROW), "", name, TR.SideName(side))
+end
+
+local function SideEffects(side)
+    local found = {}
+    for _, e in ipairs((HT.SV().trkSeen or {})[side] or {}) do
+        if #found >= EFFECTS_PER_SIDE then break end
+        if CanTrigger(side, e) then
+            found[#found + 1] = { id = TR.Key(side, e.name), label = EffectLabel(side, e.name), side = side, name = e.name, icon = e.icon }
+        end
     end
+    return HT.Theme.SortChoices(found)
+end
+
+local function TriggerId(t)
+    if not t.trig then return "" end
+    return t.trigSide and TR.Key(t.trigSide, t.trig) or t.trig
+end
+
+local function ById(choices)
+    local map = {}
+    for _, c in ipairs(choices) do map[c.id] = c end
+    return map
+end
+
+-- The trigger drop-down: none, the skills on both bars, then the effects. A picked trigger that is in
+-- neither now stays in the list.
+local function TriggerChoices(t)
+    local choices = { { id = "", label = GetString(SI_FURYSHEALERTOOLSET_TRK_TRIGGER_NONE) } }
+    for name, skill in pairs(TR.BarSkills()) do
+        choices[#choices + 1] = { id = name, label = name, name = name, icon = GetAbilityIcon(skill.id) }
+    end
+    HT.Theme.SortChoices(choices, "")
+    for _, side in ipairs(TRIGGER_SIDES) do
+        for _, c in ipairs(SideEffects(side)) do choices[#choices + 1] = c end
+    end
+    local id = TriggerId(t)
+    if not ById(choices)[id] then
+        choices[#choices + 1] = { id = id, label = t.trigSide and EffectLabel(t.trigSide, t.trig) or t.trig,
+            side = t.trigSide, name = t.trig, icon = t.trigIcon }
+    end
+    return choices
+end
+
+local function PickTrigger(t, id)
+    local c = ById(TriggerChoices(t))[id]
+    if c then t.trig, t.trigIcon, t.trigSide = c.name, c.icon, c.side end
     HT.RefreshAll()
     Redraw()
 end
@@ -429,7 +496,7 @@ local function TrackerRow(win, i, t)
         ZO_CheckButton_SetCheckState(check, t[o.key] == true)
     end
     T.SetDrop(row.trigger, { prefix = GetString(SI_FURYSHEALERTOOLSET_TRK_TRIGGER), choices = TriggerChoices(t),
-        value = t.trig or "", allId = "", min = 200, tip = GetString(SI_FURYSHEALERTOOLSET_TRK_TRIGGER_TIP),
+        value = TriggerId(t), allId = "", min = 200, tip = GetString(SI_FURYSHEALERTOOLSET_TRK_TRIGGER_TIP),
         onPick = function(id) PickTrigger(t, id) end })
     return row
 end

@@ -82,6 +82,7 @@ Tools for healers, each one a switch on the settings page. Nothing runs until yo
   Alerts.lua     a box of alerts: low health, cleanse, dead, running dry, buff dropping, heavy hits
   Keep.lua       what you keep up this fight, and the overheal trackers
   Grid.lua       who in the group has which group buff
+  Live.lua       the live numbers box: fight time, healing per second, overheal
   Resources.lua  your magicka, stamina and ultimate, and the horn
   Summary.lua    the fight summary with the death review
   Test.lua       the Healer Qualification test and card
@@ -280,4 +281,7 @@ names come from the game.
                  time, a red x when it is missing; group effects show how many members have it.
   Fights tab     each tracker's time up in that fight (Fight.lua keeps it). Shown, never judged.
 While the box is on, Fight.lua notes every effect it sees in a fight for the Trackers tab.
+  Trigger        a skill on your bars (its bar timer), or with trigSide an effect of yours on the
+                 enemy or on you. The list offers up to 15 per side from the last fight, only yours,
+                 and leaves out what never left you.
 ```

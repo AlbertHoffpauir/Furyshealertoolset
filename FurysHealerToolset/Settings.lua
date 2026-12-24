@@ -59,6 +59,20 @@ local function TrackerLook()
     return walkOptions.trkLook
 end
 
+local function LiveLook()
+    walkOptions.liveLook = { type = "dropdown", name = GetString(SI_FURYSHEALERTOOLSET_TRK_LOOK),
+             tooltip = GetString(SI_FURYSHEALERTOOLSET_LIVE_LOOK_TIP),
+             choices = { GetString(SI_FURYSHEALERTOOLSET_LIVE_LOOK_COLUMN), GetString(SI_FURYSHEALERTOOLSET_LIVE_LOOK_STRIP) },
+             choicesValues = { "column", "strip" },
+             getFunc = function() return HT.SV().liveLook end,
+             setFunc = function(value)
+                 HT.SV().liveLook = value
+                 HT.RefreshAll()
+             end,
+             default = HT.defaults.liveLook, disabled = function() return not HT.SV().liveOn end }
+    return walkOptions.liveLook
+end
+
 local function SoundTest()
     walkOptions.heavySoundTest = { type = "button", name = GetString(SI_LIBFURY_W_TEST),
              tooltip = GetString(SI_LIBFURY_W_PLAYS_THE_CHOSEN_SOUND_ONCE_SO),
@@ -260,6 +274,21 @@ function HT.InitSettings()
               Slider("trkScale", GetString(SI_FURYSHEALERTOOLSET_SIZE), GetString(SI_FURYSHEALERTOOLSET_SIZE_TIP), 50, 150, 5,
                   Off("trkOn")) },
         }, "trkOn"),
+
+        Box(GetString(SI_FURYSHEALERTOOLSET_LIVE_TITLE), GetString(SI_FURYSHEALERTOOLSET_LIVE_TIP), {
+            { heading = GetString(SI_FURYSHEALERTOOLSET_WHAT_IT_SHOWS),
+              Switch("liveOn", GetString(SI_FURYSHEALERTOOLSET_LIVE_SHOW), GetString(SI_FURYSHEALERTOOLSET_LIVE_SHOW_TIP)),
+              Switch("liveTime", GetString(SI_FURYSHEALERTOOLSET_LIVE_TIME), GetString(SI_FURYSHEALERTOOLSET_LIVE_TIME_TIP), Off("liveOn")),
+              Switch("liveHps", GetString(SI_FURYSHEALERTOOLSET_LIVE_HPS), GetString(SI_FURYSHEALERTOOLSET_LIVE_HPS_TIP), Off("liveOn")),
+              Switch("liveRaw", GetString(SI_FURYSHEALERTOOLSET_LIVE_RAW), GetString(SI_FURYSHEALERTOOLSET_LIVE_RAW_TIP), Off("liveOn")),
+              Switch("liveOver", GetString(SI_FURYSHEALERTOOLSET_KEEP_OVERHEAL), GetString(SI_FURYSHEALERTOOLSET_LIVE_OVER_TIP),
+                  Off("liveOn")) },
+            When("live"),
+            { heading = GetString(SI_LIBFURY_W_LOOK),
+              LiveLook(),
+              Slider("liveScale", GetString(SI_FURYSHEALERTOOLSET_SIZE), GetString(SI_FURYSHEALERTOOLSET_SIZE_TIP), 50, 150, 5,
+                  Off("liveOn")) },
+        }, "liveOn"),
 
         Box(GetString(SI_FURYSHEALERTOOLSET_HORN), GetString(SI_FURYSHEALERTOOLSET_SHOW_HORN_TIP), {
             { heading = GetString(SI_FURYSHEALERTOOLSET_WHAT_IT_SHOWS),

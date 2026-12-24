@@ -6,7 +6,7 @@ local HT = FurysHealerToolset
 
 HT.name    = "FurysHealerToolset"
 HT.title   = "Fury's Healer Toolset"
-HT.version = "2026.12.23.14"
+HT.version = "2026.12.23.15"
 
 local defaults = {
     welcomed = false,
@@ -70,7 +70,8 @@ local defaults = {
     trkLook = "rows",           -- "rows", or "narrow" for a slim column of icons and numbers
     trkX = 740, trkY = 350,
     trackers = {},              -- { side = "self"/"group"/"enemy", name, icon, missing, mine, sound, combat,
-                                --   trig, trigIcon = the skill you picked as its trigger }
+                                --   trig, trigIcon = the trigger you picked: a skill, or with trigSide
+                                --   ("self"/"enemy") an effect of yours }
                                 -- trkSeen: the effects of the last fight (Trackers.lua), nil at first
 
     -- Set timers
@@ -86,6 +87,15 @@ local defaults = {
     resHealerOnly = false,
     resScale = 100,
     resX = -510, resY = 100,
+
+    -- Live numbers
+    liveOn = false,
+    liveTime = true, liveHps = true, liveRaw = true, liveOver = true,
+    liveLook = "column",        -- "column" or "strip"
+    liveCombatOnly = false, liveStay = false,
+    liveHealerOnly = false,
+    liveScale = 100,
+    liveX = -510, liveY = 200,
 
     -- Fight summary
     summaryOn = false,          -- keep fights for the summary
@@ -315,7 +325,7 @@ LibFury.Roles.Register("healer", {
 
 -- The same four "when it shows" switches on every box (as in Tank and DPS Toolset): Only in
 -- combat, Only when my group role is Healer, Stay up after a fight, and the size. key is the
--- box's prefix in the saved settings (alerts, keep, grid, deb, sets, res).
+-- box's prefix in the saved settings (alerts, keep, grid, deb, sets, res, live).
 local hadFight = false
 function HT.WhenOk(key)
     local s = HT.SV()
@@ -328,7 +338,7 @@ function HT.NoteFightEnded() hadFight = true end
 local function PutBack()
     for _,
             key in ipairs({ "alertsX", "alertsY", "keepX", "keepY", "gridX", "gridY", "resX", "resY", "debX", "debY", "setsX", "setsY",
-                "trkX", "trkY" }) do
+                "trkX", "trkY", "liveX", "liveY" }) do
         sv[key] = defaults[key]
     end
     HT.RefreshAll()

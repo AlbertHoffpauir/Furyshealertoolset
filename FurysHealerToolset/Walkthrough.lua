@@ -8,7 +8,7 @@ local HT = FurysHealerToolset
 
 -- The place of the "Place your boxes" step in the list in HT.ShowWalkthrough: its button puts the
 -- guide away while the boxes are dragged and brings it back on the same step.
-local MOVE_STEP = 14
+local MOVE_STEP = 15
 local walk
 
 -- The same switch or slider as on the settings page (it reads and writes the same saved setting).
@@ -124,6 +124,12 @@ local function StepTrackers()
         controls = { O("trkOn"), O("trkCombatOnly"), O("trkHealerOnly", true), O("trkStay"), O("trkLook"), O("trkScale") } }
 end
 
+local function StepLive()
+    return { title = GetString(SI_FURYSHEALERTOOLSET_LIVE_TITLE), intro = GetString(SI_FURYSHEALERTOOLSET_LIVE_TIP),
+        controls = { O("liveOn"), O("liveTime"), O("liveHps"), O("liveRaw"), O("liveOver"),
+            O("liveCombatOnly"), O("liveHealerOnly", true), O("liveStay"), O("liveLook"), O("liveScale") } }
+end
+
 local function StepSets()
     return { title = GetString(SI_FURYSHEALERTOOLSET_SETS_TITLE), intro = GetString(SI_FURYSHEALERTOOLSET_SHOW_SETS_TIP),
         controls = { O("setsOn"), O("setsCombatOnly"), O("setsHealerOnly", true), O("setsStay"), O("setsScale") } }
@@ -187,7 +193,8 @@ local function StepDone()
         { "alertsOn", GetString(SI_FURYSHEALERTOOLSET_ALERTS) }, { "heavySelf", GetString(SI_FURYSHEALERTOOLSET_HEAVY_HITS) },
         { "keepOn", GetString(SI_FURYSHEALERTOOLSET_KEEP_TITLE) }, { "gridOn", GetString(SI_FURYSHEALERTOOLSET_GRID_TITLE) },
         { "debOn", GetString(SI_FURYSHEALERTOOLSET_SETUP_DEBUFFS) }, { "resOn", GetString(SI_FURYSHEALERTOOLSET_HORN) },
-        { "setsOn", GetString(SI_FURYSHEALERTOOLSET_SETS_TITLE) }, { "summaryOn", GetString(SI_FURYSHEALERTOOLSET_FIGHT_SUMMARY) },
+        { "setsOn", GetString(SI_FURYSHEALERTOOLSET_SETS_TITLE) }, { "liveOn", GetString(SI_FURYSHEALERTOOLSET_LIVE_TITLE) },
+        { "summaryOn", GetString(SI_FURYSHEALERTOOLSET_FIGHT_SUMMARY) },
     }
     return { title = GetString(SI_FURYSHEALERTOOLSET_WALK_DONE_TITLE), note = GetString(SI_FURYSHEALERTOOLSET_WALK_NOTE_LAST),
         controls = {
@@ -219,7 +226,8 @@ function HT.ShowWalkthrough()
             title = GetString(SI_FURYSHEALERTOOLSET_WALK_TITLE), version = HT.version,
             -- MOVE_STEP (top of the file) is the place of StepMove here.
             steps = { StepWelcome(), StepWhere(), StepAlerts(), StepHeavy(), StepKeep(), StepOverheal(),
-                StepGrid(), StepDebuffs(), StepTrackers(), StepHorn(), StepSets(), StepSummary(), StepFacts(), StepMove(), StepTest(),
+                StepGrid(), StepDebuffs(), StepTrackers(), StepLive(), StepHorn(), StepSets(), StepSummary(),
+                StepFacts(), StepMove(), StepTest(),
                     StepDone() },
         })
     end
