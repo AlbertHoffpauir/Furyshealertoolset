@@ -154,7 +154,9 @@ local function Members(L, f)
             parts[#parts + 1] = string.format(GetString(SI_FURYSHEALERTOOLSET_REP_MEMBER_BUFF), b.name, Pct(b.pct), Pct(b.mine))
         end
         L.Add(m.who .. ": " .. table.concat(parts, "; "))
-        if m.far >= FAR then L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_REP_FAR), m.who, Pct(m.far)), "warn") end
+        if m.far >= FAR then
+            L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_REP_FAR), m.who, Pct(m.far)), "warn")
+        end
     end
 end
 
@@ -240,7 +242,9 @@ local function MoreFacts(L, f)
     elseif On("xSpike") then
         L.Add(GetString(SI_FURYSHEALERTOOLSET_X_SPIKE_NONE))
     end
-    if On("xUlt") then L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_X_ULT), tostring(zo_round(x.ultPm)), x.ults)) end
+    if On("xUlt") then
+        L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_X_ULT), tostring(zo_round(x.ultPm)), x.ults))
+    end
     for _, b in ipairs(On("xBig") and x.bigN > 0 and x.big or {}) do
         L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_X_BIG), x.bigN, b.name, b.n))
     end
@@ -267,10 +271,16 @@ local function Fix(L, f)
     if f.dryMs > 0 then
         Add("bad", GetString(SI_LIBFURY_FIX_DRY), string.format(GetString(SI_FURYSHEALERTOOLSET_DRY_LINE), Seconds(f.dryMs)))
     end
-    if (f.dips or 0) > 0 then Add("warn", string.format(GetString(SI_FURYSHEALERTOOLSET_REP_DIPS), f.dips, Seconds(f.dipMs))) end
-    if f.early > f.casts * EARLY_SHARE then Add("warn", string.format(GetString(SI_FURYSHEALERTOOLSET_WORK_EARLY), f.early)) end
+    if (f.dips or 0) > 0 then
+        Add("warn", string.format(GetString(SI_FURYSHEALERTOOLSET_REP_DIPS), f.dips, Seconds(f.dipMs)))
+    end
+    if f.early > f.casts * EARLY_SHARE then
+        Add("warn", string.format(GetString(SI_FURYSHEALERTOOLSET_WORK_EARLY), f.early))
+    end
     for _, r in ipairs(f.rows) do
-        if r.pct < KEPT_LOW then Add("warn", string.format(GetString(SI_LIBFURY_FIX_DOWN), r.name, Pct(1 - r.pct))) end
+        if r.pct < KEPT_LOW then
+            Add("warn", string.format(GetString(SI_LIBFURY_FIX_DOWN), r.name, Pct(1 - r.pct)))
+        end
     end
     LibFury.Roles.FixLines(L, LibFury.Roles.SortFixes(fixes))
 end
