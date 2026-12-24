@@ -6,7 +6,7 @@ local HT = FurysHealerToolset
 
 HT.name    = "FurysHealerToolset"
 HT.title   = "Fury's Healer Toolset"
-HT.version = "2026.12.23.12"
+HT.version = "2026.12.23.13"
 
 local defaults = {
     welcomed = false,
@@ -325,7 +325,7 @@ function HT.WhenOk(key)
 end
 function HT.NoteFightEnded() hadFight = true end
 
-function HT.ResetPlaces()
+local function PutBack()
     for _,
             key in ipairs({ "alertsX", "alertsY", "keepX", "keepY", "gridX", "gridY", "resX", "resY", "debX", "debY", "setsX", "setsY",
                 "trkX", "trkY" }) do
@@ -333,6 +333,12 @@ function HT.ResetPlaces()
     end
     HT.RefreshAll()
     HT.Msg(GetString(SI_FURYSHEALERTOOLSET_BOXES_ARE_BACK_IN_THEIR_FIRST_PLACES))
+end
+
+-- Asked first: it can't be undone.
+function HT.ResetPlaces()
+    local yes = GetString(SI_FURYSHEALERTOOLSET_RESET_PLACES)
+    HT.Theme.Confirm(yes, GetString(SI_FURYSHEALERTOOLSET_RESET_PLACES_TIP), yes, PutBack)
 end
 
 -- Where are you as a healer? Three steps, picked in Start here and the settings. A step turns nothing

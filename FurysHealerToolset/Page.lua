@@ -167,6 +167,14 @@ local function Button(suffix, text, tip, onClick)
     return button
 end
 
+-- Reset places, right of a Move my boxes button.
+local function ResetButton(suffix, move)
+    local button = Button(suffix, GetString(SI_FURYSHEALERTOOLSET_RESET_PLACES), GetString(SI_FURYSHEALERTOOLSET_RESET_PLACES_TIP),
+        function() HT.ResetPlaces() end)
+    button:SetAnchor(LEFT, move, RIGHT, 10, 0)
+    return button
+end
+
 local function Build()
     local T = HT.Theme
     win = HT.NewWindow(NAME, 780, 760, HT.title, 64)
@@ -186,6 +194,7 @@ local function Build()
     local move = Button("Move", GetString(SI_FURYSHEALERTOOLSET_MOVE_BOXES), GetString(SI_FURYSHEALERTOOLSET_MOVE_BOXES_TIP),
         function() HT.Theme.StartMoving() end)
     move:SetAnchor(LEFT, cards, RIGHT, 10, 0)
+    local reset = ResetButton("Reset", move)
 
     -- Tabs under the title bar; the page scrolls below them.
     local TABS = { { "overview", SI_FURYSHEALERTOOLSET_TAB_OVERVIEW }, { "setup", SI_FURYSHEALERTOOLSET_TAB_SETUP },
@@ -258,9 +267,10 @@ local function Build()
     local trkMove = Button("TrkMove", GetString(SI_FURYSHEALERTOOLSET_MOVE_BOXES), GetString(SI_FURYSHEALERTOOLSET_MOVE_BOXES_TIP),
         function() HT.Theme.StartMoving() end)
     trkMove:SetAnchor(LEFT, win.trkBox, RIGHT, 10, 0)
+    local trkReset = ResetButton("TrkReset", trkMove)
 
-    tabButtons = { overview = { summary, cards, move }, setup = { again, copy },
-        fights = { win.prev, win.next, win.count }, test = { win.start, testCards }, trackers = { win.trkBox, trkMove }, learn = {} }
+    tabButtons = { overview = { summary, cards, move, reset }, setup = { again, copy },
+        fights = { win.prev, win.next, win.count }, test = { win.start, testCards }, trackers = { win.trkBox, trkMove, trkReset }, learn = {} }
 
     -- Under a name of their own. Without a name these replaced the handler that T.TitleIcons (above)
     -- uses to draw the jump icons, so the title bar never got them.

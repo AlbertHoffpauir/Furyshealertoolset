@@ -1,5 +1,8 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.23.13
+- Reset places now also sits next to Move my boxes (Overview and Trackers tabs), and asks before it puts the boxes back.
+
 ## 2026.12.23.12
 - The first places of the boxes on the right leave room for long lists, so a full What you keep up box no longer covers Your trackers. Boxes you already have stay where they are; Reset places uses the new spots.
 - Your trackers: the "No trackers yet" line is shown in full.
