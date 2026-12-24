@@ -100,6 +100,7 @@ Your last fights (up to 10, boss fights only unless you pick all), one at a time
   kept up        what you kept up, as a share of the fight
   synergies      the synergies you cast (the game doesn't tell addons who took them)
   overheal       the overheal trackers you turned on
+  your shields   each shield that absorbed damage: casts, players reached, who it missed most
   resources      your lowest magicka and stamina, and time spent dry
   healing graph  (at the top) one bar per 5 seconds of raw healing; dips under
                  half your average in gold, deaths as red lines; a bar's tip names its time and

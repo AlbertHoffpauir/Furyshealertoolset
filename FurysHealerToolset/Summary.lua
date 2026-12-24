@@ -154,6 +154,36 @@ local function BySkill(L, f)
     end
 end
 
+-- One shield: what it absorbed, how many players a cast reached, and who it missed most.
+local function Shield(L, s)
+    local T = HT.Theme
+    if not s.casts then
+        return L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_SHIELD_NO_CAST), s.name, T.Short(s.absorbed)), nil, 8)
+    elseif not s.missed then
+        return L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_SHIELD_OWN), s.name, s.casts, T.Short(s.absorbed)), nil, 8)
+    end
+    L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_SHIELD_GROUP), s.name, s.casts, tostring(zo_round(s.avg * 10) / 10),
+        s.group, s.most, T.Short(s.absorbed)), nil, 8)
+    for _, miss in ipairs(s.missed) do
+        local text = string.format(GetString(SI_FURYSHEALERTOOLSET_SHIELD_MISSED), miss.who, miss.n, s.casts)
+        if miss.far > 0 then
+            text = text .. ", " .. string.format(GetString(SI_FURYSHEALERTOOLSET_SHIELD_FAR), miss.far)
+        end
+        L.Add("    " .. text, miss.n * 2 > s.casts and "warn" or "sub")
+    end
+end
+
+local function Shields(L, f)
+    if not f.shields or #f.shields == 0 then return end
+    L.Add(GetString(SI_FURYSHEALERTOOLSET_YOUR_SHIELDS), "title")
+    local missed = false
+    for _, s in ipairs(f.shields) do
+        Shield(L, s)
+        missed = missed or s.missed ~= nil
+    end
+    if missed then L.Add(GetString(SI_FURYSHEALERTOOLSET_SHIELD_NOTE), "sub", 8) end
+end
+
 local function Members(L, f)
     if not f.members or #f.members == 0 then return end
     L.Add(GetString(SI_FURYSHEALERTOOLSET_REP_MEMBERS), "title")
@@ -319,6 +349,7 @@ LibFury.Roles.Fights(HT, {
         { key = "deaths", name = SI_LIBFURY_DEATHS, draw = Deaths },
         { key = "kept", name = SI_LIBFURY_KEPT_UP, draw = KeptUp },
         { key = "skills", name = SI_FURYSHEALERTOOLSET_REP_BY_SKILL, draw = BySkill },
+        { key = "shields", name = SI_FURYSHEALERTOOLSET_YOUR_SHIELDS, draw = Shields },
         { key = "members", name = SI_FURYSHEALERTOOLSET_REP_MEMBERS, draw = Members },
         { key = "synergies", name = SI_LIBFURY_SYNERGIES, draw = Synergies },
         { key = "overheal", name = SI_LIBFURY_OVERHEAL, draw = Overheal },

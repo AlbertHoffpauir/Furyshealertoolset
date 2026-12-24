@@ -22,6 +22,10 @@ local REACH_MS = 1000       -- More facts: gains of one buff within 1 second are
 local SPIKE_BACK = 10       -- More facts: group health compared with 10 samples (2 seconds) ago
 local SPIKE_DROP = 0.2      -- a fast drop: average group health down 20 points in that time
 local SPIKE_GAP = 5000      -- one drop at most every 5 seconds
+local SHIELD_MS = 3000      -- report: who gets your shield this long after the cast was reached by it
+local CAST_CUT = 1000       -- a cast this close to the end of the fight is not judged
+local GROUP_SHIELD = 3      -- a shield that never reached this many players is not one for the group
+local MAX_SHIELDS, MOST_MISSED = 8, 3
 local TOP_HEALS = 5         -- More facts: your biggest heals
 local MENDING = { "Major Mending", "Minor Mending" }
 
@@ -122,8 +126,72 @@ local function OnHeal(_, result, isError, abilityName, _, _, _, _, targetName, _
 end
 
 -- Damage your shields absorbed, on you and your group.
-local function OnShield(amount)
-    if F then F.shielded = F.shielded + amount end
+local shieldNames = {}       -- skill id -> its formatted name
+local function ShieldName(id)
+    local name = shieldNames[id]
+    if not name then
+        name = zo_strformat(SI_ABILITY_NAME, GetAbilityName(id))
+        shieldNames[id] = name
+    end
+    return name
+end
+
+local function OnShield(amount, id)
+    if not F then return end
+    F.shielded = F.shielded + amount
+    local name = ShieldName(id)
+    F.absorbed[name] = (F.absorbed[name] or 0) + amount
+end
+
+-- Report: who each cast reached. Every skill is followed; the report keeps the ones that absorbed damage.
+local function CloseCast(name)
+    local cast = F.reaching[name]
+    F.reaching[name] = nil
+    local by = F.reach[name]
+    if not by then
+        by = { casts = 0, players = 0, most = 0, group = 0, missed = {} }
+        F.reach[name] = by
+    end
+    local reached = 0
+    for tag, member in pairs(cast.members) do
+        if cast.got[tag] then
+            reached = reached + 1
+        else
+            local miss = by.missed[member.who] or { n = 0, far = 0 }
+            miss.n, miss.far = miss.n + 1, miss.far + (member.far and 1 or 0)
+            by.missed[member.who] = miss
+        end
+    end
+    by.casts, by.players, by.most = by.casts + 1, by.players + reached, math.max(by.most, reached)
+    by.group = math.max(by.group, cast.size)
+end
+
+local function OpenCast(name, now)
+    if GetGroupSize() < GROUP_SHIELD then return end
+    if F.reaching[name] then CloseCast(name) end
+    local cast = { at = now, members = {}, got = {}, size = 0 }
+    for _, tag in ipairs(LibFury.Fight.GroupTags()) do
+        if IsUnitOnline(tag) and not IsUnitDead(tag) then
+            local far = not AreUnitsEqual(tag, "player") and not IsUnitInGroupSupportRange(tag)
+            cast.members[tag] = { who = HT.Who(tag), far = far }
+            cast.size = cast.size + 1
+        end
+    end
+    F.reaching[name] = cast
+end
+
+local function CloseCasts(now, age)
+    for name, cast in pairs(F.reaching) do
+        if now - cast.at >= age then CloseCast(name) end
+    end
+end
+
+local function OnOwnEffect(change, _, _, tag, _, _, _, _, _, _, _, _, _, _, id)
+    if not F or change == EFFECT_RESULT_FADED then return end
+    local cast = F.reaching[ShieldName(id)]
+    if not cast then return end
+    if tag == "player" then tag = GetLocalPlayerGroupUnitTag() end
+    if tag then cast.got[tag] = true end
 end
 
 local function OnSlotUsed(_, slot)
@@ -156,6 +224,7 @@ local function OnSlotUsed(_, slot)
     if by.n > 0 and now - by.at > by.gap then by.gap = now - by.at end
     by.n, by.at = by.n + 1, now
     F.activeWin[math.floor((now - F.startMs) / WINDOW_MS) + 1] = true
+    OpenCast(name, now)
     if HT.Skills.Cast(sk, id, now) then F.early = F.early + 1 end
     for _, row in ipairs(sk.byAbility[id] or {}) do
         if row.kind == "synergy" then F.syn[row.name] = (F.syn[row.name] or 0) + 1 end
@@ -370,6 +439,7 @@ local function Sample()
     if not F then return end
     local now = GetFrameTimeMilliseconds()
     F.ticks = F.ticks + 1
+    CloseCasts(now, SHIELD_MS)
     local hpSum, hpN = 0, 0
     for _, tag in ipairs(LibFury.Fight.GroupTags()) do
         local cur, max = GetUnitPower(tag, POWERTYPE_HEALTH)
@@ -442,6 +512,7 @@ local function Start()
     F = {
         startMs = now, time = os.time(), zone = zo_strformat("<<1>>", GetUnitZone("player")),
         casts = 0, woven = 0, lightAt = 0, castAt = 0, early = 0, healing = 0, overheal = 0, shielded = 0,
+        absorbed = {}, reaching = {}, reach = {},
         syn = {}, heals = {}, health = {}, deaths = {},
         ticks = 0, samples = 0, up = {}, dryMs = 0, fullMs = 0, backTicks = 0,
         rawBy = {}, rawWin = {}, winBy = {}, castBy = {}, activeWin = {}, members = {},
@@ -501,6 +572,37 @@ Extra = function(fight, skills, minutes)
         spikes = x.spikes, spikeAvg = x.spikes > 0 and x.spikeMag / x.spikes or 0, spikeLow = x.spikeLow,
         ultPm = minutes > 0 and x.ultGain / minutes or 0, ults = x.ults, big = big, bigN = #x.top,
     }
+end
+
+-- The players one shield missed most: { who, n = casts, far = of them out of your heal range }.
+local function MissedMost(missed)
+    local list = {}
+    for who, miss in pairs(missed) do list[#list + 1] = { who = who, n = miss.n, far = miss.far } end
+    table.sort(list, function(a, b)
+        if a.n ~= b.n then return a.n > b.n end
+        return a.who < b.who
+    end)
+    for i = #list, MOST_MISSED + 1, -1 do list[i] = nil end
+    return list
+end
+
+-- Your shields that absorbed something, the biggest first.
+local function Shields(fight)
+    local list = {}
+    for name, amount in pairs(fight.absorbed) do
+        local row, by, cast = { name = name, absorbed = amount }, fight.reach[name], fight.castBy[name]
+        row.casts = cast and cast.n or nil
+        if by and by.most >= GROUP_SHIELD then
+            row.casts, row.avg, row.most, row.group, row.missed = by.casts, by.players / by.casts, by.most, by.group, MissedMost(by.missed)
+        end
+        list[#list + 1] = row
+    end
+    table.sort(list, function(a, b)
+        if a.absorbed ~= b.absorbed then return a.absorbed > b.absorbed end
+        return a.name < b.name
+    end)
+    for i = #list, MAX_SHIELDS + 1, -1 do list[i] = nil end
+    return list
 end
 
 -- The fight as a record to keep (no live tables in it).
@@ -570,7 +672,7 @@ local function Record(fight, skills, ms)
     return LibFury.Fight.Record({
         time = fight.time, casts = fight.casts, woven = fight.woven, cpm = minutes > 0 and fight.casts / minutes or 0, early = fight.early,
         healing = fight.healing, overheal = fight.overheal, hps = ms > 0 and fight.healing * 1000 / ms or 0,
-        shielded = fight.shielded, shieldPs = ms > 0 and fight.shielded * 1000 / ms or 0,
+        shields = Shields(fight), shielded = fight.shielded, shieldPs = ms > 0 and fight.shielded * 1000 / ms or 0,
         overPct = total > 0 and fight.overheal / total or 0,
         rows = FI.Rows(fight, skills), syn = syn, took = took, deaths = deaths,
         lowMag = fight.low[POWERTYPE_MAGICKA], lowStam = fight.low[POWERTYPE_STAMINA], dryMs = fight.dryMs,
@@ -586,8 +688,10 @@ local function Finish(endMs)
     if not F then return end
     Loop(false)
     local fight, skills = F, sk
+    local ended = endMs or GetFrameTimeMilliseconds()
+    CloseCasts(ended, CAST_CUT)
     F = nil
-    local ms = (endMs or GetFrameTimeMilliseconds()) - fight.startMs
+    local ms = ended - fight.startMs
     if ms < 3000 then return end
     local record = Record(fight, skills, ms)
     for _, fn in ipairs(endListeners) do fn(record, fight, skills) end
@@ -634,6 +738,7 @@ local FEEDS = {
     bars = Rescan,
     playerHeal = function(...) OnHeal(nil, ...) end,
     shieldGiven = OnShield,
+    ownEffect = OnOwnEffect,
 }
 local EXTRA_FEEDS = {
     groupEffect = function(...) OnGroupEffect(nil, ...) end,

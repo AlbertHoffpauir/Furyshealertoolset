@@ -1,5 +1,8 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.24.06
+- **Your shields**, a new part of the Fights tab: how often you cast each shield, how many players it reached, what it absorbed, and the three players it missed most, with how often they were out of your heal range. Turn it off under Parts of a fight.
+
 ## 2026.12.24.05
 - **Your shields count.** The damage your shields absorb, on you and your group, was not counted anywhere. The report of a fight now shows it, and healing and shields together. **Healing done** itself is still only the healing that landed.
 - The Battle Box has the same two numbers as lines: **Shields you gave** and **Healing and shields** (Battle Box in the settings, Lines for Healer).
