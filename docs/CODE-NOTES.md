@@ -59,7 +59,7 @@ record (for the fight summary and the test):
   deaths      for each death: the last 5 seconds of the player's health and your heals on them
   resources   your lowest magicka and stamina, and time spent dry (2% or less)
   graph       raw healing per 5 second window and the skill that healed most in each (the Fights tab's healing graph)
-  trk         your trackers' time up (Trackers.lua; it also keeps the effects seen for its tab)
+  trk         your trackers' time up (LibFury/Trackers.lua; it also keeps the effects seen for its tab)
   overheal    the overheal trackers (Ink-Scribe's Verve, Spell Power Cure, Maligalig's
               Maelstrom, Enlivening Overflow)
   extra       More facts (information only, its own switch): burst heal share, first up after
@@ -82,10 +82,10 @@ Tools for healers, each one a switch on the settings page. Nothing runs until yo
   Alerts.lua     a box of alerts: low health, cleanse, dead, running dry, buff dropping, heavy hits
   Keep.lua       what you keep up this fight, and the overheal trackers
   Grid.lua       who in the group has which group buff
-  Live.lua       the live numbers box: fight time, healing per second, overheal
+  Live.lua       the lines of the Battle Box (LibFury/Live.lua draws it): fight time, healing per second, overheal
   Resources.lua  your magicka, stamina and ultimate, and the horn
   Summary.lua    the fight summary with the death review
-  Test.lua       the Healer Qualification test and card
+  Test.lua       the Healer test and card
   Settings.lua   the settings page
 ```
 
@@ -141,7 +141,7 @@ Six tabs: the five every Fury role toolset has, plus Trackers:
                 the tab opens or on Check again; Copy as text at the bottom.
   Fights        (Summary.lua) your saved fights, one at a time, with Older and Newer.
   Test          (Test.lua) the Healer test: what it needs, the levels, your last result.
-  Trackers      (Trackers.lua) your own trackers, picked from the effects of
+  Trackers      (LibFury/Trackers.lua) your own trackers, picked from the effects of
                 your last fight. Buttons: the box on or off, Move my boxes.
   Learn         (Learn.lua) the growth path and the Why cards.
 ```
@@ -241,7 +241,7 @@ Your last fights (up to 10, boss fights only unless you pick all), one at a time
   healing graph  (at the top) one bar per 5 seconds of raw healing; dips under
                  half your average in gold, deaths as red lines; a bar's tip names its time and
                  the skill that healed most in it
-  your trackers  each tracker's time up (Trackers.lua). Shown, never judged.
+  your trackers  each tracker's time up (LibFury/Trackers.lua). Shown, never judged.
 ```
 
 ## Test.lua
@@ -267,24 +267,4 @@ it is overheal. They are there to compare your own runs.
 
 The verify code packs the card's numbers with a check worked out from them and your @account.
 /fheal verify CODE @account shows what it says. The encounter log is the real proof.
-```
-
-## Trackers.lua
-
-Above `local HT = FurysHealerToolset`:
-
-```text
-Fury's Healer Toolset - Your trackers
-Effects you pick yourself, from the effects the game showed in your last fight: on you, on the
-group, or on the enemy (the boss, else your target). No ids to type and no lists to keep: the
-names come from the game.
-  Trackers tab   (Healer Toolset window) your trackers with their options, and the effects of
-                 your last fight: tick one to track it. Up to 12.
-  Your trackers  (a box) a row per tracker: seconds left (gold under 3 s), "+" with no end
-                 time, a red x when it is missing; group effects show how many members have it.
-  Fights tab     each tracker's time up in that fight (Fight.lua keeps it). Shown, never judged.
-While the box is on, Fight.lua notes every effect it sees in a fight for the Trackers tab.
-  Trigger        a skill on your bars (its bar timer), or with trigSide an effect of yours on the
-                 enemy or on you. The list offers up to 15 per side from the last fight, only yours,
-                 and leaves out what never left you.
 ```
