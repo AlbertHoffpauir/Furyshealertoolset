@@ -1,21 +1,7 @@
--- Fury's Healer Toolset - Healer Qualification test and card (/fheal test)
--- A 10 minute healer test on a dummy in your house (Target Centurion, Robust Refabricated is the
--- one made for it: a veteran dungeon dummy with no buffs). Alone, encounter log on. The clock
--- starts when your fight with the dummy starts; leaving combat, leaving the house, dying or
--- grouping up stops the test.
---
--- Levels (counted like Tank Toolset's Qualification Card, both are support roles):
---   Basic     steady casting (40 or more casts a minute; 50 to 60 is the aim), never fully dry
---             (your main resource never at 2% or less), and a heal over time up 80% or more
---   Advanced  and 3 of your buffs, debuffs, synergies or set effects up 50% or more
---   Expert    and 5 of them up 80% or more
--- Only effects you cast count. A buff counts when its skill or set text says it reaches the group;
--- a synergy is up 20 seconds after each cast; a set effect is judged against the most it can be up.
--- Healing done and overheal are shown, never graded: the dummy deals no damage, so almost all of
--- it is overheal. They are there to compare your own runs.
---
--- The verify code packs the card's numbers with a check worked out from them and your @account.
--- /fheal verify CODE @account shows what it says. The encounter log is the real proof.
+-- Fury's Healer Toolset - Healer Qualification test and card (/fheal test). A 10 minute healer test on
+-- a dummy in your house (Target Centurion, Robust Refabricated is the one made for it: a veteran
+-- dungeon dummy with no buffs). Alone, encounter log on. The clock starts when your fight with the
+-- dummy starts; leaving combat, leaving the house, dying or grouping up stops the test.
 
 local HT = FurysHealerToolset
 local Q = {}
@@ -33,7 +19,7 @@ local KEEP_CARDS = 10
 
 -- Which cards stay: the 10 newest, plus up to 5 you marked with Keep.
 local KEEP_MARKED = 5
--- 2026.12.23.05: trimming, clock text and verify-code maths come from LibFury (LibFury.Roles).
+-- Trimming, clock text and verify-code maths come from LibFury (LibFury.Roles).
 local function TrimCards(cards) LibFury.Roles.TrimCards(cards, "kept", KEEP_CARDS) end
 
 local YES = "|t18:18:/esoui/art/cadwell/check.dds|t"
@@ -54,9 +40,7 @@ local function Pct(share) return zo_round((share or 0) * 100) .. "%" end
 
 local TIERS = { GetString(SI_LIBFURY_W_BASIC), GetString(SI_LIBFURY_W_ADVANCED), GetString(SI_LIBFURY_W_EXPERT) }
 
-------------------------------------------------------------------------------
 -- Checks
-------------------------------------------------------------------------------
 function Q.Checks()
     return {
         house = GetCurrentZoneHouseId() ~= 0,
@@ -66,9 +50,7 @@ function Q.Checks()
 end
 local function AllPass(c) return c.house and c.solo and c.log end
 
-------------------------------------------------------------------------------
 -- The verify code (the same packing as Tank Toolset's, with its own key)
-------------------------------------------------------------------------------
 local Code = LibFury.Roles.Code("FurysHealerToolset-Qualify-1")
 
 local function MakeCode(card)
@@ -90,9 +72,7 @@ local function ReadCode(code, account)
     return { time = Code.Time(a), cpm = cpm, tier = tier, count = count, number = number }
 end
 
-------------------------------------------------------------------------------
 -- Copy text window (Copy for Discord, verify)
-------------------------------------------------------------------------------
 local function ShowText(title, hint, text, selectable)
     T = HT.Theme
     if not textWin then
@@ -129,9 +109,7 @@ end
 
 HT.ShowText = function(...) return ShowText(...) end
 
-------------------------------------------------------------------------------
 -- While a test runs: a small box with the clock and a Stop button.
-------------------------------------------------------------------------------
 local function ShowHud(at)
     if not hud then
         -- The top-level window follows the HUD scenes (not over the map, inventory or settings);
@@ -183,9 +161,7 @@ local function HideHud()
     end
 end
 
-------------------------------------------------------------------------------
 -- The test window
-------------------------------------------------------------------------------
 -- The Test tab of the Healer Toolset window (Page.lua) draws these lines and owns the Start the
 -- test and My cards buttons.
 local function RefreshTest() HT.RefreshPage("test") end
@@ -223,9 +199,7 @@ function Q.ShowTest()
     HT.ShowPage("test")
 end
 
-------------------------------------------------------------------------------
 -- Running
-------------------------------------------------------------------------------
 local Stop, Fail, Pass
 
 function Q.Running() return run ~= nil end
@@ -392,9 +366,7 @@ Pass = function()
     Q.ShowCard(1)
 end
 
-------------------------------------------------------------------------------
 -- The card
-------------------------------------------------------------------------------
 local function DiscordText(card)
     local lines = {
         string.format("**%s** · %s", GetString(SI_FURYSHEALERTOOLSET_CARD_TITLE), TIERS[card.tier]),

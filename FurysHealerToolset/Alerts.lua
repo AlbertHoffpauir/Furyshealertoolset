@@ -1,16 +1,7 @@
--- Fury's Healer Toolset - Alerts box
+-- Fury's Healer Toolset - Alerts box.
 -- One box with what needs you right now, most urgent first:
 --   heavy hit     an enemy starts a long cast at you or a group member: its name and a countdown.
 --                 A warning only: what to do about it (block, dodge, walk out) is your call.
---   low health    you, the tank, then the others, under their own % of max health
---   cleanse       a group member has a harmful effect a cleanse can take off (a timed debuff with
---                 a status type: poison, disease, magic and the like). Only when you have a
---                 cleanse slotted, unless you turn that off.
---   dead          a group member is dead
---   running dry   your magicka or stamina is low
---   drops soon    one of your heals over time or buffs has 3 seconds left
---   out of range  how many group members are out of your heal range
--- Nothing here runs until Alerts is turned on.
 
 local HT = FurysHealerToolset
 
@@ -74,9 +65,9 @@ local function OnBegin(_, _, isError, abilityName, _, _, _, sourceType, targetNa
     if isSelf and not LibFury.RoleBox.Mine("heavy", "healer") then return end
     if not isSelf and (targetType ~= COMBAT_UNIT_TYPE_GROUP or not SV().heavyGroup) then return end
     local now = GetFrameTimeMilliseconds()
-    -- 2026.12.21.08: the name comes as "Name^Mx" (zo_strformat drops the ending, like WhoByName
-    -- does for the group's names) and can be empty; the same attack is told apart by the target's
-    -- unit id, which the event always fills
+    -- The name comes as "Name^Mx" (zo_strformat drops the ending, like WhoByName does for the group's
+    -- names) and can be empty; the same attack is told apart by the target's unit id, which the event
+    -- always fills
     local target = zo_strformat("<<1>>", targetName)
     local key = abilityId .. ":" .. targetUnitId
     for _, h in ipairs(heavy) do
@@ -173,7 +164,7 @@ local function Collect(now, inCombat)
             end
         end
     end
-    if sv.alertDry and inCombat and not IsUnitDead("player") then   -- 2026.12.23.04: dead is not dry
+    if sv.alertDry and inCombat and not IsUnitDead("player") then   -- dead is not dry
         for _, p in ipairs({ { POWERTYPE_MAGICKA, SI_FURYSHEALERTOOLSET_MAGICKA_AT }, { POWERTYPE_STAMINA, SI_FURYSHEALERTOOLSET_STAMINA_AT } }) do
             local cur, max = GetUnitPower("player", p[1])
             if max > 0 and cur * 100 / max < sv.dryPct then
@@ -256,9 +247,7 @@ local function Refresh()
 end
 HT.OnRefresh(Refresh)
 
-------------------------------------------------------------------------------
 -- Heavy-hit sound: the game's own sounds; the list keeps only the ones this game version has.
-------------------------------------------------------------------------------
 local SOUND_CHOICES = {
     { "DUEL_BOUNDARY_WARNING",         SI_LIBFURY_W_DUEL_BOUNDARY_WARNING },
     { "GENERAL_ALERT_ERROR",           SI_LIBFURY_W_ERROR_ALERT },

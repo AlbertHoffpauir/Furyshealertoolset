@@ -1,12 +1,5 @@
--- Fury's Healer Toolset - Group buffs
--- Who in your group has which group buff right now. One row per group member, one column per buff
--- you pick in the settings. Each cell shows the seconds left, or a mark:
---   green number   they have it, from you
---   blue number    they have it from someone else (covered)
---   red x          they don't have it
---   grey -         out of your heal range or dead (their effects can't be read from far away)
--- "Only who is missing something" hides the members who have every buff shown. It shows only
--- while you are in a group. Works in every zone; no zone list.
+-- Fury's Healer Toolset - Group buffs. Who in your group has which group buff right now. One row per
+-- group member, one column per buff you pick in the settings.
 
 local HT = FurysHealerToolset
 
@@ -98,7 +91,7 @@ local function Left(ending, now)
 end
 
 local function Update()
-    -- 2026.12.23.02 (full review C2): a box that cannot show does no reading and no drawing.
+    -- A box that cannot show does no reading and no drawing.
     if not SV().moving and not (IsUnitGrouped("player") and HT.WhenOk("grid")) then
         b.Show(false)
         return

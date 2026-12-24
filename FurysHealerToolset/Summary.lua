@@ -1,17 +1,8 @@
--- Fury's Healer Toolset - Fights (/fheal fights): the Fights tab of the Healer Toolset window
+-- Fury's Healer Toolset - Fights (/fheal fights): the Fights tab of the Healer Toolset window.
 -- Your last fights (up to 10, boss fights only unless you pick all), one at a time:
 --   your casting   casts per minute, early recasts, healing done and per second, overheal
 --   deaths         for each death the last 5 seconds: the player's health and your heals on
 --                  them, when your last heal landed, and whether they were in your heal range.
---                  The game tells addons only the hits on you, so other players' hits aren't in it.
---   kept up        what you kept up, as a share of the fight
---   synergies      the synergies you cast (the game doesn't tell addons who took them)
---   overheal       the overheal trackers you turned on
---   resources      your lowest magicka and stamina, and time spent dry
---   healing graph  (2026.12.22.03, at the top) one bar per 5 seconds of raw healing; dips under
---                  half your average in gold, deaths as red lines; a bar's tip names its time and
---                  the skill that healed most in it
---   your trackers  each tracker's time up (Trackers.lua). Shown, never judged.
 
 local HT = FurysHealerToolset
 
@@ -127,7 +118,7 @@ function HT.Fights.Fill(L, given)
     L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_HEALING_LINE), HT.Theme.Short(f.healing), HT.Theme.Short(f.hps)))
     L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_OVERHEAL_LINE), Pct(f.overPct)))
     if f.skills then
-        -- Report (2026.12.20.13): raw healing, activity, weaving, back bar.
+        -- Report: raw healing, activity, weaving, back bar.
         L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_REP_RAW), HT.Theme.Short(f.rawHps)))
         L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_REP_ACTIVE), Pct(f.active)))
         if f.dips > 0 then L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_REP_DIPS), f.dips, Seconds(f.dipMs)), "warn") end
@@ -338,8 +329,8 @@ end
 HT.Fight.OnEnd(function(record)
     local sv = HT.SV()
     HT.NoteFightEnded()
-    -- 2026.12.23.02 (full review C9): the report does not open by itself (and take the mouse)
-    -- while you are fighting again or dead. It is saved either way: /fheal, Fights tab.
+    -- The report does not open by itself (and take the mouse) while you are fighting again or dead. It
+    -- is saved either way: /fheal, Fights tab.
     if record.kept and sv.summaryOpen and not HT.Test.Running()
        and not IsUnitInCombat("player") and not IsUnitDead("player") then
         HT.ShowSummary(1)

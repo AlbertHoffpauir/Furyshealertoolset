@@ -1,18 +1,7 @@
--- Fury's Healer Toolset - what your slotted skills and worn sets give
--- Read from the game's own skill and set text, so no list of skills or sets is kept here. Major
--- and Minor effects are found by their names in the game client's own language (HT.EFFECTS gives
--- one ability id per effect; the game names it). The other words looked for (heal, group,
--- synergy...) are in the language files (MATCH_* ids). From both bars:
---   heals over time   a skill whose text heals "over N seconds" or "every N seconds"
---   buffs             a Major or Minor buff the text gives your group ("group", "allies")
---   debuffs           a Major or Minor debuff the text puts on enemies
---   synergies         a skill whose text offers a synergy; up 20 seconds after each cast
---                     (the game's synergy cooldown for each player is 20 seconds)
---   sets              a worn set whose active bonus reaches the group, or puts its own effect on
---                     the boss; an effect limited by "for N seconds ... once every M seconds" is
---                     judged against the most it can be up (N/M of the time)
--- An effect counts as up when it is on you or on the boss and you cast it, or (for effects that
--- never land on you) for the skill's own duration after your cast.
+-- Fury's Healer Toolset - what your slotted skills and worn sets give. Read from the game's own skill
+-- and set text, so no list of skills or sets is kept here. Major and Minor effects are found by their
+-- names in the game client's own language (HT.EFFECTS gives one ability id per effect; the game names
+-- it). The other words looked for (heal, group, synergy...) are in the language files (MATCH_* ids).
 
 local HT = FurysHealerToolset
 local S = {}
@@ -292,9 +281,7 @@ function S.Kinds(id)
     return k
 end
 
-------------------------------------------------------------------------------
 -- Worn sets (pieces counted over both bars, perfected and normal together), as Tank Toolset does.
-------------------------------------------------------------------------------
 local WORN_SLOTS = {
     EQUIP_SLOT_HEAD, EQUIP_SLOT_SHOULDERS, EQUIP_SLOT_CHEST, EQUIP_SLOT_HAND, EQUIP_SLOT_WAIST,
     EQUIP_SLOT_LEGS, EQUIP_SLOT_FEET, EQUIP_SLOT_NECK, EQUIP_SLOT_RING1, EQUIP_SLOT_RING2,
@@ -385,9 +372,8 @@ function S.Scan()
     return sk
 end
 
--- 2026.12.21.06 (profiler: Alerts and Resources each ran the full 7 ms Scan every 10 s):
--- one shared copy for read-only users, read again only when bars, worn gear or skill points
--- changed. Fight start still takes its own fresh Scan (S.Cast writes to it).
+-- One shared copy for read-only users, read again only when bars, worn gear or skill points changed.
+-- Fight start still takes its own fresh Scan (S.Cast writes to it).
 local cache, cacheSig = nil, nil
 local sigParts = {}
 function S.Cached()

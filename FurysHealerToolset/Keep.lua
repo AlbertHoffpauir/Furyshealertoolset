@@ -1,14 +1,7 @@
--- Fury's Healer Toolset - What you keep up
--- A box with how much of this fight each thing you give was up: heals over time, buffs for the
--- group, debuffs on the boss, synergies and set effects (Skills.lua reads them from your bars and
--- gear). Tick marks show the test's lines: 50% (Advanced) and 80% (Expert, and heals over time
--- for Basic). Between fights it shows the last fight.
---
--- Overheal trackers (each its own switch), counted from your heals and the game's overheal number:
---   Ink-Scribe's Verve    healing plus overheal toward 100,000 for the next Crux, and Cruxes made
---   Spell Power Cure      times your overheal gave a player Major Courage (5 piece bonus)
---   Maligalig's Maelstrom ready, or its 10 second cooldown, and times it fired (direct heals only)
---   Enlivening Overflow   times your overheal gave a player the recovery (champion point star)
+-- Fury's Healer Toolset - What you keep up. A box with how much of this fight each thing you give was
+-- up: heals over time, buffs for the group, debuffs on the boss, synergies and set effects (Skills.lua
+-- reads them from your bars and gear). Tick marks show the test's lines: 50% (Advanced) and 80%
+-- (Expert, and heals over time for Basic). Between fights it shows the last fight.
 
 local HT = FurysHealerToolset
 
@@ -84,7 +77,7 @@ local KIND_TITLE = {
 
 local function Update()
     local sv = SV()
-    -- 2026.12.23.02 (full review C2): a box that cannot show does no reading and no drawing.
+    -- A box that cannot show does no reading and no drawing.
     if not sv.moving and not HT.WhenOk("keep") then
         b.Show(false)
         return

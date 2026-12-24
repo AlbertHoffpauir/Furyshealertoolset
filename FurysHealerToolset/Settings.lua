@@ -1,4 +1,4 @@
--- Fury's Healer Toolset - settings page (Settings > Addons > Fury's Healer Toolset)
+-- Fury's Healer Toolset - settings page (Settings > Addons > Fury's Healer Toolset).
 -- One box per feature; inside each, what it shows, then when it shows, then its look.
 
 local HT = FurysHealerToolset

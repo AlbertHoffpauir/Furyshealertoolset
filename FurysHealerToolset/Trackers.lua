@@ -1,13 +1,6 @@
--- Fury's Healer Toolset - Your trackers (2026.12.22.03, Albert W4 item 3)
--- Effects you pick yourself, from the effects the game showed in your last fight: on you, on the
--- group, or on the enemy (the boss, else your target). No ids to type and no lists to keep: the
--- names come from the game.
---   Trackers tab   (Healer Toolset window) your trackers with their options, and the effects of
---                  your last fight: tick one to track it. Up to 12.
---   Your trackers  (a box) a row per tracker: seconds left (gold under 3 s), "+" with no end
---                  time, a red x when it is missing; group effects show how many members have it.
---   Fights tab     each tracker's time up in that fight (Fight.lua keeps it). Shown, never judged.
--- While the box is on, Fight.lua notes every effect it sees in a fight for the Trackers tab.
+-- Fury's Healer Toolset - Your trackers. Effects you pick yourself, from the effects the game showed
+-- in your last fight: on you, on the group, or on the enemy (the boss, else your target). No ids to
+-- type and no lists to keep: the names come from the game.
 
 local HT = FurysHealerToolset
 local TR = {}
@@ -38,11 +31,9 @@ function TR.Find(side, name)
     end
 end
 
-------------------------------------------------------------------------------
 -- Reading one tracker now. Returns up (true, false, or nil when there is no enemy to read), the
 -- share (time left of its whole time; for the group, the share of members in range who have it),
 -- and: self/enemy -> seconds left (0 = no end time); group -> members with it, members in range.
-------------------------------------------------------------------------------
 local function Match(list, t)
     for _, e in ipairs(list) do
         if e.name == t.name and (not t.mine or e.byMe) then return e end
@@ -72,9 +63,7 @@ function TR.Read(t)
     return true, whole > 0 and left / whole or 1, left
 end
 
-------------------------------------------------------------------------------
 -- The box
-------------------------------------------------------------------------------
 local b
 local rows = {}
 local looping = false
@@ -122,8 +111,8 @@ end
 local function Update()
     local T = HT.Theme
     local sv = HT.SV()
-    -- 2026.12.23.02 (full review C2): a box that cannot show does no reading and no drawing.
-    -- What was up is forgotten, so no drop sound plays when the box comes back.
+    -- A box that cannot show does no reading and no drawing. What was up is forgotten, so no drop
+    -- sound plays when the box comes back.
     if not sv.moving and not HT.WhenOk("trk") then
         if next(wasUp) then wasUp = {} end
         b.Show(false)
@@ -190,9 +179,7 @@ local function Refresh()
 end
 HT.OnRefresh(Refresh)
 
-------------------------------------------------------------------------------
 -- The Trackers tab (Page.lua draws the window; this fills its lines).
-------------------------------------------------------------------------------
 local view = { side = "self", from = 0, search = "", sort = "pct", desc = true }
 local tabRows, trkRows = {}, {}
 local bar, head
@@ -452,10 +439,8 @@ function TR.Fill(L)
     if full then L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_TRK_FULL), MAX), "warn") end
 end
 
-------------------------------------------------------------------------------
 -- In a fight (Fight.lua calls these while the box is on): every effect seen, for the tab, and
 -- each tracker's time up, for the Fights tab.
-------------------------------------------------------------------------------
 local SEEN_MAX = 80
 local MIN_KEEP_MS = 20000      -- a shorter fight never replaces a longer one's list
 

@@ -1,23 +1,12 @@
 -- Fury's Healer Toolset
 -- Tools for healers, each one a switch on the settings page. Nothing runs until you turn it on.
---
---   Skills.lua     what your slotted skills and worn sets give: heals over time, buffs, debuffs,
---                  synergies (read from the game's own skill and set text)
---   Fight.lua      one reader for the fight: your casts and heals, overheal, group health, deaths
---   Alerts.lua     a box of alerts: low health, cleanse, dead, running dry, buff dropping, heavy hits
---   Keep.lua       what you keep up this fight, and the overheal trackers
---   Grid.lua       who in the group has which group buff
---   Resources.lua  your magicka, stamina and ultimate, and the horn
---   Summary.lua    the fight summary with the death review
---   Test.lua       the Healer Qualification test and card
---   Settings.lua   the settings page
 
 FurysHealerToolset = {}
 local HT = FurysHealerToolset
 
 HT.name    = "FurysHealerToolset"
 HT.title   = "Fury's Healer Toolset"
-HT.version = "2026.12.23.05"
+HT.version = "2026.12.23.06"
 
 local defaults = {
     welcomed = false,
@@ -73,7 +62,7 @@ local defaults = {
     debScale = 100,
     debX = -420, debY = -200,
 
-    -- Your trackers (2026.12.22.03): effects you pick on the Trackers tab
+    -- Your trackers: effects you pick on the Trackers tab
     trkOn = false,
     trkCombatOnly = false, trkStay = false,
     trkHealerOnly = false,
@@ -129,9 +118,7 @@ function HT.SV() return sv end
 
 function HT.Msg(text) HT.Theme.Chat(text) end
 
-------------------------------------------------------------------------------
 -- Names of players: @account (the default) or character, from a unit tag.
-------------------------------------------------------------------------------
 function HT.Who(tag)
     if sv.namesAs == "character" then return zo_strformat("<<1>>", GetUnitName(tag)) end
     local account = GetUnitDisplayName(tag)
@@ -153,11 +140,9 @@ function HT.IsTank(tag)
     return GetGroupMemberSelectedRole(tag) == LFG_ROLE_TANK
 end
 
-------------------------------------------------------------------------------
 -- Boxes on the game screen (alerts, keep up, group buffs, resources). One way of making them:
 -- a top-level window with the shared floating look (LibFury T.Hud), placed from the middle of
 -- the screen, dragged while "Move my windows" is on, only on the game screen (never in menus).
-------------------------------------------------------------------------------
 function HT.Label(name, parent, size, color, align)
     local label = WINDOW_MANAGER:CreateControl(name, parent, CT_LABEL)
     label:SetFont(HT.Theme.Font("$(ANTIQUE_FONT)|" .. (size or 16) .. "|soft-shadow-thin"))
@@ -223,10 +208,8 @@ function HT.MakeBox(name, xKey, yKey, scaleKey)
     return b
 end
 
-------------------------------------------------------------------------------
 -- Windows (fight summary, test, card): the Fury window look (LibFury T.Window), a title, a close
 -- button, Esc closes it. HT.Lines(win) fills a scrolling body with lines of text.
-------------------------------------------------------------------------------
 function HT.NewWindow(name, w, h, title, scroll)
     local T = HT.Theme
     local win = WINDOW_MANAGER:CreateTopLevelWindow(name)
@@ -326,18 +309,16 @@ function HT.Lines(win)
     return lines
 end
 
-------------------------------------------------------------------------------
 -- Moving the boxes: the shared "Move my windows" screen of every Fury addon (LibFury).
-------------------------------------------------------------------------------
 local REFRESH = {}   -- every box's refresh, filled by the box files
 function HT.OnRefresh(fn) REFRESH[#REFRESH + 1] = fn end
 function HT.RefreshAll()
     for _, fn in ipairs(REFRESH) do fn() end
 end
 
--- 2026.12.22.04 (Albert Q243 A4, the freeze at login): at load the boxes are made one per step
--- right after the load instead of all in the load itself. (Made the first time a box shows would
--- move it to the start of a fight for boxes that show only in combat.)
+-- At load the boxes are made one per step right after the load instead of all in the load itself.
+-- (Made the first time a box shows would move it to the start of a fight for boxes that show only in
+-- combat.)
 local refreshTask
 function HT.RefreshInSteps()
     refreshTask = refreshTask or LibAsync:Create(HT.name .. "FirstRefresh")
@@ -362,9 +343,9 @@ function HT.IsHealerRole()
     return IsUnitGrouped("player") and GetGroupMemberSelectedRole("player") == LFG_ROLE_HEAL
 end
 
--- A box's "Only when my group role is Healer" switch lets it show (true when the switch is off).
--- 2026.12.21.11: with "Follow my group role" on (two or more Fury role toolsets installed), every
--- box follows your role, whatever its own switch says.
+-- A box's "Only when my group role is Healer" switch lets it show (true when the switch is off). With
+-- "Follow my group role" on (two or more Fury role toolsets installed), every box follows your role,
+-- whatever its own switch says.
 function HT.RoleOk(field)
     if LibFury.Roles.Follow() then return HT.IsHealerRole() end
     return not HT.SV()[field] or HT.IsHealerRole()
@@ -406,11 +387,9 @@ function HT.ResetPlaces()
     HT.Msg(GetString(SI_FURYSHEALERTOOLSET_BOXES_ARE_BACK_IN_THEIR_FIRST_PLACES))
 end
 
-------------------------------------------------------------------------------
 -- Where are you as a healer? Three steps, picked in Start here and the settings. A step turns nothing
--- on (2026.12.21.10): its switches say (suggested) in Start here, and a later step has everything
--- in the steps before it.
-------------------------------------------------------------------------------
+-- on: its switches say (suggested) in Start here, and a later step has everything in the steps before
+-- it.
 HT.STEPS = {
     { key = "start",   name = GetString(SI_FURYSHEALERTOOLSET_STEP_STARTING_OUT),
       text = GetString(SI_FURYSHEALERTOOLSET_STEP_STARTING_OUT_TEXT),
@@ -426,8 +405,8 @@ HT.STEPS = {
 function HT.PickStep(index)
     local step = HT.STEPS[index]
     if not step then return end
-    -- 2026.12.21 (Albert): picking a step turns nothing on. Start here marks that step's switches
-    -- with (suggested), and every switch is your own click.
+    -- Picking a step turns nothing on. Start here marks that step's switches with (suggested), and
+    -- every switch is your own click.
     sv.step = step.key
     HT.RefreshPage("overview")
     HT.RefreshPage("learn")
@@ -456,11 +435,9 @@ function HT.InAStep(field)
     return false
 end
 
-------------------------------------------------------------------------------
 -- What each part does: one page on how the addon works (LibFury T.StartPage), /fheal guide. The same
 -- sections are the Overview of the Healer Toolset window.
 -- Start here itself is the walkthrough in Walkthrough.lua.
-------------------------------------------------------------------------------
 HT.START_SECTIONS = {
     { title = GetString(SI_FURYSHEALERTOOLSET_GUIDE_1_TITLE), lines = {
         GetString(SI_FURYSHEALERTOOLSET_GUIDE_1_A), GetString(SI_FURYSHEALERTOOLSET_GUIDE_1_B), GetString(SI_FURYSHEALERTOOLSET_GUIDE_1_C) } },
@@ -505,8 +482,8 @@ function HT.ShowStart()
     end
 end
 
--- Alpha test (Albert): once, before Start here, a short note that the addon is still being built
--- and asks healers for feedback, with a button to the comments. Start here follows either way.
+-- Alpha test: once, before Start here, a short note that the addon is still being built and asks
+-- healers for feedback, with a button to the comments. Start here follows either way.
 HT.COMMENTS_URL = "https://www.esoui.com/downloads/info5265-FurysHealerToolset.html#comments"
 function HT.ShowAlpha()
     HT.SV().alphaPending = false   -- false, not nil: the start-up loop refills a nil with the default
@@ -522,9 +499,7 @@ function HT.HideGuide()
     SCENE_MANAGER:HideTopLevel(FurysHealerToolset_StartHere)
 end
 
-------------------------------------------------------------------------------
 -- Slash commands: /furyheal, and /fheal when no other addon has it.
-------------------------------------------------------------------------------
 local function Help()
     HT.Msg(string.format(GetString(SI_LIBFURY_W_N_VN_COMMANDS_2), HT.title, HT.version))
     for _, id in ipairs({ SI_FURYSHEALERTOOLSET_HELP_MAIN, SI_FURYSHEALERTOOLSET_HELP_GUIDE, SI_FURYSHEALERTOOLSET_HELP_PAGE, SI_FURYSHEALERTOOLSET_HELP_SETTINGS, SI_FURYSHEALERTOOLSET_HELP_FIGHT,
@@ -575,10 +550,8 @@ local function Slash(args)
     end
 end
 
-------------------------------------------------------------------------------
 -- Encounter log: with the switch on, the game's encounter log turns on in group dungeons and
 -- trials (for players who upload their logs) and back off when you leave, if this turned it on.
-------------------------------------------------------------------------------
 -- sv.logByUs remembers (over /reloadui) that this turned the log on.
 local function LogOff()
     if sv.logByUs then
@@ -590,9 +563,9 @@ local function LogOff()
     end
 end
 
--- 2026.12.21.08: the log is turned on once per dungeon or trial you enter (the zone is
--- remembered), so turning it off yourself inside sticks until you leave; it was turned on again on
--- every settings refresh and every loading screen.
+-- The log is turned on once per dungeon or trial you enter (the zone is remembered), so turning it off
+-- yourself inside sticks until you leave; it was turned on again on every settings refresh and every
+-- loading screen.
 local logListening, logZone = nil, nil   -- nil: the first refresh always acts
 local function EncounterLog()
     if not sv.encounterLog then return end
@@ -629,15 +602,13 @@ HT.OnRefresh(function()
     end
 end)
 
-------------------------------------------------------------------------------
 -- Start-up
-------------------------------------------------------------------------------
 local function OnPlayerActivated()
     EVENT_MANAGER:UnregisterForEvent(HT.name, EVENT_PLAYER_ACTIVATED)
     HT.Theme.Welcome(sv, "welcomed", GetString(SI_FURYSHEALERTOOLSET_WELCOME))
-    -- 2026.12.21.04 (Command Center review B1): the "Before the pull" tile in Fury's Command Center
-    -- (an optional addon), shared with Tank Toolset through LibFury: food, mundus, empty skill and
-    -- champion slots, only while you queue or are grouped in a dungeon or trial.
+    -- The "Before the pull" tile in Fury's Command Center (an optional addon), shared with Tank
+    -- Toolset through LibFury: food, mundus, empty skill and champion slots, only while you queue or
+    -- are grouped in a dungeon or trial.
     if FurysCommandCenter then LibFury.Ready:Tile(FurysCommandCenter, HT.Theme.MENU_NAME) end
 end
 

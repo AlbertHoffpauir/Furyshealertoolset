@@ -1,8 +1,8 @@
--- Fury's Healer Toolset - Start here: a walkthrough (2026.12.20.07: opens over the Healer Toolset
--- window the first time it opens, and from its Start here button; /fheal start) in its own window (LibFury T.SettingsWindow
--- with steps), one part per step, with the real switches in it. Nothing sends you to the settings:
--- every choice is made right here. The one-page explanation is still there as "What each part
--- does" (last step, and /fheal guide).
+-- Fury's Healer Toolset - Start here: a walkthrough (opens over the Healer Toolset window the first
+-- time it opens, and from its Start here button, /fheal start) in its own window (LibFury
+-- T.SettingsWindow with steps), one part per step, with the real switches in it. Nothing sends you to
+-- the settings: every choice is made right here. The one-page explanation is still there as "What each
+-- part does" (last step, and /fheal guide).
 
 local HT = FurysHealerToolset
 
@@ -211,8 +211,8 @@ end
 function HT.ShowWalkthrough()
     HT.SV().walkthroughPending = false
     HT.HideGuide()
-    -- 2026.12.21.14: the Healer Toolset window under Start here showed its text between the
-    -- options (every window is see-through). It closes while Start here is open.
+    -- The Healer Toolset window under Start here showed its text between the options (every window is
+    -- see-through). It closes while Start here is open.
     HT.HidePage()
     if not walk then
         walk = HT.Theme.SettingsWindow(nil, {

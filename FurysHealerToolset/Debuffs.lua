@@ -1,13 +1,7 @@
--- Fury's Healer Toolset - Enemy debuffs
--- The debuffs on the boss and on your current target, each with the enemy's name and the seconds
--- left. What shows: every Major or Minor debuff the game names and every debuff you put on them
--- yourself, plus the debuffs your own bars give that are missing (a red x). No list to keep up:
--- the names come from the game. The game hides some effects other players apply, so a few rows
--- may show only your own.
---   green  from you          blue  from someone else          gold  under 3 seconds left
---   red x  a debuff of yours that is not on it
--- 2026.12.21.14: the box is drawn by LibFury.RoleBox, the piece Fury's role toolsets share, so
--- with more than one toolset installed the box shows once.
+-- Fury's Healer Toolset - Enemy debuffs. The debuffs on the boss and on your current target, each with
+-- the enemy's name and the seconds left. What shows: every Major or Minor debuff the game names and
+-- every debuff you put on them yourself, plus the debuffs your own bars give that are missing (a red
+-- x). No list to keep up: the names come from the game.
 
 local HT = FurysHealerToolset
 

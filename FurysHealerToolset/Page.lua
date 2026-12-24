@@ -1,16 +1,8 @@
--- Fury's Healer Toolset - the Healer Toolset window (/fheal, the Command Center icon), like Tank
+-- Fury's Healer Toolset - the Healer Toolset window (/fheal, the Command Center icon), like Tank.
 -- Toolset's tank page. Start here and the settings gear sit in the title bar.
--- Six tabs: the five every Fury role toolset has, plus Trackers (2026.12.22.03):
+-- Six tabs: the five every Fury role toolset has, plus Trackers:
 --   Overview      (refreshes once a second while open) your group role and step, your stats, what
 --                 your bars, passives and gear give, which parts are on, your last fight and card.
---                 Buttons at the bottom: Fight summary, My cards, Move my boxes.
---   Setup check   (Setup.lua) outcomes only: what your setup does, never what to use. Read when
---                 the tab opens or on Check again; Copy as text at the bottom.
---   Fights        (Summary.lua) your saved fights, one at a time, with Older and Newer.
---   Test          (Test.lua) the Healer test: what it needs, the levels, your last result.
---   Trackers      (Trackers.lua, 2026.12.22.03) your own trackers, picked from the effects of
---                 your last fight. Buttons: the box on or off, Move my boxes.
---   Learn         (Learn.lua) the growth path and the Why cards.
 
 local HT = FurysHealerToolset
 
@@ -220,8 +212,8 @@ local function Build()
     body:ClearAnchors()
     body:SetAnchor(TOPLEFT, win, TOPLEFT, 20, 98)
     body:SetAnchor(BOTTOMRIGHT, win, BOTTOMRIGHT, -16, -64)
-    -- 2026.12.22 (Albert: "resizable like Tank is"): drag the top or bottom edge to make the window
-    -- taller, so more shows without scrolling. Never shorter than before; the height is remembered.
+    -- Drag the top or bottom edge to make the window taller, so more shows without scrolling. Never
+    -- shorter than before; the height is remembered.
     T.Resizable(win, {
         minW = 780, minH = 760, sides = "height",
         get = function() return HT.SV().pageSize end,
@@ -270,11 +262,11 @@ local function Build()
     tabButtons = { overview = { summary, cards, move }, setup = { again, copy },
         fights = { win.prev, win.next, win.count }, test = { win.start, testCards }, trackers = { win.trkBox, trkMove }, learn = {} }
 
-    -- 2026.12.21.15: under a name of their own. Without a name these replaced the handler that
-    -- T.TitleIcons (above) uses to draw the jump icons, so the title bar never got them.
+    -- Under a name of their own. Without a name these replaced the handler that T.TitleIcons (above)
+    -- uses to draw the jump icons, so the title bar never got them.
     win:SetHandler("OnEffectivelyShown", function() HT.PageTab(tab); StartLoop() end, NAME)
     win:SetHandler("OnEffectivelyHidden", StopLoop, NAME)
-    -- 2026.12.21.11: with another Fury role toolset installed, a row of role tabs on top.
+    -- With another Fury role toolset installed, a row of role tabs on top.
     LibFury.Roles.Row(T, win, "healer")
 end
 
@@ -290,10 +282,8 @@ function HT.PageTab(key)
     ZO_Scroll_ResetToTop(win:GetNamedChild("Body"))
 end
 
--- 2026.12.21.07 (ESO Profiler: the first open took about 0.1 s): the window is made ahead of time,
--- once you stand idle after login (LibFury.Prebuild). It stays hidden until you open it.
--- 2026.12.23.01 (full review B1): made ahead only when this character opened it in the last 7
--- days (LibFury 2026.12.23.03; an older LibFury makes it ahead every time). noteOpen() notes the opening.
+-- The window is made ahead of time, once you stand idle after login (LibFury.Prebuild). It stays
+-- hidden until you open it.
 local noteOpen = LibFury.Prebuild({ function() if not win then Build() end end }, "FurysHealerToolset.page")
 
 -- Opens the window, on the tab you name (overview, setup, fights, test, trackers, learn) or the one you were on.

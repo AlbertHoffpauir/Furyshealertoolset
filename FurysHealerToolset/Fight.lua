@@ -1,26 +1,7 @@
--- Fury's Healer Toolset - one reader for the fight
--- Everything else asks here: your casts and heals, overheal, what you keep up, your group's
--- health, and deaths. It only listens while a feature that needs it is on (or a test runs).
---
--- A fight starts when you enter combat and ends after 3 seconds out of combat. Then it becomes a
--- record (for the fight summary and the test):
---   casts       your skill presses (light and heavy attacks don't count); per minute
---   healing     healing done and overheal (the game's own overflow number)
---   early       early recasts: a heal over time or buff of yours cast again with over a third
---               of its time left
---   rows        what you kept up (Skills.lua), as a share of the fight
---   synergies   synergy skills you cast
---   deaths      for each death: the last 5 seconds of the player's health and your heals on them
---   resources   your lowest magicka and stamina, and time spent dry (2% or less)
---   graph       raw healing per 5 second window and the skill that healed most in each (the
---               Fights tab's healing graph, 2026.12.22.03)
---   trk         your trackers' time up (Trackers.lua; it also keeps the effects seen for its tab)
---   overheal    the overheal trackers (Ink-Scribe's Verve, Spell Power Cure, Maligalig's
---               Maelstrom, Enlivening Overflow)
---   extra       More facts (information only, its own switch): burst heal share, first up after
---               the pull, Off Balance and your weapon enchants on the enemy, players reached per
---               cast, your magicka when group health dropped fast, ultimate, Mending on your
---               biggest heals. Never judged, never part of the test.
+-- Fury's Healer Toolset - one reader for the fight. Everything else asks here: your casts and heals,
+-- overheal, what you keep up, your group's health, and deaths. It only listens while a feature that
+-- needs it is on (or a test runs). A fight starts when you enter combat and ends after 3 seconds out
+-- of combat.
 
 local HT = FurysHealerToolset
 local FI = {}
@@ -36,7 +17,7 @@ local FULL = 0.99           -- report: main resource counts as full at 99%
 local MAX_SKILLS = 12       -- report: skills listed in healing by skill
 local DRY = 0.02
 local MAX_FIGHTS = 10
-local VERVE_TOTAL = 100000  -- Ink-Scribe's Verve: heal or overheal this much for a Crux (Albert 2026-12-20, in game)
+local VERVE_TOTAL = 100000  -- Ink-Scribe's Verve: heal or overheal this much for a Crux
 local CURE_MS = 5000        -- Spell Power Cure: Major Courage for 5 seconds
 local MAELSTROM_CD = 10000  -- Maligalig's Maelstrom: once every 10 seconds
 local OVERFLOW_MS = 6000    -- Enlivening Overflow: recovery for 6 seconds
@@ -80,9 +61,7 @@ function HT.TargetUnit()
     return nil
 end
 
-------------------------------------------------------------------------------
 -- Uptime: share of the fight a row was up, judged against the most a limited set effect can be.
-------------------------------------------------------------------------------
 function FI.Rows(fight, skills)
     local list = {}
     if not fight or not skills or fight.samples == 0 then return list end
@@ -101,9 +80,7 @@ function FI.Rows(fight, skills)
     return list
 end
 
-------------------------------------------------------------------------------
 -- Events
-------------------------------------------------------------------------------
 local function Overheal(o, now, target, overflow, direct, amount)
     o.verve = o.verve + amount
     while o.verve >= VERVE_TOTAL do
@@ -146,8 +123,8 @@ local function OnHeal(_, result, isError, abilityName, _, _, _, _, targetName, _
         end
         by[skill] = (by[skill] or 0) + raw
     end
-    -- Kept by name ("Name^Mx" made plain, the same way Review reads the group's names); a heal
-    -- with no target name (2026.12.21.08) still counts, but its list is kept for no one
+    -- Kept by name ("Name^Mx" made plain, the same way Review reads the group's names); a heal with no
+    -- target name still counts, but its list is kept for no one
     local target = Clean(targetName)
     if target ~= "" then
         local list = F.heals[target]
@@ -437,8 +414,8 @@ local function Sample()
         while #list > 0 and now - list[1].t > KEEP_MS do table.remove(list, 1) end
         if not IsUnitDead(tag) then hpSum, hpN = hpSum + hp, hpN + 1 end
     end
-    -- 2026.12.23.04: while you are dead the game reports empty magicka and stamina. That is not
-    -- running dry: no lowest value, no time dry, no time full and no spike reading are taken then.
+    -- While you are dead the game reports empty magicka and stamina. That is not running dry: no
+    -- lowest value, no time dry, no time full and no spike reading are taken then.
     local dead = IsUnitDead("player")
     if F.x and hpN > 0 and not dead then Spike(F.x, now, hpSum / hpN) end
     if not dead then
@@ -479,9 +456,7 @@ local function Sample()
     end
 end
 
-------------------------------------------------------------------------------
 -- Start and end of a fight
-------------------------------------------------------------------------------
 local function NewExtra()
     local x = {
         burst = 0, kindBy = {}, first = {}, ults = 0, ultGain = 0, ultLast = (GetUnitPower("player", POWERTYPE_ULTIMATE)),
@@ -747,9 +722,7 @@ function FI.Refresh()
 end
 HT.OnRefresh(FI.Refresh)
 
-------------------------------------------------------------------------------
 -- /fheal debug: a chat line for each heavy-hit warning, cleanse alert and death review.
-------------------------------------------------------------------------------
 local debugOn = false
 function HT.Debug() return debugOn end
 function HT.ToggleDebug()

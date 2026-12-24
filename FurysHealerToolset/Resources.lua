@@ -1,4 +1,4 @@
--- Fury's Healer Toolset - Resources
+-- Fury's Healer Toolset - Resources.
 -- The horn: with a War Horn (or a morph) slotted, whether it is ready, and when someone else's
 -- Major Force is already up (so two horns don't land on top of each other). Magicka, stamina and
 -- ultimate are left out on purpose: the game already shows them. Hidden when it has nothing to say.
@@ -48,7 +48,7 @@ local function OthersForce()
 end
 
 local function Update()
-    -- 2026.12.23.02 (full review C2): a box that cannot show does no reading and no drawing.
+    -- A box that cannot show does no reading and no drawing.
     if not HT.SV().moving and not HT.WhenOk("res") then
         b.Show(false)
         return

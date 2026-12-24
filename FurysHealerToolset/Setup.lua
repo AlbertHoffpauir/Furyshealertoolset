@@ -1,18 +1,8 @@
--- Fury's Healer Toolset - Setup check (a tab of the Healer Toolset window).
--- Outcomes, not recipes (Albert 2026-12-20): it never names a skill, set or champion star you
--- should use. It reads your own bars, passives, gear and stars from the game's own text and says
--- what kinds of things they do, the way Tank Toolset says "taunt" without saying which one.
--- Nothing here is a hand-kept list: names show only for things you already have.
---   kinds        kinds of healing on your bars (burst, over time, ground, shield, area, single)
---   gives        buffs, enemy debuffs, synergies and set effects you give; which buffs of your
---                Group buffs box nothing of yours gives
---   numbers      max magicka, magicka recovery, spell damage, healing done, max health
---   champion     the stars you slotted and what they do for the heals on your bars (as in Tank
---                Toolset: checked and shown, never recommended); empty star slots
---   gear         generic lines: pieces that can still go to gold, under your level, no enchant, no trait
---   ready        your longest timed effect (food), mundus, gear condition, weapon charge, empty
---                bar slots, unspent points
---   swap         set bonuses only full on one bar, effects only on one bar
+-- Fury's Healer Toolset - Setup check (a tab of the Healer Toolset window). Outcomes, not recipes: it
+-- never names a skill, set or champion star you should use. It reads your own bars, passives, gear and
+-- stars from the game's own text and says what kinds of things they do, the way Tank Toolset says
+-- "taunt" without saying which one. Nothing here is a hand-kept list: names show only for things you
+-- already have.
 
 local HT = FurysHealerToolset
 local SU = {}
@@ -52,9 +42,7 @@ local function Name(id)
     return zo_strformat(SI_ABILITY_NAME, GetAbilityName(id))
 end
 
-------------------------------------------------------------------------------
 -- Kinds of healing
-------------------------------------------------------------------------------
 local function DrawKinds(L, order)
     L.Add(GetString(SI_FURYSHEALERTOOLSET_SETUP_KINDS), "title")
     local byKind, kindsOf = {}, {}
@@ -85,9 +73,7 @@ local function DrawKinds(L, order)
     return kindsOf
 end
 
-------------------------------------------------------------------------------
 -- What your setup gives the group
-------------------------------------------------------------------------------
 local function DrawGives(L, sk)
     L.Add(GetString(SI_FURYSHEALERTOOLSET_SETUP_GIVES), "title")
     local lists = { buff = {}, debuff = {}, synergy = {}, set = {} }
@@ -124,19 +110,16 @@ local function DrawGives(L, sk)
     end
 end
 
-------------------------------------------------------------------------------
 -- Your numbers: shown, not judged
-------------------------------------------------------------------------------
 local NUMBERS = { STAT_MAGICKA_MAX, STAT_MAGICKA_REGEN_COMBAT, STAT_SPELL_POWER, STAT_HEALING_DONE, STAT_HEALTH_MAX }
 
 -- More facts (information only): your mundus stone's number with your Divines armor pieces.
 -- The stone's own number comes from its text; each Divines piece adds the percent in its trait text.
 local ARMOR_SLOTS = { EQUIP_SLOT_HEAD, EQUIP_SLOT_SHOULDERS, EQUIP_SLOT_CHEST, EQUIP_SLOT_HAND, EQUIP_SLOT_WAIST, EQUIP_SLOT_LEGS, EQUIP_SLOT_FEET }
 
--- The first number in a text, with its % sign if it has one.
--- 2026.12.23.03: the text is put into English number form first (LibFury.English), so "9,1 %" on
--- a German, French, Spanish or Russian client reads as 9.1 and not as 91. A space before the
--- percent sign (also the non-breaking one) is allowed.
+-- The first number in a text, with its % sign if it has one. The text is put into English number form
+-- first (LibFury.English), so "9,1 %" on a German, French, Spanish or Russian client reads as 9.1 and
+-- not as 91.
 local function FirstNumber(text)
     text = LibFury.English(text or "")
     local num, pct = string.match(text, "(%d[%d,%.]*)[%s\194\160]*(%%?)")
@@ -189,11 +172,9 @@ local function DrawNumbers(L, line)
     L.Add(GetString(SI_FURYSHEALERTOOLSET_SETUP_NOT_JUDGED), "sub")
 end
 
-------------------------------------------------------------------------------
 -- Champion points, as in Tank Toolset: the stars you slotted, checked against your bars.
 -- A star whose text is about a kind of heal is matched against the heals of that kind on your bars
 -- (English client only: over time, area, single target, direct). Other stars show their own text.
-------------------------------------------------------------------------------
 local STAR_KINDS = {
     { "over time", "hot" }, { "area", "area" }, { "single target", "single" }, { "direct", "burst" },
 }
@@ -260,9 +241,7 @@ local function DrawChampion(L, kindsOf)
     end
 end
 
-------------------------------------------------------------------------------
 -- Ready to go
-------------------------------------------------------------------------------
 local WORN = {
     EQUIP_SLOT_HEAD, EQUIP_SLOT_SHOULDERS, EQUIP_SLOT_CHEST, EQUIP_SLOT_HAND, EQUIP_SLOT_WAIST,
     EQUIP_SLOT_LEGS, EQUIP_SLOT_FEET, EQUIP_SLOT_MAIN_HAND, EQUIP_SLOT_OFF_HAND, EQUIP_SLOT_BACKUP_MAIN, EQUIP_SLOT_BACKUP_OFF,
@@ -362,9 +341,7 @@ local function DrawReady(L, slottedCount)
     end
 end
 
-------------------------------------------------------------------------------
 -- Bar swap facts
-------------------------------------------------------------------------------
 local function DrawSwap(L, sk, slotted)
     local facts = {}
     for _, f in ipairs(sk.oneBarSets or {}) do
@@ -399,11 +376,9 @@ local function DrawSwap(L, sk, slotted)
     L.Add(GetString(SI_FURYSHEALERTOOLSET_SETUP_SWAP_SUB), "sub")
 end
 
-------------------------------------------------------------------------------
 -- Look it up: your slotted skills on ESO-Skillbook and your worn sets on ESO-Sets. A click opens
 -- the page after the game's own "open this link?" confirm. English client only: both sites name
 -- their pages after the English names.
-------------------------------------------------------------------------------
 local SKILL_URL = "https://eso-skillbook.com/skill/"
 local SET_URL = "https://eso-sets.com/set/"
 
@@ -434,9 +409,7 @@ local function DrawLookUp(L, order, sk)
     end
 end
 
-------------------------------------------------------------------------------
 -- The whole tab (the Page window calls this with its line list).
-------------------------------------------------------------------------------
 function SU.Fill(L, line)
     L.Add(GetString(SI_FURYSHEALERTOOLSET_SETUP_INTRO), "sub", 0)
     local slotted, order = Slotted()
