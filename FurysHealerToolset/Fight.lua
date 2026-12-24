@@ -437,14 +437,7 @@ local function Sample()
         if mainShare >= FULL then F.fullMs = F.fullMs + TICK end
     end
     if GetActiveHotbarCategory() == HOTBAR_CATEGORY_BACKUP then F.backTicks = F.backTicks + 1 end
-    if not F.boss then
-        for _, tag in ipairs(LibFury.Fight.BOSSES) do
-            if DoesUnitExist(tag) then
-                F.boss = Clean(GetUnitName(tag))
-                break
-            end
-        end
-    end
+    F.boss = F.boss or LibFury.Fight.BossName()
     if F.ticks % UPTIME_EVERY == 0 then
         local up = HT.Skills.Up(sk, now, LibFury.Fight.Target())
         F.nowUp = up                  -- what is up right now (the lapse warning reads it)
@@ -609,9 +602,8 @@ local function Record(fight, skills, ms)
         members[#members + 1] = { who = who, far = m.samples > 0 and m.far / m.samples or 0, buffs = buffs }
     end
     table.sort(members, function(a, b) return a.who < b.who end)
-    return {
-        time = fight.time, zone = fight.zone, boss = fight.boss, ms = ms, ended = os.time(), build = LibFury.Roles.Build(),
-        casts = fight.casts, woven = fight.woven, cpm = minutes > 0 and fight.casts / minutes or 0, early = fight.early,
+    return LibFury.Fight.Record({
+        time = fight.time, casts = fight.casts, woven = fight.woven, cpm = minutes > 0 and fight.casts / minutes or 0, early = fight.early,
         healing = fight.healing, overheal = fight.overheal, hps = ms > 0 and fight.healing * 1000 / ms or 0,
         overPct = total > 0 and fight.overheal / total or 0,
         rows = FI.Rows(fight, skills), syn = syn, took = took, deaths = deaths,
@@ -621,7 +613,7 @@ local function Record(fight, skills, ms)
         fullMs = fight.fullMs, back = fight.ticks > 0 and fight.backTicks / fight.ticks or 0,
         skills = bySkill, members = members, extra = fight.x and Extra(fight, skills, minutes) or nil,
         graph = graph, trk = fight.trk and HT.Trk.Finish(fight.trk, ms, fight.boss or fight.zone, fight.time) or nil,
-    }
+    }, ms, fight.zone, fight.boss)
 end
 
 local function Finish(endMs)
@@ -635,8 +627,7 @@ local function Finish(endMs)
     local sv = HT.SV()
     if sv.summaryOn and (fight.boss or not sv.summaryBossOnly) and ms >= sv.summaryMinSeconds * 1000
         and HT.RoleOk("summaryHealerOnly") then
-        table.insert(sv.fights, 1, record)
-        while #sv.fights > MAX_FIGHTS do table.remove(sv.fights) end
+        LibFury.Fight.Keep(sv.fights, record, MAX_FIGHTS)
         record.kept = true
     end
     for _, fn in ipairs(endListeners) do fn(record, fight, skills) end
