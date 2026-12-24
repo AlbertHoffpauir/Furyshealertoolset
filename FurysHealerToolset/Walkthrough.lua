@@ -15,56 +15,9 @@ local function StepWelcome()
     return step
 end
 
-local function StepAlerts()
-    return W.Step(SI_LIBFURY_ALERTS, SI_FURYSHEALERTOOLSET_GUIDE_2_A, W.Box("alerts",
-        "alertLow", "lowSelf", "lowTank", "lowOther", "alertCleanse", "cleanseNeedSkill", "alertDead", "alertDry", "dryPct",
-        "alertDrop", "alertRange"))
-end
-
-local function StepHeavy()
-    return W.Step(SI_FURYSHEALERTOOLSET_HEAVY_HITS, SI_FURYSHEALERTOOLSET_HEAVY_INTRO, {
-        Text(SI_FURYSHEALERTOOLSET_WALK_HEAVY_NEEDS_ALERTS),
-        O("heavySelf"), O("heavyGroup"), O("heavyMinMs"), O("heavySound"), O("heavySoundKey"), O("heavySoundTest"),
-    })
-end
-
-local function StepKeep()
-    return W.Step(SI_LIBFURY_KEEP_TITLE, SI_FURYSHEALERTOOLSET_GUIDE_3_A, W.Add({
-        O("keepOn"),
-        O("keepHots"), O("keepBuffs"), O("keepDebuffs"), O("keepSynergies"), O("keepSets"),
-        O("keepLapse"), O("keepCasting"), O("keepPotion"), O("keepSynTaken"),
-        Text(SI_FURYSHEALERTOOLSET_GUIDE_3_B),
-    }, W.BoxEnd("keep")))
-end
-
-local function StepOverheal()
-    return W.Step(SI_FURYSHEALERTOOLSET_KEEP_OVERHEAL, SI_FURYSHEALERTOOLSET_OVERHEAL_INTRO, {
-        Text(SI_FURYSHEALERTOOLSET_WALK_OVERHEAL_NEEDS_KEEP),
-        O("ohVerve"), O("ohCure"), O("ohMaelstrom"), O("ohOverflow"),
-    })
-end
-
-local function StepGrid()
-    local controls = { O("gridOn"), O("gridOnlyMissing"), { type = "header", name = GetString(SI_FURYSHEALERTOOLSET_GRID_COLUMNS) } }
-    for _, option in ipairs(HT.gridColOptions) do controls[#controls + 1] = ZO_ShallowTableCopy(option) end
-    return W.Step(SI_FURYSHEALERTOOLSET_GRID_TITLE, SI_FURYSHEALERTOOLSET_GUIDE_4_A, W.Add(controls, W.BoxEnd("grid")))
-end
-
-local function StepDebuffs()
-    return W.Step(SI_LIBFURY_BOX_DEBUFFS, SI_LIBFURY_DEB_TIP, W.Box("deb"))
-end
-
-local function StepSets()
-    return W.Step(SI_LIBFURY_BOX_SETS, SI_LIBFURY_SETS_TIP, W.Box("sets"))
-end
-
-local function StepHorn()
-    return W.Step(SI_FURYSHEALERTOOLSET_HORN, SI_FURYSHEALERTOOLSET_GUIDE_5_A, W.Box("res"))
-end
-
-local function StepSummary()
+local function StepFights()
     return W.Step(SI_LIBFURY_FIGHTS, SI_FURYSHEALERTOOLSET_GUIDE_6_A, {
-        O("summaryOn"), O("summaryBossOnly"), O("summaryHealerOnly", true), O("summaryMinSeconds"), O("summaryOpen"),
+        O("fightsOn"), O("fightsBossOnly"), O("fightsHealerOnly", true), O("fightsMinSeconds"), O("fightsOpen"),
         O("encounterLog"),
         Text(SI_FURYSHEALERTOOLSET_GUIDE_6_B),
         Text(SI_FURYSHEALERTOOLSET_GUIDE_6_C),
@@ -87,25 +40,10 @@ local function StepTest()
     })
 end
 
-local function StepDone()
-    local function Heavy(sv) return sv.alertsOn and (sv.heavySelf or sv.heavyGroup) end
-    return { title = GetString(SI_LIBFURY_TOOL_WALK_DONE), note = GetString(SI_FURYSHEALERTOOLSET_WALK_NOTE_LAST),
-        controls = {
-            W.PartsOn({
-                { "alertsOn", GetString(SI_LIBFURY_ALERTS) }, { Heavy, GetString(SI_FURYSHEALERTOOLSET_HEAVY_HITS) },
-                { "keepOn", GetString(SI_LIBFURY_KEEP_TITLE) }, { "gridOn", GetString(SI_FURYSHEALERTOOLSET_GRID_TITLE) },
-                { "debOn", GetString(SI_LIBFURY_BOX_DEBUFFS) }, { "resOn", GetString(SI_FURYSHEALERTOOLSET_HORN) },
-                { "setsOn", GetString(SI_LIBFURY_BOX_SETS) }, { "liveOn", GetString(SI_LIBFURY_LIVE_TITLE) },
-                { "trkOn", GetString(SI_LIBFURY_TRK_TITLE) },
-                { "summaryOn", GetString(SI_LIBFURY_FIGHTS) },
-            }),
-            W.WhatEach(),
-            Text(SI_FURYSHEALERTOOLSET_GUIDE_8_A),
-        } }
-end
+local function StepDone() return W.Done(SI_FURYSHEALERTOOLSET_WALK_NOTE_LAST, SI_FURYSHEALERTOOLSET_GUIDE_8_A) end
 
 HT.WALK = {
     where = SI_FURYSHEALERTOOLSET_WHERE_ARE_YOU,
-    steps = { StepWelcome, W.Where, StepAlerts, StepHeavy, StepKeep, StepOverheal, StepGrid, StepDebuffs, HT.Trk.Step,
-        HT.BattleBoxStep, StepHorn, StepSets, StepSummary, StepFacts, W.Move, StepTest, StepDone },
+    steps = W.Steps({ StepWelcome, W.Where }, { "live", "alerts", "keep", "grid", "res", "deb", "trk" },
+        { StepFights, StepFacts, W.Move, StepTest, StepDone }),
 }

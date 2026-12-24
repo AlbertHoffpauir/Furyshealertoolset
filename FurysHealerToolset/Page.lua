@@ -53,8 +53,4 @@ local function LastFight(lines)
     return true
 end
 
-LibFury.Roles.Page(HT, { own = Own, last = LastFight, parts = {
-    { "alertsOn", SI_LIBFURY_ALERTS }, { "liveOn", SI_LIBFURY_LIVE_TITLE }, { "debOn", SI_LIBFURY_BOX_DEBUFFS },
-    { "summaryOn", SI_LIBFURY_FIGHTS }, { "gridOn", SI_FURYSHEALERTOOLSET_GRID_TITLE }, { "resOn", SI_FURYSHEALERTOOLSET_HORN },
-    { "setsOn", SI_LIBFURY_BOX_SETS }, { "keepOn", SI_LIBFURY_KEEP_TITLE }, { "trkOn", SI_LIBFURY_TRK_TITLE },
-} })
+LibFury.Roles.Page(HT, { own = Own, last = LastFight })

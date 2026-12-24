@@ -91,11 +91,11 @@ local function DrawGives(L, sk)
     if not any then L.Add(GetString(SI_FURYSHEALERTOOLSET_NOTHING_FOUND_ON_BARS), "sub") end
     -- The buffs your Group buffs box shows that nothing of yours gives.
     local missing = {}
-    for _, buff in ipairs(HT.GRID_BUFFS) do
+    for _, line in ipairs(HT.HudLines("grid")) do
         -- Major and Minor effects only: a set name here would read as advice to wear it.
-        local effect = string.find(buff.name, "^Major ") or string.find(buff.name, "^Minor ")
-        local name = LibFury.Roles.EffectName(buff.name)
-        if effect and HT.GridColOn(buff) and not mine[name] then missing[#missing + 1] = name end
+        local effect = string.find(line.key, "^Major ") or string.find(line.key, "^Minor ")
+        local name = LibFury.Roles.EffectName(line.key)
+        if effect and HT.LineOn("grid", line.key) and not mine[name] then missing[#missing + 1] = name end
     end
     if #missing > 0 then
         L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_SETUP_NOT_YOURS), Join(missing)))

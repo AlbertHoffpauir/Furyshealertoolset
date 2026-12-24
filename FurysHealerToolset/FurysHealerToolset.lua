@@ -15,68 +15,12 @@ HT.defaults = {
     moving = false,             -- the boxes can be dragged (off again at every load)
     namesAs = "account",        -- players by "account" (@name) or "character"
 
-    -- Alerts
-    alertsOn = false,
-    alertLow = true,            -- low health
-    lowSelf = 35, lowTank = 50, lowOther = 40,   -- % of max health
-    alertCleanse = true,        -- a group member has a harmful effect you can cleanse
-    cleanseNeedSkill = true,    -- only when you have a cleanse slotted
-    alertDead = true,           -- a group member is dead
-    alertDry = true,            -- your magicka or stamina is low
-    dryPct = 20,
-    alertDrop = true,           -- one of your buffs or heals over time is about to drop
-    alertRange = true,          -- how many group members are out of your heal range
-    heavySelf = false,          -- heavy hit coming at you
-    heavyGroup = false,         -- heavy hit coming at a group member
-    heavyMinMs = 1000,          -- shortest cast time that counts as a heavy hit
-    heavySound = false,
-    heavySoundKey = "DUEL_BOUNDARY_WARNING",
-    alertsHealerOnly = false,   -- only while your group role is Healer
-    alertsCombatOnly = false, alertsStay = false,
-    alertsScale = 100,
-
-    -- What you keep up
-    keepOn = false,
-    keepCombatOnly = true, keepStay = false,   -- Stay: after a fight the box stays until the next one
-    keepHealerOnly = false,
-    keepHots = true, keepBuffs = true, keepDebuffs = true, keepSynergies = true, keepSets = true,
-    keepLapse = false, keepCasting = false, keepPotion = false, keepSynTaken = false,
-    ohVerve = false, ohCure = false, ohMaelstrom = false, ohOverflow = false,   -- overheal trackers
-    keepScale = 100,
-
-    -- Group buffs
-    gridOn = false,
-    gridCols = {},              -- key = true for a column turned on (empty at first: the defaults)
-    gridHealerOnly = false,
-    gridCombatOnly = false, gridStay = false,
-    gridOnlyMissing = false,   -- show only the members missing a buff (or out of range)
-    gridScale = 100,
-
-    -- Enemy debuffs
-    debOn = false,
-    debHealerOnly = false,
-    debCombatOnly = false, debStay = false,
-    debScale = 100,
-
-    -- Set timers
-    setsOn = false,
-    setsCombatOnly = false, setsStay = false,
-    setsHealerOnly = false,
-    setsScale = 100,
-
-    -- Resources
-    resOn = false,
-    resCombatOnly = false, resStay = false,
-    resHealerOnly = false,
-    resScale = 100,
-    resX = -510, resY = 100,
-
-    -- Fight summary
-    summaryOn = false,          -- keep fights for the summary
-    summaryOpen = false,        -- open the summary after a fight
-    summaryBossOnly = true,
-    summaryHealerOnly = false,  -- keep fights only while your group role is Healer
-    summaryMinSeconds = 20,
+    -- Fights
+    fightsOn = false,           -- keep fights
+    fightsOpen = false,         -- open the fight after it ends
+    fightsBossOnly = true,
+    fightsHealerOnly = false,   -- keep fights only while your group role is Healer
+    fightsMinSeconds = 20,
     encounterLog = false,       -- turn the game's encounter log on in group dungeons and trials
     -- More facts (information only), one switch per line: fight summary lines, and xMundus in Setup check
     xBurst = false, xFirst = false, xOffBalance = false, xEnchant = false, xReach = false,
@@ -99,31 +43,17 @@ function HT.AnyFacts()
     return false
 end
 
--- Names of players: @account (the default) or character, from a unit tag.
-function HT.Who(tag)
-    if HT.SV().namesAs == "character" then return zo_strformat("<<1>>", GetUnitName(tag)) end
-    local account = GetUnitDisplayName(tag)
-    if account == "" then return zo_strformat("<<1>>", GetUnitName(tag)) end
-    return account
-end
-
-HT.GroupTags = LibFury.Fight.GroupTags
-
-function HT.IsTank(tag)
-    return GetGroupMemberSelectedRole(tag) == LFG_ROLE_TANK
-end
-
 -- "Where are you as a healer?"
 local STEPS = {
     { key = "start",   name = GetString(SI_LIBFURY_STEP_STARTING_OUT),
       text = GetString(SI_FURYSHEALERTOOLSET_STEP_STARTING_OUT_TEXT),
-      on = { "alertsOn", "heavySelf", "keepOn", "keepLapse", "resOn", "summaryOn", "summaryOpen" } },
+      on = { "alertsOn", "keepOn", "resOn", "fightsOn", "fightsOpen" } },
     { key = "dungeon", name = GetString(SI_LIBFURY_STEP_DUNGEONS),
       text = GetString(SI_FURYSHEALERTOOLSET_STEP_DUNGEONS_TEXT),
-      on = { "gridOn", "debOn", "keepCasting", "liveOn" } },
+      on = { "gridOn", "debOn", "rhythmOn", "liveOn" } },
     { key = "trial",   name = GetString(SI_LIBFURY_W_TRIALS),
       text = GetString(SI_FURYSHEALERTOOLSET_STEP_TRIALS_TEXT),
-      on = { "heavyGroup", "setsOn", "keepPotion", "keepSynTaken", "trkOn" } },
+      on = { "setsOn", "trkOn" } },
 }
 
 -- "What each part does" (/fheal guide), also the Overview of the Healer Toolset window.
@@ -150,15 +80,42 @@ HT.START_SECTIONS = {
         GetString(SI_FURYSHEALERTOOLSET_GUIDE_8_A) } },
 }
 
--- The boxes on the game screen, by the start of their saved fields (alertsOn, alertsX, ...).
-local BOXES = { "alerts", "keep", "grid", "deb", "trk", "sets", "res", "live" }
+local ALERTS = { alertLow = "low", alertCleanse = "cleanse", alertDead = "dead", alertDry = "dry", alertDrop = "drop",
+    alertRange = "range", heavySelf = "heavySelf", heavyGroup = "heavyGroup" }
+local KEEP = { keepHots = "hots", keepBuffs = "buffs", keepDebuffs = "debuffs", keepSynergies = "synergies", keepSets = "sets",
+    keepSynTaken = "took", ohVerve = "verve", ohCure = "cure", ohMaelstrom = "maelstrom", ohOverflow = "overflow" }
+local LIVE = { liveTime = "time", liveHps = "hps", liveRaw = "raw", liveOver = "over" }
+-- Lines of the What you keep up box that belong to another box now.
+local MOVED = { { "keepLapse", "alerts", "off" }, { "keepPotion", "alerts", "potion" }, { "keepCasting", "rhythm", "casting" } }
+local FIGHTS = { summaryOn = "fightsOn", summaryOpen = "fightsOpen", summaryBossOnly = "fightsBossOnly",
+    summaryHealerOnly = "fightsHealerOnly", summaryMinSeconds = "fightsMinSeconds" }
+local ALERTS_W, ALERTS_H = 330, 188   -- the size the Alerts box had
 
--- The effects of the last fight are kept once for all role toolsets (LibFury's Trackers.lua).
+-- Saved settings of older versions.
 local function Upgrade(sv)
-    local saved = LibFury.sv
+    local Roles, saved = LibFury.Roles, LibFury.sv
     if sv.trkSeen and saved then
         saved.trkSeen = saved.trkSeen or sv.trkSeen
         sv.trkSeen = nil
+    end
+    Roles.MoveFields(sv, FIGHTS)
+    if sv.alertLow ~= nil and sv.alertsX and not sv.alertsCorner then
+        local scale = (sv.alertsScale or 100) / 200
+        sv.alertsX, sv.alertsY, sv.alertsCorner = zo_round(sv.alertsX - ALERTS_W * scale), zo_round(sv.alertsY - ALERTS_H * scale), true
+    end
+    Roles.FieldsToLines(sv, "alerts", ALERTS)
+    Roles.FieldsToLines(sv, "keep", KEEP)
+    Roles.FieldsToLines(sv, "live", LIVE)
+    for _, move in ipairs(MOVED) do
+        local field, to, line = unpack(move)
+        if sv[field] and sv.keepOn then Roles.LineToBox(sv, "keep", to, line, "HealerOnly") end
+        sv[field] = nil
+    end
+    if sv.gridCols then
+        sv.gridLines = {}
+        for _, name in ipairs(Roles.Pieces.GRID_START) do sv.gridLines[name] = true end
+        for name, on in pairs(sv.gridCols) do sv.gridLines[name] = on == true end
+        sv.gridCols = nil
     end
 end
 
@@ -169,9 +126,7 @@ LibFury.Roles.Toolset(HT, {
     slash = "/fheal", longSlash = "/furyheal", saved = "FurysHealerToolset_SV", cards = "cards",
     only = "HealerOnly", test = SI_FURYSHEALERTOOLSET_HEALER_TEST, testTip = SI_FURYSHEALERTOOLSET_HEALER_TEST_TIP,
     fightsTip = SI_FURYSHEALERTOOLSET_FIGHT_SUMMARY_TIP,
-    boxes = BOXES, places = BOXES, steps = STEPS, upgrade = Upgrade,
-    fields = { fights = { "summaryOn" }, bossOnly = { "summaryBossOnly" } },
-    trkSound = function() HT.PlayHeavySound() end,
+    steps = STEPS, upgrade = Upgrade,
     stepPicked = function() HT.RefreshPage() end,
     guide = { intro = GetString(SI_FURYSHEALERTOOLSET_GUIDE_INTRO), sections = HT.START_SECTIONS },
     alpha = { text = GetString(SI_FURYSHEALERTOOLSET_ALPHA_TEXT),
@@ -179,7 +134,7 @@ LibFury.Roles.Toolset(HT, {
     fight = function(from, to) return HT.Fights.Side(from, to) end,
     open = function(from, to) return HT.Fights.Open(from, to) end,
     check = function(code, account) return HT.Test.CheckText(code, account) end,
-    help = { SI_FURYSHEALERTOOLSET_HELP_TEST, SI_FURYSHEALERTOOLSET_HELP_SKILLS, SI_FURYSHEALERTOOLSET_HELP_IDS, SI_FURYSHEALERTOOLSET_HELP_DEBUG },
+    help = { SI_FURYSHEALERTOOLSET_HELP_TEST, SI_FURYSHEALERTOOLSET_HELP_SKILLS, SI_FURYSHEALERTOOLSET_HELP_IDS },
     commands = {
         summary = function() HT.ShowSummary() end,
         test = function() HT.Test.ShowTest() end,
@@ -187,7 +142,6 @@ LibFury.Roles.Toolset(HT, {
         verify = function(rest) HT.Test.Verify(rest) end,
         skills = function() HT.Skills.Print(HT.Msg) end,
         ids = function() HT.Skills.PrintIds(HT.Msg) end,
-        debug = function() HT.ToggleDebug() end,
     },
     -- The "Before the pull" tile in Fury's Command Center (an optional addon), shared with Tank Toolset
     -- through LibFury: food, mundus, empty skill and champion slots, only while you queue or are grouped

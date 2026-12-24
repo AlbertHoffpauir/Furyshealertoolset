@@ -212,7 +212,7 @@ function HT.Fights.Draw(L, f)
 
     local sv = HT.SV()
     if sv.ohVerve or sv.ohCure or sv.ohMaelstrom or sv.ohOverflow then
-        L.Add(GetString(SI_FURYSHEALERTOOLSET_KEEP_OVERHEAL), "title")
+        L.Add(GetString(SI_LIBFURY_OVERHEAL), "title")
         if sv.ohVerve then L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_OH_VERVE_LINE), f.crux)) end
         if sv.ohCure then L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_OH_CURE_LINE), f.cure)) end
         if sv.ohMaelstrom then L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_OH_MAEL_LINE), f.mael)) end
@@ -336,7 +336,7 @@ HT.Fight.OnEnd(function(record)
     local sv = HT.SV()
     -- The report does not open by itself (and take the mouse) while you are fighting again or dead. It
     -- is saved either way: /fheal, Fights tab.
-    if record.kept and sv.summaryOpen and not HT.Test.Running()
+    if record.kept and sv.fightsOpen and not HT.Test.Running()
        and not IsUnitInCombat("player") and not IsUnitDead("player") then
         HT.ShowSummary(1)
     else

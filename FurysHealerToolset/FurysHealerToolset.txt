@@ -13,13 +13,6 @@ FurysHealerToolset.lua
 Fury.lua
 StartHere.xml
 Fight.lua
-Alerts.lua
-Keep.lua
-Grid.lua
-Resources.lua
-Debuffs.lua
-Live.lua
-Sets.lua
 Summary.lua
 Test.lua
 Settings.lua
