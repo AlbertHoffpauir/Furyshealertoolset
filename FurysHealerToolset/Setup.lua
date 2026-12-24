@@ -26,13 +26,12 @@ local function Slotted()
     for b, bar in ipairs(BARS) do
         for slot = LibFury.FIRST_SKILL_SLOT, LibFury.ULT_SLOT do
             local id = HT.Skills.SlotAbility(slot, bar)
-            if id and id > 0 then
-                if not out[id] then
-                    out[id] = {}
-                    order[#order + 1] = id
-                end
-                out[id][b == 1 and "front" or "back"] = true
+            local slotted = id and id > 0
+            if slotted and not out[id] then
+                out[id] = {}
+                order[#order + 1] = id
             end
+            if slotted then out[id][b == 1 and "front" or "back"] = true end
         end
     end
     return out, order
@@ -50,10 +49,8 @@ local function DrawKinds(L, order)
     for _, id in ipairs(order) do
         local k = HT.Skills.Kinds(id)
         kindsOf[id] = k
-        if k then
-            for _, kind in ipairs(KIND_ORDER) do
-                if k[kind] then table.insert(byKind[kind], Name(id)) end
-            end
+        for _, kind in ipairs(k and KIND_ORDER or {}) do
+            if k[kind] then table.insert(byKind[kind], Name(id)) end
         end
     end
     local none = {}
@@ -219,14 +216,12 @@ local function DrawChampion(L, kindsOf)
             local bonus = HT.Skills.Plain(GetChampionSkillCurrentBonusText(id, points))
             local about = HT.Skills.Plain(GetChampionSkillDescription(id, 0))
             local n = HT.Skills.HasWord(zo_strlower(about), SI_FURYSHEALERTOOLSET_MATCH_HEAL) and HealsFor(about, kindsOf)
-            if n then
-                if n > 0 then
-                    L.Add(CHECK .. name, "good")
-                    L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_SETUP_STAR_BOOSTS), n), "sub", 2)
-                else
-                    L.Add(name)
-                    L.Add(GetString(SI_FURYSHEALERTOOLSET_SETUP_STAR_BOOSTS_NONE), "sub", 2)
-                end
+            if n and n > 0 then
+                L.Add(CHECK .. name, "good")
+                L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_SETUP_STAR_BOOSTS), n), "sub", 2)
+            elseif n then
+                L.Add(name)
+                L.Add(GetString(SI_FURYSHEALERTOOLSET_SETUP_STAR_BOOSTS_NONE), "sub", 2)
             else
                 L.Add(name)
             end
@@ -342,30 +337,36 @@ local function DrawReady(L, slottedCount)
 end
 
 -- Bar swap facts
+-- True when a skill that sits on the other bar gives this effect too.
+local function OnOtherBar(givers, slotted, id, bars, row)
+    for _, other in ipairs(givers[row]) do
+        local otherBars = slotted[other]
+        if other ~= id and (otherBars.front ~= bars.front or otherBars.back ~= bars.back) then return true end
+    end
+    return false
+end
+
 local function DrawSwap(L, sk, slotted)
     local facts = {}
     for _, f in ipairs(sk.oneBarSets or {}) do
         facts[#facts + 1] = string.format(GetString(f.bar == "front" and SI_FURYSHEALERTOOLSET_SETUP_SET_FRONT or SI_FURYSHEALERTOOLSET_SETUP_SET_BACK), f.name)
     end
+    local givers = {}   -- effect row -> the slotted skills that give it
+    for id in pairs(slotted) do
+        for _, row in ipairs(sk.byAbility[id] or {}) do
+            givers[row] = givers[row] or {}
+            table.insert(givers[row], id)
+        end
+    end
     local done = {}
     for id, bars in pairs(slotted) do
-        if not (bars.front and bars.back) then
-            for _, row in ipairs(sk.byAbility[id] or {}) do
-                if row.kind ~= "synergy" and not done[row.key] then
-                    -- Only when no skill on the other bar gives it too.
-                    local both = false
-                    for other, otherBars in pairs(slotted) do
-                        if other ~= id then
-                            for _, r in ipairs(sk.byAbility[other] or {}) do
-                                if r == row and (otherBars.front ~= bars.front or otherBars.back ~= bars.back) then both = true end
-                            end
-                        end
-                    end
-                    if not both then
-                        done[row.key] = true
-                        facts[#facts + 1] = string.format(GetString(bars.front and SI_FURYSHEALERTOOLSET_SETUP_EFFECT_FRONT or SI_FURYSHEALERTOOLSET_SETUP_EFFECT_BACK), row.name)
-                    end
-                end
+        local oneBar = not (bars.front and bars.back)
+        for _, row in ipairs(oneBar and sk.byAbility[id] or {}) do
+            local fresh = row.kind ~= "synergy" and not done[row.key]
+            -- Only when no skill on the other bar gives it too.
+            if fresh and not OnOtherBar(givers, slotted, id, bars, row) then
+                done[row.key] = true
+                facts[#facts + 1] = string.format(GetString(bars.front and SI_FURYSHEALERTOOLSET_SETUP_EFFECT_FRONT or SI_FURYSHEALERTOOLSET_SETUP_EFFECT_BACK), row.name)
             end
         end
     end

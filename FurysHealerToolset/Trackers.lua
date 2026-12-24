@@ -44,10 +44,9 @@ function TR.Read(t)
     if t.side == "group" then
         local have, total = 0, 0
         for _, tag in ipairs(HT.GroupTags()) do
-            if not IsUnitDead(tag) and (tag == "player" or AreUnitsEqual(tag, "player") or IsUnitInGroupSupportRange(tag)) then
-                total = total + 1
-                if Match(LibFury.Fight.Buffs(tag), t) then have = have + 1 end
-            end
+            local near = not IsUnitDead(tag) and (tag == "player" or AreUnitsEqual(tag, "player") or IsUnitInGroupSupportRange(tag))
+            if near then total = total + 1 end
+            if near and Match(LibFury.Fight.Buffs(tag), t) then have = have + 1 end
         end
         if total == 0 then return nil end
         return have > 0, have / total, have, total
@@ -108,6 +107,24 @@ local function SetRow(i, icon, name, nameColor, share, barColor, value, valueCol
     T.Paint(row.value, valueColor or T.SUB)
 end
 
+-- One tracker's row: "-" not read, "x" down, the group share, "+" up with no clock, or the seconds left.
+local function DrawRow(n, t, up, share, a, total)
+    local T = HT.Theme
+    if up == nil then
+        SetRow(n, t.icon, t.name, T.SUB, nil, nil, "-", T.SUB)
+    elseif not up then
+        SetRow(n, t.icon, t.name, T.BAD, nil, nil, "x", T.BAD)
+    elseif t.side == "group" then
+        SetRow(n, t.icon, t.name, nil, share, share >= 1 and T.GOOD or T.WARN, a .. "/" .. total, share >= 1 and T.GOOD or T.WARN)
+    elseif a <= 0 then
+        SetRow(n, t.icon, t.name, nil, 1, T.GOOD, "+", T.GOOD)
+    else
+        local soon = a < SOON
+        SetRow(n, t.icon, t.name, nil, share, soon and T.WARN or T.GOOD,
+            string.format(GetString(SI_FURYSHEALERTOOLSET_SECONDS_SHORT), tostring(math.ceil(a))), soon and T.WARN or T.GOOD)
+    end
+end
+
 local function Update()
     local T = HT.Theme
     local sv = HT.SV()
@@ -130,19 +147,7 @@ local function Update()
             wasUp[key] = up == true
             if not (t.missing and up ~= false) then
                 n = n + 1
-                if up == nil then
-                    SetRow(n, t.icon, t.name, T.SUB, nil, nil, "-", T.SUB)
-                elseif not up then
-                    SetRow(n, t.icon, t.name, T.BAD, nil, nil, "x", T.BAD)
-                elseif t.side == "group" then
-                    SetRow(n, t.icon, t.name, nil, share, share >= 1 and T.GOOD or T.WARN, a .. "/" .. total, share >= 1 and T.GOOD or T.WARN)
-                elseif a <= 0 then
-                    SetRow(n, t.icon, t.name, nil, 1, T.GOOD, "+", T.GOOD)
-                else
-                    local soon = a < SOON
-                    SetRow(n, t.icon, t.name, nil, share, soon and T.WARN or T.GOOD,
-                        string.format(GetString(SI_FURYSHEALERTOOLSET_SECONDS_SHORT), tostring(math.ceil(a))), soon and T.WARN or T.GOOD)
-                end
+                DrawRow(n, t, up, share, a, total)
             end
         end
     end
@@ -457,7 +462,7 @@ local function Look(seen, list, stamp, at)
             if s.stamp ~= stamp then
                 s.stamp = stamp
                 s.n = s.n + 1
-                if at - s.last > s.gap then s.gap = at - s.last end
+                s.gap = math.max(s.gap, at - s.last)
                 s.last = at
             end
         end

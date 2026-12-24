@@ -90,13 +90,53 @@ local function Left(ending, now)
     return tostring(math.floor(left))
 end
 
+-- True when the member lacks one of the shown buffs.
+local function MissingAny(has, cols)
+    for _, c in ipairs(cols) do
+        if not has[HT.EffectName(HT.GRID_BUFFS[c].name)] then return true end
+    end
+    return false
+end
+
+-- One member's row: the name and one cell per shown buff.
+local function DrawMember(r, tag, cols, read, now)
+    local T = HT.Theme
+    local dead = IsUnitDead(tag)
+    local near = AreUnitsEqual(tag, "player") or IsUnitInGroupSupportRange(tag)
+    local label = HT.Who(tag)
+    if dead then label = string.format(GetString(SI_FURYSHEALERTOOLSET_GRID_DEAD), label) end
+    names[r]:SetText(label)
+    T.Paint(names[r], (dead or not near) and T.MUTED or T.TEXT)
+    local has, ends = {}, {}
+    local alive = near and not dead
+    if alive and read[tag] then has, ends = read[tag][1], read[tag][2] end
+    if alive and not read[tag] then has, ends = Has(tag) end
+    for i, c in ipairs(cols) do
+        local cell = cells[r][c]
+        cell:ClearAnchors()
+        cell:SetAnchor(TOPLEFT, b.box, TOPLEFT, PAD + NAME_W + (i - 1) * COL_W, PAD + HEAD_H + (r - 1) * ROW_H)
+        local effect = HT.EffectName(HT.GRID_BUFFS[c].name)
+        local state = has[effect]
+        if dead or not near then
+            cell:SetText("-")
+            T.Paint(cell, T.MUTED)
+        elseif state then
+            cell:SetText(Left(ends[effect], now))
+            T.Paint(cell, state == "me" and T.GOOD or T.BLUE)
+        else
+            cell:SetText("x")
+            T.Paint(cell, T.BAD)
+        end
+        cell:SetHidden(false)
+    end
+end
+
 local function Update()
     -- A box that cannot show does no reading and no drawing.
     if not SV().moving and not (IsUnitGrouped("player") and HT.WhenOk("grid")) then
         b.Show(false)
         return
     end
-    local T = HT.Theme
     local cols = Columns()
     local tags = {}
     if IsUnitGrouped("player") then
@@ -113,9 +153,7 @@ local function Update()
             if ok then
                 local has, ends = Has(tag)
                 read[tag] = { has, ends }
-                for _, c in ipairs(cols) do
-                    if not has[HT.EffectName(HT.GRID_BUFFS[c].name)] then ok = false break end
-                end
+                ok = not MissingAny(has, cols)
             end
             if not ok then keep[#keep + 1] = tag end
         end
@@ -134,36 +172,7 @@ local function Update()
         local tag = tags[r]
         names[r]:SetHidden(tag == nil)
         for c in ipairs(HT.GRID_BUFFS) do cells[r][c]:SetHidden(true) end
-        if tag then
-            local dead = IsUnitDead(tag)
-            local near = AreUnitsEqual(tag, "player") or IsUnitInGroupSupportRange(tag)
-            local label = HT.Who(tag)
-            if dead then label = string.format(GetString(SI_FURYSHEALERTOOLSET_GRID_DEAD), label) end
-            names[r]:SetText(label)
-            T.Paint(names[r], (dead or not near) and T.MUTED or T.TEXT)
-            local has, ends = {}, {}
-            if near and not dead then
-                if read[tag] then has, ends = read[tag][1], read[tag][2] else has, ends = Has(tag) end
-            end
-            for i, c in ipairs(cols) do
-                local cell = cells[r][c]
-                cell:ClearAnchors()
-                cell:SetAnchor(TOPLEFT, b.box, TOPLEFT, PAD + NAME_W + (i - 1) * COL_W, PAD + HEAD_H + (r - 1) * ROW_H)
-                local effect = HT.EffectName(HT.GRID_BUFFS[c].name)
-                local state = has[effect]
-                if dead or not near then
-                    cell:SetText("-")
-                    T.Paint(cell, T.MUTED)
-                elseif state then
-                    cell:SetText(Left(ends[effect], now))
-                    T.Paint(cell, state == "me" and T.GOOD or T.BLUE)
-                else
-                    cell:SetText("x")
-                    T.Paint(cell, T.BAD)
-                end
-                cell:SetHidden(false)
-            end
-        end
+        if tag then DrawMember(r, tag, cols, read, now) end
     end
     b.win:SetDimensions(width, PAD * 2 + HEAD_H + math.max(#tags, 1) * ROW_H)
     b.Show(#tags > 0 and HT.WhenOk("grid"))

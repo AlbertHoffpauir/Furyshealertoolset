@@ -100,6 +100,32 @@ function HT.Fights.Count() return #HT.SV().fights end
 function HT.Fights.Step(delta) shown = shown + delta end
 
 -- given: a fight record to draw instead of the saved fight the tab is on (a card's page 2).
+-- More facts about the enemy you fought: off balance, enchants, stacks and armor taken off.
+local function EnemyFacts(L, x, On)
+    if On("xOffBalance") and x.obFirst then
+        L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_X_OB), Pct(x.ob), Pct(x.obMine), Seconds(x.obFirst)))
+    elseif On("xOffBalance") then
+        L.Add(GetString(SI_FURYSHEALERTOOLSET_X_OB_NONE))
+    end
+    if On("xEnchant") then
+        for _, e in ipairs(x.ench) do L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_X_ENCH), e.name, Pct(e.pct))) end
+        if #x.ench == 0 and x.hadEnchants then L.Add(GetString(SI_FURYSHEALERTOOLSET_X_ENCH_NONE)) end
+    end
+    local stacks = On("xStacks") and x.stacks
+    if stacks and #stacks == 0 then L.Add(GetString(SI_FURYSHEALERTOOLSET_X_STACKS_NONE)) end
+    for _, st in ipairs(stacks or {}) do
+        local parts = {}
+        for _, part in ipairs(st.parts) do
+            parts[#parts + 1] = string.format(GetString(SI_FURYSHEALERTOOLSET_X_STACK_PART), part.n, Pct(part.pct))
+        end
+        L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_X_STACKS), st.name, table.concat(parts, ", ")))
+    end
+    if On("xArmor") and x.armorOf then
+        L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_X_ARMOR), HT.Theme.Num(zo_round(x.armorAvg)),
+            HT.Theme.Num(x.armorMax), HT.Theme.Num(x.armorOf)))
+    end
+end
+
 function HT.Fights.Fill(L, given)
     local fights = HT.SV().fights
     shown = zo_clamp(shown, 1, math.max(#fights, 1))
@@ -221,31 +247,7 @@ function HT.Fights.Fill(L, given)
         if onEnemy and not x.target then
             L.Add(GetString(SI_FURYSHEALERTOOLSET_X_NO_TARGET), "sub")
         elseif onEnemy then
-            if On("xOffBalance") then
-                if x.obFirst then
-                    L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_X_OB), Pct(x.ob), Pct(x.obMine), Seconds(x.obFirst)))
-                else
-                    L.Add(GetString(SI_FURYSHEALERTOOLSET_X_OB_NONE))
-                end
-            end
-            if On("xEnchant") then
-                for _, e in ipairs(x.ench) do L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_X_ENCH), e.name, Pct(e.pct))) end
-                if #x.ench == 0 and x.hadEnchants then L.Add(GetString(SI_FURYSHEALERTOOLSET_X_ENCH_NONE)) end
-            end
-            if On("xStacks") and x.stacks then
-                if #x.stacks == 0 then L.Add(GetString(SI_FURYSHEALERTOOLSET_X_STACKS_NONE)) end
-                for _, st in ipairs(x.stacks) do
-                    local parts = {}
-                    for _, part in ipairs(st.parts) do
-                        parts[#parts + 1] = string.format(GetString(SI_FURYSHEALERTOOLSET_X_STACK_PART), part.n, Pct(part.pct))
-                    end
-                    L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_X_STACKS), st.name, table.concat(parts, ", ")))
-                end
-            end
-            if On("xArmor") and x.armorOf then
-                L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_X_ARMOR), HT.Theme.Num(zo_round(x.armorAvg)),
-                    HT.Theme.Num(x.armorMax), HT.Theme.Num(x.armorOf)))
-            end
+            EnemyFacts(L, x, On)
         end
         if On("xReach") then
             if #x.reach == 0 then L.Add(GetString(SI_FURYSHEALERTOOLSET_X_REACH_NONE)) end

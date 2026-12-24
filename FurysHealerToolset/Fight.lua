@@ -99,6 +99,15 @@ local function Overheal(o, now, target, overflow, direct, amount)
 end
 
 local healNames = {}         -- raw ability name -> its formatted name (formatted once)
+-- The big-heal buffs (Major and Minor Mending and the like) you carry right now.
+local function MendingOn(x)
+    local on = {}
+    for _, e in ipairs(LibFury.Fight.Buffs("player")) do
+        if x.mending[e.name] then on[e.name] = true end
+    end
+    return on
+end
+
 local function OnHeal(_, result, isError, abilityName, _, _, _, _, targetName, _, hitValue, _, _, _, _, _, _, overflow)
     if isError or not F then return end
     overflow = overflow or 0
@@ -139,11 +148,7 @@ local function OnHeal(_, result, isError, abilityName, _, _, _, _, targetName, _
     if F.x then
         local top = F.x.top
         if #top < TOP_HEALS or raw > top[#top].v then
-            local on = {}
-            for _, e in ipairs(LibFury.Fight.Buffs("player")) do
-                if F.x.mending[e.name] then on[e.name] = true end
-            end
-            top[#top + 1] = { v = raw, on = on }
+            top[#top + 1] = { v = raw, on = MendingOn(F.x) }
             table.sort(top, function(a, b) return a.v > b.v end)
             if #top > TOP_HEALS then table.remove(top) end
         end
@@ -219,6 +224,19 @@ local function OnDeath(_, tag, isDead)
 end
 
 -- Report: your group buffs (the Group buffs box's columns) on each member, boss time only.
+-- One member in range: which of the grid's buffs they have, and which of those are yours.
+local function SampleBuffs(m, tag, cols)
+    local has = {}
+    for _, e in ipairs(LibFury.Fight.Buffs(tag)) do
+        local name, byMe = e.name, e.byMe
+        if byMe then has[name] = "me" elseif not has[name] then has[name] = "other" end
+    end
+    for _, col in ipairs(cols) do
+        if has[col] then m.has[col] = (m.has[col] or 0) + 1 end
+        if has[col] == "me" then m.mine[col] = (m.mine[col] or 0) + 1 end
+    end
+end
+
 local function Members()
     local cols = {}
     for _, buff in ipairs(HT.GRID_BUFFS) do
@@ -237,15 +255,7 @@ local function Members()
         if tag ~= "player" and not IsUnitInGroupSupportRange(tag) then
             m.far = m.far + 1
         else
-            local has = {}
-            for _, e in ipairs(LibFury.Fight.Buffs(tag)) do
-                local name, byMe = e.name, e.byMe
-                if byMe then has[name] = "me" elseif not has[name] then has[name] = "other" end
-            end
-            for _, col in ipairs(cols) do
-                if has[col] then m.has[col] = (m.has[col] or 0) + 1 end
-                if has[col] == "me" then m.mine[col] = (m.mine[col] or 0) + 1 end
-            end
+            SampleBuffs(m, tag, cols)
         end
     end
 end
@@ -285,6 +295,18 @@ local function ArmorOf(x, id, name)
 end
 
 -- More facts: Off Balance (anyone's) and your weapon enchants on the enemy you fight.
+-- Your effect on the enemy that carries the name of one of your weapon enchants: counted once per look.
+local function CountEnchant(x, norm, name, seen)
+    for _, header in ipairs(x.enchants) do
+        if string.find(header, norm, 1, true) then
+            seen[norm] = true
+            local clean = zo_strformat(SI_ABILITY_NAME, name)
+            x.ench[clean] = (x.ench[clean] or 0) + 1
+            return
+        end
+    end
+end
+
 ReadTarget = function(x, at, target)
     x.targetSamples = x.targetSamples + 1
     local ob, obMine = false, false
@@ -310,14 +332,7 @@ ReadTarget = function(x, at, target)
             ob = true
             if byMe then obMine = true end
         elseif byMe and #norm >= 4 and not seen[norm] then
-            for _, header in ipairs(x.enchants) do
-                if string.find(header, norm, 1, true) then
-                    seen[norm] = true
-                    local clean = zo_strformat(SI_ABILITY_NAME, name)
-                    x.ench[clean] = (x.ench[clean] or 0) + 1
-                    break
-                end
-            end
+            CountEnchant(x, norm, name, seen)
         end
     end
     x.armorSum = x.armorSum + armor
@@ -442,13 +457,11 @@ local function Sample()
     if F.ticks % UPTIME_EVERY == 0 then
         local up = HT.Skills.Up(sk, now, HT.TargetUnit())
         F.nowUp = up                  -- what is up right now (the lapse warning reads it)
-        if F.x then
-            for key in pairs(up) do
-                if not F.x.first[key] then F.x.first[key] = now - F.startMs end
-            end
-            local target = HT.TargetUnit()
-            if target then ReadTarget(F.x, now - F.startMs, target) end
+        for key in pairs(F.x and up or {}) do
+            if not F.x.first[key] then F.x.first[key] = now - F.startMs end
         end
+        local target = F.x and HT.TargetUnit()
+        if target then ReadTarget(F.x, now - F.startMs, target) end
         if DoesUnitExist("boss1") and (HT.SV().summaryOn or HT.Test.Running()) then Members() end
         if F.trk then HT.Trk.Sample(F.trk, now - F.startMs) end
         F.samples = F.samples + 1
@@ -521,13 +534,11 @@ Extra = function(fight, skills, minutes)
     for name, st in pairs(x.stacks) do
         local most = 0
         for n in pairs(st) do if n > most then most = n end end
-        if most >= 2 then
-            local parts = {}
-            for n = 1, most do
-                if st[n] then parts[#parts + 1] = { n = n, pct = fight.samples > 0 and st[n] / fight.samples or 0 } end
-            end
-            stacks[#stacks + 1] = { name = name, parts = parts }
+        local parts = {}
+        for n = 1, most >= 2 and most or 0 do
+            if st[n] then parts[#parts + 1] = { n = n, pct = fight.samples > 0 and st[n] / fight.samples or 0 } end
         end
+        if most >= 2 then stacks[#stacks + 1] = { name = name, parts = parts } end
     end
     table.sort(stacks, function(a, b) return a.name < b.name end)
     local sv = HT.SV()

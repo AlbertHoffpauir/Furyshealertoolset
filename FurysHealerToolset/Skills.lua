@@ -130,15 +130,13 @@ local function EachEffect(text, found)
             found(own, e[3] == true)
         end
     end
-    if ENGLISH then
-        -- English client: also any Major or Minor effect not in the list.
-        for _, pattern in ipairs({ "Major (%u%a+)", "Minor (%u%a+)" }) do
-            for word in string.gmatch(text, pattern) do
-                local effect = (string.sub(pattern, 1, 5)) .. " " .. word
-                if not seen[effect] then
-                    seen[effect] = true
-                    found(effect, DEBUFF_WORDS[word] == true)
-                end
+    -- English client: also any Major or Minor effect not in the list.
+    for _, pattern in ipairs(ENGLISH and { "Major (%u%a+)", "Minor (%u%a+)" } or {}) do
+        for word in string.gmatch(text, pattern) do
+            local effect = (string.sub(pattern, 1, 5)) .. " " .. word
+            if not seen[effect] then
+                seen[effect] = true
+                found(effect, DEBUFF_WORDS[word] == true)
             end
         end
     end
@@ -216,6 +214,21 @@ local function ReadSkill(sk, id)
     end)
 end
 
+-- One bought passive, sentence by sentence, so "when you heal an ally, you gain ..." stays yours alone.
+local function ReadPassive(sk, id, icon)
+    local text = Plain(GetAbilityDescription(id, nil, "player"))
+    for sentence in string.gmatch(text, "[^%.。]+") do
+        local group = ReachesGroup(zo_strlower(sentence))
+        EachEffect(sentence, function(effect, isDebuff)
+            if isDebuff or group then
+                local row = NewRow(sk, effect, effect, isDebuff and "debuff" or "buff", 0, icon)
+                if not row.fromSkill then row.passive = true end
+                row.fromSkill = true
+            end
+        end)
+    end
+end
+
 -- Class passives you bought (your class lines, subclass lines and class mastery) that give your
 -- group a Major or Minor effect, or put one on enemies. They have no cast, so they count while
 -- the game shows them up.
@@ -223,25 +236,10 @@ local function ReadPassives(sk)
     local classId = GetUnitClassId("player")
     for line = 1, GetNumSkillLines(SKILL_TYPE_CLASS) do
         local _, _, isActive, _, _, _, isClassMastery = GetSkillLineDynamicInfo(SKILL_TYPE_CLASS, line)
-        if isActive or (isClassMastery and GetSkillLineClassId(SKILL_TYPE_CLASS, line) == classId) then
-            for index = 1, GetNumSkillAbilities(SKILL_TYPE_CLASS, line) do
-                local _, icon, _, passive, _, purchased = GetSkillAbilityInfo(SKILL_TYPE_CLASS, line, index)
-                if passive and purchased then
-                    local id = GetSkillAbilityId(SKILL_TYPE_CLASS, line, index, false)
-                    -- Sentence by sentence, so "when you heal an ally, you gain ..." stays yours alone.
-                    local text = Plain(GetAbilityDescription(id, nil, "player"))
-                    for sentence in string.gmatch(text, "[^%.。]+") do
-                        local group = ReachesGroup(zo_strlower(sentence))
-                        EachEffect(sentence, function(effect, isDebuff)
-                            if isDebuff or group then
-                                local row = NewRow(sk, effect, effect, isDebuff and "debuff" or "buff", 0, icon)
-                                if not row.fromSkill then row.passive = true end
-                                row.fromSkill = true
-                            end
-                        end)
-                    end
-                end
-            end
+        local mine = isActive or (isClassMastery and GetSkillLineClassId(SKILL_TYPE_CLASS, line) == classId)
+        for index = 1, mine and GetNumSkillAbilities(SKILL_TYPE_CLASS, line) or 0 do
+            local _, icon, _, passive, _, purchased = GetSkillAbilityInfo(SKILL_TYPE_CLASS, line, index)
+            if passive and purchased then ReadPassive(sk, GetSkillAbilityId(SKILL_TYPE_CLASS, line, index, false), icon) end
         end
     end
 end
@@ -290,32 +288,62 @@ local WORN_SLOTS = {
 local FRONT = { [EQUIP_SLOT_MAIN_HAND] = true, [EQUIP_SLOT_OFF_HAND] = true }
 local BACK = { [EQUIP_SLOT_BACKUP_MAIN] = true, [EQUIP_SLOT_BACKUP_OFF] = true }
 
+-- One worn piece added to its set's count (a perfected piece counts for the plain set too).
+local function CountWorn(found, order, slot)
+    local link = GetItemLink(BAG_WORN, slot)
+    if link == "" then return end
+    local hasSet, setName, numBonuses, _, _, setId = GetItemLinkSetInfo(link, true)
+    if not hasSet then return end
+    local base = GetItemSetUnperfectedSetId(setId)
+    local perfected = base > 0
+    local key = perfected and base or setId
+    local f = found[key]
+    if not f then
+        local name = setName
+        if perfected then name = GetItemSetName(base) end
+        f = { link = link, bonuses = numBonuses, name = zo_strformat("<<1>>", name), id = key,
+              n = { body = 0, front = 0, back = 0 }, p = { body = 0, front = 0, back = 0 } }
+        found[key] = f
+        order[#order + 1] = f
+    end
+    local weight = GetItemLinkEquipType(link) == EQUIP_TYPE_TWO_HAND and 2 or 1
+    local part = FRONT[slot] and "front" or BACK[slot] and "back" or "body"
+    f.n[part] = f.n[part] + weight
+    if perfected then f.p[part] = f.p[part] + weight end
+end
+
+-- One bonus of a worn set: one-bar note, timer, limit and the effects it gives the group.
+local function ReadBonus(sk, f, index, all, perf, least)
+    local need, text, perfectedBonus = GetItemLinkSetBonusInfo(f.link, true, index)
+    -- Setup check: a bonus you reach on one bar only (the weapons make the difference).
+    if need and not perfectedBonus and need > least and need <= all and not f.oneBar then
+        f.oneBar = true
+        sk.oneBarSets[#sk.oneBarSets + 1] = { name = f.name, bar = f.n.front > f.n.back and "front" or "back" }
+    end
+    if not (text and (perfectedBonus and perf or all) >= need) then return end
+    text = Plain(text)
+    local low = zo_strlower(text)
+    -- The "for N seconds, once every M seconds" limit is read from English text only.
+    local cd = ENGLISH and tonumber(string.match(low, "once every (%d+%.?%d*) second"))
+    local dur = ENGLISH and tonumber(string.match(low, "for (%d+%.?%d*) second"))
+    local limit = (cd and dur and dur < cd) and { dur = dur, cd = cd } or nil
+    -- Set timers: a bonus with a cooldown (other clients: any bonus that names seconds).
+    if not f.timed and (cd or (not ENGLISH and AnySeconds(low))) then
+        f.timed = true
+        sk.timedSets[#sk.timedSets + 1] = { name = f.name, cd = cd }
+    end
+    if limit then sk.limits[f.name] = limit end
+    if not ReachesGroup(low) then return end
+    NewRow(sk, f.name, f.name, "set", 0, nil)
+    EachEffect(text, function(effect, isDebuff)
+        NewRow(sk, effect, effect, isDebuff and "debuff" or "buff", 0, nil)
+        if limit then sk.limits[effect] = limit end
+    end)
+end
+
 local function ReadSets(sk)
     local found, order = {}, {}
-    for _, slot in ipairs(WORN_SLOTS) do
-        local link = GetItemLink(BAG_WORN, slot)
-        if link ~= "" then
-            local hasSet, setName, numBonuses, _, _, setId = GetItemLinkSetInfo(link, true)
-            if hasSet then
-                local base = GetItemSetUnperfectedSetId(setId)
-                local perfected = base > 0
-                local key = perfected and base or setId
-                local f = found[key]
-                if not f then
-                    local name = setName
-                    if perfected then name = GetItemSetName(base) end
-                    f = { link = link, bonuses = numBonuses, name = zo_strformat("<<1>>", name), id = key,
-                          n = { body = 0, front = 0, back = 0 }, p = { body = 0, front = 0, back = 0 } }
-                    found[key] = f
-                    order[#order + 1] = f
-                end
-                local weight = GetItemLinkEquipType(link) == EQUIP_TYPE_TWO_HAND and 2 or 1
-                local part = FRONT[slot] and "front" or BACK[slot] and "back" or "body"
-                f.n[part] = f.n[part] + weight
-                if perfected then f.p[part] = f.p[part] + weight end
-            end
-        end
-    end
+    for _, slot in ipairs(WORN_SLOTS) do CountWorn(found, order, slot) end
     for _, f in ipairs(order) do
         sk.setNames[f.name] = true
         sk.worn[f.name] = f.n.body + math.max(f.n.front, f.n.back)
@@ -323,35 +351,7 @@ local function ReadSets(sk)
         local all = f.n.body + math.max(f.n.front, f.n.back)
         local perf = f.p.body + math.max(f.p.front, f.p.back)
         local least = f.n.body + math.min(f.n.front, f.n.back)
-        for index = 1, f.bonuses do
-            local need, text, perfectedBonus = GetItemLinkSetBonusInfo(f.link, true, index)
-            -- Setup check: a bonus you reach on one bar only (the weapons make the difference).
-            if need and not perfectedBonus and need > least and need <= all and not f.oneBar then
-                f.oneBar = true
-                sk.oneBarSets[#sk.oneBarSets + 1] = { name = f.name, bar = f.n.front > f.n.back and "front" or "back" }
-            end
-            if text and (perfectedBonus and perf or all) >= need then
-                text = Plain(text)
-                local low = zo_strlower(text)
-                -- The "for N seconds, once every M seconds" limit is read from English text only.
-                local cd = ENGLISH and tonumber(string.match(low, "once every (%d+%.?%d*) second"))
-                local dur = ENGLISH and tonumber(string.match(low, "for (%d+%.?%d*) second"))
-                local limit = (cd and dur and dur < cd) and { dur = dur, cd = cd } or nil
-                -- Set timers: a bonus with a cooldown (other clients: any bonus that names seconds).
-                if not f.timed and (cd or (not ENGLISH and AnySeconds(low))) then
-                    f.timed = true
-                    sk.timedSets[#sk.timedSets + 1] = { name = f.name, cd = cd }
-                end
-                if limit then sk.limits[f.name] = limit end
-                if ReachesGroup(low) then
-                    NewRow(sk, f.name, f.name, "set", 0, nil)
-                    EachEffect(text, function(effect, isDebuff)
-                        NewRow(sk, effect, effect, isDebuff and "debuff" or "buff", 0, nil)
-                        if limit then sk.limits[effect] = limit end
-                    end)
-                end
-            end
-        end
+        for index = 1, f.bonuses do ReadBonus(sk, f, index, all, perf, least) end
     end
 end
 
@@ -361,10 +361,9 @@ function S.Scan()
     for _, bar in ipairs(BARS) do
         for slot = LibFury.FIRST_SKILL_SLOT, LibFury.ULT_SLOT do
             local id = S.SlotAbility(slot, bar)
-            if id and id > 0 then
-                ReadSkill(sk, id)
-                if slot == LibFury.ULT_SLOT and HORNS[id] then sk.horn = { id = id, bar = bar } end
-            end
+            local slotted = id and id > 0
+            if slotted then ReadSkill(sk, id) end
+            if slotted and slot == LibFury.ULT_SLOT and HORNS[id] then sk.horn = { id = id, bar = bar } end
         end
     end
     ReadPassives(sk)

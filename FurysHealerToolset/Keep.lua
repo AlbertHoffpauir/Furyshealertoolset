@@ -75,6 +75,23 @@ local KIND_TITLE = {
     synergy = SI_FURYSHEALERTOOLSET_KEEP_SYNERGIES, set = SI_FURYSHEALERTOOLSET_KEEP_SETS,
 }
 
+-- One kind's title and its rows, when you have any of that kind.
+local function AddKind(Add, k, rows)
+    local T = HT.Theme
+    local need = k.kind == "hot" and 0.8 or 0.5
+    local first = true
+    for _, r in ipairs(rows) do
+        if r.kind == k.kind and first then
+            Add(GetString(KIND_TITLE[k.kind]), nil, nil, nil, nil, true)
+            first = false
+        end
+        if r.kind == k.kind then
+            local color = (r.pct >= 0.8 and T.GOOD) or (r.pct >= need and T.GOOD) or T.WARN
+            Add(r.name, r.pct, Pct(r.pct), color, k.kind == "hot" and 1 or 2)
+        end
+    end
+end
+
 local function Update()
     local sv = SV()
     -- A box that cannot show does no reading and no drawing.
@@ -104,20 +121,7 @@ local function Update()
         return true
     end
     for _, k in ipairs(KINDS) do
-        if sv[k.key] then
-            local first = true
-            for _, r in ipairs(rows) do
-                if r.kind == k.kind then
-                    if first then
-                        Add(GetString(KIND_TITLE[k.kind]), nil, nil, nil, nil, true)
-                        first = false
-                    end
-                    local need = k.kind == "hot" and 0.8 or 0.5
-                    local color = (r.pct >= 0.8 and T.GOOD) or (r.pct >= need and T.GOOD) or T.WARN
-                    Add(r.name, r.pct, Pct(r.pct), color, k.kind == "hot" and 1 or 2)
-                end
-            end
-        end
+        if sv[k.key] then AddKind(Add, k, rows) end
     end
     -- Lapse warning: something you keep up by casting has dropped (up to 2, newest first).
     if F and sv.keepLapse and F.nowUp then
@@ -150,14 +154,11 @@ local function Update()
     if sv.keepPotion and IsUnitInCombat("player") then
         local slot = GetCurrentQuickslot()
         local link = GetSlotItemLink(slot, HOTBAR_CATEGORY_QUICKSLOT_WHEEL)
-        if link ~= "" and GetItemLinkItemType(link) == ITEMTYPE_POTION then
-            local remain = GetSlotCooldownInfo(slot, HOTBAR_CATEGORY_QUICKSLOT_WHEEL)
-            if remain <= 0 then
-                if Add(GetString(SI_FURYSHEALERTOOLSET_KEEP_POTION)) then
-                    T.Paint(lines[n].name, T.GOLD)
-                    lines[n].name:SetWidth(WIDTH - PAD * 2)
-                end
-            end
+        local potion = link ~= "" and GetItemLinkItemType(link) == ITEMTYPE_POTION
+        local ready = potion and GetSlotCooldownInfo(slot, HOTBAR_CATEGORY_QUICKSLOT_WHEEL) <= 0
+        if ready and Add(GetString(SI_FURYSHEALERTOOLSET_KEEP_POTION)) then
+            T.Paint(lines[n].name, T.GOLD)
+            lines[n].name:SetWidth(WIDTH - PAD * 2)
         end
     end
     -- Synergies you take: each one's 20 second wait, and how many times you took it this fight.

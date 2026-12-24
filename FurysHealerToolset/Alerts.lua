@@ -110,6 +110,34 @@ end
 
 local LEVEL_COLOR = { bad = "BAD", warn = "WARN", info = "BLUE", note = "VIOLET" }
 
+-- A living member in range whose health is under their limit.
+local function AddLow(out, sv, tag, isSelf)
+    local cur, max = GetUnitPower(tag, POWERTYPE_HEALTH)
+    local share = max > 0 and cur / max or 1
+    local limit = (isSelf and sv.lowSelf) or (HT.IsTank(tag) and sv.lowTank) or sv.lowOther
+    if share * 100 >= limit then return end
+    local who = isSelf and GetString(SI_FURYSHEALERTOOLSET_YOU) or HT.Who(tag)
+    if not isSelf and HT.IsTank(tag) then who = string.format(GetString(SI_FURYSHEALERTOOLSET_WHO_TANK), who) end
+    out[#out + 1] = { text = string.format(GetString(SI_FURYSHEALERTOOLSET_AT_HEALTH), who, zo_round(share * 100)),
+        tag = GetString(SI_FURYSHEALERTOOLSET_TAG_LOW_HEALTH), level = "bad",
+        order = 2 + (isSelf and 0 or HT.IsTank(tag) and 0.3 or 0.6) + share / 10 }
+end
+
+-- A living member in range who carries something you can cleanse.
+local function AddCleanse(out, tag, isSelf, readCleanse)
+    if readCleanse then cleanseCache[tag] = Harmful(tag) end
+    local list = cleanseCache[tag]
+    if not (list and list[1]) then return end
+    local text = isSelf and string.format(GetString(SI_FURYSHEALERTOOLSET_YOU_HAVE), list[1])
+        or string.format(GetString(SI_FURYSHEALERTOOLSET_WHO_HAS), HT.Who(tag), list[1])
+    out[#out + 1] = { text = text, tag = GetString(SI_FURYSHEALERTOOLSET_TAG_CLEANSE),
+        level = "info", order = 3 }
+    if HT.Debug() and not seenDebug[list[1]] then
+        seenDebug[list[1]] = true
+        HT.Msg(string.format(GetString(SI_FURYSHEALERTOOLSET_DEBUG_CLEANSE), list[1]))
+    end
+end
+
 local function Collect(now, inCombat)
     local sv = SV()
     local out = {}
@@ -126,42 +154,17 @@ local function Collect(now, inCombat)
     local outOfRange = 0
     for _, tag in ipairs(tags) do
         local isSelf = tag == "player" or AreUnitsEqual(tag, "player")
-        if DoesUnitExist(tag) and IsUnitOnline(tag) then
-            if IsUnitDead(tag) then
-                if sv.alertDead and not isSelf then
-                    out[#out + 1] = { text = string.format(GetString(SI_FURYSHEALERTOOLSET_IS_DEAD), HT.Who(tag)),
-                        tag = GetString(SI_FURYSHEALERTOOLSET_TAG_DEAD), level = "bad", order = 4 }
-                end
-            else
-                local inRange = isSelf or IsUnitInGroupSupportRange(tag)
-                if not inRange then outOfRange = outOfRange + 1 end
-                if sv.alertLow and inCombat and inRange then
-                    local cur, max = GetUnitPower(tag, POWERTYPE_HEALTH)
-                    local share = max > 0 and cur / max or 1
-                    local limit = (isSelf and sv.lowSelf) or (HT.IsTank(tag) and sv.lowTank) or sv.lowOther
-                    if share * 100 < limit then
-                        local who = isSelf and GetString(SI_FURYSHEALERTOOLSET_YOU) or HT.Who(tag)
-                        if not isSelf and HT.IsTank(tag) then who = string.format(GetString(SI_FURYSHEALERTOOLSET_WHO_TANK), who) end
-                        out[#out + 1] = { text = string.format(GetString(SI_FURYSHEALERTOOLSET_AT_HEALTH), who, zo_round(share * 100)),
-                            tag = GetString(SI_FURYSHEALERTOOLSET_TAG_LOW_HEALTH), level = "bad",
-                            order = 2 + (isSelf and 0 or HT.IsTank(tag) and 0.3 or 0.6) + share / 10 }
-                    end
-                end
-                if sv.alertCleanse and inRange and (not sv.cleanseNeedSkill or (sk and sk.hasCleanse)) then
-                    if readCleanse then cleanseCache[tag] = Harmful(tag) end
-                    local list = cleanseCache[tag]
-                    if list and list[1] then
-                        local text = isSelf and string.format(GetString(SI_FURYSHEALERTOOLSET_YOU_HAVE), list[1])
-                            or string.format(GetString(SI_FURYSHEALERTOOLSET_WHO_HAS), HT.Who(tag), list[1])
-                        out[#out + 1] = { text = text, tag = GetString(SI_FURYSHEALERTOOLSET_TAG_CLEANSE),
-                            level = "info", order = 3 }
-                        if HT.Debug() and not seenDebug[list[1]] then
-                            seenDebug[list[1]] = true
-                            HT.Msg(string.format(GetString(SI_FURYSHEALERTOOLSET_DEBUG_CLEANSE), list[1]))
-                        end
-                    end
-                end
-            end
+        local here = DoesUnitExist(tag) and IsUnitOnline(tag)
+        local dead = here and IsUnitDead(tag)
+        if dead and sv.alertDead and not isSelf then
+            out[#out + 1] = { text = string.format(GetString(SI_FURYSHEALERTOOLSET_IS_DEAD), HT.Who(tag)),
+                tag = GetString(SI_FURYSHEALERTOOLSET_TAG_DEAD), level = "bad", order = 4 }
+        end
+        local inRange = here and not dead and (isSelf or IsUnitInGroupSupportRange(tag))
+        if here and not dead and not inRange then outOfRange = outOfRange + 1 end
+        if inRange and sv.alertLow and inCombat then AddLow(out, sv, tag, isSelf) end
+        if inRange and sv.alertCleanse and (not sv.cleanseNeedSkill or (sk and sk.hasCleanse)) then
+            AddCleanse(out, tag, isSelf, readCleanse)
         end
     end
     if sv.alertDry and inCombat and not IsUnitDead("player") then   -- dead is not dry
