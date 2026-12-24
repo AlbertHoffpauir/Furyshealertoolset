@@ -223,7 +223,9 @@ local function Tick()
         return
     end
     local at = now - run.startMs
-    if F ~= run.fight then return Fail(string.format(GetString(SI_FURYSHEALERTOOLSET_FAIL_FIGHT_ENDED), Clock(at))) end
+    if F ~= run.fight then
+        return Fail(string.format(GetString(SI_FURYSHEALERTOOLSET_FAIL_FIGHT_ENDED), Clock(at)))
+    end
     ShowHud(at)
     if at >= NEED_MS then Pass() end
 end
@@ -287,8 +289,12 @@ end
 -- Advice for the next run, from the card.
 local function WorkOn(card)
     local out = {}
-    if card.cpm < AIM_LOW then out[#out + 1] = string.format(GetString(SI_FURYSHEALERTOOLSET_WORK_CPM), zo_round(card.cpm), AIM_LOW, AIM_HIGH) end
-    if card.early > card.casts / 10 then out[#out + 1] = string.format(GetString(SI_FURYSHEALERTOOLSET_WORK_EARLY), card.early) end
+    if card.cpm < AIM_LOW then
+        out[#out + 1] = string.format(GetString(SI_FURYSHEALERTOOLSET_WORK_CPM), zo_round(card.cpm), AIM_LOW, AIM_HIGH)
+    end
+    if card.early > card.casts / 10 then
+        out[#out + 1] = string.format(GetString(SI_FURYSHEALERTOOLSET_WORK_EARLY), card.early)
+    end
     local need = (card.tier <= 1 and ADV_PCT) or EXP_PCT
     if card.tier < 3 then
         local close = {}
@@ -344,9 +350,15 @@ Pass = function()
     Stop()
     if tier == 0 then
         lastResult = { { text = GetString(SI_FURYSHEALERTOOLSET_NOT_PASSED), kind = "bad" } }
-        if not basic.cpm then lastResult[#lastResult + 1] = { text = string.format(GetString(SI_FURYSHEALERTOOLSET_NEED_CPM), zo_round(cpm), MIN_CPM) } end
-        if not basic.dry then lastResult[#lastResult + 1] = { text = GetString(SI_FURYSHEALERTOOLSET_NEED_DRY) } end
-        if not basic.hot then lastResult[#lastResult + 1] = { text = string.format(GetString(SI_FURYSHEALERTOOLSET_NEED_HOT), Pct(hot.pct)) } end
+        if not basic.cpm then
+            lastResult[#lastResult + 1] = { text = string.format(GetString(SI_FURYSHEALERTOOLSET_NEED_CPM), zo_round(cpm), MIN_CPM) }
+        end
+        if not basic.dry then
+            lastResult[#lastResult + 1] = { text = GetString(SI_FURYSHEALERTOOLSET_NEED_DRY) }
+        end
+        if not basic.hot then
+            lastResult[#lastResult + 1] = { text = string.format(GetString(SI_FURYSHEALERTOOLSET_NEED_HOT), Pct(hot.pct)) }
+        end
         Say(GetString(SI_FURYSHEALERTOOLSET_NOT_PASSED))
         T.Alert(GetString(SI_FURYSHEALERTOOLSET_NOT_PASSED), "warn", 5000, nil, true)
         Q.ShowTest()
@@ -429,7 +441,8 @@ local function FillCard()
         L.Add(string.format("%s   %s", e.name, Pct(e.pct)), e.pct >= EXP_PCT and "good" or (e.pct < ADV_PCT and "sub" or nil))
     end
     L.Add(GetString(SI_FURYSHEALERTOOLSET_SHOWN_NOT_GRADED), "title")
-    L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_CARD_HEALING), HT.Theme.Short(card.healing), HT.Theme.Short(card.hps), Pct(card.overPct)))
+    L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_CARD_HEALING), HT.Theme.Short(card.healing), HT.Theme.Short(card.hps),
+        Pct(card.overPct)))
     L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_EARLY_LINE), card.early))
     local work = WorkOn(card)
     if #work > 0 then
@@ -447,15 +460,19 @@ function Q.ShowCard(index)
         HT.Theme.Paint(cardWin:GetNamedChild("Title"), HT.Theme.GOLD)
         cardWin.copy = T.Button(NAME .. "CardCopy", cardWin, GetString(SI_LIBFURY_W_COPY_FOR_DISCORD), function()
             local card = SV().cards[shownCard]
-            if card then ShowText(GetString(SI_LIBFURY_W_COPY_FOR_DISCORD), GetString(SI_FURYSHEALERTOOLSET_COPY_HINT), DiscordText(card), true) end
+            if card then
+                ShowText(GetString(SI_LIBFURY_W_COPY_FOR_DISCORD), GetString(SI_FURYSHEALERTOOLSET_COPY_HINT), DiscordText(card), true)
+            end
         end, GetString(SI_FURYSHEALERTOOLSET_COPY_FOR_DISCORD_TIP))
         cardWin.copy:SetDimensions(180, 30)
         cardWin.copy:SetAnchor(BOTTOMLEFT, cardWin, BOTTOMLEFT, 20, -18)
-        cardWin.prev = T.Button(NAME .. "CardPrev", cardWin, GetString(SI_FURYSHEALERTOOLSET_OLDER), function() shownCard = shownCard + 1; FillCard() end,
+        cardWin.prev = T.Button(NAME .. "CardPrev", cardWin, GetString(SI_FURYSHEALERTOOLSET_OLDER),
+            function() shownCard = shownCard + 1; FillCard() end,
             GetString(SI_FURYSHEALERTOOLSET_OLDER_CARD_TIP))
         cardWin.prev:SetDimensions(100, 30)
         cardWin.prev:SetAnchor(LEFT, cardWin.copy, RIGHT, 8, 0)
-        cardWin.next = T.Button(NAME .. "CardNext", cardWin, GetString(SI_FURYSHEALERTOOLSET_NEWER), function() shownCard = shownCard - 1; FillCard() end,
+        cardWin.next = T.Button(NAME .. "CardNext", cardWin, GetString(SI_FURYSHEALERTOOLSET_NEWER),
+            function() shownCard = shownCard - 1; FillCard() end,
             GetString(SI_FURYSHEALERTOOLSET_NEWER_CARD_TIP))
         cardWin.next:SetDimensions(100, 30)
         cardWin.next:SetAnchor(LEFT, cardWin.prev, RIGHT, 8, 0)

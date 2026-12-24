@@ -112,7 +112,8 @@ local NUMBERS = { STAT_MAGICKA_MAX, STAT_MAGICKA_REGEN_COMBAT, STAT_SPELL_POWER,
 
 -- More facts (information only): your mundus stone's number with your Divines armor pieces.
 -- The stone's own number comes from its text; each Divines piece adds the percent in its trait text.
-local ARMOR_SLOTS = { EQUIP_SLOT_HEAD, EQUIP_SLOT_SHOULDERS, EQUIP_SLOT_CHEST, EQUIP_SLOT_HAND, EQUIP_SLOT_WAIST, EQUIP_SLOT_LEGS, EQUIP_SLOT_FEET }
+local ARMOR_SLOTS = { EQUIP_SLOT_HEAD, EQUIP_SLOT_SHOULDERS, EQUIP_SLOT_CHEST, EQUIP_SLOT_HAND, EQUIP_SLOT_WAIST, EQUIP_SLOT_LEGS,
+    EQUIP_SLOT_FEET }
 
 -- The first number in a text, with its % sign if it has one. The text is put into English number form
 -- first (LibFury.English), so "9,1 %" on a German, French, Spanish or Russian client reads as 9.1 and
@@ -202,7 +203,8 @@ local function DrawChampion(L, kindsOf)
         local discipline = GetRequiredChampionDisciplineIdForSlot(slot, HOTBAR_CATEGORY_CHAMPION)
         local tree = trees[discipline]
         if not tree then
-            tree = { name = zo_strformat(SI_CHAMPION_CONSTELLATION_NAME_FORMAT, GetChampionDisciplineName(discipline)), slots = 0, filled = 0 }
+            tree = { name = zo_strformat(SI_CHAMPION_CONSTELLATION_NAME_FORMAT, GetChampionDisciplineName(discipline)), slots = 0,
+                filled = 0 }
             trees[discipline] = tree
             treeOrder[#treeOrder + 1] = tree
         end
@@ -259,7 +261,9 @@ local function DrawGear(L)
         local link = GetItemLink(BAG_WORN, slot)
         if link ~= "" then
             total = total + 1
-            if GetItemLinkFunctionalQuality(link) < ITEM_FUNCTIONAL_QUALITY_LEGENDARY then notGold = notGold + 1 end
+            if GetItemLinkFunctionalQuality(link) < ITEM_FUNCTIONAL_QUALITY_LEGENDARY then
+                notGold = notGold + 1
+            end
             if capped and GetItemLinkRequiredChampionPoints(link) < cap then under = under + 1 end
             local _, header = GetItemLinkEnchantInfo(link)
             if not header or header == "" then noEnchant = noEnchant + 1 end
@@ -277,7 +281,9 @@ local function DrawGear(L)
             L.Add(string.format(GetString(l[2]), l[1], total), "warn")
         end
     end
-    if not any then L.Add(CHECK .. string.format(GetString(SI_FURYSHEALERTOOLSET_GEAR_GOOD), total), "good") end
+    if not any then
+        L.Add(CHECK .. string.format(GetString(SI_FURYSHEALERTOOLSET_GEAR_GOOD), total), "good")
+    end
 end
 
 local function Left(seconds)
@@ -299,7 +305,8 @@ local function DrawReady(L, slottedCount)
         end
     end
     if best then
-        L.Add(CHECK .. string.format(GetString(SI_FURYSHEALERTOOLSET_SETUP_FOOD), zo_strformat(SI_ABILITY_NAME, best), Left(bestLeft)), "good")
+        L.Add(CHECK .. string.format(GetString(SI_FURYSHEALERTOOLSET_SETUP_FOOD), zo_strformat(SI_ABILITY_NAME, best), Left(bestLeft)),
+            "good")
     else
         L.Add(GetString(SI_FURYSHEALERTOOLSET_SETUP_NO_FOOD), "warn")
     end
@@ -314,16 +321,22 @@ local function DrawReady(L, slottedCount)
     end
     local condition, charge = 100, 100
     for _, slot in ipairs(WORN) do
-        if DoesItemHaveDurability(BAG_WORN, slot) then condition = math.min(condition, GetItemCondition(BAG_WORN, slot)) end
+        if DoesItemHaveDurability(BAG_WORN, slot) then
+            condition = math.min(condition, GetItemCondition(BAG_WORN, slot))
+        end
         if IsItemChargeable(BAG_WORN, slot) then
             local charges, maxCharges = GetChargeInfoForItem(BAG_WORN, slot)
             if maxCharges > 0 then charge = math.min(charge, zo_round(charges / maxCharges * 100)) end
         end
     end
-    L.Add((condition >= 25 and CHECK or "") .. string.format(GetString(SI_FURYSHEALERTOOLSET_SETUP_CONDITION), condition), condition >= 25 and "good" or "warn")
-    L.Add((charge >= 10 and CHECK or "") .. string.format(GetString(SI_FURYSHEALERTOOLSET_SETUP_CHARGE), charge), charge >= 10 and "good" or "warn")
+    L.Add((condition >= 25 and CHECK or "") .. string.format(GetString(SI_FURYSHEALERTOOLSET_SETUP_CONDITION), condition), condition >= 25
+        and "good" or "warn")
+    L.Add((charge >= 10 and CHECK or "") .. string.format(GetString(SI_FURYSHEALERTOOLSET_SETUP_CHARGE), charge), charge >= 10 and "good"
+        or "warn")
     local empty = 12 - slottedCount
-    if empty > 0 then L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_SETUP_EMPTY_SLOTS), empty), "warn") end
+    if empty > 0 then
+        L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_SETUP_EMPTY_SLOTS), empty), "warn")
+    end
     local cp = 0
     for index = 1, GetNumChampionDisciplines() do cp = cp + GetNumUnspentChampionPoints(GetChampionDisciplineId(index)) end
     local unspent = {
@@ -349,7 +362,9 @@ end
 local function DrawSwap(L, sk, slotted)
     local facts = {}
     for _, f in ipairs(sk.oneBarSets or {}) do
-        facts[#facts + 1] = string.format(GetString(f.bar == "front" and SI_FURYSHEALERTOOLSET_SETUP_SET_FRONT or SI_FURYSHEALERTOOLSET_SETUP_SET_BACK), f.name)
+        facts[#facts + 1] = string.format(GetString(f.bar == "front" and SI_FURYSHEALERTOOLSET_SETUP_SET_FRONT
+                or SI_FURYSHEALERTOOLSET_SETUP_SET_BACK),
+            f.name)
     end
     local givers = {}   -- effect row -> the slotted skills that give it
     for id in pairs(slotted) do
@@ -366,7 +381,9 @@ local function DrawSwap(L, sk, slotted)
             -- Only when no skill on the other bar gives it too.
             if fresh and not OnOtherBar(givers, slotted, id, bars, row) then
                 done[row.key] = true
-                facts[#facts + 1] = string.format(GetString(bars.front and SI_FURYSHEALERTOOLSET_SETUP_EFFECT_FRONT or SI_FURYSHEALERTOOLSET_SETUP_EFFECT_BACK), row.name)
+                facts[#facts + 1] = string.format(GetString(bars.front and SI_FURYSHEALERTOOLSET_SETUP_EFFECT_FRONT
+                        or SI_FURYSHEALERTOOLSET_SETUP_EFFECT_BACK),
+                    row.name)
             end
         end
     end
@@ -400,7 +417,9 @@ local function DrawLookUp(L, order, sk)
     L.Add(GetString(SI_FURYSHEALERTOOLSET_LOOKUP_SUB), "sub")
     for _, id in ipairs(order) do
         local name = Name(id)
-        if name ~= "" then L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_LOOKUP_SKILL), name), nil, 2, SKILL_URL .. Slug(name)) end
+        if name ~= "" then
+            L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_LOOKUP_SKILL), name), nil, 2, SKILL_URL .. Slug(name))
+        end
     end
     local sets = {}
     for name in pairs(sk.setNames) do sets[#sets + 1] = name end

@@ -55,7 +55,8 @@ local function WhoByName(name)
     return name
 end
 
-local function OnBegin(_, _, isError, abilityName, _, _, _, sourceType, targetName, targetType, hitValue, _, _, _, _, targetUnitId, abilityId)
+local function OnBegin(_, _, isError, abilityName, _, _, _, sourceType, targetName, targetType, hitValue, _, _, _, _, targetUnitId,
+    abilityId)
     if isError or hitValue < SV().heavyMinMs or hitValue > HEAVY_MAX then return end
     if sourceType == COMBAT_UNIT_TYPE_PLAYER or sourceType == COMBAT_UNIT_TYPE_PLAYER_PET
         or sourceType == COMBAT_UNIT_TYPE_GROUP or sourceType == COMBAT_UNIT_TYPE_PLAYER_COMPANION then return end
@@ -117,7 +118,9 @@ local function AddLow(out, sv, tag, isSelf)
     local limit = (isSelf and sv.lowSelf) or (HT.IsTank(tag) and sv.lowTank) or sv.lowOther
     if share * 100 >= limit then return end
     local who = isSelf and GetString(SI_FURYSHEALERTOOLSET_YOU) or HT.Who(tag)
-    if not isSelf and HT.IsTank(tag) then who = string.format(GetString(SI_FURYSHEALERTOOLSET_WHO_TANK), who) end
+    if not isSelf and HT.IsTank(tag) then
+        who = string.format(GetString(SI_FURYSHEALERTOOLSET_WHO_TANK), who)
+    end
     out[#out + 1] = { text = string.format(GetString(SI_FURYSHEALERTOOLSET_AT_HEALTH), who, zo_round(share * 100)),
         tag = GetString(SI_FURYSHEALERTOOLSET_TAG_LOW_HEALTH), level = "bad",
         order = 2 + (isSelf and 0 or HT.IsTank(tag) and 0.3 or 0.6) + share / 10 }
@@ -168,7 +171,9 @@ local function Collect(now, inCombat)
         end
     end
     if sv.alertDry and inCombat and not IsUnitDead("player") then   -- dead is not dry
-        for _, p in ipairs({ { POWERTYPE_MAGICKA, SI_FURYSHEALERTOOLSET_MAGICKA_AT }, { POWERTYPE_STAMINA, SI_FURYSHEALERTOOLSET_STAMINA_AT } }) do
+        for _,
+                p in ipairs({ { POWERTYPE_MAGICKA, SI_FURYSHEALERTOOLSET_MAGICKA_AT },
+                    { POWERTYPE_STAMINA, SI_FURYSHEALERTOOLSET_STAMINA_AT } }) do
             local cur, max = GetUnitPower("player", p[1])
             if max > 0 and cur * 100 / max < sv.dryPct then
                 out[#out + 1] = { text = string.format(GetString(p[2]), zo_round(cur * 100 / max)),
@@ -246,7 +251,11 @@ local function Refresh()
         looping = false
         EVENT_MANAGER:UnregisterForUpdate(NAME)
     end
-    if b and not wantLoop then b.Show(false) elseif b then Update() end
+    if b and not wantLoop then
+        b.Show(false)
+    elseif b then
+        Update()
+    end
 end
 HT.OnRefresh(Refresh)
 

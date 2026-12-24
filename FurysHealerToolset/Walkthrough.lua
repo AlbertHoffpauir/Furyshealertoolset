@@ -219,7 +219,8 @@ function HT.ShowWalkthrough()
             title = GetString(SI_FURYSHEALERTOOLSET_WALK_TITLE), version = HT.version,
             -- MOVE_STEP (top of the file) is the place of StepMove here.
             steps = { StepWelcome(), StepWhere(), StepAlerts(), StepHeavy(), StepKeep(), StepOverheal(),
-                StepGrid(), StepDebuffs(), StepTrackers(), StepHorn(), StepSets(), StepSummary(), StepFacts(), StepMove(), StepTest(), StepDone() },
+                StepGrid(), StepDebuffs(), StepTrackers(), StepHorn(), StepSets(), StepSummary(), StepFacts(), StepMove(), StepTest(),
+                    StepDone() },
         })
     end
     walk:Show(1)

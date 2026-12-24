@@ -78,7 +78,11 @@ local function Has(tag)
     local has, ends = {}, {}
     for _, e in ipairs(LibFury.Fight.Buffs(tag)) do
         local name, ending, byMe = e.name, e.ending, e.byMe
-        if byMe then has[name] = "me" elseif not has[name] then has[name] = "other" end
+        if byMe then
+            has[name] = "me"
+        elseif not has[name] then
+            has[name] = "other"
+        end
         if not ends[name] or ending > ends[name] then ends[name] = ending end
     end
     return has, ends

@@ -6,7 +6,7 @@ local HT = FurysHealerToolset
 
 HT.name    = "FurysHealerToolset"
 HT.title   = "Fury's Healer Toolset"
-HT.version = "2026.12.23.07"
+HT.version = "2026.12.23.08"
 
 local defaults = {
     welcomed = false,
@@ -94,7 +94,8 @@ local defaults = {
     encounterLog = false,
     -- More facts (information only), one switch per line: fight summary lines, and xMundus in Setup check
     xBurst = false, xFirst = false, xOffBalance = false, xEnchant = false, xReach = false,
-    xSpike = false, xUlt = false, xBig = false, xStacks = false, xArmor = false, xMundus = false,       -- turn the game's encounter log on in group dungeons and trials
+    xSpike = false, xUlt = false, xBig = false, xStacks = false, xArmor = false,
+        xMundus = false,       -- turn the game's encounter log on in group dungeons and trials
     fights = {},                -- newest first, up to 10
 
     -- Test
@@ -283,7 +284,9 @@ function HT.Lines(win)
         if url and not label.furyLinkReady then
             label.furyLinkReady = true
             label:SetHandler("OnMouseUp", function(self, button, upInside)
-                if upInside and button == MOUSE_BUTTON_INDEX_LEFT and self.furyUrl then RequestOpenUnsafeURL(self.furyUrl) end
+                if upInside and button == MOUSE_BUTTON_INDEX_LEFT and self.furyUrl then
+                    RequestOpenUnsafeURL(self.furyUrl)
+                end
             end, "FurysHealerToolset_LookUp")
         end
         label:SetMouseEnabled(url ~= nil)
@@ -361,7 +364,9 @@ LibFury.Roles.Register("healer", {
     card = function()
         local me = GetDisplayName()
         for _, card in ipairs(HT.SV().cards) do
-            if card.account == me then return { tier = card.tier, time = card.time, code = card.code, verify = "/fheal verify" } end
+            if card.account == me then
+                return { tier = card.tier, time = card.time, code = card.code, verify = "/fheal verify" }
+            end
         end
     end,
     check = function(code, account) return HT.Test.CheckText(code, account) end,
@@ -380,7 +385,9 @@ end
 function HT.NoteFightEnded() hadFight = true end
 
 function HT.ResetPlaces()
-    for _, key in ipairs({ "alertsX", "alertsY", "keepX", "keepY", "gridX", "gridY", "resX", "resY", "debX", "debY", "setsX", "setsY", "trkX", "trkY" }) do
+    for _,
+            key in ipairs({ "alertsX", "alertsY", "keepX", "keepY", "gridX", "gridY", "resX", "resY", "debX", "debY", "setsX", "setsY",
+                "trkX", "trkY" }) do
         sv[key] = defaults[key]
     end
     HT.RefreshAll()
@@ -445,17 +452,21 @@ end
 -- Start here itself is the walkthrough in Walkthrough.lua.
 HT.START_SECTIONS = {
     { title = GetString(SI_FURYSHEALERTOOLSET_GUIDE_1_TITLE), lines = {
-        GetString(SI_FURYSHEALERTOOLSET_GUIDE_1_A), GetString(SI_FURYSHEALERTOOLSET_GUIDE_1_B), GetString(SI_FURYSHEALERTOOLSET_GUIDE_1_C) } },
+        GetString(SI_FURYSHEALERTOOLSET_GUIDE_1_A), GetString(SI_FURYSHEALERTOOLSET_GUIDE_1_B),
+            GetString(SI_FURYSHEALERTOOLSET_GUIDE_1_C) } },
     { title = GetString(SI_FURYSHEALERTOOLSET_GUIDE_2_TITLE), lines = {
-        GetString(SI_FURYSHEALERTOOLSET_GUIDE_2_A), GetString(SI_FURYSHEALERTOOLSET_GUIDE_2_B), GetString(SI_FURYSHEALERTOOLSET_GUIDE_2_C) } },
+        GetString(SI_FURYSHEALERTOOLSET_GUIDE_2_A), GetString(SI_FURYSHEALERTOOLSET_GUIDE_2_B),
+            GetString(SI_FURYSHEALERTOOLSET_GUIDE_2_C) } },
     { title = GetString(SI_FURYSHEALERTOOLSET_GUIDE_3_TITLE), lines = {
-        GetString(SI_FURYSHEALERTOOLSET_GUIDE_3_A), GetString(SI_FURYSHEALERTOOLSET_GUIDE_3_B), GetString(SI_FURYSHEALERTOOLSET_GUIDE_3_C) } },
+        GetString(SI_FURYSHEALERTOOLSET_GUIDE_3_A), GetString(SI_FURYSHEALERTOOLSET_GUIDE_3_B),
+            GetString(SI_FURYSHEALERTOOLSET_GUIDE_3_C) } },
     { title = GetString(SI_FURYSHEALERTOOLSET_GUIDE_4_TITLE), lines = {
         GetString(SI_FURYSHEALERTOOLSET_GUIDE_4_A), GetString(SI_FURYSHEALERTOOLSET_GUIDE_4_B) } },
     { title = GetString(SI_FURYSHEALERTOOLSET_GUIDE_5_TITLE), lines = {
         GetString(SI_FURYSHEALERTOOLSET_GUIDE_5_A) } },
     { title = GetString(SI_FURYSHEALERTOOLSET_GUIDE_6_TITLE), lines = {
-        GetString(SI_FURYSHEALERTOOLSET_GUIDE_6_A), GetString(SI_FURYSHEALERTOOLSET_GUIDE_6_B), GetString(SI_FURYSHEALERTOOLSET_GUIDE_6_C) } },
+        GetString(SI_FURYSHEALERTOOLSET_GUIDE_6_A), GetString(SI_FURYSHEALERTOOLSET_GUIDE_6_B),
+            GetString(SI_FURYSHEALERTOOLSET_GUIDE_6_C) } },
     { title = GetString(SI_FURYSHEALERTOOLSET_GUIDE_7_TITLE), lines = {
         GetString(SI_FURYSHEALERTOOLSET_GUIDE_7_A), GetString(SI_FURYSHEALERTOOLSET_GUIDE_7_B) } },
     { title = GetString(SI_FURYSHEALERTOOLSET_GUIDE_8_TITLE), lines = {
@@ -507,9 +518,13 @@ end
 -- Slash commands: /furyheal, and /fheal when no other addon has it.
 local function Help()
     HT.Msg(string.format(GetString(SI_LIBFURY_W_N_VN_COMMANDS_2), HT.title, HT.version))
-    for _, id in ipairs({ SI_FURYSHEALERTOOLSET_HELP_MAIN, SI_FURYSHEALERTOOLSET_HELP_GUIDE, SI_FURYSHEALERTOOLSET_HELP_PAGE, SI_FURYSHEALERTOOLSET_HELP_SETTINGS, SI_FURYSHEALERTOOLSET_HELP_FIGHT,
-        SI_FURYSHEALERTOOLSET_HELP_TEST, SI_FURYSHEALERTOOLSET_HELP_TRACKERS, SI_FURYSHEALERTOOLSET_HELP_CARD, SI_FURYSHEALERTOOLSET_HELP_VERIFY,
-        SI_FURYSHEALERTOOLSET_HELP_MOVE, SI_FURYSHEALERTOOLSET_HELP_SKILLS, SI_FURYSHEALERTOOLSET_HELP_IDS, SI_FURYSHEALERTOOLSET_HELP_DEBUG }) do
+    for _,
+            id in ipairs({ SI_FURYSHEALERTOOLSET_HELP_MAIN, SI_FURYSHEALERTOOLSET_HELP_GUIDE, SI_FURYSHEALERTOOLSET_HELP_PAGE,
+                SI_FURYSHEALERTOOLSET_HELP_SETTINGS, SI_FURYSHEALERTOOLSET_HELP_FIGHT,
+        SI_FURYSHEALERTOOLSET_HELP_TEST, SI_FURYSHEALERTOOLSET_HELP_TRACKERS, SI_FURYSHEALERTOOLSET_HELP_CARD,
+            SI_FURYSHEALERTOOLSET_HELP_VERIFY,
+        SI_FURYSHEALERTOOLSET_HELP_MOVE, SI_FURYSHEALERTOOLSET_HELP_SKILLS, SI_FURYSHEALERTOOLSET_HELP_IDS,
+            SI_FURYSHEALERTOOLSET_HELP_DEBUG }) do
         HT.Msg(GetString(id))
     end
 end

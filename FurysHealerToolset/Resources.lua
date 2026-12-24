@@ -66,7 +66,8 @@ local function Update()
             text = string.format(GetString(SI_FURYSHEALERTOOLSET_HORN_READY), zo_strformat(SI_ABILITY_NAME, GetAbilityName(sk.horn.id)))
             T.Paint(lines[n].name, T.GOLD)
         else
-            text = string.format(GetString(SI_FURYSHEALERTOOLSET_HORN_NOT_READY), zo_strformat(SI_ABILITY_NAME, GetAbilityName(sk.horn.id)), ult, hornCost)
+            text = string.format(GetString(SI_FURYSHEALERTOOLSET_HORN_NOT_READY), zo_strformat(SI_ABILITY_NAME, GetAbilityName(sk.horn.id)),
+                ult, hornCost)
             T.Paint(lines[n].name, T.SUB)
         end
         lines[n].name:SetText(text)

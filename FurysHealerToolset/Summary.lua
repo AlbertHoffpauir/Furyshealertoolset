@@ -76,7 +76,8 @@ local function Graph(L, f)
         chart:Rect(x, ya, math.min(8, box.x + box.w - x), 1, T.TEXT, 0.8)
         x = x + 14
     end
-    chart:Text(box.x + box.w, ya - 20, GetString(SI_FURYSHEALERTOOLSET_GRAPH_AVG), { color = T.SUB, align = "right", font = LibFury.FONT_14 })
+    chart:Text(box.x + box.w, ya - 20, GetString(SI_FURYSHEALERTOOLSET_GRAPH_AVG),
+        { color = T.SUB, align = "right", font = LibFury.FONT_14 })
     -- Deaths: a red line where each one fell.
     for _, d in ipairs(f.deaths or {}) do
         local dx = zo_round(box.x + math.min(1, d.at / math.max(f.ms, 1)) * box.w)
@@ -85,7 +86,8 @@ local function Graph(L, f)
     end
     -- Time along the bottom.
     for k = 0, 4 do
-        chart:Text(zo_round(box.x + box.w * k / 4), base + 6, Clock(f.ms * k / 4), { color = T.SUB, align = "center", font = LibFury.FONT_14 })
+        chart:Text(zo_round(box.x + box.w * k / 4), base + 6, Clock(f.ms * k / 4),
+            { color = T.SUB, align = "center", font = LibFury.FONT_14 })
     end
     L.Control(chart.control, 8)
     L.Add(GetString(SI_FURYSHEALERTOOLSET_GRAPH_NOTE), "sub")
@@ -147,7 +149,9 @@ function HT.Fights.Fill(L, given)
         -- Report: raw healing, activity, weaving, back bar.
         L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_REP_RAW), HT.Theme.Short(f.rawHps)))
         L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_REP_ACTIVE), Pct(f.active)))
-        if f.dips > 0 then L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_REP_DIPS), f.dips, Seconds(f.dipMs)), "warn") end
+        if f.dips > 0 then
+            L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_REP_DIPS), f.dips, Seconds(f.dipMs)), "warn")
+        end
         L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_REP_WOVEN), Pct(f.casts > 0 and f.woven / f.casts or 0)))
         L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_REP_BACK), Pct(f.back)))
         L.Add(GetString(SI_FURYSHEALERTOOLSET_REP_DEPENDS), "sub")
@@ -194,7 +198,9 @@ function HT.Fights.Fill(L, given)
                 parts[#parts + 1] = string.format(GetString(SI_FURYSHEALERTOOLSET_REP_MEMBER_BUFF), b.name, Pct(b.pct), Pct(b.mine))
             end
             L.Add(m.who .. ": " .. table.concat(parts, "; "), nil)
-            if m.far >= 0.2 then L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_REP_FAR), m.who, Pct(m.far)), "warn") end
+            if m.far >= 0.2 then
+                L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_REP_FAR), m.who, Pct(m.far)), "warn")
+            end
         end
     end
 
@@ -262,7 +268,9 @@ function HT.Fights.Fill(L, given)
                 L.Add(GetString(SI_FURYSHEALERTOOLSET_X_SPIKE_NONE))
             end
         end
-        if On("xUlt") then L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_X_ULT), tostring(zo_round(x.ultPm)), x.ults)) end
+        if On("xUlt") then
+            L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_X_ULT), tostring(zo_round(x.ultPm)), x.ults))
+        end
         if On("xBig") and x.bigN > 0 then
             for _, b in ipairs(x.big) do
                 L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_X_BIG), x.bigN, b.name, b.n))

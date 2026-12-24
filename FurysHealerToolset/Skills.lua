@@ -239,7 +239,9 @@ local function ReadPassives(sk)
         local mine = isActive or (isClassMastery and GetSkillLineClassId(SKILL_TYPE_CLASS, line) == classId)
         for index = 1, mine and GetNumSkillAbilities(SKILL_TYPE_CLASS, line) or 0 do
             local _, icon, _, passive, _, purchased = GetSkillAbilityInfo(SKILL_TYPE_CLASS, line, index)
-            if passive and purchased then ReadPassive(sk, GetSkillAbilityId(SKILL_TYPE_CLASS, line, index, false), icon) end
+            if passive and purchased then
+                ReadPassive(sk, GetSkillAbilityId(SKILL_TYPE_CLASS, line, index, false), icon)
+            end
         end
     end
 end
@@ -261,7 +263,9 @@ function S.Kinds(id)
     local k = { shield = shield }
     if heal then
         local dur = GetAbilityDuration(id, nil, "player") or 0
-        if dur <= 0 then dur = (ENGLISH and (Seconds(low, "over (%d+%.?%d*) second") or 0)) or AnySeconds(low) or 0 end
+        if dur <= 0 then
+            dur = (ENGLISH and (Seconds(low, "over (%d+%.?%d*) second") or 0)) or AnySeconds(low) or 0
+        end
         local overTime
         if ENGLISH then
             overTime = string.find(low, " over %d") or string.find(low, "every %d")
@@ -357,7 +361,8 @@ end
 
 -- Everything your bars and gear give right now.
 function S.Scan()
-    local sk = { rows = {}, byKey = {}, byAbility = {}, setNames = {}, worn = {}, wornById = {}, limits = {}, oneBarSets = {}, timedSets = {}, hasCleanse = false }
+    local sk = { rows = {}, byKey = {}, byAbility = {}, setNames = {}, worn = {}, wornById = {}, limits = {}, oneBarSets = {},
+        timedSets = {}, hasCleanse = false }
     for _, bar in ipairs(BARS) do
         for slot = LibFury.FIRST_SKILL_SLOT, LibFury.ULT_SLOT do
             local id = S.SlotAbility(slot, bar)
@@ -417,7 +422,9 @@ function S.Cast(sk, id, now)
     local early = false
     for _, row in ipairs(list) do
         if row.dur > 0 then
-            if (row.kind == "hot" or row.kind == "buff") and row.untilMs - now > row.dur / 3 then early = true end
+            if (row.kind == "hot" or row.kind == "buff") and row.untilMs - now > row.dur / 3 then
+                early = true
+            end
             row.untilMs = now + row.dur
         end
     end
@@ -437,7 +444,9 @@ function S.Up(sk, now, target)
     Mine("player", seen)
     if target then Mine(target, seen) end
     for name in pairs(seen) do
-        if sk.setNames[zo_strformat("<<1>>", name)] and not sk.byKey[name] then NewRow(sk, name, name, "set", 0, nil) end
+        if sk.setNames[zo_strformat("<<1>>", name)] and not sk.byKey[name] then
+            NewRow(sk, name, name, "set", 0, nil)
+        end
     end
     local up = {}
     for _, row in ipairs(sk.rows) do

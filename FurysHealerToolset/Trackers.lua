@@ -374,7 +374,9 @@ function TR.Fill(L)
     L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_TRK_COUNT), #list, MAX), "title")
     if #list == 0 then L.Add(GetString(SI_FURYSHEALERTOOLSET_TRK_NONE), "sub") end
     for i, t in ipairs(list) do
-        L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_TRK_ROW), (t.icon and t.icon ~= "") and (zo_iconFormat(t.icon, 20, 20) .. " ") or "", t.name, TR.SideName(t.side)), nil, i == 1 and 8 or 10)
+        L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_TRK_ROW), (t.icon and t.icon ~= "") and (zo_iconFormat(t.icon, 20, 20) .. " ")
+                or "", t.name, TR.SideName(t.side)),
+            nil, i == 1 and 8 or 10)
         L.Control(TrackerRow(win, i, t), 2)
     end
 
@@ -408,7 +410,9 @@ function TR.Fill(L)
     -- The rows: filter, search, sort.
     local shown = {}
     for _, e in ipairs(seen[view.side] or {}) do
-        if view.from == 0 or e.from == view.from or (e.from == 3 and view.from ~= 0) then shown[#shown + 1] = e end
+        if view.from == 0 or e.from == view.from or (e.from == 3 and view.from ~= 0) then
+            shown[#shown + 1] = e
+        end
     end
     shown = T.SearchRows(shown, view.search, function(e) return e.name end)
     local key, desc = view.sort, view.desc
@@ -432,13 +436,18 @@ function TR.Fill(L)
         local tracked = TR.Find(view.side, e.name) ~= nil
         row.check.furyEntry = e
         ZO_CheckButton_SetCheckState(row.check, tracked)
-        if full and not tracked then ZO_CheckButton_Disable(row.check) else ZO_CheckButton_Enable(row.check) end
+        if full and not tracked then
+            ZO_CheckButton_Disable(row.check)
+        else
+            ZO_CheckButton_Enable(row.check)
+        end
         row.icon:SetTexture(e.icon or "")
         row.icon:SetHidden(not e.icon or e.icon == "")
         row.cells[2]:SetText(e.name)
         row.cells[3]:SetText(GetString(FROM_TEXT[e.from] or FROM_TEXT[1]))
         row.cells[4]:SetText(Pct(e.pct))
-        row.cells[5]:SetText(e.gap and e.gap > 0 and string.format(GetString(SI_FURYSHEALERTOOLSET_SECONDS_SHORT), tostring(zo_round(e.gap / 1000))) or "-")
+        row.cells[5]:SetText(e.gap and e.gap > 0
+            and string.format(GetString(SI_FURYSHEALERTOOLSET_SECONDS_SHORT), tostring(zo_round(e.gap / 1000))) or "-")
         L.Control(row, 2)
     end
     if full then L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_TRK_FULL), MAX), "warn") end

@@ -1,5 +1,8 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.23.08
+- Code tidy only: long lines wrapped and crammed lines opened up. Line breaks only; the compiled code is the same. Nothing changes in game.
+
 ## 2026.12.23.07
 - Code cleanup, no change in behaviour: 20 deeply nested functions and 3 search loops were flattened into small named helpers (alerts, buff grid, keep-up box, trackers, fight facts, setup check, skill and set reading).
 

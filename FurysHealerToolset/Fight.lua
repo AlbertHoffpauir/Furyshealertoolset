@@ -71,7 +71,9 @@ function FI.Rows(fight, skills)
         local limit = not row.fromSkill and skills.limits[row.name] or nil
         if limit then share = math.min(1, share / (limit.dur / limit.cd)) end
         -- A class passive's effect that never showed this fight (it may only reach others) is left out.
-        if not (row.passive and share == 0) then list[#list + 1] = { key = row.key, name = row.name, kind = row.kind, pct = share, limited = limit ~= nil } end
+        if not (row.passive and share == 0) then
+            list[#list + 1] = { key = row.key, name = row.name, kind = row.kind, pct = share, limited = limit ~= nil }
+        end
     end
     table.sort(list, function(a, b)
         if a.pct ~= b.pct then return a.pct > b.pct end
@@ -229,7 +231,11 @@ local function SampleBuffs(m, tag, cols)
     local has = {}
     for _, e in ipairs(LibFury.Fight.Buffs(tag)) do
         local name, byMe = e.name, e.byMe
-        if byMe then has[name] = "me" elseif not has[name] then has[name] = "other" end
+        if byMe then
+            has[name] = "me"
+        elseif not has[name] then
+            has[name] = "other"
+        end
     end
     for _, col in ipairs(cols) do
         if has[col] then m.has[col] = (m.has[col] or 0) + 1 end
@@ -536,7 +542,9 @@ Extra = function(fight, skills, minutes)
         for n in pairs(st) do if n > most then most = n end end
         local parts = {}
         for n = 1, most >= 2 and most or 0 do
-            if st[n] then parts[#parts + 1] = { n = n, pct = fight.samples > 0 and st[n] / fight.samples or 0 } end
+            if st[n] then
+                parts[#parts + 1] = { n = n, pct = fight.samples > 0 and st[n] / fight.samples or 0 }
+            end
         end
         if most >= 2 then stacks[#stacks + 1] = { name = name, parts = parts } end
     end
@@ -601,7 +609,9 @@ local function Record(fight, skills, ms)
         bySkill[#bySkill + 1] = { name = name, share = total > 0 and raw / total or 0, casts = by and by.n or 0, gap = by and by.gap or 0 }
     end
     for name, by in pairs(fight.castBy) do
-        if not fight.rawBy[name] then bySkill[#bySkill + 1] = { name = name, share = 0, casts = by.n, gap = by.gap } end
+        if not fight.rawBy[name] then
+            bySkill[#bySkill + 1] = { name = name, share = 0, casts = by.n, gap = by.gap }
+        end
     end
     table.sort(bySkill, function(a, b)
         if a.share ~= b.share then return a.share > b.share end

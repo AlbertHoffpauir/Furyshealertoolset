@@ -135,7 +135,8 @@ local function Update()
         end
         table.sort(lapsed, function(a, c) return a.untilMs > c.untilMs end)
         for i = 1, math.min(2, #lapsed) do
-            if Add(string.format(GetString(SI_FURYSHEALERTOOLSET_KEEP_LAPSED), lapsed[i].name, math.floor((nowMs - lapsed[i].untilMs) / 1000))) then
+            if Add(string.format(GetString(SI_FURYSHEALERTOOLSET_KEEP_LAPSED), lapsed[i].name,
+                    math.floor((nowMs - lapsed[i].untilMs) / 1000))) then
                 T.Paint(lines[n].name, T.BAD)
                 lines[n].name:SetWidth(WIDTH - PAD * 2)
             end
