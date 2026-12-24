@@ -6,7 +6,7 @@ local HT = FurysHealerToolset
 
 HT.name    = "FurysHealerToolset"
 HT.title   = "Fury's Healer Toolset"
-HT.version = "2026.12.24.01"
+HT.version = "2026.12.24.02"
 
 local defaults = {
     welcomed = false,
@@ -160,28 +160,8 @@ function HT.Label(name, parent, size, color, align)
     return LibFury.RoleBox.Label(HT.Theme, name, parent, size, color, align)
 end
 
--- A bar: a dim back and a fill. bar.Set(share, color)
-function HT.Bar(name, parent, w, h)
-    local T = HT.Theme
-    local bar = {}
-    bar.back = T.Rect(name .. "Back", parent, T.STRIPE, DL_CONTROLS, 1)
-    bar.back:SetDimensions(w, h)
-    bar.fill = T.Rect(name .. "Fill", parent, T.GOOD, DL_CONTROLS, 2)
-    bar.fill:SetHeight(h)
-    bar.fill:SetAnchor(TOPLEFT, bar.back, TOPLEFT, 0, 0)
-    bar.w = w
-    function bar.Set(share, color)
-        share = zo_clamp(share or 0, 0, 1)
-        bar.fill:SetWidth(math.max(1, zo_round(bar.w * share)))
-        bar.fill:SetHidden(share <= 0)
-        if color then T.Paint(bar.fill, color) end
-    end
-    function bar.SetHidden(hidden)
-        bar.back:SetHidden(hidden)
-        bar.fill:SetHidden(hidden)
-    end
-    return bar
-end
+-- A bar: a dim back and a fill. bar.Set(share, color, aim); aim = a thin mark at that share.
+function HT.Bar(name, parent, w, h) return LibFury.RoleBox.Bar(HT.Theme, name, parent, w, h) end
 
 function HT.MakeBox(name, xKey, yKey, scaleKey)
     return LibFury.RoleBox.Frame(HT.Theme, name, HT.SV, xKey, yKey, scaleKey)
@@ -193,75 +173,9 @@ function HT.NewWindow(name, w, h, title, scroll)
     return LibFury.RoleBox.Window(HT.Theme, name, w, h, title, scroll)
 end
 
-function HT.ShowWindow(win)
-    if win:IsHidden() then SCENE_MANAGER:ShowTopLevel(win) end
-    HT.Theme.OnTop(win)
-end
+function HT.ShowWindow(win) LibFury.RoleBox.Show(HT.Theme, win) end
 
--- Lines in a window's scrolling body. kind: "title" (blue heading), "sub" (grey), "good", "bad",
--- or nil (plain).
-local LINE_LOOK = { title = "BLUE", sub = "SUB", good = "GOOD", bad = "BAD", warn = "WARN", link = "BLUE" }
-function HT.Lines(win)
-    local T = HT.Theme
-    local prefix = win:GetName() .. "Line"
-    local index, previous = 0, nil
-    local lines = {}
-    win.extras = win.extras or {}
-    win.lineRun = (win.lineRun or 0) + 1
-    lines.win = win
-    -- A control of your own (a row of buttons) as the next line.
-    function lines.Control(control, gap)
-        control:SetHidden(false)
-        control:ClearAnchors()
-        if previous then
-            control:SetAnchor(TOPLEFT, previous, BOTTOMLEFT, 0, gap or 8)
-        else
-            control:SetAnchor(TOPLEFT, win.child, TOPLEFT, 0, 0)
-        end
-        previous = control
-        win.extras[control] = index
-        control.furyLineRun = win.lineRun
-    end
-    -- url: the line is a link (Look it up): a click opens it after the game's own confirm.
-    function lines.Add(text, kind, gap, url)
-        index = index + 1
-        local label = WINDOW_MANAGER:GetControlByName(prefix .. index)
-            or WINDOW_MANAGER:CreateControl(prefix .. index, win.child, CT_LABEL)
-        label:SetWidth(win.lineWidth)
-        label:SetFont(kind == "title" and T.Font(T.FONT_SECTION) or T.Font(LibFury.FONT_18))
-        T.Paint(label, T[LINE_LOOK[url and "link" or kind] or "TEXT"])
-        label:SetText(text)
-        label.furyUrl = url
-        if url and not label.furyLinkReady then
-            label.furyLinkReady = true
-            label:SetHandler("OnMouseUp", function(self, button, upInside)
-                if upInside and button == MOUSE_BUTTON_INDEX_LEFT and self.furyUrl then
-                    RequestOpenUnsafeURL(self.furyUrl)
-                end
-            end, "FurysHealerToolset_LookUp")
-        end
-        label:SetMouseEnabled(url ~= nil)
-        label:SetHidden(false)
-        label:ClearAnchors()
-        if previous then
-            label:SetAnchor(TOPLEFT, previous, BOTTOMLEFT, 0, gap or (kind == "title" and 16 or 4))
-        else
-            label:SetAnchor(TOPLEFT, win.child, TOPLEFT, 0, 0)
-        end
-        previous = label
-    end
-    function lines.Done()
-        for control in pairs(win.extras) do
-            if control.furyLineRun ~= win.lineRun then control:SetHidden(true) end
-        end
-        for i = index + 1, win.lineCount do
-            local label = WINDOW_MANAGER:GetControlByName(prefix .. i)
-            if label then label:SetHidden(true) end
-        end
-        win.lineCount = math.max(win.lineCount, index)
-    end
-    return lines
-end
+function HT.Lines(win) return LibFury.RoleBox.Lines(HT.Theme, win) end
 
 -- Moving the boxes: the shared "Move my windows" screen of every Fury addon (LibFury).
 local REFRESH = {}   -- every box's refresh, filled by the box files

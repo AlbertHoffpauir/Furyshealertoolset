@@ -6,7 +6,6 @@
 
 local HT = FurysHealerToolset
 
-local NAME = "FurysHealerToolset_Summary"
 local shown = 1
 
 local Clock = LibFury.Clock

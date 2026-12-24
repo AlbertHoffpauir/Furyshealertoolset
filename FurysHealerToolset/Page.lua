@@ -107,8 +107,7 @@ local function FillOverview(L, line)
     L.Add(GetString(SI_FURYSHEALERTOOLSET_HEALER_TEST), "title")
     local card = sv.cards and sv.cards[1]
     if card then
-        local tiers = { GetString(SI_LIBFURY_W_BASIC), GetString(SI_LIBFURY_W_ADVANCED), GetString(SI_LIBFURY_W_EXPERT) }
-        L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_CARD_LEVEL), tiers[card.tier] or "", card.number or 0), "good")
+        HT.Test.AddLevel(L, card)
         L.Add(T.DateTime(card.time), "sub")
     else
         L.Add(GetString(SI_FURYSHEALERTOOLSET_PAGE_NO_CARD), "sub")

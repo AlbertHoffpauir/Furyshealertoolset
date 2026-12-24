@@ -1,5 +1,8 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.24.02
+- The Qualification test and its cards now run on the code Tank, Healer and DPS Toolset share in LibFury. Your cards and codes stay valid. The buttons under a card are in the same order in all three.
+
 ## 2026.12.24.01
 - The test card window can be made taller and the copy text window resized by dragging an edge; the size is remembered.
 

@@ -397,11 +397,6 @@ function S.Cached()
     return cache
 end
 
--- Wears at least `pieces` of the set `name`.
-function S.Wears(sk, name, pieces)
-    return (sk.worn[name] or 0) >= pieces
-end
-
 -- Wears at least `pieces` of the set with id `setId` (perfected pieces count too).
 function S.WearsSet(sk, setId, pieces)
     return (sk.wornById[setId] or 0) >= pieces
