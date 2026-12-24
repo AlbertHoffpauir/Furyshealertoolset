@@ -34,7 +34,6 @@ HT.defaults = {
     alertsHealerOnly = false,   -- only while your group role is Healer
     alertsCombatOnly = false, alertsStay = false,
     alertsScale = 100,
-    alertsX = 0, alertsY = -400,
 
     -- What you keep up
     keepOn = false,
@@ -44,7 +43,6 @@ HT.defaults = {
     keepLapse = false, keepCasting = false, keepPotion = false, keepSynTaken = false,
     ohVerve = false, ohCure = false, ohMaelstrom = false, ohOverflow = false,   -- overheal trackers
     keepScale = 100,
-    keepX = 740, keepY = 40,
 
     -- Group buffs
     gridOn = false,
@@ -53,21 +51,18 @@ HT.defaults = {
     gridCombatOnly = false, gridStay = false,
     gridOnlyMissing = false,   -- show only the members missing a buff (or out of range)
     gridScale = 100,
-    gridX = 740, gridY = -290,
 
     -- Enemy debuffs
     debOn = false,
     debHealerOnly = false,
     debCombatOnly = false, debStay = false,
     debScale = 100,
-    debX = -510, debY = -200,
 
     -- Set timers
     setsOn = false,
     setsCombatOnly = false, setsStay = false,
     setsHealerOnly = false,
     setsScale = 100,
-    setsX = -510, setsY = 0,
 
     -- Resources
     resOn = false,
