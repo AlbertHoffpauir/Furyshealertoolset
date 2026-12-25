@@ -6,7 +6,7 @@
 
 *Traduction automatique du README anglais. En cas de différence, l'original anglais fait foi. L'addon affiche ses textes dans la langue de votre client de jeu.*
 
-**Mention IA :** le code de cet addon a été écrit avec l'aide d'un assistant de programmation IA (Claude d'Anthropic), d'après mes plans et mes instructions. Je teste chaque version en jeu dans mes propres guildes avant sa sortie, et je la maintiens. Signalez tout problème dans les commentaires.
+**Mention IA :** Le code de cet addon a été écrit avec l'aide de l'IA, selon mes conceptions et mes directives. Je teste chaque version en jeu dans mes propres guildes avant sa sortie, et j'en assure la maintenance.
 
 **Ce qui a besoin de vous, ce que vous maintenez, qui a vos bonus et comment se sont passés vos combats. Au même endroit.**
 
@@ -25,7 +25,7 @@ Tout est désactivé au départ. Rien ne s'affiche tant que vous ne l'activez pa
 Il vous faut ces bibliothèques gratuites. Dans Minion, cherchez chacune et installez-la.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (version 43 ou plus récente). Elle crée la page des réglages.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.22 ou plus récente). Elle contient l'apparence, les fenêtres contextuelles et les fenêtres de réglages communes à tous les addons Fury.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.24.13 ou plus récent). Elle contient l'apparence, les pop-ups et les fenêtres de réglages que partagent tous les addons Fury.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 ou plus récente), par votan, Sharlikran et Dack. LibFury en a besoin.
 
 L'addon est fait pour le clavier et la souris. Il n'est ni conçu ni testé pour le mode manette.
@@ -47,43 +47,28 @@ Commencer ici est un guide dans sa propre fenêtre, une partie par étape. Chaqu
 - Rien ne s'active tout seul. Certains interrupteurs portent la mention **(conseillé)**, mais chacun reste désactivé tant que vous ne cliquez pas dessus.
 - Vous voulez le revoir ? Cliquez sur **Commencer ici** en haut de la fenêtre du Healer Toolset, ou tapez `/fheal start`.
 
-Les 15 étapes :
-
-1. **Bienvenue** : ce que fait l'addon.
-2. **Où en êtes-vous comme soigneur ?** : choisissez Débuts, Donjons ou Épreuves. Cela décide seulement quels interrupteurs portent la mention (conseillé).
-3. **Alertes** : le cadre des alertes, un interrupteur pour chaque alerte, et les seuils de santé.
-4. **Gros coups** : des avertissements quand un ennemi commence une longue incantation sur vous ou sur un membre du groupe, avec un son si vous le voulez.
-5. **Ce que vous maintenez** : le cadre et ses lignes.
-6. **Surplus de soins** : les quatre suivis de surplus de soins.
-7. **Bonus de groupe** : la grille et ses colonnes.
-8. **Malus sur les ennemis** : le boss et votre cible.
-9. **Cor** : votre Cor de guerre, et la Major Force de quelqu'un d'autre.
-10. **Minuteurs d'ensemble** : quand les ensembles que vous portez peuvent se redéclencher.
-11. **Combats** : garder vos combats, combats de boss seulement, et l'interrupteur du journal de rencontre.
-12. **Plus de faits (pour information)** : un interrupteur pour chaque ligne en plus.
-13. **Placez vos cadres** : **Déplacer mes cadres** et **Réinit. positions**.
-14. **Test de soigneur** : des boutons qui ouvrent le test et **Mes cartes**.
-15. **Vous êtes prêt** : quelles parties sont actives, et un bouton vers la page sur ce que fait chaque partie.
+Il y a une étape pour chaque cadre, puis vos combats, les faits supplémentaires, le placement de vos cadres, le test de soigneur, et les parties actives.
 
 ![Le guide Commencer ici](docs/images/start-here.png)
 
 ## Les trois paliers
 
-- **Débuts** : alertes, un avertissement des coups lourds sur vous, ce que vous maintenez (soins sur la durée en premier) avec un avertissement quand quelque chose tombe, le cor, et vos combats avec la revue des morts.
-- **Donjons** : tout cela, plus la grille des bonus de groupe, le cadre Malus sur les ennemis et votre rythme de lancement.
-- **Épreuves** : tout cela, plus les avertissements de coups lourds sur les membres du groupe, les minuteurs d'ensemble et un rappel de potion.
+- **Débuts** : alertes, ce que vous maintenez, ressources et cor, et vos combats avec la revue des morts.
+- **Donjons** : tout cela, plus les bonus de groupe, les malus sur les ennemis, votre rythme de lancement et la Battle Box.
+- **Épreuves** : tout cela, plus les minuteurs d'ensemble et vos propres suivis.
 
 Choisir un palier n'active rien. Cela marque seulement les interrupteurs de ce palier avec **(conseillé)** dans Commencer ici. Chaque interrupteur est votre propre clic, et ce que vous avez déjà activé reste tel quel.
 
 ## La fenêtre du Healer Toolset
 
-Tapez `/fheal`. Cela fonctionne tout de suite, sans rien activer. Cinq onglets. Rien n'y dit quelle compétence, quel ensemble ou quelle étoile de champion utiliser : ils montrent ce que fait votre propre build, et le chemin pour y arriver vous appartient.
+Tapez `/fheal`. Cela fonctionne tout de suite, sans rien activer. Six onglets. Rien n'y dit quelle compétence, quel ensemble ou quelle étoile de champion utiliser : ils montrent ce que fait votre propre build, et la manière d'y arriver vous appartient.
 
 - **Aperçu** : votre rôle et vos statistiques, ce que donnent vos barres, vos passifs de classe et votre équipement, les parties actives, votre dernier combat et votre dernière carte de soigneur.
-- **Vérification du build** : les types de soins sur vos barres (instantané, sur la durée, au sol, bouclier de dégâts, plusieurs joueurs, une seule cible), ce que votre build donne au groupe, les bonus de votre cadre Bonus de groupe que rien chez vous ne donne, vos chiffres, ce que vos étoiles de champion équipées font pour les soins de vos barres (vérifié et affiché, jamais recommandé, comme dans le Tank Toolset), si vous êtes prêt (nourriture, Pierre de Mundus, équipement, charge d'arme, emplacements vides, points non dépensés), et les bonus d'ensemble ou effets qui ne marchent que depuis une barre. **Copier en texte** pour demander conseil.
+- **Vérification du build** : les types de soins sur vos barres (instantané, sur la durée, au sol, bouclier de dégâts, plusieurs joueurs, une seule cible), ce que votre build donne au groupe, les bonus de votre cadre Bonus de groupe que rien chez vous ne donne, vos chiffres, ce que vos étoiles de champion équipées font pour les soins de vos barres (vérifié et affiché, jamais recommandé, comme dans le Tank Toolset), si vous êtes prêt (nourriture, Mundus, équipement, charge de l'arme, emplacements vides, points non dépensés), et les bonus d'ensemble ou effets qui ne marchent que depuis une barre. **Rechercher** (jeu en anglais) : cliquez sur une compétence équipée ou un ensemble porté pour ouvrir sa page sur ESO-Skillbook ou ESO-Sets, après confirmation du jeu. **Copier en texte** pour demander conseil.
 - **Votre équipement** (dans Vérification du build), en termes généraux seulement : combien de pièces peuvent encore être améliorées en or, sont sous votre niveau, ou n'ont pas d'enchantement ou pas de trait. Aucun ensemble n'est jamais nommé.
-- **Combats** : vos combats gardés, un à la fois, avec **Plus ancien** et **Plus récent** en bas.
+- **Combats** : vos combats gardés, choisis dans une liste. En haut, un **graphique des soins** : une barre par 5 secondes de soins bruts, les creux sous la moitié de votre moyenne en doré, les morts en lignes rouges. Pointez une barre pour voir son moment et la compétence qui a le plus soigné.
 - **Test** : le test de soigneur : ce qu'il lui faut, les niveaux, votre dernier résultat, **Lancer le test** et **Mes cartes**.
+- **Suivis** : vos propres suivis, choisis parmi les effets que le jeu a montrés dans votre dernier combat : sur vous, sur le groupe ou sur l'ennemi. Aucun identifiant à taper. Cochez un effet pour le suivre (jusqu'à 12) ; chaque suivi peut ne s'afficher que lorsqu'il manque, ne compter que les vôtres, jouer un son quand l'effet tombe, ou ne s'afficher qu'en combat. Chaque suivi peut aussi avoir un **déclencheur**, une compétence de vos barres ou un de vos effets du dernier combat (pour les passifs), avec ses propres secondes restantes. Ils s'affichent dans le cadre **Vos suivis** (secondes restantes, en doré sous 3 secondes, un x rouge quand l'effet manque, combien de membres du groupe ont un effet de groupe), et l'onglet Combats donne la durée active de chacun.
 - **Apprendre** : ce sur quoi les guides de soin sont d'accord (les résultats, avec l'endroit où l'addon montre chacun), le parcours de Débuts à Épreuves, et de courtes cartes Pourquoi derrière les chiffres.
 
 **Commencer ici** et l'engrenage des paramètres sont en haut de la fenêtre.
@@ -92,31 +77,37 @@ Tapez `/fheal`. Cela fonctionne tout de suite, sans rien activer. Cinq onglets. 
 
 ![L'onglet Apprendre](docs/images/learn.png)
 
-**Avec plusieurs boîtes à outils de rôle.** Si vous utilisez au moins deux des Tank, Healer et DPS Toolsets de Fury, une rangée d'onglets de rôle (Tank, Soigneur, DPS) se place au-dessus de la fenêtre et passe de l'un à l'autre. À côté, **Suivre mon rôle de groupe** fait suivre à chaque option « seulement quand je suis ... » le rôle choisi pour votre groupe.
-
-**Avec les autres boîtes à outils de rôle.** **Malus sur les ennemis** et **Minuteurs d'ensemble** sont les mêmes cadres dans chaque boîte à outils de rôle de Fury. Si plusieurs sont installées, chaque cadre n'apparaît qu'une fois, d'abord celui de la boîte de votre rôle de groupe. L'avertissement d'un coup lourd sur vous reste silencieux tant que l'avertissement de combat du Tank Toolset est actif. Les cartes obtenues dans plusieurs rôles partagent un seul code, lu par la commande de vérification de n'importe quelle boîte à outils de rôle. **Comparer l'équipement**, dans l'onglet de vérification, enregistre vos chiffres puis montre ce qui a monté ou baissé après un changement d'équipement.
+**Comparer l'équipement**, dans l'onglet Vérification du build, enregistre vos chiffres, puis montre ce qui a monté ou baissé après un changement d'équipement.
 
 ## Les cadres
 
-**Alertes.** Ce qui a besoin de vous maintenant, le plus urgent d'abord : coups lourds à venir, santé basse (vous, le tank, puis les autres), effets négatifs que vous pouvez purger, membres du groupe morts, ressources à sec, un bonus sur le point de tomber, et combien sont hors de portée de vos soins. Les avertissements de coups lourds nomment l'attaque et font un compte à rebours. Ils peuvent jouer un son ; choisissez le son du jeu et cliquez sur Tester pour l'entendre. Ils ne vous disent jamais quoi faire. Bloquer, esquiver ou sortir, c'est votre choix.
+Chaque cadre est désactivé jusqu'à ce que vous l'activiez. Les mêmes 13 cadres sont dans les Tank, Healer et DPS Toolset de Fury, et tous fonctionnent dans chaque rôle, même si vous n'avez qu'un seul des trois.
 
-**Ce que vous maintenez.** Combien de temps, pendant le combat, chaque chose que vous donnez était active : soins sur la durée, bonus pour le groupe, malus sur le boss, synergies et effets d'ensembles. Ils sont lus depuis vos barres, vos passifs de classe et votre équipement, il n'y a donc rien à configurer. Une synergie compte comme active pendant 20 secondes après chaque lancement, car chaque joueur peut prendre une synergie une fois toutes les 20 secondes. Les soins canalisés ne comptent pas comme soins sur la durée. Lignes au choix : un avertissement rouge quand une chose que vous maintenez est tombée, vos compétences par minute avec combien avaient une attaque légère avant elles, et une ligne dorée quand votre potion en raccourci est prête.
+- **Battle Box** : vos chiffres pour le combat en cours. Pour un tank : durée du combat, durée active de la provocation et du blocage, dégâts subis, plus gros coup, soins reçus, boucliers, coups bloqués, blocages manqués, vos moyennes de santé, vigueur et magie, **Avec la base seule** (les dégâts avec vos seules résistances), et Breach, Minor Vulnerability et Off Balance sur votre cible. Pour un soigneur : soins par seconde, les mêmes avec le surplus, et la part du surplus. Pour un DPS : DPS et DPS sur boss.
+- **Alertes** : de courtes lignes qui apparaissent quand quelque chose a besoin de vous et disparaissent toutes seules : santé basse, un membre du groupe mort, un bonus sur le point de tomber, un effet absent, ultime prêt, ressources presque à sec, potion prête, coups lourds sur vous ou votre groupe, une cible que personne n'a provoquée, votre provocation qui se termine, quelque chose à purger, qui est hors de portée de vos soins, et votre finisher.
+- **Alerte de cible** : une icône près du réticule tant qu'une des alertes choisies est vraie. Pour un tank, c'est un ennemi que personne n'a provoqué. Un ennemi provoqué par un autre tank n'affiche rien.
+- **Alerte de combat** : un grand mot au milieu de l'écran : les conseils de combat du jeu (bloquer, esquiver, interrompre, se libérer) ou n'importe laquelle des alertes. Les conseils ont besoin du réglage du jeu : Réglages > Combat > **Aide au combat** sur **Toujours**.
+- **Ce que vous maintenez** : une ligne pour tout ce qui dure sur vos barres, avec les secondes restantes. Soins sur la durée, bonus de groupe, malus sur le boss, effets d'ensemble, les synergies que vous donnez et celles que vous prenez, et quatre suivis de surplus de soins (Ink-Scribe's Verve, Spell Power Cure, Maligalig's Maelstrom, Enlivening Overflow).
+- **Malus sur les ennemis** : le boss et votre cible actuelle, avec les secondes restantes de chaque malus Major et Minor et des vôtres. Un « tombé » rouge est un de vos malus qui n'est pas dessus. Le jeu cache certains effets posés par d'autres joueurs, donc quelques lignes peuvent ne montrer que les vôtres.
+- **Minuteurs d'ensemble** : une ligne pour chaque ensemble porté dont le bonus a un temps de recharge : prêt, ou les secondes avant qu'il puisse se déclencher à nouveau. Hors du jeu en anglais, le temps de recharge ne peut pas être lu ; la ligne montre alors depuis combien de temps l'ensemble s'est déclenché.
+- **Bonus de groupe** : une ligne par membre du groupe, une colonne par bonus. Un chiffre vert vient de vous, bleu de quelqu'un d'autre, un x rouge manque, un - gris est hors de portée de vos soins. **Seulement ceux à qui il manque quelque chose** masque tous ceux qui sont couverts.
+- **Compteur** : vos résistances par rapport au plafond, santé maximale, résistance critique, atténuation et coût du blocage, quelle part d'un coup vous arrêtez, ce que devient un coup de 100 000, et votre régénération. Vert : au plafond ; jaune et rouge : des points gaspillés.
+- **Ressources et cor** : magie, vigueur, ultime, si votre Cor de guerre est prêt, et Major Force sur vous.
+- **Rythme** : compétences par minute, combien avaient une attaque légère avant elles, et la part du temps passée à lancer, chacun avec son objectif.
+- **Liste des provocations** : une ligne par ennemi avec le temps restant de sa provocation, le compteur de provocations et l'immunité. Elle clignote en rouge quand votre provocation est perdue et en orange quand elle n'a pas pris. Elle peut aussi clignoter en bleu quand un autre tank a pris l'ennemi, montrer les provocations des autres tanks, combien d'ennemis une provocation de zone prendrait maintenant, et jouer un son quand il reste 5 secondes à une provocation.
+- **Vos suivis** : les effets choisis dans l'onglet Suivis, avec les secondes restantes.
 
-Compteurs de soins en excès, chacun avec son propre interrupteur : Ink-Scribe's Verve (Arcaniste), Spell Power Cure, Maligalig's Maelstrom et Enlivening Overflow.
+**Choisissez ce qu'un cadre affiche.** Dans les réglages d'un cadre, **Lignes pour Soigneur** est une liste à cocher. Les lignes faites pour votre rôle viennent d'abord, puis celles des autres rôles. Un soigneur qui fait aussi des dégâts peut donc mettre le DPS dans la Battle Box, et un DPS qui tient des adds peut avoir la liste des provocations.
 
-**Bonus de groupe.** Une ligne par membre du groupe, une colonne par bonus, avec les secondes restantes. Un chiffre vert vient de vous, bleu de quelqu'un d'autre, un x rouge manque, un - gris est hors de portée de vos soins. **Seulement ceux à qui il manque quelque chose** masque tous ceux qui sont couverts. Choisissez les colonnes dans Commencer ici. Cela fonctionne dans toutes les zones.
+**Quand un cadre s'affiche.** Chaque cadre a les mêmes choix : **Seulement en combat**, seulement si votre rôle de groupe est Soigneur, et **Après un combat** : disparaître aussitôt, rester de 1 à 10 minutes, ou rester jusqu'à ce que vous le fermiez avec le petit X au-dessus (ou `/fheal close`).
 
-**Malus sur les ennemis.** Le boss et votre cible actuelle, chacun avec son nom : chaque malus majeur et mineur (Major et Minor) et chacun de vos malus avec les secondes restantes, en doré sous 3 secondes, et un x rouge pour un malus que vos barres donnent mais qui n'est pas dessus. Le jeu cache certains effets posés par d'autres joueurs, donc quelques lignes peuvent ne montrer que les vôtres.
+**Déplacer et redimensionner.** Cliquez sur **Déplacer mes cadres** (ou tapez `/fheal move`), faites glisser un cadre pour le déplacer, et tirez son coin pour changer sa taille. Cliquez sur **Terminé** ou appuyez sur Échap. **Réinit. positions** les remet tous à leur place.
 
-**Cor.** Avec un Cor de guerre sur la barre : s'il est prêt, et quand la Major Force de quelqu'un d'autre est déjà active. Pas de barres de Magie, de Vigueur ni d'Ultime, puisque le jeu les affiche déjà.
-
-**Minuteurs d'ensemble.** Une ligne pour chaque ensemble porté dont le bonus a un temps de recharge : prêt, ou les secondes avant qu'il puisse se déclencher à nouveau. Ce que vous portez décide de ce qui s'affiche. Sur un client de jeu non anglais, le temps de recharge ne peut pas être lu ; la ligne montre alors depuis combien de temps l'ensemble s'est déclenché.
-
-**Quand un cadre s'affiche.** Chaque cadre a les trois mêmes réglages : **Seulement en combat**, **Seulement si mon rôle de groupe est Soins** (pour rester discret quand vous faites des dégâts ou du tank), et **Après un combat** : le cadre disparaît aussitôt, reste affiché de 1 à 10 minutes pour que vous puissiez le lire, ou reste jusqu'à ce que vous le fermiez avec le petit X au-dessus (ou `/fheal close`).
+**Contour à la couleur de votre rôle.** Une lueur douce autour de vos cadres : bleu pour Tank, vert pour Soigneur, rouge pour DPS. Vous pouvez changer chaque couleur. Il est désactivé jusqu'à ce que vous l'activiez.
 
 ## Combats
 
-Cliquez sur l'onglet **Combats**, ou tapez `/fheal fights`. Activez d'abord **Garder les combats** (paramètres du Healer Toolset > Combats, ou l'étape Combats de Commencer ici). Vos 10 derniers combats : lancements par minute, relances trop tôt, soins effectués et soins en excès, soins bruts par seconde (soins en excès compris), temps actif, creux sous la moitié de votre moyenne, combien de compétences avaient une attaque légère avant elles, temps sur votre barre arrière, soins par compétence avec le plus long écart de chacune, vos bonus de groupe sur chaque joueur pendant le boss, ce que vous avez maintenu, les synergies que vous avez données et vos ressources (minimum, temps à sec, temps au maximum). Chaque chiffre dépend du combat : aucun n'est une note de passage.
+Cliquez sur l'onglet **Combats**, ou tapez `/fheal fights`. Activez d'abord **Garder les combats** (paramètres du Healer Toolset > Combats, ou l'étape Combats de Commencer ici). Vos 10 derniers combats, et jusqu'à 50 de plus que vous marquez avec **Garder**. **Nom** donne un nom à un combat, **Publier** met un court résumé dans votre zone de chat, **Supprimer** le retire. Ce que montre un combat : lancements par minute, relances trop tôt, soins effectués et surplus, soins bruts par seconde (surplus compris), temps actif, creux sous la moitié de votre moyenne, combien de compétences avaient une attaque légère avant elles, temps sur votre barre secondaire, soins par compétence avec le plus long intervalle de chacune, ce que vos boucliers ont absorbé et qui chaque bouclier a le plus souvent manqué, vos bonus de groupe sur chaque joueur pendant le boss, ce que vous avez maintenu, les synergies données, et vos ressources (minimum, temps à sec, temps au maximum). Chaque chiffre dépend du combat : aucun n'est une note de passage.
 
 **Plus de faits (pour information)** : un interrupteur par ligne, pour qui les veut : part des soins instantanés, quand chacun de vos effets est apparu après le pull, Déséquilibre sur l'ennemi, vos enchantements d'arme sur l'ennemi, cumuls de vos malus cumulables, l'armure retirée à l'ennemi par les malus et enchantements du groupe (un ennemi d'instance a 18 200), joueurs atteints par lancement de vos bonus de groupe, votre Magie quand la santé du groupe a chuté vite, ultime gagné et lancé, les effets de soins effectués sur vous lors de vos plus gros soins, et (dans Vérification du build) le chiffre de votre Pierre de Mundus avec vos pièces Divines. Rien de tout cela n'est noté ni compté dans le test de soigneur.
 
@@ -126,9 +117,9 @@ La revue des morts montre, pour chaque mort, les 5 dernières secondes de santé
 
 Les soins effectués sont affichés pour comparer vos propres combats. Ils ne sont jamais notés.
 
-Autres interrupteurs : **Combats de boss seulement**, **Combat gardé le plus court**, **Ouvrir le combat quand il se termine**, et **Seulement si mon rôle de groupe est Soins**.
+**Parties d'un combat** active ou désactive chaque partie, et ajoute les parties des autres rôles quand leur toolset est installé. Autres interrupteurs : **Combats de boss seulement**, le combat le plus court à garder, **Ouvrir le combat quand il se termine**, et **Seulement si mon rôle de groupe est Soigneur**.
 
-**Partagé entre les boîtes à outils.** Avec au moins deux boîtes à outils de rôle de Fury, chaque onglet Combats montre aussi ce que les autres ont enregistré sur le même combat, sous **Le même combat : <rôle>**. Les combats et les cartes retiennent aussi le build chargé dans Fury's Armory Toolset, affiché comme **Build Armory Toolset : <nom>**.
+Les combats et les cartes retiennent aussi le build chargé dans Fury's Armory Toolset, affiché comme **Build Armory Toolset : <nom>**.
 
 ## Le test de soigneur
 
@@ -146,21 +137,22 @@ Vos 10 cartes les plus récentes sont gardées sous **Mes cartes**. Le code rep�
 
 **Page 2 et Garder.** **Page 2** sur une carte montre tout ce que le combat de test a enregistré : incantations, morts, ce que vous avez maintenu, chaque compétence, chaque membre du groupe et les ressources. Les cartes obtenues avant 2026.12.21.13 n'ont pas de page 2. **Garder** conserve une carte : jusqu'à 5 cartes gardées restent en plus des 10 plus récentes. Une carte montre aussi le build Armory Toolset avec lequel elle a été obtenue.
 
-**Vos cartes dans chaque rôle.** Si une autre boîte à outils de rôle de Fury est installée, l'onglet Test liste la carte la plus récente de chaque rôle avec son niveau, sa date et sa commande de vérification.
+**Vos cartes dans chaque rôle.** Si une autre toolset de rôle de Fury est installée, l'onglet Test liste la carte la plus récente de chaque rôle avec son niveau, sa date et sa commande de vérification.
 
 ## Pareil dans chaque rôle
 
-Fury's Tank, Healer et DPS Toolset ont la même fenêtre, les mêmes onglets, les mêmes noms et les mêmes réglages : vous savez où regarder, quel que soit votre rôle.
-
-- **Battle Box** : vos chiffres pour le combat en cours. Tank : temps de provocation et de blocage, dégâts subis, soins reçus. Soigneur : soins par seconde et excès de soins. DPS : dégâts par seconde et dégâts sur le boss.
-- **Vos suivis** : choisissez des effets de votre dernier combat dans l'onglet **Suivis** : sur vous, sur le groupe ou sur l'ennemi. Chacun a sa ligne dans un cadre à part avec les secondes restantes, et son temps d'activité est dans l'onglet **Combats**. Jusqu'à 12 par rôle. Vous pouvez copier la liste d'un autre rôle.
+Les Tank, Healer et DPS Toolset de Fury ont la même fenêtre, les mêmes onglets, les mêmes cadres, les mêmes noms, les mêmes réglages et les mêmes cinq touches : vous savez où regarder, quoi que vous jouiez.
 
 Si deux ou trois d'entre eux sont installés :
 
 - Chaque toolset n'affiche ses cadres que lorsque vous jouez son rôle. **Suivre mon rôle de groupe** permet de désactiver cela.
+- Une rangée d'onglets de rôle (Tank, Soigneur, DPS) se place au-dessus de la fenêtre et passe de l'un à l'autre.
 - `/frole` ouvre le toolset du rôle que vous avez choisi. Les autres mots marchent aussi : `/frole fights`, `/frole setup`, etc.
-- **Tous les toolsets de rôle** est la première section des réglages. Chaque cadre et chaque option en commun y a une liste : cochez Tank, Soigneur ou DPS.
-- **Mêmes positions dans ces rôles** : les cadres que tous les rôles ont sont au même endroit dans les rôles cochés. Déplacez-en un et il se déplace aussi dans les autres.
+- Dans les réglages d'un cadre, **Afficher pour** choisit les rôles où il est actif, et il y a une liste **Lignes pour** pour chaque rôle.
+- **Tous les toolsets de rôle** est la première section de la page des réglages. Elle réunit tous les cadres et interrupteurs communs.
+- **Mêmes positions dans ces rôles** : un cadre a la même place et la même taille dans les rôles cochés. Déplacez-en un et il se déplace aussi dans les autres.
+- Chaque onglet **Combats** montre aussi ce que les autres ont enregistré sur le même combat. Avec **Parties d'un combat**, vous pouvez ajouter aux vôtres les parties des autres rôles, comme les feuilles DPS pour un soigneur.
+- Les suivis peuvent être copiés depuis un autre rôle. Les cartes obtenues dans plusieurs rôles partagent un même code de vérification.
 
 ## Commandes et touches
 
@@ -168,7 +160,9 @@ Si deux ou trois d'entre eux sont installés :
 - `/fheal start` ouvre Commencer ici.
 - `/fheal guide` ouvre une page sur ce que fait chaque partie.
 - `/fheal close` range les cadres qui restent affichés après un combat.
-- `/fheal fights` ouvre l'onglet Combats. `/fheal test` ouvre l'onglet Test. `/fheal card` montre votre dernière carte.
+- `/fheal fights` ouvre l'onglet Combats. `/fheal test` ouvre l'onglet Test. `/fheal card` montre votre dernière carte, `/fheal cards` liste vos cartes.
+- `/fheal overview`, `/fheal setup`, `/fheal trackers` et `/fheal learn` ouvrent les autres onglets.
+- `/frole` ouvre le toolset du rôle que vous avez choisi (si le Tank ou le DPS Toolset est aussi installé).
 - `/fheal settings` ouvre les paramètres. `/fheal options` fait la même chose.
 - `/fheal move` vous laisse faire glisser les cadres. Tapez-le de nouveau pour les verrouiller.
 - `/fheal verify CODE @account` vérifie la carte de quelqu'un.
@@ -177,7 +171,7 @@ Si deux ou trois d'entre eux sont installés :
 - `/fheal help` les liste toutes.
 - `/furyheal` fait la même chose, au cas où un autre addon utilise `/fheal`.
 
-**Touches :** appuyez sur Échap, cliquez sur **Commandes**, puis sur **Fury's Addons**. Sous **Fury's Healer Toolset**, vous pouvez définir des touches pour ouvrir la fenêtre, **Déplacer mes cadres**, et ouvrir le test de soigneur. Elles commencent sans touche.
+**Touches :** appuyez sur Échap, cliquez sur **Commandes**, puis sur **Fury's Addons**. Sous **Fury's Healer Toolset**, vous pouvez définir des touches pour la fenêtre, la page qui explique à quoi sert chaque partie, **Déplacer mes cadres**, le test, et le rangement des cadres après un combat. Elles commencent sans touche.
 
 ## Bon à savoir
 

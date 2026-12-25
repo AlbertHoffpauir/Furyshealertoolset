@@ -6,7 +6,7 @@
 
 *Maschinelle Übersetzung des englischen README. Bei Abweichungen gilt das englische Original. Das Addon zeigt seine Texte in der Sprache deines Spielclients.*
 
-**KI-Hinweis:** Der Code dieses Addons wurde mit Hilfe eines KI-Programmierassistenten (Claude von Anthropic) nach meinen Entwürfen und Anweisungen geschrieben. Ich teste jede Version im Spiel in meinen eigenen Gilden, bevor sie erscheint, und ich pflege sie. Bitte melde jedes Problem in den Kommentaren.
+**KI-Hinweis:** Der Code dieses Addons wurde mit Hilfe von KI nach meinen Entwürfen und Vorgaben geschrieben. Ich teste jede Version im Spiel in meinen eigenen Gilden, bevor sie erscheint, und ich pflege sie.
 
 **Was dich gerade braucht, was du aufrechterhältst, wer deine Verbesserungen hat und wie deine Kämpfe liefen. An einem Ort.**
 
@@ -25,7 +25,7 @@ Alles ist am Anfang ausgeschaltet. Nichts erscheint, bis du es einschaltest.
 Du brauchst diese kostenlosen Bibliotheken. Suche in Minion nach jeder einzelnen und installiere sie.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (Version 43 oder neuer). Sie erstellt die Einstellungsseite.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.22 oder neuer). Sie enthält den Look, die Pop-ups und Einstellungsfenster, die alle Fury-Addons teilen.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.24.13 oder neuer). Sie enthält den Look, die Pop-ups und die Einstellungsfenster, die alle Fury-Addons teilen.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 oder neuer), von votan, Sharlikran und Dack. LibFury braucht sie.
 
 Das Addon ist für Tastatur und Maus gemacht. Für den Gamepad-Modus ist es weder gebaut noch getestet.
@@ -47,43 +47,28 @@ Hier starten ist eine Anleitung in einem eigenen Fenster, ein Teil pro Schritt. 
 - Nichts schaltet sich von selbst ein. Manche Schalter tragen den Hinweis **(empfohlen)**, aber jeder bleibt aus, bis du ihn anklickst.
 - Willst du sie noch einmal? Klicke oben im Healer-Toolset-Fenster auf **Hier starten**, oder gib `/fheal start` ein.
 
-Die 15 Schritte:
-
-1. **Willkommen**: was das Addon macht.
-2. **Wo stehst du als Heiler?**: Wähle Einstieg, Verliese oder Prüfungen. Das entscheidet nur, welche Schalter den Hinweis (empfohlen) tragen.
-3. **Alarme**: die Alarm-Box, ein Schalter für jeden Alarm und die Lebensgrenzen.
-4. **Schwere Treffer**: Warnungen, wenn ein Gegner einen langen Zauber auf dich oder ein Gruppenmitglied beginnt, auf Wunsch mit Ton.
-5. **Was du aufrechterhältst**: die Box und ihre Zeilen.
-6. **Überheilung**: die vier Überheilungs-Zähler.
-7. **Gruppen-Verbesserungen**: das Raster und seine Spalten.
-8. **Beeinträchtigungen auf Gegnern**: der Boss und dein Ziel.
-9. **Horn**: dein Kriegshorn und Major Force von jemand anderem.
-10. **Set-Timer**: wann die Sets, die du trägst, wieder auslösen können.
-11. **Kämpfe**: Kämpfe behalten, nur Bosskämpfe und der Schalter für das Begegnungsprotokoll.
-12. **Weitere Fakten (nur zur Information)**: ein Schalter für jede zusätzliche Zeile.
-13. **Platziere deine Boxen**: **Meine Boxen verschieben** und **Positionen zurücksetzen**.
-14. **Heilertest**: Knöpfe, die den Test und **Meine Karten** öffnen.
-15. **Fertig eingerichtet**: welche Teile an sind, und ein Knopf zur Seite dazu, was jeder Teil macht.
+Es gibt einen Schritt für jede Box, dann deine Kämpfe, die weiteren Fakten, das Platzieren deiner Boxen, den Heilertest und welche Teile an sind.
 
 ![Die Anleitung Hier starten](docs/images/start-here.png)
 
 ## Die drei Stufen
 
-- **Einstieg**: Alarme, eine Warnung vor schweren Treffern auf dich, was du aufrechterhältst (zuerst Heilung über Zeit) mit einer Warnung, wenn etwas ausläuft, das Horn und deine Kämpfe mit dem Todesrückblick.
-- **Verliese**: all das, plus das Raster der Gruppen-Verbesserungen, die Box Beeinträchtigungen auf Gegnern und dein Wirkrhythmus.
-- **Prüfungen**: all das, plus Warnungen vor schweren Treffern auf Gruppenmitglieder, Set-Timer und eine Trank-Erinnerung.
+- **Einstieg**: Alarme, was du aufrechterhältst, Ressourcen und Horn, und deine Kämpfe mit dem Todesrückblick.
+- **Verliese**: all das, dazu Gruppen-Verbesserungen, Beeinträchtigungen auf Gegnern, dein Wirkrhythmus und die Battle Box.
+- **Prüfungen**: all das, dazu Set-Timer und deine eigenen Tracker.
 
 Eine Stufe zu wählen schaltet nichts ein. Sie markiert nur die Schalter dieser Stufe in Hier starten mit **(empfohlen)**. Jeden Schalter klickst du selbst an, und was du schon eingeschaltet hast, bleibt, wie es ist.
 
 ## Das Healer-Toolset-Fenster
 
-Gib `/fheal` ein. Das funktioniert sofort, auch wenn nichts eingeschaltet ist. Fünf Reiter. Nichts darin sagt dir, welche Fähigkeit, welches Set oder welchen Championstern du nehmen sollst: Sie zeigen, was dein eigener Aufbau tut, und wie du dorthin kommst, entscheidest du.
+Gib `/fheal` ein. Das funktioniert sofort, auch wenn nichts eingeschaltet ist. Sechs Reiter. Nichts darin sagt dir, welche Fertigkeit, welches Set oder welchen Championstern du nehmen sollst: Sie zeigen, was dein eigener Aufbau tut, und wie du dorthin kommst, entscheidest du.
 
 - **Übersicht**: deine Rolle und Werte, was deine Leisten, passiven Klassenfähigkeiten und deine Ausrüstung geben, welche Teile an sind, dein letzter Kampf und deine letzte Heilerkarte.
-- **Aufbau-Check**: die Arten von Heilung auf deinen Leisten (sofort, über Zeit, am Boden, Schadensschild, mehrere Spieler, ein Ziel), was dein Aufbau der Gruppe gibt, die Verbesserungen in deiner Box Gruppen-Verbesserungen, die nichts von dir gibt, deine Werte, was deine ausgerüsteten Championsterne für die Heilungen auf deinen Leisten tun (geprüft und gezeigt, nie empfohlen, wie im Tank Toolset), ob du bereit bist (Speise, Mundusstein, Ausrüstung, Waffenladung, leere Plätze, nicht verteilte Punkte) und Setboni oder Effekte, die nur von einer Leiste aus wirken. **Als Text kopieren**, um nach Rat zu fragen.
+- **Aufbau-Check**: die Arten von Heilung auf deinen Leisten (sofort, über Zeit, am Boden, Schadensschild, mehrere Spieler, ein Ziel), was dein Aufbau der Gruppe gibt, die Verbesserungen in deiner Box Gruppen-Verbesserungen, die nichts von dir gibt, deine Werte, was deine ausgerüsteten Championsterne für die Heilungen auf deinen Leisten tun (geprüft und gezeigt, nie empfohlen, wie im Tank Toolset), ob du bereit bist (Essen, Mundus, Ausrüstung, Waffenladung, leere Plätze, nicht ausgegebene Punkte), und Setboni oder Effekte, die nur von einer Leiste aus wirken. **Nachschlagen** (englisches Spiel): Klicke auf eine ausgerüstete Fertigkeit oder ein getragenes Set, um die Seite dazu auf ESO-Skillbook oder ESO-Sets zu öffnen, nachdem das Spiel gefragt hat. **Als Text kopieren**, um andere um Rat zu fragen.
 - **Deine Ausrüstung** (im Aufbau-Check), nur allgemein: wie viele Teile noch auf Gold aufgewertet werden können, unter deiner Stufe liegen oder keine Verzauberung oder keine Eigenschaft haben. Ein Set wird nie genannt.
-- **Kämpfe**: deine gespeicherten Kämpfe, einer nach dem anderen, mit **Älter** und **Neuer** unten.
+- **Kämpfe**: deine behaltenen Kämpfe, aus einer Liste gewählt. Oben ein **Heilungsdiagramm**: ein Balken pro 5 Sekunden roher Heilung, Einbrüche unter die Hälfte deines Durchschnitts in Gold, Tode als rote Linien. Zeige auf einen Balken, um seine Zeit und die Fertigkeit mit der meisten Heilung zu sehen.
 - **Test**: der Heilertest: was er braucht, die Stufen, dein letztes Ergebnis, **Test starten** und **Meine Karten**.
+- **Tracker**: deine eigenen Tracker, gewählt aus den Effekten, die das Spiel in deinem letzten Kampf gezeigt hat: auf dir, auf der Gruppe oder auf dem Gegner. Keine IDs zum Eintippen. Hake einen Effekt an, um ihn zu verfolgen (bis zu 12); jeder Tracker kann nur erscheinen, wenn der Effekt fehlt, nur deine eigenen zählen, einen Ton abspielen, wenn der Effekt ausläuft, oder nur im Kampf erscheinen. Jeder Tracker kann auch einen **Auslöser** haben, eine Fertigkeit auf deinen Leisten oder einen Effekt von dir aus deinem letzten Kampf (für passive Fähigkeiten), mit eigenen Restsekunden. Sie erscheinen in der Box **Deine Tracker** (Restsekunden, golden unter 3 Sekunden, ein rotes x, wenn der Effekt fehlt, und wie viele Gruppenmitglieder einen Gruppeneffekt haben), und der Reiter Kämpfe listet auf, wie lange jeder aktiv war.
 - **Lernen**: worin sich Heiler-Anleitungen einig sind (die Ergebnisse, jeweils mit der Stelle, an der das Addon sie zeigt), der Weg von Einstieg bis Prüfungen und kurze Warum-Karten hinter den Zahlen.
 
 **Hier starten** und das Zahnrad für die Einstellungen sind oben im Fenster.
@@ -92,31 +77,37 @@ Gib `/fheal` ein. Das funktioniert sofort, auch wenn nichts eingeschaltet ist. F
 
 ![Der Reiter Lernen](docs/images/learn.png)
 
-**Mit mehr als einem Rollen-Toolset.** Nutzt du zwei oder mehr von Furys Tank-, Heiler- und DPS-Toolset, sitzt über dem Fenster eine Reihe Rollen-Reiter (Tank, Heiler, DPS), die zwischen ihnen wechselt. Daneben sorgt **Meiner Gruppenrolle folgen** dafür, dass jeder Schalter "nur wenn ich ... bin" der Rolle folgt, die du für deine Gruppe gewählt hast.
-
-**Zusammen mit den anderen Rollen-Toolsets.** **Beeinträchtigungen auf Gegnern** und **Set-Timer** sind in jedem Rollen-Toolset von Fury dieselben Boxen. Sind mehrere installiert, erscheint jede Box nur einmal, zuerst aus dem Toolset deiner Gruppenrolle. Die Warnung vor einem schweren Treffer auf dich bleibt still, solange die Kampfwarnung des Tank Toolset an ist. Karten aus mehr als einer Rolle teilen sich einen Prüfcode, den der Prüfbefehl jedes Rollen-Toolsets liest. **Ausrüstung vergleichen** im Reiter Setup-Check speichert deine Werte und zeigt nach einem Ausrüstungswechsel, was gestiegen oder gesunken ist.
+**Ausrüstung vergleichen** im Reiter Aufbau-Check speichert deine Werte und zeigt dann, was nach einem Ausrüstungswechsel gestiegen oder gesunken ist.
 
 ## Die Boxen
 
-**Alarme.** Was dich gerade braucht, das Dringendste zuerst: kommende schwere Treffer, wenig Leben (du, der Tank, dann die anderen), negative Effekte, die du entfernen kannst, tote Gruppenmitglieder, Ressourcen am Ende, eine Verbesserung, die gleich ausläuft, und wie viele außerhalb deiner Heilreichweite sind. Warnungen vor schweren Treffern nennen den Angriff und zählen herunter. Sie können einen Ton abspielen; wähle den Spielton und klicke Test, um ihn zu hören. Sie sagen dir nie, was du tun sollst. Blocken, ausweichen oder rausgehen ist deine Entscheidung.
+Jede Box ist aus, bis du sie einschaltest. Dieselben 13 Boxen sind in Furys Tank, Healer und DPS Toolset, und alle funktionieren in jeder Rolle, auch wenn du nur eines der drei hast.
 
-**Was du aufrechterhältst.** Wie lange im Kampf alles aktiv war, was du gibst: Heilung über Zeit, Verbesserungen für die Gruppe, Beeinträchtigungen auf dem Boss, Synergien und Set-Effekte. Sie werden aus deinen Leisten, passiven Klassenfähigkeiten und deiner Ausrüstung gelesen, du musst also nichts einrichten. Eine Synergie zählt nach jedem Wirken 20 Sekunden lang als aktiv, weil jeder Spieler eine Synergie nur alle 20 Sekunden nehmen kann. Kanalisierte Heilungen zählen nicht als Heilung über Zeit. Zusätzliche Zeilen nach Wahl: eine rote Warnung, wenn etwas ausgelaufen ist, das du aufrechterhältst, deine Fähigkeiten pro Minute mit der Anzahl, vor der ein leichter Angriff kam, und eine goldene Zeile, wenn dein Trank im Schnellzugriff bereit ist.
+- **Battle Box**: deine Zahlen für den laufenden Kampf. Für einen Tank: Kampfzeit, Spott- und Block-Uptime, erlittener Schaden, größter Treffer, erhaltene Heilung, Schilde, geblockte Treffer, verpasste Blocks, dein durchschnittliches Leben, deine Ausdauer und Magicka, **Nur Resistenzen** (der Schaden nur mit deinen Resistenzen) sowie Breach, Minor Vulnerability und Off Balance auf deinem Ziel. Für einen Heiler: Heilung pro Sekunde, dasselbe mit Überheilung, und der Anteil der Überheilung. Für einen Schadensausteiler: DPS und Boss-DPS.
+- **Alarme**: kurze Zeilen, die erscheinen, wenn dich etwas braucht, und von selbst verschwinden: wenig Leben, ein totes Gruppenmitglied, eine Verbesserung, die gleich ausläuft, ein Effekt, der fehlt, ultimative Fähigkeit bereit, Ressourcen fast leer, Trank bereit, schwere Treffer auf dich oder deine Gruppe, ein Ziel, das niemand verspottet hat, dein Spott, der ausläuft, etwas zum Reinigen, wer außerhalb deiner Heilreichweite ist, und dein Finisher.
+- **Zielwarnung**: ein Symbol am Fadenkreuz, solange einer der von dir gewählten Alarme zutrifft. Für einen Tank ist das ein Gegner, den niemand verspottet hat. Ein Gegner, den ein anderer Tank verspottet hat, zeigt nichts.
+- **Kampfwarnung**: ein großes Wort in der Bildschirmmitte: die eigenen Kampftipps des Spiels (Blocken, Ausweichen, Unterbrechen, Befreien) oder einer der Alarme. Die Tipps brauchen die Einstellung des Spiels: Einstellungen > Kampf > **Aktive Kampftipps** auf **Immer**.
+- **Was du aufrechterhältst**: eine Zeile für alles auf deinen Leisten, das anhält, mit den verbleibenden Sekunden. Heilung über Zeit, Gruppen-Verbesserungen, Beeinträchtigungen auf dem Boss, Set-Effekte, die Synergien, die du gibst und nimmst, und vier Überheilungs-Tracker (Ink-Scribe's Verve, Spell Power Cure, Maligalig's Maelstrom, Enlivening Overflow).
+- **Beeinträchtigungen auf Gegnern**: der Boss und dein aktuelles Ziel, mit den verbleibenden Sekunden jeder Major- und Minor-Beeinträchtigung und deiner eigenen. Ein rotes „aus“ ist eine Beeinträchtigung von dir, die nicht darauf liegt. Das Spiel verbirgt einige Effekte anderer Spieler, daher zeigen ein paar Zeilen vielleicht nur deine eigenen.
+- **Set-Timer**: eine Zeile für jedes Set, das du trägst und dessen Bonus eine Abklingzeit hat: bereit, oder die Sekunden, bis es wieder auslösen kann. Außerhalb des englischen Spiels lässt sich die Abklingzeit nicht lesen, daher zeigt die Zeile, wie lange das letzte Auslösen her ist.
+- **Gruppen-Verbesserungen**: eine Zeile pro Gruppenmitglied, eine Spalte pro Verbesserung. Eine grüne Zahl kommt von dir, blau von jemand anderem, ein rotes x fehlt, ein graues - ist außerhalb deiner Heilreichweite. **Nur wem etwas fehlt** blendet alle aus, die versorgt sind.
+- **Meter**: deine Resistenzen im Vergleich zum Cap, maximales Leben, kritische Resistenz, Block-Minderung und Blockkosten, wie viel eines Treffers du abfängst, was aus einem 100.000er-Treffer wird, und deine Regeneration. Grün ist am Cap, Gelb und Rot sind verschwendete Punkte.
+- **Ressourcen und Horn**: Magicka, Ausdauer, ultimative Fähigkeit, ob dein Kriegshorn bereit ist, und Major Force auf dir.
+- **Rhythmus**: Fertigkeiten pro Minute, vor wie vielen ein leichter Angriff kam, und der Anteil der Zeit, in der du gewirkt hast, jeweils mit dem Ziel.
+- **Spottliste**: eine Zeile pro Gegner mit der Restzeit seines Spotts, dem Spottzähler und der Immunität. Sie blinkt rot, wenn dein Spott verloren ist, und orange, wenn dein Spott nicht gewirkt hat. Sie kann auch blau blinken, wenn ein anderer Tank den Gegner übernommen hat, die Spotts anderer Tanks zeigen, wie viele Gegner ein Flächenspott jetzt nehmen würde, und einen Ton abspielen, wenn ein Spott noch 5 Sekunden hat.
+- **Deine Tracker**: die Effekte, die du im Reiter Tracker gewählt hast, mit den verbleibenden Sekunden.
 
-Überheilungs-Zähler, jeder mit eigenem Schalter: Ink-Scribe's Verve (Arkanist), Spell Power Cure, Maligalig's Maelstrom und Enlivening Overflow.
+**Wähle, was eine Box zeigt.** In den Einstellungen einer Box ist **Zeilen für Heiler** eine Liste zum Anhaken. Zuerst kommen die Zeilen für deine Rolle, dann die der anderen Rollen. So kann ein Heiler, der auch Schaden macht, DPS in die Battle Box legen, und ein Schadensausteiler, der Adds hält, kann die Spottliste haben.
 
-**Gruppen-Verbesserungen.** Eine Zeile pro Gruppenmitglied, eine Spalte pro Verbesserung, mit den verbleibenden Sekunden. Eine grüne Zahl kommt von dir, blau von jemand anderem, ein rotes x fehlt, ein graues - ist außerhalb deiner Heilreichweite. **Nur wem etwas fehlt** blendet alle aus, die versorgt sind. Wähle die Spalten in Hier starten. Es funktioniert in jedem Gebiet.
+**Wann eine Box erscheint.** Jede Box hat dieselben Möglichkeiten: **Nur im Kampf**, nur wenn deine Gruppenrolle Heiler ist, und **Nach einem Kampf**: sofort ausblenden, 1 bis 10 Minuten offen bleiben oder bleiben, bis du sie mit dem kleinen X darüber (oder `/fheal close`) schließt.
 
-**Beeinträchtigungen auf Gegnern.** Der Boss und dein aktuelles Ziel, jeweils mit Namen: jede größere und kleinere Beeinträchtigung (Major und Minor) und jede Beeinträchtigung von dir mit den verbleibenden Sekunden, golden unter 3 Sekunden, und ein rotes x für eine Beeinträchtigung, die deine Leisten geben, die aber nicht darauf liegt. Das Spiel verbirgt einige Effekte anderer Spieler, daher zeigen ein paar Zeilen vielleicht nur deine eigenen.
+**Verschieben und Größe.** Klicke auf **Meine Boxen verschieben** (oder gib `/fheal move` ein), ziehe eine Box, um sie zu verschieben, und ziehe an ihrer Ecke, um die Größe zu ändern. Klicke auf **Fertig** oder drücke Esc. **Positionen zurücksetzen** stellt alle zurück.
 
-**Horn.** Mit einem Kriegshorn auf der Leiste: ob es bereit ist und wann die Major Force von jemand anderem schon aktiv ist. Keine Leisten für Magicka, Ausdauer oder ultimative Fähigkeit, weil das Spiel sie schon zeigt.
-
-**Set-Timer.** Eine Zeile für jedes Set, das du trägst und dessen Bonus eine Abklingzeit hat: bereit, oder die Sekunden, bis es wieder auslösen kann. Was du trägst, entscheidet, was erscheint. In einem nicht englischen Spielclient lässt sich die Abklingzeit nicht lesen; dann zeigt die Zeile, wie lange das letzte Auslösen her ist.
-
-**Wann eine Box erscheint.** Jede Box hat dieselben drei Einstellungen: **Nur im Kampf**, **Nur wenn meine Gruppenrolle Heilung ist** (damit sie still bleibt, wenn du Schaden machst oder tankst) und **Nach einem Kampf**: Die Box verschwindet sofort, bleibt 1 bis 10 Minuten offen, damit du sie lesen kannst, oder bleibt, bis du sie mit dem kleinen X darüber (oder `/fheal close`) schließt.
+**Umriss in der Farbe deiner Rolle.** Ein sanftes Leuchten um deine Boxen: Blau für Tank, Grün für Heiler, Rot für DPS. Du kannst jede Farbe ändern. Es ist aus, bis du es einschaltest.
 
 ## Kämpfe
 
-Klicke auf den Reiter **Kämpfe**, oder gib `/fheal fights` ein. Schalte zuerst **Kämpfe behalten** ein (Healer-Toolset-Einstellungen > Kämpfe, oder der Schritt Kämpfe in Hier starten). Deine letzten 10 Kämpfe: Zauber pro Minute, zu frühe Neuwirkungen, gewirkte Heilung und Überheilung, rohe Heilung pro Sekunde (mit Überheilung), aktive Zeit, Einbrüche unter die Hälfte deines Durchschnitts, vor wie vielen Fähigkeiten ein leichter Angriff kam, Zeit auf deiner zweiten Leiste, Heilung nach Fähigkeit mit der längsten Lücke jeder Fähigkeit, deine Gruppen-Verbesserungen auf jedem Spieler während des Bosses, was du aufrechterhalten hast, die Synergien, die du gegeben hast, und deine Ressourcen (niedrigster Stand, Zeit leer, Zeit voll). Jede Zahl hängt vom Kampf ab: keine davon ist eine Bestehensgrenze.
+Klicke auf den Reiter **Kämpfe**, oder gib `/fheal fights` ein. Schalte zuerst **Kämpfe behalten** ein (Healer-Toolset-Einstellungen > Kämpfe, oder der Schritt Kämpfe in Hier starten). Deine letzten 10 Kämpfe und bis zu 50 weitere, die du mit **Behalten** markierst. **Name** gibt einem Kampf einen Namen, **Posten** setzt eine kurze Zusammenfassung in dein Chatfeld, **Löschen** entfernt ihn. Was ein Kampf zeigt: Zauber pro Minute, zu frühe Neuwirkungen, gewirkte Heilung und Überheilung, rohe Heilung pro Sekunde (mit Überheilung), aktive Zeit, Einbrüche unter die Hälfte deines Durchschnitts, vor wie vielen Fertigkeiten ein leichter Angriff kam, Zeit auf deiner hinteren Leiste, Heilung nach Fertigkeit mit der längsten Lücke jeder Fertigkeit, was deine Schilde absorbiert haben und wen jeder Schild am häufigsten verfehlt hat, deine Gruppen-Verbesserungen auf jedem Spieler während des Bosses, was du aufrechterhalten hast, die Synergien, die du gegeben hast, und deine Ressourcen (Tiefstwert, Zeit leer, Zeit voll). Jede Zahl hängt vom Kampf ab: Keine davon ist eine Bestehensgrenze.
 
 **Weitere Fakten (nur zur Information)**: ein Schalter pro Zeile, für Spieler, die sie wollen: Anteil der Sofortheilungen, wann jeder deiner Effekte nach dem Pull zuerst aktiv war, Aus dem Gleichgewicht auf dem Gegner, deine Waffenverzauberungen auf dem Gegner, Stapel deiner stapelnden Beeinträchtigungen, die Rüstung, die die Beeinträchtigungen und Verzauberungen der Gruppe dem Gegner nehmen (ein instanzierter Gegner hat 18.200), erreichte Spieler pro Wirken deiner Gruppen-Verbesserungen, deine Magicka, wenn das Gruppenleben schnell fiel, gewonnene und gewirkte ultimative Fähigkeit, die Effekte für verursachte Heilung auf dir bei deinen größten Heilungen und (im Aufbau-Check) die Zahl deines Mundussteins mit deinen Divines-Teilen. Nichts davon wird bewertet oder im Heilertest gezählt.
 
@@ -126,9 +117,9 @@ Der Todesrückblick zeigt für jeden Tod die letzten 5 Sekunden Leben dieses Spi
 
 Die gewirkte Heilung wird gezeigt, damit du deine eigenen Kämpfe vergleichen kannst. Sie wird nie bewertet.
 
-Weitere Schalter: **Nur Bosskämpfe**, **Kürzester behaltener Kampf**, **Den Kampf öffnen, wenn er endet** und **Nur wenn meine Gruppenrolle Heilung ist**.
+**Teile eines Kampfes** schaltet jeden Teil ein oder aus und fügt die Teile der anderen Rollen hinzu, wenn deren Toolset installiert ist. Weitere Schalter: **Nur Bosskämpfe**, der kürzeste Kampf, der behalten wird, **Den Kampf öffnen, wenn er endet** und **Nur wenn meine Gruppenrolle Heiler ist**.
 
-**Zwischen den Toolsets geteilt.** Mit zwei oder mehr Rollen-Toolsets von Fury zeigt jeder Reiter Kämpfe auch, was die anderen zum selben Kampf gespeichert haben, unter **Derselbe Kampf: <Rolle>**. Kämpfe und Karten merken sich außerdem den Build, den du in Furys Armory Toolset geladen hattest, angezeigt als **Armory-Toolset-Build: <Name>**.
+Kämpfe und Karten merken sich auch den Build, den du in Fury's Armory Toolset geladen hattest, angezeigt als **Armory-Toolset-Build: <Name>**.
 
 ## Der Heilertest
 
@@ -150,17 +141,18 @@ Deine 10 neuesten Karten bleiben unter **Meine Karten** erhalten. Der Code erken
 
 ## In jeder Rolle gleich
 
-Fury's Tank, Healer und DPS Toolset haben dasselbe Fenster, dieselben Reiter, dieselben Namen und dieselben Einstellungen. So weißt du immer, wo du nachsehen musst, egal was du spielst.
-
-- **Battle Box**: deine Zahlen für den laufenden Kampf. Tank: Spott- und Block-Zeit, erlittener Schaden, erhaltene Heilung. Heiler: Heilung pro Sekunde und Überheilung. DPS: Schaden pro Sekunde und Boss-Schaden.
-- **Deine Tracker**: Wähle im Reiter **Tracker** Effekte aus deinem letzten Kampf: auf dir, auf der Gruppe oder auf dem Gegner. Jeder bekommt eine Zeile in einer eigenen Box mit den Restsekunden, und wie lange er aktiv war, steht im Reiter **Kämpfe**. Bis zu 12 pro Rolle. Du kannst die Liste einer anderen Rolle kopieren.
+Furys Tank, Healer und DPS Toolset haben dasselbe Fenster, dieselben Reiter, dieselben Boxen, dieselben Namen, dieselben Einstellungen und dieselben fünf Tasten. So weißt du immer, wo du hinschauen musst, egal was du spielst.
 
 Wenn zwei oder mehr der drei installiert sind:
 
 - Jedes Toolset zeigt seine Boxen nur, solange du seine Rolle spielst. **Meiner Gruppenrolle folgen** schaltet das ab.
+- Eine Reihe von Rollen-Reitern (Tank, Heiler, DPS) sitzt über dem Fenster und wechselt zwischen ihnen.
 - `/frole` öffnet das Toolset der Rolle, die du gewählt hast. Die anderen Wörter gehen auch: `/frole fights`, `/frole setup` und so weiter.
-- **Alle Rollen-Toolsets** ist die erste Box auf der Einstellungsseite. Jede gemeinsame Box und jeder gemeinsame Schalter hat dort eine Liste: Hake Tank, Heiler oder DPS an.
-- **Gleiche Positionen in diesen Rollen**: Die Boxen, die jede Rolle hat, stehen in den angehakten Rollen am selben Platz. Verschiebst du eine, verschiebt sie sich auch in den anderen.
+- In den Einstellungen einer Box wählt **Anzeigen bei** die Rollen, in denen sie an ist, und für jede Rolle gibt es eine Liste **Zeilen für**.
+- **Alle Rollen-Toolsets** ist die erste Box auf der Einstellungsseite. Sie enthält alle gemeinsamen Boxen und Schalter an einem Ort.
+- **Gleiche Positionen in diesen Rollen**: Eine Box hat in den angehakten Rollen denselben Platz und dieselbe Größe. Verschiebst du eine, verschiebt sie sich auch in den anderen.
+- Jeder Reiter **Kämpfe** zeigt auch, was die anderen zum selben Kampf gespeichert haben. Mit **Teile eines Kampfes** kannst du die Teile der anderen Rollen zu deinen hinzufügen, zum Beispiel die DPS-Blätter bei einem Heiler.
+- Tracker lassen sich von einer anderen Rolle kopieren. Karten, die in mehr als einer Rolle verdient wurden, teilen sich einen Prüfcode.
 
 ## Befehle und Tasten
 
@@ -168,7 +160,9 @@ Wenn zwei oder mehr der drei installiert sind:
 - `/fheal start` öffnet Hier starten.
 - `/fheal guide` öffnet eine Seite dazu, was jeder Teil macht.
 - `/fheal close` räumt die Boxen weg, die nach einem Kampf offen bleiben.
-- `/fheal fights` öffnet den Reiter Kämpfe. `/fheal test` öffnet den Reiter Test. `/fheal card` zeigt deine letzte Karte.
+- `/fheal fights` öffnet den Reiter Kämpfe. `/fheal test` öffnet den Reiter Test. `/fheal card` zeigt deine letzte Karte, `/fheal cards` listet deine Karten auf.
+- `/fheal overview`, `/fheal setup`, `/fheal trackers` und `/fheal learn` öffnen die anderen Reiter.
+- `/frole` öffnet das Toolset der Rolle, die du gewählt hast (wenn auch das Tank oder DPS Toolset installiert ist).
 - `/fheal settings` öffnet die Einstellungen. `/fheal options` macht dasselbe.
 - `/fheal move` lässt dich die Boxen ziehen. Gib es noch einmal ein, um sie zu sperren.
 - `/fheal verify CODE @account` prüft die Karte von jemandem.
@@ -177,7 +171,7 @@ Wenn zwei oder mehr der drei installiert sind:
 - `/fheal help` listet alle auf.
 - `/furyheal` macht dasselbe, falls ein anderes Addon `/fheal` benutzt.
 
-**Tasten:** Drücke Esc, klicke auf **Steuerung**, dann auf **Fury's Addons**. Unter **Fury's Healer Toolset** kannst du Tasten für das Öffnen des Fensters, **Meine Boxen verschieben** und das Öffnen des Heilertests festlegen. Anfangs ist keine Taste belegt.
+**Tasten:** Drücke Esc, klicke auf **Steuerung**, dann auf **Fury's Addons**. Unter **Fury's Healer Toolset** kannst du Tasten für das Fenster, die Seite dazu, was jeder Teil macht, **Meine Boxen verschieben**, den Test und das Wegräumen der Boxen nach einem Kampf festlegen. Anfangs ist keine Taste belegt.
 
 ## Gut zu wissen
 
