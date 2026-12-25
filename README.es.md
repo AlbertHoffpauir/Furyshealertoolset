@@ -34,20 +34,29 @@ El addon está hecho para teclado y ratón. No está hecho ni probado para el mo
 
 1. Instala el addon y las bibliotecas, y luego inicia el juego.
 2. Escribe `/fheal` en el chat y pulsa Intro (o haz clic en el icono del Healer Toolset en el Command Center). Se abre la ventana del Healer Toolset. La primera vez sale antes una nota corta sobre la prueba alfa, y luego **Empieza aquí** se abre encima de la ventana: un recorrido en su propia ventana, una parte por paso, con los interruptores reales dentro.
-3. En **¿En qué punto estás como sanador?**, elige **Primeros pasos**, **Mazmorras** o **Pruebas**. No se activa nada. En los pasos siguientes, los interruptores de tu nivel llevan la marca **(recomendado)**, y tú haces clic en los que quieras.
-4. En **Coloca tus cuadros**, haz clic en **Mover mis cuadros** y arrastra cada cuadro adonde quieras. Haz clic en **Hecho** o pulsa Esc, y el recorrido vuelve.
+3. En **¿Dónde sanas?**, elige **Primeros pasos**, **Mazmorras** o **Pruebas**. No se activa nada. En los pasos siguientes, los interruptores de tu nivel llevan la marca **(recomendado)**, y tú haces clic en los que quieras.
+4. En **Mantén a tu grupo en marcha**, haz clic en **Verlos y colocarlos** y arrastra cada cuadro adonde quieras. Haz clic en **Hecho** o pulsa Esc, y el recorrido vuelve.
 5. Ve a curar algo.
 
 ## La guía «Empieza aquí»
 
-Empieza aquí es un recorrido en su propia ventana, una parte por paso. Cada interruptor que hay en él es el real: lo que ajustas ahí queda ajustado.
+Empieza aquí es una guía corta con los interruptores reales del addon. Lo que ajustas en la guía queda ajustado de verdad. Tiene 7 pasos y lleva unos 2 minutos.
 
 - Se abre solo la primera vez que abres la ventana del Healer Toolset.
-- **Atrás**, **Siguiente** y **Omitir** están abajo.
+- **Atrás**, **Siguiente** y **Saltar** están abajo. **Saltar** lleva al último paso. Haz clic en un punto para ir a cualquier paso.
 - Nada se activa solo. Algunos interruptores llevan la marca **(recomendado)**, pero cada uno sigue desactivado hasta que haces clic en él.
+- El último paso muestra qué está activado y qué no.
 - ¿Quieres verlo otra vez? Haz clic en **Empieza aquí** en la parte de arriba de la ventana del Healer Toolset, o escribe `/fheal start`.
 
-Hay un paso para cada cuadro, luego tus combates, los datos extra, la colocación de tus cuadros, el examen de sanador y qué partes están activadas.
+Los 7 pasos:
+
+1. **Te damos la bienvenida a Fury's Healer Toolset**: Sanar significa mantener vivos a tus amigos y hacerlos más fuertes. Este toolset te muestra qué tal va.
+2. **¿Dónde sanas?**: Elige lo que te encaja. Marca los mejores cuadros para ti con (recomendado).
+3. **Mantén a tu grupo en marcha**: Estos cuadros te dicen cuándo actuar. Míralos durante el combate.
+4. **Conoce tus números**: Estos cuadros son para un vistazo rápido. Muestran qué está activo y qué se acabó.
+5. **Repasa tus combates**: El toolset puede guardar cada combate. Después puedes ver qué salió bien y qué no.
+6. **Haz el examen de sanador**: ¿Quieres mostrar a un grupo que sabes sanar? Haz el examen y gana una tarjeta.
+7. **Todo listo**: Buen trabajo. Esto es lo que has activado.
 
 ![El recorrido Empieza aquí](docs/images/start-here.png)
 

@@ -32,20 +32,29 @@ The addon is made for keyboard and mouse. It is not built or tested for gamepad 
 
 1. Install the addon and the libraries, then start the game.
 2. Type `/fheal` in chat and press Enter (or click the Healer Toolset icon in the Command Center). The Healer Toolset window opens. The first time, a short Alpha test note comes first, then **Start here** opens over the window: a walkthrough in its own window, one part per step, with the real switches in it.
-3. On **Where are you as a healer?**, pick **Starting out**, **Dungeons** or **Trials**. Nothing turns on. In the steps after it, the switches for your step say **(suggested)**, and you click the ones you want.
-4. On **Place your boxes**, click **Move my boxes** and drag each box where you like it. Click **Done** or press Esc, and the walkthrough comes back.
+3. On **Where do you heal?**, pick **Starting out**, **Dungeons** or **Trials**. Nothing turns on. In the steps after it, the switches for your step say **(suggested)**, and you click the ones you want.
+4. On **Keep your group going**, click **See them and place them** and drag each box where you like it. Click **Done** or press Esc, and the walkthrough comes back.
 5. Go heal something.
 
 ## The Start here guide
 
-Start here is a walkthrough in its own window, one part per step. Every switch in it is the real one: what you set there is set.
+Start here is a short guide with the addon's real switches in it. What you set in the guide is really set. It has 7 steps and takes about 2 minutes.
 
 - It opens by itself the first time you open the Healer Toolset window.
-- **Back**, **Next** and **Skip** are at the bottom.
+- **Back**, **Next** and **Skip** are at the bottom. **Skip** goes to the last step. Click a dot to jump to any step.
 - Nothing turns on by itself. Some switches say **(suggested)**, but each one stays off until you click it.
+- The last step shows what is on and what is off.
 - Want it again? Click **Start here** at the top of the Healer Toolset window, or type `/fheal start`.
 
-There is one step for each box, then your fights, the extra facts, placing your boxes, the Healer test, and which parts are on.
+The 7 steps:
+
+1. **Welcome to Fury's Healer Toolset**: Healing means you keep your friends alive and make them stronger. This toolset shows you how well that is going.
+2. **Where do you heal?**: Pick the one that fits you. It marks the best boxes for you with (suggested).
+3. **Keep your group going**: These boxes tell you when to act. Look at them during the fight.
+4. **Know your numbers**: These boxes are for a quick look. They show what is up and what ran out.
+5. **Look back at your fights**: The toolset can save each fight. Later you can see what went well and what did not.
+6. **Take the healer test**: Want to show a group you can heal? Take the test and earn a card.
+7. **You're set**: Good work. Here is what you turned on.
 
 ![The Start here guide](docs/images/start-here.png)
 

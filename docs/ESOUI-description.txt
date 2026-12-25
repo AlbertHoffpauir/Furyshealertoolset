@@ -44,15 +44,24 @@ Healing in ESO means watching a lot of things at once. This addon puts what a he
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Everything else[/B][/COLOR][/FONT][/SIZE]
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/divider.png[/IMG]
 [B]The Start here guide[/B]
-[SPOILER]Start here is a walkthrough in its own window, one part per step. Every switch in it is the real one: what you set there is set.
+[SPOILER]Start here is a short guide with the addon's real switches in it. What you set in the guide is really set. It has 7 steps and takes about 2 minutes.
 [LIST]
 [*]It opens by itself the first time you open the Healer Toolset window.
-[*][B]Back[/B], [B]Next[/B] and [B]Skip[/B] are at the bottom.
+[*][B]Back[/B], [B]Next[/B] and [B]Skip[/B] are at the bottom. [B]Skip[/B] goes to the last step. Click a dot to jump to any step.
 [*]Nothing turns on by itself. Some switches say [B](suggested)[/B], but each one stays off until you click it.
+[*]The last step shows what is on and what is off.
 [*]Want it again? Click [B]Start here[/B] at the top of the Healer Toolset window, or type [FONT="Courier New"][B]/fheal start[/B][/FONT].
 [/LIST]
-
-There is one step for each box, then your fights, the extra facts, placing your boxes, the Healer test, and which parts are on.
+The 7 steps:
+[LIST=1]
+[*][B]Welcome to Fury's Healer Toolset[/B]: Healing means you keep your friends alive and make them stronger. This toolset shows you how well that is going.
+[*][B]Where do you heal?[/B]: Pick the one that fits you. It marks the best boxes for you with (suggested).
+[*][B]Keep your group going[/B]: These boxes tell you when to act. Look at them during the fight.
+[*][B]Know your numbers[/B]: These boxes are for a quick look. They show what is up and what ran out.
+[*][B]Look back at your fights[/B]: The toolset can save each fight. Later you can see what went well and what did not.
+[*][B]Take the healer test[/B]: Want to show a group you can heal? Take the test and earn a card.
+[*][B]You're set[/B]: Good work. Here is what you turned on.
+[/LIST]
 
 [CENTER][IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/start-here.png[/IMG]
 [SIZE="1"][I]The Start here guide[/I][/SIZE][/CENTER]

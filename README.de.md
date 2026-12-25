@@ -34,20 +34,29 @@ Das Addon ist für Tastatur und Maus gemacht. Für den Gamepad-Modus ist es wede
 
 1. Installiere das Addon und die Bibliotheken, dann starte das Spiel.
 2. Gib `/fheal` im Chat ein und drücke Enter (oder klicke auf das Healer-Toolset-Symbol im Command Center). Das Healer-Toolset-Fenster öffnet sich. Beim ersten Mal kommt zuerst ein kurzer Hinweis zum Alphatest, dann öffnet sich **Hier starten** über dem Fenster: eine Anleitung in einem eigenen Fenster, ein Teil pro Schritt, mit den echten Schaltern darin.
-3. Wähle bei **Wo stehst du als Heiler?** **Einstieg**, **Verliese** oder **Prüfungen**. Nichts wird eingeschaltet. In den folgenden Schritten tragen die Schalter deiner Stufe den Hinweis **(empfohlen)**, und du klickst die an, die du willst.
-4. Klicke bei **Platziere deine Boxen** auf **Meine Boxen verschieben** und ziehe jede Box dorthin, wo du sie haben willst. Klicke **Fertig** oder drücke Esc, dann kommt die Anleitung zurück.
+3. Wähle bei **Wo heilst du?** **Einstieg**, **Verliese** oder **Prüfungen**. Nichts wird eingeschaltet. In den folgenden Schritten tragen die Schalter deiner Stufe den Hinweis **(empfohlen)**, und du klickst die an, die du willst.
+4. Klicke bei **Halte deine Gruppe am Laufen** auf **Ansehen und platzieren** und ziehe jede Box dorthin, wo du sie haben willst. Klicke **Fertig** oder drücke Esc, dann kommt die Anleitung zurück.
 5. Heile etwas.
 
 ## Die Anleitung „Hier starten“
 
-Hier starten ist eine Anleitung in einem eigenen Fenster, ein Teil pro Schritt. Jeder Schalter darin ist der echte: Was du dort einstellst, ist eingestellt.
+Hier starten ist eine kurze Anleitung mit den echten Schaltern des Addons. Was du in der Anleitung einstellst, ist wirklich eingestellt. Sie hat 7 Schritte und dauert etwa 2 Minuten.
 
 - Sie öffnet sich von selbst, wenn du das Healer-Toolset-Fenster zum ersten Mal öffnest.
-- **Zurück**, **Weiter** und **Überspringen** stehen unten.
+- **Zurück**, **Weiter** und **Überspringen** sind unten. **Überspringen** führt zum letzten Schritt. Klicke einen Punkt an, um zu einem Schritt zu springen.
 - Nichts schaltet sich von selbst ein. Manche Schalter tragen den Hinweis **(empfohlen)**, aber jeder bleibt aus, bis du ihn anklickst.
+- Der letzte Schritt zeigt, was an und was aus ist.
 - Willst du sie noch einmal? Klicke oben im Healer-Toolset-Fenster auf **Hier starten**, oder gib `/fheal start` ein.
 
-Es gibt einen Schritt für jede Box, dann deine Kämpfe, die weiteren Fakten, das Platzieren deiner Boxen, den Heilertest und welche Teile an sind.
+Die 7 Schritte:
+
+1. **Willkommen beim Fury's Healer Toolset**: Heilen heißt: Du hältst deine Freunde am Leben und machst sie stärker. Dieses Toolset zeigt dir, wie gut das läuft.
+2. **Wo heilst du?**: Wähle, was zu dir passt. Die besten Boxen für dich bekommen dann den Zusatz (empfohlen).
+3. **Halte deine Gruppe am Laufen**: Diese Boxen sagen dir, wann du handeln musst. Schau im Kampf auf sie.
+4. **Kenne deine Zahlen**: Diese Boxen sind für einen schnellen Blick. Sie zeigen, was läuft und was ausgelaufen ist.
+5. **Auf deine Kämpfe zurückblicken**: Das Toolset kann jeden Kampf speichern. Später siehst du, was gut lief und was nicht.
+6. **Mach den Heilertest**: Willst du einer Gruppe zeigen, dass du heilen kannst? Mach den Test und verdiene dir eine Karte.
+7. **Alles bereit**: Gut gemacht. Das hast du eingeschaltet.
 
 ![Die Anleitung Hier starten](docs/images/start-here.png)
 

@@ -34,20 +34,29 @@ L'addon est fait pour le clavier et la souris. Il n'est ni conçu ni testé pour
 
 1. Installez l'addon et les bibliothèques, puis lancez le jeu.
 2. Tapez `/fheal` dans le chat et appuyez sur Entrée (ou cliquez sur l'icône du Healer Toolset dans le Command Center). La fenêtre du Healer Toolset s'ouvre. La première fois, une courte note sur le test alpha s'affiche d'abord, puis **Commencer ici** s'ouvre par-dessus la fenêtre : un guide dans sa propre fenêtre, une partie par étape, avec les vrais interrupteurs dedans.
-3. À **Où en êtes-vous comme soigneur ?**, choisissez **Débuts**, **Donjons** ou **Épreuves**. Rien ne s'active. Dans les étapes suivantes, les interrupteurs de votre palier portent la mention **(conseillé)**, et vous cliquez sur ceux que vous voulez.
-4. À **Placez vos cadres**, cliquez sur **Déplacer mes cadres** et faites glisser chaque cadre où vous voulez. Cliquez sur **Terminé** ou appuyez sur Échap, et le guide revient.
+3. À **Où soignez-vous ?**, choisissez **Débuts**, **Donjons** ou **Épreuves**. Rien ne s'active. Dans les étapes suivantes, les interrupteurs de votre palier portent la mention **(conseillé)**, et vous cliquez sur ceux que vous voulez.
+4. À **Gardez votre groupe en forme**, cliquez sur **Les voir et les placer** et faites glisser chaque cadre où vous voulez. Cliquez sur **Terminé** ou appuyez sur Échap, et le guide revient.
 5. Allez soigner quelque chose.
 
 ## Le guide « Commencer ici »
 
-Commencer ici est un guide dans sa propre fenêtre, une partie par étape. Chaque interrupteur qui s'y trouve est le vrai : ce que vous y réglez est réglé.
+Commencer ici est un petit guide avec les vrais interrupteurs de l'addon. Ce que vous réglez dans le guide est vraiment réglé. Il a 7 étapes et prend environ 2 minutes.
 
 - Il s'ouvre tout seul la première fois que vous ouvrez la fenêtre du Healer Toolset.
-- **Retour**, **Suivant** et **Passer** sont en bas.
+- **Retour**, **Suivant** et **Passer** sont en bas. **Passer** mène à la dernière étape. Cliquez sur un point pour aller à une étape.
 - Rien ne s'active tout seul. Certains interrupteurs portent la mention **(conseillé)**, mais chacun reste désactivé tant que vous ne cliquez pas dessus.
+- La dernière étape montre ce qui est activé et ce qui ne l'est pas.
 - Vous voulez le revoir ? Cliquez sur **Commencer ici** en haut de la fenêtre du Healer Toolset, ou tapez `/fheal start`.
 
-Il y a une étape pour chaque cadre, puis vos combats, les faits supplémentaires, le placement de vos cadres, le test de soigneur, et les parties actives.
+Les 7 étapes :
+
+1. **Bienvenue dans Fury's Healer Toolset** : Soigner, c'est garder vos amis en vie et les rendre plus forts. Ce toolset vous montre si ça marche bien.
+2. **Où soignez-vous ?** : Choisissez ce qui vous va. Les meilleurs cadres pour vous sont alors marqués (conseillé).
+3. **Gardez votre groupe en forme** : Ces cadres vous disent quand agir. Regardez-les pendant le combat.
+4. **Connaître vos chiffres** : Ces cadres servent à un coup d'œil rapide. Ils montrent ce qui est actif et ce qui est tombé.
+5. **Revoir vos combats** : Le toolset peut garder chaque combat. Plus tard, vous voyez ce qui a bien marché ou non.
+6. **Passez le test de soigneur** : Vous voulez montrer à un groupe que vous savez soigner ? Passez le test et gagnez une carte.
+7. **C'est prêt** : Bravo. Voici ce que vous avez activé.
 
 ![Le guide Commencer ici](docs/images/start-here.png)
 
