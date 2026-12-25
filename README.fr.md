@@ -58,7 +58,7 @@ Les 7 étapes :
 6. **Passez le test de soigneur** : Vous voulez montrer à un groupe que vous savez soigner ? Passez le test et gagnez une carte.
 7. **C'est prêt** : Bravo. Voici ce que vous avez activé.
 
-![Le guide Commencer ici](docs/images/start-here.png)
+![Le guide Commencer ici](docs/images/start-3.jpg)
 
 ## Les trois paliers
 

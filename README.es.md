@@ -58,7 +58,7 @@ Los 7 pasos:
 6. **Haz el examen de sanador**: ¿Quieres mostrar a un grupo que sabes sanar? Haz el examen y gana una tarjeta.
 7. **Todo listo**: Buen trabajo. Esto es lo que has activado.
 
-![El recorrido Empieza aquí](docs/images/start-here.png)
+![El recorrido Empieza aquí](docs/images/start-3.jpg)
 
 ## Los tres niveles
 

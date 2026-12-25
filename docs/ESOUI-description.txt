@@ -52,19 +52,21 @@ Healing in ESO means watching a lot of things at once. This addon puts what a he
 [*]The last step shows what is on and what is off.
 [*]Want it again? Click [B]Start here[/B] at the top of the Healer Toolset window, or type [FONT="Courier New"][B]/fheal start[/B][/FONT].
 [/LIST]
-The 7 steps:
-[LIST=1]
-[*][B]Welcome to Fury's Healer Toolset[/B]: Healing means you keep your friends alive and make them stronger. This toolset shows you how well that is going.
-[*][B]Where do you heal?[/B]: Pick the one that fits you. It marks the best boxes for you with (suggested).
-[*][B]Keep your group going[/B]: These boxes tell you when to act. Look at them during the fight.
-[*][B]Know your numbers[/B]: These boxes are for a quick look. They show what is up and what ran out.
-[*][B]Look back at your fights[/B]: The toolset can save each fight. Later you can see what went well and what did not.
-[*][B]Take the healer test[/B]: Want to show a group you can heal? Take the test and earn a card.
-[*][B]You're set[/B]: Good work. Here is what you turned on.
-[/LIST]
-
-[CENTER][IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/start-here.png[/IMG]
-[SIZE="1"][I]The Start here guide[/I][/SIZE][/CENTER]
+The 7 steps. The pictures are examples, with the suggested switches clicked on.
+[B]1. Welcome to Fury's Healer Toolset[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/start-1.jpg[/IMG]
+[B]2. Where do you heal?[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/start-2.jpg[/IMG]
+[B]3. Keep your group going[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/start-3.jpg[/IMG]
+[B]4. Know your numbers[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/start-4.jpg[/IMG]
+[B]5. Look back at your fights[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/start-5.jpg[/IMG]
+[B]6. Take the healer test[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/start-6.jpg[/IMG]
+[B]7. You're set[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/start-7.jpg[/IMG]
 
 [COLOR="#A08CFF"][B]The three steps[/B][/COLOR]
 [LIST]

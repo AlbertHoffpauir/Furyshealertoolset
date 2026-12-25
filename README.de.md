@@ -58,7 +58,7 @@ Die 7 Schritte:
 6. **Mach den Heilertest**: Willst du einer Gruppe zeigen, dass du heilen kannst? Mach den Test und verdiene dir eine Karte.
 7. **Alles bereit**: Gut gemacht. Das hast du eingeschaltet.
 
-![Die Anleitung Hier starten](docs/images/start-here.png)
+![Die Anleitung Hier starten](docs/images/start-3.jpg)
 
 ## Die drei Stufen
 

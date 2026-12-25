@@ -56,7 +56,7 @@ The 7 steps:
 6. **Take the healer test**: Want to show a group you can heal? Take the test and earn a card.
 7. **You're set**: Good work. Here is what you turned on.
 
-![The Start here guide](docs/images/start-here.png)
+![The Start here guide](docs/images/start-3.jpg)
 
 ## The three steps
 
