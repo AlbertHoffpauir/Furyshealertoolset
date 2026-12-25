@@ -3,3 +3,23 @@ The texts themselves are in the addon folder: lang/strings.lua (English) and lan
 Note format: where it shows | length limit | what it is about.
 SI_BINDING_NAME_FURYSHEALERTOOLSET_GUIDE	key binding | ~40 chars | opens What each part does
 SI_BINDING_NAME_FURYSHEALERTOOLSET_CLOSE	key binding | ~50 chars | same as the close command
+SI_FURYSHEALERTOOLSET_SH1_IDEA	Start here guide, big line under the step's title | wraps | plain words a child can read, short sentences
+SI_FURYSHEALERTOOLSET_SH1_2_1	Start here guide, numbered line after In this guide you will: starts with a verb | one line | plain words a child can read, short sentences
+SI_FURYSHEALERTOOLSET_SH1_2_4	Start here guide, numbered line after In this guide you will: starts with a verb | one line | plain words a child can read, short sentences
+SI_FURYSHEALERTOOLSET_SH2_TITLE	Start here guide, step title | ~40 chars | plain words a child can read, short sentences
+SI_FURYSHEALERTOOLSET_SH2_1_1	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSHEALERTOOLSET_SH2_1_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSHEALERTOOLSET_SH2_1_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSHEALERTOOLSET_SH3_TITLE	Start here guide, step title | ~40 chars | plain words a child can read, short sentences
+SI_FURYSHEALERTOOLSET_SH6_TITLE	Start here guide, step title | ~40 chars | plain words a child can read, short sentences
+SI_FURYSHEALERTOOLSET_SH6_IDEA	Start here guide, big line under the step's title | wraps | plain words a child can read, short sentences
+SI_FURYSHEALERTOOLSET_SH6_1_1	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSHEALERTOOLSET_SH6_1_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSHEALERTOOLSET_SH6_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSHEALERTOOLSET_SH7_FOLLOW	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSHEALERTOOLSET_SH1_TITLE	Start here guide, step title | ~40 chars | plain words a child can read, short sentences
+SI_FURYSHEALERTOOLSET_SH5_4	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSHEALERTOOLSET_SH7_OPEN	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSHEALERTOOLSET_SH7_AGAIN	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSHEALERTOOLSET_SH7_SETTINGS	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSHEALERTOOLSET_SH4_MORE	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences

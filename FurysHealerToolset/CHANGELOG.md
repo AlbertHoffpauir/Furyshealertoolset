@@ -1,5 +1,10 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.25.01
+- **New Start here guide.** Seven short steps in plain words, about 2 minutes: where you play, the boxes that tell you when to act, the boxes for a quick look, your fights, the test, and a list of what you turned on. It was 15 steps long.
+- Every switch and button has a small line under it that says what it does. **See them and place them** shows your boxes right from the step where you turned them on, and brings you back to that step. So does the Fights tab, the test and My cards.
+- Tank, Healer and DPS Toolset now have the same seven steps.
+
 ## 2026.12.24.06
 - **Your shields**, a new part of the Fights tab: how often you cast each shield, how many players it reached, what it absorbed, and the three players it missed most, with how often they were out of your heal range. Turn it off under Parts of a fight.
 
