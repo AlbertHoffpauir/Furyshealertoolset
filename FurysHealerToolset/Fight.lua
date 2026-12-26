@@ -23,6 +23,7 @@ local SPIKE_BACK = 10       -- More facts: group health compared with 10 samples
 local SPIKE_DROP = 0.2      -- a fast drop: average group health down 20 points in that time
 local SPIKE_GAP = 5000      -- one drop at most every 5 seconds
 local SHIELD_MS = 3000      -- report: who gets your shield this long after the cast was reached by it
+local LANDS_EARLY = 300     -- a shield can land this long before its cast is told
 local CAST_CUT = 1000       -- a cast this close to the end of the fight is not judged
 local GROUP_SHIELD = 3      -- a shield that never reached this many players is not one for the group
 local MAX_SHIELDS, MOST_MISSED = 8, 3
@@ -152,9 +153,9 @@ local function CloseCast(name)
         by = { casts = 0, players = 0, most = 0, group = 0, missed = {} }
         F.reach[name] = by
     end
-    local reached = 0
+    local reached, landed = 0, F.landed[name] or {}
     for tag, member in pairs(cast.members) do
-        if cast.got[tag] then
+        if (landed[tag] or 0) >= cast.at - LANDS_EARLY then
             reached = reached + 1
         else
             local miss = by.missed[member.who] or { n = 0, far = 0 }
@@ -169,7 +170,7 @@ end
 local function OpenCast(name, now)
     if GetGroupSize() < GROUP_SHIELD then return end
     if F.reaching[name] then CloseCast(name) end
-    local cast = { at = now, members = {}, got = {}, size = 0 }
+    local cast = { at = now, members = {}, size = 0 }
     for _, tag in ipairs(LibFury.Fight.GroupTags()) do
         if IsUnitOnline(tag) and not IsUnitDead(tag) then
             local far = not AreUnitsEqual(tag, "player") and not IsUnitInGroupSupportRange(tag)
@@ -188,19 +189,25 @@ end
 
 local function OnOwnEffect(change, _, _, tag, _, _, _, _, _, _, _, _, _, _, id)
     if not F or change == EFFECT_RESULT_FADED then return end
-    local cast = F.reaching[ShieldName(id)]
-    if not cast then return end
     if tag == "player" then tag = GetLocalPlayerGroupUnitTag() end
-    if tag then cast.got[tag] = true end
+    if not tag then return end
+    local name = ShieldName(id)
+    local landed = F.landed[name]
+    if not landed then
+        landed = {}
+        F.landed[name] = landed
+    end
+    landed[tag] = GetFrameTimeMilliseconds()
 end
 
-local function OnSlotUsed(_, slot)
+local function OnSlotUsed(slot)
+    if F and slot == 1 then F.lightAt = GetFrameTimeMilliseconds() end   -- a light attack
+end
+
+-- A skill of yours that went off.
+local function OnCast(slot, _, id)
     if not F then return end
     local now = GetFrameTimeMilliseconds()
-    if slot == 1 then F.lightAt = now return end   -- a light attack
-    if slot < LibFury.FIRST_SKILL_SLOT or slot > LibFury.ULT_SLOT then return end
-    local id = LibFury.Loadout.Slot(slot, GetActiveHotbarCategory())
-    if not id or id == 0 then return end
     if F.x then
         if slot == LibFury.ULT_SLOT then F.x.ults = F.x.ults + 1 end
         local kinds = F.x.kindBy[id]
@@ -512,7 +519,7 @@ local function Start()
     F = {
         startMs = now, time = os.time(), zone = zo_strformat("<<1>>", GetUnitZone("player")),
         casts = 0, woven = 0, lightAt = 0, castAt = 0, early = 0, healing = 0, overheal = 0, shielded = 0,
-        absorbed = {}, reaching = {}, reach = {},
+        absorbed = {}, reaching = {}, reach = {}, landed = {},
         syn = {}, heals = {}, health = {}, deaths = {},
         ticks = 0, samples = 0, up = {}, dryMs = 0, fullMs = 0, backTicks = 0,
         rawBy = {}, rawWin = {}, winBy = {}, castBy = {}, activeWin = {}, members = {},
@@ -733,7 +740,8 @@ end
 local LFF = LibFury.Fight
 local FEEDS = {
     fight = OnFight,
-    slotUsed = function(slot) OnSlotUsed(nil, slot) end,
+    slotUsed = OnSlotUsed,
+    cast = OnCast,
     death = function(tag, isDead) OnDeath(nil, tag, isDead) end,
     bars = Rescan,
     playerHeal = function(...) OnHeal(nil, ...) end,

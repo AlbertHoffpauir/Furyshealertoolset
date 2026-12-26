@@ -1,5 +1,10 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.25.02
+- **Casts per minute counts real casts.** A cast counts when the skill goes off, not with every press. Pressing a skill again while it waited for the one before it added casts, so the number was too high. Early recasts, skills with a light attack before them, casts of each skill and the test count the same way.
+- Fights and cards saved before this version keep their old numbers.
+- Size: one more game event tells when a skill goes off, and three count your shields since 2026.12.24.05.
+
 ## 2026.12.25.01
 - **New Start here guide.** Seven short steps in plain words, about 2 minutes: where you play, the boxes that tell you when to act, the boxes for a quick look, your fights, the test, and a list of what you turned on. It was 15 steps long.
 - Every switch and button has a small line under it that says what it does. **See them and place them** shows your boxes right from the step where you turned them on, and brings you back to that step. So does the Fights tab, the test and My cards.
