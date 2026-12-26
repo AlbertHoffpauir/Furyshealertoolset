@@ -5,7 +5,7 @@
 ## AddOnVersion: 2026122501
 ## APIVersion: 101051 101052
 ## SavedVariables: FurysHealerToolset_SV
-## DependsOn: LibAddonMenu-2.0>=43 LibFury>=2026122503
+## DependsOn: LibAddonMenu-2.0>=43 LibFury>=2026122504
 
 lang/strings.lua
 lang/$(language).lua
