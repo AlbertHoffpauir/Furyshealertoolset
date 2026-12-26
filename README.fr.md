@@ -18,6 +18,8 @@ Il est fait pour les soigneurs qui débutent, et il continue d'aider quand vous 
 
 Tout est désactivé au départ. Rien ne s'affiche tant que vous ne l'activez pas.
 
+**Vidéo tutoriel :** voyez comment tout fonctionne dans ma vidéo. [La regarder sur YouTube](https://youtube.com/live/a_ZwAepCIMI) (en anglais).
+
 ![L'onglet Aperçu de la fenêtre du Healer Toolset](docs/images/overview.png)
 
 ## Ce qu'il vous faut
@@ -46,6 +48,7 @@ Commencer ici est un petit guide avec les vrais interrupteurs de l'addon. Ce que
 - **Retour**, **Suivant** et **Passer** sont en bas. **Passer** mène à la dernière étape. Cliquez sur un point pour aller à une étape.
 - Rien ne s'active tout seul. Certains interrupteurs portent la mention **(conseillé)**, mais chacun reste désactivé tant que vous ne cliquez pas dessus.
 - La dernière étape montre ce qui est activé et ce qui ne l'est pas.
+- La première et la dernière étape ont un bouton pour la vidéo d'introduction.
 - Vous voulez le revoir ? Cliquez sur **Commencer ici** en haut de la fenêtre du Healer Toolset, ou tapez `/fheal start`.
 
 Les 7 étapes :

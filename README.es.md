@@ -18,6 +18,8 @@ Está hecho para sanadores que empiezan, y sigue ayudando a medida que pasas a m
 
 Todo empieza desactivado. No aparece nada hasta que lo activas.
 
+**Tutorial en vídeo:** mira cómo funciona todo en mi vídeo. [Verlo en YouTube](https://youtube.com/live/a_ZwAepCIMI) (en inglés).
+
 ![La pestaña Resumen de la ventana del Healer Toolset](docs/images/overview.png)
 
 ## Lo que necesitas
@@ -46,6 +48,7 @@ Empieza aquí es una guía corta con los interruptores reales del addon. Lo que 
 - **Atrás**, **Siguiente** y **Saltar** están abajo. **Saltar** lleva al último paso. Haz clic en un punto para ir a cualquier paso.
 - Nada se activa solo. Algunos interruptores llevan la marca **(recomendado)**, pero cada uno sigue desactivado hasta que haces clic en él.
 - El último paso muestra qué está activado y qué no.
+- El primer paso y el último tienen un botón para el vídeo de introducción.
 - ¿Quieres verlo otra vez? Haz clic en **Empieza aquí** en la parte de arriba de la ventana del Healer Toolset, o escribe `/fheal start`.
 
 Los 7 pasos:

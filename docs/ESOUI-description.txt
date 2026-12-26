@@ -13,6 +13,9 @@
 
 Healing in ESO means watching a lot of things at once. This addon puts what a healer watches into a few small boxes you can move, keeps your last fights with a death review, and has a 10 minute Healer test with a card you can share. It is made for healers who are starting out, and it keeps helping as you grow into dungeons and trials. Everything starts turned off, so you turn on only what you want.
 
+[CENTER][YOUTUBE]a_ZwAepCIMI[/YOUTUBE]
+[SIZE="1"][URL="https://youtube.com/live/a_ZwAepCIMI"]Watch it on YouTube[/URL][/SIZE][/CENTER]
+
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Why players use it[/B][/COLOR][/FONT][/SIZE]
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/divider.png[/IMG]
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/icon-bell.png[/IMG] [COLOR="#A08CFF"][B]Alerts for what needs you now.[/B][/COLOR] In order: you, the tank, then the rest.
@@ -50,6 +53,7 @@ Healing in ESO means watching a lot of things at once. This addon puts what a he
 [*][B]Back[/B], [B]Next[/B] and [B]Skip[/B] are at the bottom. [B]Skip[/B] goes to the last step. Click a dot to jump to any step.
 [*]Nothing turns on by itself. Some switches say [B](suggested)[/B], but each one stays off until you click it.
 [*]The last step shows what is on and what is off.
+[*]The first and the last step have a button for the intro video.
 [*]Want it again? Click [B]Start here[/B] at the top of the Healer Toolset window, or type [FONT="Courier New"][B]/fheal start[/B][/FONT].
 [/LIST]
 The 7 steps. The pictures are examples, with the suggested switches clicked on.

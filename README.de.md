@@ -18,6 +18,8 @@ Es ist für Heiler gemacht, die gerade anfangen, und hilft weiter, wenn du in Ve
 
 Alles ist am Anfang ausgeschaltet. Nichts erscheint, bis du es einschaltest.
 
+**Video-Anleitung:** Sieh in meinem Video, wie alles funktioniert. [Auf YouTube ansehen](https://youtube.com/live/a_ZwAepCIMI) (Englisch).
+
 ![Der Reiter Übersicht im Healer-Toolset-Fenster](docs/images/overview.png)
 
 ## Was du brauchst
@@ -46,6 +48,7 @@ Hier starten ist eine kurze Anleitung mit den echten Schaltern des Addons. Was d
 - **Zurück**, **Weiter** und **Überspringen** sind unten. **Überspringen** führt zum letzten Schritt. Klicke einen Punkt an, um zu einem Schritt zu springen.
 - Nichts schaltet sich von selbst ein. Manche Schalter tragen den Hinweis **(empfohlen)**, aber jeder bleibt aus, bis du ihn anklickst.
 - Der letzte Schritt zeigt, was an und was aus ist.
+- Der erste und der letzte Schritt haben einen Knopf für das Einführungsvideo.
 - Willst du sie noch einmal? Klicke oben im Healer-Toolset-Fenster auf **Hier starten**, oder gib `/fheal start` ein.
 
 Die 7 Schritte:

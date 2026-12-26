@@ -16,6 +16,8 @@ It is made for healers who are starting out, and it keeps helping as you grow in
 
 Everything starts turned off. Nothing shows until you turn it on.
 
+**Video tutorial:** see how everything works in my video. [Watch it on YouTube](https://youtube.com/live/a_ZwAepCIMI).
+
 ![The Overview tab of the Healer Toolset window](docs/images/overview.png)
 
 ## What you need
@@ -44,6 +46,7 @@ Start here is a short guide with the addon's real switches in it. What you set i
 - **Back**, **Next** and **Skip** are at the bottom. **Skip** goes to the last step. Click a dot to jump to any step.
 - Nothing turns on by itself. Some switches say **(suggested)**, but each one stays off until you click it.
 - The last step shows what is on and what is off.
+- The first and the last step have a button for the intro video.
 - Want it again? Click **Start here** at the top of the Healer Toolset window, or type `/fheal start`.
 
 The 7 steps:

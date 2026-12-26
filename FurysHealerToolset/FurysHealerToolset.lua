@@ -6,7 +6,7 @@ local HT = FurysHealerToolset
 
 HT.name    = "FurysHealerToolset"
 HT.title   = "Fury's Healer Toolset"
-HT.version = "2026.12.26.01"
+HT.version = "2026.12.26.02"
 
 HT.defaults = {
     welcomed = false,
@@ -121,6 +121,7 @@ end
 -- the same in Fury's Tank, Healer and DPS Toolset: LibFury.Roles.Toolset adds them to HT.
 LibFury.Roles.Toolset(HT, {
     key = "healer", role = LFG_ROLE_HEAL, short = "Healer Toolset",
+    video = "https://youtube.com/live/a_ZwAepCIMI",   -- the intro video in Start here
     slash = "/fheal", longSlash = "/furyheal", saved = "FurysHealerToolset_SV", cards = "cards",
     only = "HealerOnly", test = SI_FURYSHEALERTOOLSET_HEALER_TEST, testTip = SI_FURYSHEALERTOOLSET_HEALER_TEST_TIP,
     fightsTip = SI_FURYSHEALERTOOLSET_FIGHT_SUMMARY_TIP,

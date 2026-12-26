@@ -1,5 +1,8 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.26.02
+- **Watch the intro video** is on the first and the last step of Start here. It opens the video in your browser, and the game asks first.
+
 ## 2026.12.26.01
 - **The numbers stop when the boss dies.** Adds that keep you in combat after that are no longer part of the boss's fight: not its length, not your healing, casts or uptimes. When the boss comes back or another boss joins, the same fight goes on. Needs LibFury 2026.12.26.06 or newer; with an older one everything counts as before.
 - Fights saved before this version keep their old numbers.
