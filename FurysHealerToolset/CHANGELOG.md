@@ -1,5 +1,9 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.26.01
+- **The numbers stop when the boss dies.** Adds that keep you in combat after that are no longer part of the boss's fight: not its length, not your healing, casts or uptimes. When the boss comes back or another boss joins, the same fight goes on. Needs LibFury 2026.12.26.06 or newer; with an older one everything counts as before.
+- Fights saved before this version keep their old numbers.
+
 ## 2026.12.25.02
 - **Casts per minute counts real casts.** A cast counts when the skill goes off, not with every press. Pressing a skill again while it waited for the one before it added casts, so the number was too high. Early recasts, skills with a light attack before them, casts of each skill and the test count the same way.
 - Fights and cards saved before this version keep their old numbers.

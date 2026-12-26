@@ -35,6 +35,7 @@ local DIRECT = { [ACTION_RESULT_HEAL] = true, [ACTION_RESULT_CRITICAL_HEAL] = tr
 local listening = false
 local Spike, ReadTarget, Extra
 local F           -- the fight now (nil out of a fight)
+local waiting     -- the fight while its bosses are dead and adds keep you in combat
 local sk          -- what your skills and sets give (Skills.Scan), read at the fight's start
 local endListeners = {}
 
@@ -692,6 +693,7 @@ local function Record(fight, skills, ms)
 end
 
 local function Finish(endMs)
+    F, waiting = F or waiting, nil
     if not F then return end
     Loop(false)
     local fight, skills = F, sk
@@ -708,6 +710,7 @@ end
 -- LibFury's fight bounds: "start", or "end" 3 seconds after you left combat (leftAt).
 local function OnFight(kind, _, leftAt)
     if kind == "start" then
+        waiting = nil
         if not F then Start() end
     else
         Finish(leftAt)
@@ -735,11 +738,24 @@ local function Rescan()
     end
 end
 
+-- The last boss died, or one came back: until then nothing is counted (every reader above needs F).
+local function OnBreak(out, _, byBoss)
+    if not byBoss then return end
+    if out then
+        if F then CloseCasts(GetFrameTimeMilliseconds(), CAST_CUT) end
+        F, waiting = nil, F
+    else
+        F, waiting = F or waiting, nil
+        Rescan()
+    end
+end
+
 -- The game's events come through LibFury's shared fight reader: when Tank Toolset or another Fury
 -- addon reads the same feed, the game sends it once for both.
 local LFF = LibFury.Fight
 local FEEDS = {
     fight = OnFight,
+    fightBreak = OnBreak,
     slotUsed = OnSlotUsed,
     cast = OnCast,
     death = function(tag, isDead) OnDeath(nil, tag, isDead) end,
@@ -760,10 +776,10 @@ local function Listen(on)
         if on then LFF.On(NAME, feed, fn) else LFF.Off(NAME, feed) end
     end
     if on then
-        if LFF.InFight() and not F then Start() end
+        if LFF.InFight() and not F and not waiting then Start() end
     else
         Loop(false)
-        F, sk = nil, nil
+        F, sk, waiting = nil, nil, nil
     end
 end
 
