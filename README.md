@@ -8,7 +8,7 @@
 
 **What needs you, what you keep up, who has your buffs, and how your fights went. In one place.**
 
-> **Alpha test.** This addon is still under development. It needs real feedback from healers to firm it up. If something is wrong, missing or gets in your way, please tell me in the [comments](https://www.esoui.com/downloads/info5265-FurysHealerToolset.html#comments).
+> **Beta test.** This addon is still under development. It needs real feedback from healers to firm it up. If something is wrong, missing or gets in your way, please tell me in the [comments](https://www.esoui.com/downloads/info5265-FurysHealerToolset.html#comments).
 
 Healing in ESO means watching a lot of things at once, and the tools for it are spread over many places. This addon puts what a healer watches into a few small boxes you can move, keeps your last fights with a death review, and has a 10 minute Healer test with a card you can share.
 
@@ -33,7 +33,7 @@ The addon is made for keyboard and mouse. It is not built or tested for gamepad 
 ## Your first five minutes
 
 1. Install the addon and the libraries, then start the game.
-2. Type `/fheal` in chat and press Enter (or click the Healer Toolset icon in the Command Center). The Healer Toolset window opens. The first time, a short Alpha test note comes first, then **Start here** opens over the window: a walkthrough in its own window, one part per step, with the real switches in it.
+2. Type `/fheal` in chat and press Enter (or click the Healer Toolset icon in the Command Center). The Healer Toolset window opens. The first time, a short Beta test note comes first, then **Start here** opens over the window: a walkthrough in its own window, one part per step, with the real switches in it.
 3. On **Where do you heal?**, pick **Starting out**, **Dungeons** or **Trials**. Nothing turns on. In the steps after it, the switches for your step say **(suggested)**, and you click the ones you want.
 4. On **Keep your group going**, click **See them and place them** and drag each box where you like it. Click **Done** or press Esc, and the walkthrough comes back.
 5. Go heal something.

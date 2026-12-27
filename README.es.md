@@ -10,7 +10,7 @@
 
 **Lo que te necesita, lo que mantienes, quién tiene tus ventajas y cómo fueron tus combates. En un solo lugar.**
 
-> **Prueba alfa.** Este addon aún está en desarrollo. Necesita opiniones reales de sanadores para afinarse. Si algo está mal, falta o te estorba, dímelo en los [comentarios](https://www.esoui.com/downloads/info5265-FurysHealerToolset.html#comments).
+> **Prueba beta.** Este addon aún está en desarrollo. Necesita opiniones reales de sanadores para afinarse. Si algo está mal, falta o te estorba, dímelo en los [comentarios](https://www.esoui.com/downloads/info5265-FurysHealerToolset.html#comments).
 
 Curar en ESO significa vigilar muchas cosas a la vez, y las herramientas para ello están repartidas en muchos sitios. Este addon pone lo que vigila un sanador en unos pocos cuadros pequeños que puedes mover, guarda tus últimos combates con un repaso de muertes y tiene un examen de sanador de 10 minutos con una tarjeta que puedes compartir.
 
@@ -35,7 +35,7 @@ El addon está hecho para teclado y ratón. No está hecho ni probado para el mo
 ## Tus primeros cinco minutos
 
 1. Instala el addon y las bibliotecas, y luego inicia el juego.
-2. Escribe `/fheal` en el chat y pulsa Intro (o haz clic en el icono del Healer Toolset en el Command Center). Se abre la ventana del Healer Toolset. La primera vez sale antes una nota corta sobre la prueba alfa, y luego **Empieza aquí** se abre encima de la ventana: un recorrido en su propia ventana, una parte por paso, con los interruptores reales dentro.
+2. Escribe `/fheal` en el chat y pulsa Intro (o haz clic en el icono del Healer Toolset en el Command Center). Se abre la ventana del Healer Toolset. La primera vez sale antes una nota corta sobre la prueba beta, y luego **Empieza aquí** se abre encima de la ventana: un recorrido en su propia ventana, una parte por paso, con los interruptores reales dentro.
 3. En **¿Dónde sanas?**, elige **Primeros pasos**, **Mazmorras** o **Pruebas**. No se activa nada. En los pasos siguientes, los interruptores de tu nivel llevan la marca **(recomendado)**, y tú haces clic en los que quieras.
 4. En **Mantén a tu grupo en marcha**, haz clic en **Verlos y colocarlos** y arrastra cada cuadro adonde quieras. Haz clic en **Hecho** o pulsa Esc, y el recorrido vuelve.
 5. Ve a curar algo.

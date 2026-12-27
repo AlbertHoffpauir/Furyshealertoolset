@@ -6,11 +6,11 @@ local HT = FurysHealerToolset
 
 HT.name    = "FurysHealerToolset"
 HT.title   = "Fury's Healer Toolset"
-HT.version = "2026.12.27.01"
+HT.version = "2026.12.27.02"
 
 HT.defaults = {
     welcomed = false,
-    alphaPending = true,        -- the Alpha test pop-up shows once, before Start here
+    alphaPending = true,        -- the Beta test pop-up shows once, before Start here
     walkthroughPending = true,  -- Start here opens over the window the first time it opens
     moving = false,             -- the boxes can be dragged (off again at every load)
     namesAs = "account",        -- players by "account" (@name) or "character"

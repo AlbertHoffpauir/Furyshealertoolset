@@ -10,7 +10,7 @@
 
 **Was dich gerade braucht, was du aufrechterhältst, wer deine Verbesserungen hat und wie deine Kämpfe liefen. An einem Ort.**
 
-> **Alphatest.** Dieses Addon ist noch in Entwicklung. Es braucht echte Rückmeldungen von Heilern, um ausgereift zu werden. Wenn etwas falsch ist, fehlt oder dich stört, schreib es mir bitte in die [Kommentare](https://www.esoui.com/downloads/info5265-FurysHealerToolset.html#comments).
+> **Betatest.** Dieses Addon ist noch in Entwicklung. Es braucht echte Rückmeldungen von Heilern, um ausgereift zu werden. Wenn etwas falsch ist, fehlt oder dich stört, schreib es mir bitte in die [Kommentare](https://www.esoui.com/downloads/info5265-FurysHealerToolset.html#comments).
 
 Heilen in ESO heißt, viele Dinge gleichzeitig im Blick zu haben, und die Werkzeuge dafür sind über viele Stellen verteilt. Dieses Addon bringt, worauf ein Heiler achtet, in ein paar kleine Boxen, die du verschieben kannst, behält deine letzten Kämpfe mit einem Todesrückblick und hat einen 10-Minuten-Heilertest mit einer Karte, die du teilen kannst.
 
@@ -35,7 +35,7 @@ Das Addon ist für Tastatur und Maus gemacht. Für den Gamepad-Modus ist es wede
 ## Deine ersten fünf Minuten
 
 1. Installiere das Addon und die Bibliotheken, dann starte das Spiel.
-2. Gib `/fheal` im Chat ein und drücke Enter (oder klicke auf das Healer-Toolset-Symbol im Command Center). Das Healer-Toolset-Fenster öffnet sich. Beim ersten Mal kommt zuerst ein kurzer Hinweis zum Alphatest, dann öffnet sich **Hier starten** über dem Fenster: eine Anleitung in einem eigenen Fenster, ein Teil pro Schritt, mit den echten Schaltern darin.
+2. Gib `/fheal` im Chat ein und drücke Enter (oder klicke auf das Healer-Toolset-Symbol im Command Center). Das Healer-Toolset-Fenster öffnet sich. Beim ersten Mal kommt zuerst ein kurzer Hinweis zum Betatest, dann öffnet sich **Hier starten** über dem Fenster: eine Anleitung in einem eigenen Fenster, ein Teil pro Schritt, mit den echten Schaltern darin.
 3. Wähle bei **Wo heilst du?** **Einstieg**, **Verliese** oder **Prüfungen**. Nichts wird eingeschaltet. In den folgenden Schritten tragen die Schalter deiner Stufe den Hinweis **(empfohlen)**, und du klickst die an, die du willst.
 4. Klicke bei **Halte deine Gruppe am Laufen** auf **Ansehen und platzieren** und ziehe jede Box dorthin, wo du sie haben willst. Klicke **Fertig** oder drücke Esc, dann kommt die Anleitung zurück.
 5. Heile etwas.

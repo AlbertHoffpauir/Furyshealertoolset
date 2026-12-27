@@ -1,5 +1,8 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.27.02
+- Healer Toolset is now in beta. It is still being worked on, and feedback from healers is still welcome in the comments.
+
 ## 2026.12.27.01
 - **What to fix** now covers Crux: how often a skill that spends Crux (Remedy Cascade, Tidal Chakram and the like) went off below 3, with how many each time, and how much Crux you held on average. An early cast in an emergency can be the right one, so read it as information. Only shows when a Crux skill is on your bars.
 - **What you keep up** has a new line, **Charges** ("Crux 2 / 3"). It starts unticked.

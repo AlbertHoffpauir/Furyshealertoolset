@@ -10,7 +10,7 @@
 
 **Ce qui a besoin de vous, ce que vous maintenez, qui a vos bonus et comment se sont passés vos combats. Au même endroit.**
 
-> **Test alpha.** Cet addon est encore en développement. Il a besoin de vrais retours de soigneurs pour s'affiner. Si quelque chose est faux, manque ou vous gêne, dites-le-moi dans les [commentaires](https://www.esoui.com/downloads/info5265-FurysHealerToolset.html#comments).
+> **Test bêta.** Cet addon est encore en développement. Il a besoin de vrais retours de soigneurs pour s'affiner. Si quelque chose est faux, manque ou vous gêne, dites-le-moi dans les [commentaires](https://www.esoui.com/downloads/info5265-FurysHealerToolset.html#comments).
 
 Soigner dans ESO, c'est surveiller beaucoup de choses à la fois, et les outils pour cela sont éparpillés. Cet addon place ce qu'un soigneur surveille dans quelques petits cadres que vous pouvez déplacer, garde vos derniers combats avec une revue des morts, et propose un test de soigneur de 10 minutes avec une carte à partager.
 
@@ -35,7 +35,7 @@ L'addon est fait pour le clavier et la souris. Il n'est ni conçu ni testé pour
 ## Vos cinq premières minutes
 
 1. Installez l'addon et les bibliothèques, puis lancez le jeu.
-2. Tapez `/fheal` dans le chat et appuyez sur Entrée (ou cliquez sur l'icône du Healer Toolset dans le Command Center). La fenêtre du Healer Toolset s'ouvre. La première fois, une courte note sur le test alpha s'affiche d'abord, puis **Commencer ici** s'ouvre par-dessus la fenêtre : un guide dans sa propre fenêtre, une partie par étape, avec les vrais interrupteurs dedans.
+2. Tapez `/fheal` dans le chat et appuyez sur Entrée (ou cliquez sur l'icône du Healer Toolset dans le Command Center). La fenêtre du Healer Toolset s'ouvre. La première fois, une courte note sur le test bêta s'affiche d'abord, puis **Commencer ici** s'ouvre par-dessus la fenêtre : un guide dans sa propre fenêtre, une partie par étape, avec les vrais interrupteurs dedans.
 3. À **Où soignez-vous ?**, choisissez **Débuts**, **Donjons** ou **Épreuves**. Rien ne s'active. Dans les étapes suivantes, les interrupteurs de votre palier portent la mention **(conseillé)**, et vous cliquez sur ceux que vous voulez.
 4. À **Gardez votre groupe en forme**, cliquez sur **Les voir et les placer** et faites glisser chaque cadre où vous voulez. Cliquez sur **Terminé** ou appuyez sur Échap, et le guide revient.
 5. Allez soigner quelque chose.
