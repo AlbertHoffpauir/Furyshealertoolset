@@ -4,6 +4,8 @@
 
 [English](README.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Español](README.es.md) | [Русский](README.ru.md) | [日本語](README.jp.md) | **简体中文**
 
+**网站：** 指南、视频和更新内容。[toolset.furyous.me](https://toolset.furyous.me/addons/healer.html)（英文）
+
 *本文是英文 README 的机器翻译。如有出入，以英文原文为准。插件会按你的游戏客户端语言显示文字。*
 
 **AI 说明：** 本插件的代码是在 AI 的协助下，按照我的设计和指导编写的。每个版本发布前，我都会在自己的公会里在游戏中测试，并由我维护。
