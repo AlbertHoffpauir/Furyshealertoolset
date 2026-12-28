@@ -1,5 +1,9 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.28.01
+- Fixed: "What you kept up" in a kept fight read a little low, because the few seconds after combat ended were counted as part of the fight.
+- Fixed: with fights kept and no box shown, a kept fight had no charges part. It has it now.
+
 ## 2026.12.27.02
 - Healer Toolset is now in beta. It is still being worked on, and feedback from healers is still welcome in the comments.
 

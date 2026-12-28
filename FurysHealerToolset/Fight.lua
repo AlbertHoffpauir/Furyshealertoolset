@@ -36,6 +36,7 @@ local listening = false
 local Spike, ReadTarget, Extra
 local F           -- the fight now (nil out of a fight)
 local waiting     -- the fight while its bosses are dead and adds keep you in combat
+local resting = false   -- out of combat for a moment (the fight ends 3 seconds later, or goes on)
 local sk          -- what your skills and sets give (Skills.Scan), read at the fight's start
 local endListeners = {}
 
@@ -435,16 +436,17 @@ end
 -- Synergies you take: LibFury's fight counter tells them apart.
 local function CountsTaken() return listening and HT.SV().fightsOn and HT.LineOn("keep", "took") end
 Now.User(function(Want)
-    if not CountsTaken() then return false end
-    Want("took")
-    return true
+    -- A kept fight has its charges only while LibFury's fight counter runs
+    if listening then Want("time") end
+    if CountsTaken() then Want("took") end
+    return listening
 end)
 Now.OnSynergy(function(name)
     if F and F.took then F.took[name] = (F.took[name] or 0) + 1 end
 end)
 
 local function Sample()
-    if not F then return end
+    if not F or resting then return end
     local now = GetFrameTimeMilliseconds()
     F.ticks = F.ticks + 1
     CloseCasts(now, SHIELD_MS)
@@ -516,6 +518,7 @@ local Loop = LibFury.Fight.Every(TICK, Sample)
 
 local function Start()
     sk = HT.Skills.Scan()
+    resting = false
     local now = GetFrameTimeMilliseconds()
     F = {
         startMs = now, time = os.time(), zone = zo_strformat("<<1>>", GetUnitZone("player")),
@@ -740,7 +743,10 @@ end
 
 -- The last boss died, or one came back: until then nothing is counted (every reader above needs F).
 local function OnBreak(out, _, byBoss)
-    if not byBoss then return end
+    if not byBoss then
+        resting = out   -- out of combat, and the fight may still go on: these seconds are not part of what you kept up
+        return
+    end
     if out then
         if F then CloseCasts(GetFrameTimeMilliseconds(), CAST_CUT) end
         F, waiting = nil, F
@@ -772,6 +778,7 @@ local EXTRA_FEEDS = {
 local function Listen(on)
     if on == listening then return end
     listening = on
+    Now.Refresh()
     for feed, fn in pairs(FEEDS) do
         if on then LFF.On(NAME, feed, fn) else LFF.Off(NAME, feed) end
     end
