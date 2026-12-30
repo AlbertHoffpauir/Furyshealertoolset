@@ -1,5 +1,11 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.30.01
+- **Healer test**: a buff that only you get no longer counts. A skill could get credit for one when it also helps the group in another way, such as Minor Mending from Healthy Offering, or when another skill on your bars or a set you wear gives the same buff to the group, such as Major Protection from Revealing Flare.
+- When you use both, one for the group and one for you alone, the buff counts from each cast of the group skill, for as long as that skill lasts.
+- What you keep up and your kept fights show the same as before. Cards you already earned stay as they are.
+- Needs LibFury 2026.12.30.01.
+
 ## 2026.12.28.01
 - Fixed: "What you kept up" in a kept fight read a little low, because the few seconds after combat ended were counted as part of the fight.
 - Fixed: with fights kept and no box shown, a kept fight had no charges part. It has it now.

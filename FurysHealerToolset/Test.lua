@@ -71,8 +71,8 @@ local function Finish()
     for _, r in ipairs(rows) do
         if r.kind == "hot" then
             if r.pct > hot.pct then hot = { name = r.name, pct = r.pct } end
-        else
-            effects[#effects + 1] = { name = r.name, kind = r.kind, pct = r.pct }
+        elseif r.given > 0 or r.pct == 0 then   -- a buff that only you got is left out
+            effects[#effects + 1] = { name = r.name, kind = r.kind, pct = r.given }
         end
     end
     local adv, exp = 0, 0

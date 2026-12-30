@@ -54,13 +54,16 @@ function FI.Rows(fight, skills)
     local list = {}
     if not fight or not skills or fight.samples == 0 then return list end
     for _, row in ipairs(skills.rows) do
-        local share = (fight.up[row.key] or 0) / fight.samples
+        local share, given = (fight.up[row.key] or 0) / fight.samples, (fight.given[row.key] or 0) / fight.samples
         -- A set's "once every N seconds" limit only when no slotted skill also gives this effect.
         local limit = not row.fromSkill and skills.limits[row.name] or nil
-        if limit then share = math.min(1, share / (limit.dur / limit.cd)) end
+        if limit then
+            local most = limit.dur / limit.cd
+            share, given = math.min(1, share / most), math.min(1, given / most)
+        end
         -- A class passive's effect that never showed this fight (it may only reach others) is left out.
         if not (row.passive and share == 0) then
-            list[#list + 1] = { key = row.key, name = row.name, kind = row.kind, pct = share, limited = limit ~= nil }
+            list[#list + 1] = { key = row.key, name = row.name, kind = row.kind, pct = share, given = given, limited = limit ~= nil }
         end
     end
     table.sort(list, function(a, b)
@@ -445,6 +448,15 @@ Now.OnSynergy(function(name)
     if F and F.took then F.took[name] = (F.took[name] or 0) + 1 end
 end)
 
+-- What the test counts: the rows that are up and reach others.
+local function CountGiven(up, now)
+    local target = LibFury.Fight.Target()
+    for key in pairs(up) do
+        local row = sk.byKey[key]
+        if row and HT.Skills.ForOthers(sk, row, now, target) then F.given[key] = (F.given[key] or 0) + 1 end
+    end
+end
+
 local function Sample()
     if not F or resting then return end
     local now = GetFrameTimeMilliseconds()
@@ -492,6 +504,7 @@ local function Sample()
         if DoesUnitExist("boss1") and (HT.SV().fightsOn or HT.Test.Running()) then Members() end
         F.samples = F.samples + 1
         for key in pairs(up) do F.up[key] = (F.up[key] or 0) + 1 end
+        CountGiven(up, now)
     end
 end
 
@@ -525,7 +538,7 @@ local function Start()
         casts = 0, woven = 0, lightAt = 0, castAt = 0, early = 0, healing = 0, overheal = 0, shielded = 0,
         absorbed = {}, reaching = {}, reach = {}, landed = {},
         syn = {}, heals = {}, health = {}, deaths = {},
-        ticks = 0, samples = 0, up = {}, dryMs = 0, fullMs = 0, backTicks = 0,
+        ticks = 0, samples = 0, up = {}, given = {}, dryMs = 0, fullMs = 0, backTicks = 0,
         rawBy = {}, rawWin = {}, winBy = {}, castBy = {}, activeWin = {}, members = {},
         took = CountsTaken() and {} or nil,
         low = { [POWERTYPE_MAGICKA] = 1, [POWERTYPE_STAMINA] = 1 },
@@ -736,7 +749,7 @@ local function Rescan()
     if old then
         for _, row in ipairs(sk.rows) do
             local before = old.byKey[row.key]
-            if before then row.untilMs = before.untilMs end
+            if before then row.untilMs, row.groupUntil = before.untilMs, before.groupUntil end
         end
     end
 end
