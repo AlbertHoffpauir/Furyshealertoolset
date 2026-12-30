@@ -23,3 +23,32 @@ SI_FURYSHEALERTOOLSET_SH7_OPEN	Start here guide, plain line, or the small line u
 SI_FURYSHEALERTOOLSET_SH7_AGAIN	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
 SI_FURYSHEALERTOOLSET_SH7_SETTINGS	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
 SI_FURYSHEALERTOOLSET_SH4_MORE	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSHEALERTOOLSET_R_CPM	Fights tab, name of a row of numbers | ~30 chars | no colon, no number
+SI_FURYSHEALERTOOLSET_R_EARLY	Fights tab, name of a row of numbers | ~30 chars | no colon, no number
+SI_FURYSHEALERTOOLSET_R_ACTIVE	Fights tab, name of a row of numbers | ~30 chars | no colon, no number
+SI_FURYSHEALERTOOLSET_R_DIPS	Fights tab, name of a row of numbers | ~30 chars | no colon, no number
+SI_FURYSHEALERTOOLSET_R_WOVEN	Fights tab, name of a row of numbers | ~30 chars | no colon, no number
+SI_FURYSHEALERTOOLSET_R_BACK	Fights tab, name of a row of numbers | ~30 chars | no colon, no number
+SI_FURYSHEALERTOOLSET_R_DRY	Fights tab, name of a row of numbers | ~30 chars | no colon, no number
+SI_FURYSHEALERTOOLSET_R_FULL	Fights tab, name of a row of numbers | ~30 chars | no colon, no number
+SI_FURYSHEALERTOOLSET_H_LAST_HEAL	Fights tab, heading over a column | ~12 chars | one or two words
+SI_FURYSHEALERTOOLSET_H_IN_RANGE	Fights tab, heading over a column | ~12 chars | one or two words
+SI_FURYSHEALERTOOLSET_H_YOURS	Fights tab, heading over a column | ~12 chars | one or two words
+SI_FURYSHEALERTOOLSET_H_REACHED	Fights tab, heading over a column | ~12 chars | one or two words
+SI_FURYSHEALERTOOLSET_H_ABSORBED	Fights tab, heading over a column | ~12 chars | one or two words
+SI_FURYSHEALERTOOLSET_AGO	Fights tab, Deaths, column Last heal: how long before the death your last heal landed | ~14 chars | %s = a time such as 2.1s
+SI_FURYSHEALERTOOLSET_REACHED_OF	Fights tab, Your shields, column Reached: players a cast reached on average, of the group | ~14 chars | %s = a number such as 3.4, %d = group size
+SI_FURYSHEALERTOOLSET_GOAL_1_WHERE	Learn tab, small line under a goal, after "Shown in:" | wraps | names of places in the window, as they are spelled there
+SI_FURYSHEALERTOOLSET_GOAL_2_WHERE	Learn tab, small line under a goal, after "Shown in:" | wraps | names of places in the window, as they are spelled there
+SI_FURYSHEALERTOOLSET_GOAL_3_WHERE	Learn tab, small line under a goal, after "Shown in:" | wraps | names of places in the window, as they are spelled there
+SI_FURYSHEALERTOOLSET_GOAL_4_WHERE	Learn tab, small line under a goal, after "Shown in:" | wraps | names of places in the window, as they are spelled there
+SI_FURYSHEALERTOOLSET_GOAL_5_WHERE	Learn tab, small line under a goal, after "Shown in:" | wraps | names of places in the window, as they are spelled there
+SI_FURYSHEALERTOOLSET_GOAL_6_WHERE	Learn tab, small line under a goal, after "Shown in:" | wraps | names of places in the window, as they are spelled there
+SI_FURYSHEALERTOOLSET_GOAL_7_WHERE	Learn tab, small line under a goal, after "Shown in:" | wraps | names of places in the window, as they are spelled there
+SI_FURYSHEALERTOOLSET_GOAL_8_WHERE	Learn tab, small line under a goal, after "Shown in:" | wraps | names of places in the window, as they are spelled there
+SI_FURYSHEALERTOOLSET_GOAL_9_WHERE	Learn tab, small line under a goal, after "Shown in:" | wraps | names of places in the window, as they are spelled there
+SI_FURYSHEALERTOOLSET_GOAL_10_WHERE	Learn tab, small line under a goal, after "Shown in:" | wraps | names of places in the window, as they are spelled there
+SI_FURYSHEALERTOOLSET_GOAL_11_WHERE	Learn tab, small line under a goal, after "Shown in:" | wraps | names of places in the window, as they are spelled there
+SI_FURYSHEALERTOOLSET_GOAL_12_WHERE	Learn tab, small line under a goal, after "Shown in:" | wraps | names of places in the window, as they are spelled there
+SI_FURYSHEALERTOOLSET_GOAL_13_WHERE	Learn tab, small line under a goal, after "Shown in:" | wraps | names of places in the window, as they are spelled there
+SI_FURYSHEALERTOOLSET_GOAL_14_WHERE	Learn tab, small line under a goal, after "Shown in:" | wraps | names of places in the window, as they are spelled there

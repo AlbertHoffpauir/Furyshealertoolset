@@ -1,5 +1,14 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.30.03
+- **Same look as the Tank and DPS Toolset.** The Fights tab and the Setup check tab show rows with columns instead of sentences. Point at a row for the full sentence. No number changed.
+- A fight now comes in the same order in all three toolsets: What to fix, Your numbers, What you kept up, the graph, Deaths, Resources, Your skills, then the healer's own parts. "Your casting" is "Your numbers" and "Healing by skill" is "Your skills". The parts you ticked stay ticked.
+- Setup check uses the same check mark as the rest of the window.
+- Learn: where each goal is shown is a small line under it. "What each part does": headings without numbers, and a Video tutorial button at the top.
+- Settings: the heading over the player names is "Show players as", as in Tank Toolset.
+- Size: 27 new short texts in each language file for the rows and headings. Nothing new is read from the game.
+- Needs LibFury 2026.12.30.03.
+
 ## 2026.12.30.02
 - **Healer test**: Lucent Echoes (Perfected too) now counts, for the time you are above 50% health. It helps your group but never you, so there is no buff on you and the test had it at 0%. At 50% health or less it only protects you, so that time does not count.
 - When you wear it on one bar only, it counts while you hold that bar. "What you keep up" and your kept fights show it the same way.
