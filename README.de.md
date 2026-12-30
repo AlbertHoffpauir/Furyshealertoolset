@@ -145,6 +145,8 @@ Klicke auf den Reiter **Test**, oder gib `/fheal test` ein. Du musst in einem Ha
 - **Advanced**: Basic, und 3 deiner Verbesserungen, Beeinträchtigungen, Synergien oder Set-Effekte 50 % oder mehr der Zeit aktiv, in der sie aktiv sein konnten.
 - **Expert**: Basic, und 5 davon 80 % oder mehr.
 
+**Vorzeitig beendet?** Klicke auf **Test stoppen** oder scheitere, und der Tab Test zeigt deine Ergebnisse bis dahin und die Stufe, die sie ergeben würden. Ein vorzeitig beendeter Test gibt keine Karte.
+
 Bestehst du, bekommst du eine Heiler-Qualifikationskarte mit einem Code, den jeder mit dem Addon prüfen kann (`/fheal verify CODE @account`), und einem Knopf **Für Discord kopieren**.
 
 Deine 10 neuesten Karten bleiben unter **Meine Karten** erhalten. Der Code erkennt eine bearbeitete Karte. Der echte Beweis ist das Begegnungsprotokoll dieses Kampfes.

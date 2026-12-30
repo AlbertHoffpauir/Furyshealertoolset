@@ -145,6 +145,8 @@ Cliquez sur l'onglet **Test**, ou tapez `/fheal test`. Vous devez être dans une
 - **Avancé** : Basique, et 3 de vos bonus, malus, synergies ou effets d'ensembles actifs 50 % ou plus du temps où ils pouvaient l'être.
 - **Expert** : Basique, et 5 d'entre eux à 80 % ou plus.
 
+**Arrêté trop tôt ?** Cliquez sur **Arrêter le test**, ou échouez, et l'onglet Test montre vos résultats jusque-là et le niveau qu'ils donneraient. Un test terminé trop tôt ne donne pas de carte.
+
 Si vous réussissez, vous obtenez une carte de qualification de soigneur avec un code que toute personne ayant l'addon peut vérifier (`/fheal verify CODE @account`), et un bouton **Copier pour Discord**.
 
 Vos 10 cartes les plus récentes sont gardées sous **Mes cartes**. Le code repère une carte modifiée. La vraie preuve est le journal de rencontre de ce combat.

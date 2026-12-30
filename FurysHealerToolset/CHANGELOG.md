@@ -1,5 +1,9 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.30.04
+- **Healer test: results so far.** Stop the test, or fail it, and the Test tab shows your casts per minute, lowest resource, heal over time and each effect with its percent, and the level those numbers would give. A test that ends early still gives no card.
+- Needs LibFury 2026.12.30.05.
+
 ## 2026.12.30.03
 - **Same look as the Tank and DPS Toolset.** The Fights tab and the Setup check tab show rows with columns instead of sentences. Point at a row for the full sentence. No number changed.
 - A fight now comes in the same order in all three toolsets: What to fix, Your numbers, What you kept up, the graph, Deaths, Resources, Your skills, then the healer's own parts. "Your casting" is "Your numbers" and "Healing by skill" is "Your skills". The parts you ticked stay ticked.

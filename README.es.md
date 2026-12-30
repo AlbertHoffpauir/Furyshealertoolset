@@ -145,6 +145,8 @@ Haz clic en la pestaña **Examen**, o escribe `/fheal test`. Tienes que estar en
 - **Avanzado**: Básico, y 3 de tus ventajas, desventajas, sinergias o efectos de conjuntos activos el 50 % o más del tiempo en que podían estarlo.
 - **Experto**: Básico, y 5 de ellos al 80 % o más.
 
+**¿Terminó antes?** Pulsa **Detener el examen**, o suspende, y la pestaña del examen muestra tus resultados hasta ahí y el nivel que darían. Un examen que termina antes no da tarjeta.
+
 Si apruebas, recibes una Tarjeta de Cualificación de sanador con un código que cualquiera con el addon puede comprobar (`/fheal verify CODE @account`), y un botón **Copiar para Discord**.
 
 Tus 10 tarjetas más recientes se guardan en **Mis tarjetas**. El código detecta una tarjeta editada. La prueba real es el registro de encuentros de ese combate.

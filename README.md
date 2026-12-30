@@ -143,6 +143,8 @@ Click the **Test** tab, or type `/fheal test`. You must be in a house, alone (no
 - **Advanced**: Basic, and 3 of your buffs, debuffs, synergies or set effects up 50% or more of the time they could be up.
 - **Expert**: Basic, and 5 of them up 80% or more.
 
+**Stopped early?** Press **Stop the test**, or fail it, and the Test tab shows your results so far and the level they would give. A test that ends early gives no card.
+
 Pass and you get a Healer Qualification Card with a code anyone with the addon can check (`/fheal verify CODE @account`), and a **Copy for Discord** button.
 
 Your 10 newest cards are kept under **My cards**. The code catches an edited card. The encounter log of that fight is the real proof.

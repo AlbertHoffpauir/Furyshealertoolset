@@ -57,19 +57,15 @@ local function WorkOn(card)
     return out
 end
 
--- The 10 minutes are full: judge the fight.
-local function Finish()
-    local F, sk = HT.Fight.Current()
-    local rows = HT.Fight.Rows(F, sk)
+-- What the test judges, from a fight and the minutes it ran: { cpm, low, hot, effects, basic, count, tier }.
+local function Judge(F, sk, minutes)
     local _, magMax = GetUnitPower("player", POWERTYPE_MAGICKA)
     local _, stamMax = GetUnitPower("player", POWERTYPE_STAMINA)
     local main = magMax >= stamMax and POWERTYPE_MAGICKA or POWERTYPE_STAMINA
-    local low = F.low[main]
-    local minutes = NEED_MS / 60000
-    local cpm = F.casts / minutes
+    local low, cpm = F.low[main], F.casts / minutes
     local hot = { name = nil, pct = 0 }
     local effects = {}
-    for _, r in ipairs(rows) do
+    for _, r in ipairs(HT.Fight.Rows(F, sk)) do
         if r.kind == "hot" then
             if r.pct > hot.pct then hot = { name = r.name, pct = r.pct } end
         elseif r.given > 0 or r.pct == 0 then   -- a buff that only you got is left out
@@ -86,11 +82,37 @@ local function Finish()
     if basic.cpm and basic.dry and basic.hot then
         tier = (exp >= EXP_N and 3) or (adv >= ADV_N and 2) or 1
     end
+    return { cpm = cpm, low = low, hot = hot, effects = effects, basic = basic, count = tier == 3 and exp or adv, tier = tier }
+end
+
+local PASSED = { cpm = true, dry = true, hot = true }
+
+-- The three lines Basic asks for, on a card and in the results of a test that ended early.
+local function AddBasic(L, basic, cpm, low, hotName, hotPct)
+    L.Add(Mark(basic.cpm) .. string.format(GetString(SI_FURYSHEALERTOOLSET_CARD_CPM), zo_round(cpm), AIM_LOW, AIM_HIGH))
+    L.Add(Mark(basic.dry) .. string.format(GetString(SI_FURYSHEALERTOOLSET_CARD_LOW), Pct(low)))
+    L.Add(Mark(basic.hot) .. string.format(GetString(SI_FURYSHEALERTOOLSET_CARD_HOT), hotName or "-", Pct(hotPct)))
+end
+
+-- The test ended early: your numbers up to the last moment in combat.
+local function SoFar(run)
+    if not run.fight or run.fight.samples == 0 or run.combatMs < 1000 then return nil end
+    local got = Judge(run.fight, run.skills, run.combatMs / 60000)
+    return { ms = run.combatMs, tier = got.tier, effects = got.effects, Draw = function(L)
+        AddBasic(L, got.basic, got.cpm, got.low, got.hot.name, got.hot.pct)
+    end }
+end
+
+-- The 10 minutes are full: judge the fight.
+local function Finish()
+    local F, sk = HT.Fight.Current()
+    local got = Judge(F, sk, NEED_MS / 60000)
+    local cpm, low, hot, basic, tier = got.cpm, got.low, got.hot, got.basic, got.tier
     local total = F.healing + F.overheal
     local card = {
-        time = os.time(), tier = tier, cpm = cpm, casts = F.casts, early = F.early, count = tier == 3 and exp or adv,
+        time = os.time(), tier = tier, cpm = cpm, casts = F.casts, early = F.early, count = got.count,
         account = GetDisplayName(), character = zo_strformat("<<1>>", GetUnitName("player")), world = GetWorldName(),
-        hotName = hot.name, hotPct = hot.pct, low = low, effects = effects,
+        hotName = hot.name, hotPct = hot.pct, low = low, effects = got.effects,
         healing = F.healing, hps = F.healing * 1000 / NEED_MS, overPct = total > 0 and F.overheal / total or 0,
         version = HT.version, build = LibFury.Roles.Build(),
     }
@@ -115,11 +137,11 @@ local function Finish()
 end
 
 local function Tick(run)
-    local F = HT.Fight.Current()
+    local F, sk = HT.Fight.Current()
     if not run.startMs then
         if F and F.startMs >= run.armedAt then   -- never a fight from before Start was pressed
             run.startMs = F.startMs
-            run.fight = F
+            run.fight, run.combatMs = F, 0
             HT.Theme.Alert(GetString(SI_FURYSHEALERTOOLSET_CLOCK_RUNNING), "info", 3000, nil, true)
         end
         return
@@ -128,6 +150,8 @@ local function Tick(run)
     if F ~= run.fight then
         return Q.Fail(string.format(GetString(SI_LIBFURY_TEST_FIGHT_ENDED), Clock(at)))
     end
+    run.skills = sk   -- read again when your bars or gear change
+    if IsUnitInCombat("player") then run.combatMs = at end
     Q.ShowBox(string.format(GetString(SI_FURYSHEALERTOOLSET_TEST_CLOCK), Clock(at)))
     if at >= NEED_MS then Finish() end
 end
@@ -158,9 +182,7 @@ local function FillCard(L, card, win)
     end
     Q.AddHead(L, card)
     L.Add(GetString(SI_FURYSHEALERTOOLSET_BASIC_STEADY), "title")
-    L.Add(Mark(true) .. string.format(GetString(SI_FURYSHEALERTOOLSET_CARD_CPM), zo_round(card.cpm), AIM_LOW, AIM_HIGH))
-    L.Add(Mark(true) .. string.format(GetString(SI_FURYSHEALERTOOLSET_CARD_LOW), Pct(card.low)))
-    L.Add(Mark(true) .. string.format(GetString(SI_FURYSHEALERTOOLSET_CARD_HOT), card.hotName or "-", Pct(card.hotPct)))
+    AddBasic(L, PASSED, card.cpm, card.low, card.hotName, card.hotPct)
     L.Add(GetString(SI_FURYSHEALERTOOLSET_ADVANCED_LINE), "title")
     L.Add(Mark(card.tier >= 2) .. string.format(GetString(SI_FURYSHEALERTOOLSET_EFFECTS_AT), ADV_N, "50%"))
     L.Add(GetString(SI_FURYSHEALERTOOLSET_EXPERT_LINE), "title")
@@ -190,7 +212,7 @@ Q = RoleTest.New(HT, {
     name = "FurysHealerToolset_Test", key = "FurysHealerToolset-Qualify-1", command = "/fheal",
     cards = "cards", count = "cardCount", kept = "kept", boxPos = "testBoxPos",
     checks = { RoleTest.House(SI_FURYSHEALERTOOLSET_NOT_IN_A_HOUSE), RoleTest.ALONE, RoleTest.LOG },
-    tick = Tick,
+    tick = Tick, soFar = SoFar,
     elapsed = function(run) return run.startMs and GetFrameTimeMilliseconds() - run.startMs or 0 end,
     texts = {
         started = SI_FURYSHEALERTOOLSET_TEST_STARTED, waiting = SI_FURYSHEALERTOOLSET_HIT_THE_DUMMY,
