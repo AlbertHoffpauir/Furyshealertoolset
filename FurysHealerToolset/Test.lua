@@ -30,6 +30,7 @@ local function FillTest(L)
     L.Add(GetString(SI_FURYSHEALERTOOLSET_LEVEL_ADVANCED_TEXT))
     L.Add(GetString(SI_FURYSHEALERTOOLSET_LEVEL_EXPERT_TEXT))
     L.Add(GetString(SI_FURYSHEALERTOOLSET_COUNTING_TEXT), "sub")
+    Q.AddSetsForOthers(L)
     Q.AddResult(L)
 end
 

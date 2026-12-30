@@ -1,5 +1,11 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.30.02
+- **Healer test**: Lucent Echoes (Perfected too) now counts, for the time you are above 50% health. It helps your group but never you, so there is no buff on you and the test had it at 0%. At 50% health or less it only protects you, so that time does not count.
+- When you wear it on one bar only, it counts while you hold that bar. "What you keep up" and your kept fights show it the same way.
+- The Test tab says so when you wear it. English game text only.
+- Needs LibFury 2026.12.30.02.
+
 ## 2026.12.30.01
 - **Healer test**: a buff that only you get no longer counts. A skill could get credit for one when it also helps the group in another way, such as Minor Mending from Healthy Offering, or when another skill on your bars or a set you wear gives the same buff to the group, such as Major Protection from Revealing Flare.
 - When you use both, one for the group and one for you alone, the buff counts from each cast of the group skill, for as long as that skill lasts.
