@@ -1,5 +1,11 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.30.05
+- **One color rule for how long something was up**, the same on every page of the Tank, Healer and DPS Toolset: green from 90% of the time, yellow from 70%, red under that.
+- Fights tab: green used to start at 80% and nothing was red. "What to fix" lists the same things as before. The Healer test keeps its own pass marks.
+- **More facts** on the Fights tab are rows now: a name and a number, and the full sentence when you point at the row. No number changed.
+- Needs LibFury 2026.12.30.06.
+
 ## 2026.12.30.04
 - **Healer test: results so far.** Stop the test, or fail it, and the Test tab shows your casts per minute, lowest resource, heal over time and each effect with its percent, and the level those numbers would give. A test that ends early still gives no card.
 - Needs LibFury 2026.12.30.05.
