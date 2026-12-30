@@ -249,9 +249,7 @@ SI_FURYSHEALERTOOLSET_WHY_RHYTHM = "Les compétences par minute montrent la rég
 SI_BINDING_NAME_FURYSHEALERTOOLSET_PAGE = "Ouvrir/fermer la fenêtre du Healer Toolset",
 SI_BINDING_NAME_FURYSHEALERTOOLSET_MOVE = "Déplacer mes cadres",
 SI_BINDING_NAME_FURYSHEALERTOOLSET_TEST = "Ouvrir le test de soigneur",
-SI_FURYSHEALERTOOLSET_CARD_PAGE_2 = "Page 2",
-SI_FURYSHEALERTOOLSET_CARD_PAGE_1 = "Page 1",
-SI_FURYSHEALERTOOLSET_CARD_PAGE_TIP = "Page 2 : tout ce que le combat du test a enregistré : vos lancements, les morts, ce que vous avez maintenu, chaque compétence, chaque membre du groupe et vos ressources. Appuyez de nouveau pour la carte.",
+SI_FURYSHEALERTOOLSET_CARD_PAGE_TIP = "Page 2 : tout ce que le combat du test a enregistré : vos lancements, les morts, ce que vous avez maintenu, chaque compétence, chaque membre du groupe et vos ressources.",
 SI_FURYSHEALERTOOLSET_CARD_NO_PAGE_2 = "Cette carte a été obtenue avant l'existence de la page 2 ; elle n'a donc pas de détails de combat.",
 SI_BINDING_NAME_FURYSHEALERTOOLSET_GUIDE = "À quoi sert chaque partie",
 SI_BINDING_NAME_FURYSHEALERTOOLSET_CLOSE = "Ranger les cadres qui restent affichés après un combat",
@@ -288,5 +286,7 @@ SI_FURYSHEALERTOOLSET_H_REACHED = "Touchés",
 SI_FURYSHEALERTOOLSET_H_ABSORBED = "Absorbés",
 SI_FURYSHEALERTOOLSET_AGO = "%s avant",
 SI_FURYSHEALERTOOLSET_REACHED_OF = "%s sur %d",
+SI_FURYSHEALERTOOLSET_TILE_DRY = "jamais à sec",
+SI_FURYSHEALERTOOLSET_CARD_NOTE = "Seuls les effets que vous lancez comptent : les bonus qui atteignent le groupe, les malus sur l'ennemi et les synergies.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

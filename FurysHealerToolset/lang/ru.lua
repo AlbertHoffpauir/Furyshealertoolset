@@ -249,9 +249,7 @@ SI_FURYSHEALERTOOLSET_WHY_RHYTHM = "Умения в минуту показыв�
 SI_BINDING_NAME_FURYSHEALERTOOLSET_PAGE = "Открыть/закрыть окно Healer Toolset",
 SI_BINDING_NAME_FURYSHEALERTOOLSET_MOVE = "Переместить мои окна",
 SI_BINDING_NAME_FURYSHEALERTOOLSET_TEST = "Открыть тест хилера",
-SI_FURYSHEALERTOOLSET_CARD_PAGE_2 = "Стр. 2",
-SI_FURYSHEALERTOOLSET_CARD_PAGE_1 = "Стр. 1",
-SI_FURYSHEALERTOOLSET_CARD_PAGE_TIP = "Стр. 2: всё, что записал бой теста: ваши применения, смерти, что вы поддерживали, каждая способность, каждый участник группы и ваши ресурсы. Нажмите ещё раз, чтобы вернуться к карточке.",
+SI_FURYSHEALERTOOLSET_CARD_PAGE_TIP = "Стр. 2: всё, что записал бой теста: ваши применения, смерти, что вы поддерживали, каждая способность, каждый участник группы и ваши ресурсы.",
 SI_FURYSHEALERTOOLSET_CARD_NO_PAGE_2 = "Эта карточка получена до появления страницы 2, поэтому в ней нет подробностей боя.",
 SI_BINDING_NAME_FURYSHEALERTOOLSET_GUIDE = "Что делает каждая часть",
 SI_BINDING_NAME_FURYSHEALERTOOLSET_CLOSE = "Убрать окна, которые остаются после боя",
@@ -288,5 +286,7 @@ SI_FURYSHEALERTOOLSET_H_REACHED = "Игроков",
 SI_FURYSHEALERTOOLSET_H_ABSORBED = "Поглощено",
 SI_FURYSHEALERTOOLSET_AGO = "за %s",
 SI_FURYSHEALERTOOLSET_REACHED_OF = "%s из %d",
+SI_FURYSHEALERTOOLSET_TILE_DRY = "ресурс не кончался",
+SI_FURYSHEALERTOOLSET_CARD_NOTE = "Считаются только эффекты, которые применяете вы: положительные эффекты для группы, отрицательные эффекты на враге и синергии.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

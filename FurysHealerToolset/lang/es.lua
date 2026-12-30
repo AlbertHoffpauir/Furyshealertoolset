@@ -249,9 +249,7 @@ SI_FURYSHEALERTOOLSET_WHY_RHYTHM = "Las habilidades por minuto muestran lo const
 SI_BINDING_NAME_FURYSHEALERTOOLSET_PAGE = "Abrir/cerrar la ventana del Healer Toolset",
 SI_BINDING_NAME_FURYSHEALERTOOLSET_MOVE = "Mover mis cuadros",
 SI_BINDING_NAME_FURYSHEALERTOOLSET_TEST = "Abrir el examen de sanador",
-SI_FURYSHEALERTOOLSET_CARD_PAGE_2 = "Página 2",
-SI_FURYSHEALERTOOLSET_CARD_PAGE_1 = "Página 1",
-SI_FURYSHEALERTOOLSET_CARD_PAGE_TIP = "Página 2: todo lo que registró el combate del examen: tus lanzamientos, las muertes, lo que mantuviste, cada habilidad, cada miembro del grupo y tus recursos. Pulsa otra vez para ver la tarjeta.",
+SI_FURYSHEALERTOOLSET_CARD_PAGE_TIP = "Página 2: todo lo que registró el combate del examen: tus lanzamientos, las muertes, lo que mantuviste, cada habilidad, cada miembro del grupo y tus recursos.",
 SI_FURYSHEALERTOOLSET_CARD_NO_PAGE_2 = "Esta tarjeta se ganó antes de que existiera la página 2, así que no tiene detalles del combate.",
 SI_BINDING_NAME_FURYSHEALERTOOLSET_GUIDE = "Qué hace cada parte",
 SI_BINDING_NAME_FURYSHEALERTOOLSET_CLOSE = "Guardar los cuadros que se quedan tras un combate",
@@ -288,5 +286,7 @@ SI_FURYSHEALERTOOLSET_H_REACHED = "Alcanzó",
 SI_FURYSHEALERTOOLSET_H_ABSORBED = "Absorbió",
 SI_FURYSHEALERTOOLSET_AGO = "%s antes",
 SI_FURYSHEALERTOOLSET_REACHED_OF = "%s de %d",
+SI_FURYSHEALERTOOLSET_TILE_DRY = "nunca sin recursos",
+SI_FURYSHEALERTOOLSET_CARD_NOTE = "Solo cuentan los efectos que lanzas tú: ventajas que llegan al grupo, desventajas sobre el enemigo y sinergias.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

@@ -1,5 +1,11 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.30.06
+- **A drawn Qualification Card**, the same one the Tank Toolset has: the crest with your level, three big numbers (casts per minute, your heal over time, lowest resource), what you kept up with a bar for each, the ladder of levels and the verify code. It is made for a screenshot. Cards you already have show this way too.
+- **Page 2** holds what the old card listed (every line with its check mark, healing, early recasts, what to work on) and then the test fight in full. "Page 1" brings the card back.
+- No number and no pass mark changed.
+- Needs LibFury 2026.12.30.07.
+
 ## 2026.12.30.05
 - **One color rule for how long something was up**, the same on every page of the Tank, Healer and DPS Toolset: green from 90% of the time, yellow from 70%, red under that.
 - Fights tab: green used to start at 80% and nothing was red. "What to fix" lists the same things as before. The Healer test keeps its own pass marks.

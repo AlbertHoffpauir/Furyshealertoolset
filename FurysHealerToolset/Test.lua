@@ -17,7 +17,6 @@ local DRY = 0.02
 local TIERS = RoleTest.TIERS
 local Clock = LibFury.Clock
 local Q
-local cardPage = 1   -- 1: the card, 2: the test fight in full
 
 local function Pct(share) return zo_round((share or 0) * 100) .. "%" end
 
@@ -168,18 +167,8 @@ local function AddDiscord(out, card)
     out[#out + 1] = string.format(GetString(SI_FURYSHEALERTOOLSET_DISCORD_HEALING), HT.Theme.Short(card.hps), Pct(card.overPct))
 end
 
-local function FillCard(L, card, win)
-    win.Page:SetText(GetString(cardPage == 2 and SI_FURYSHEALERTOOLSET_CARD_PAGE_1 or SI_FURYSHEALERTOOLSET_CARD_PAGE_2))
-    if cardPage == 2 then
-        Q.AddLevel(L, card)
-        if card.rec then
-            HT.Fights.Head(L, card.rec)
-            HT.Fights.Draw(L, card.rec)
-        else
-            L.Add(GetString(SI_FURYSHEALERTOOLSET_CARD_NO_PAGE_2), "sub")
-        end
-        return
-    end
+-- Page 2 of the card: the card as a list, then the test fight in full.
+local function FillCard(L, card)
     Q.AddHead(L, card)
     L.Add(GetString(SI_FURYSHEALERTOOLSET_BASIC_STEADY), "title")
     AddBasic(L, PASSED, card.cpm, card.low, card.hotName, card.hotPct)
@@ -201,11 +190,42 @@ local function FillCard(L, card, win)
         for _, line in ipairs(work) do L.Add(line) end
     end
     Q.AddCode(L, card)
+    if card.rec then
+        HT.Fights.Head(L, card.rec)
+        HT.Fights.Draw(L, card.rec)
+    else
+        L.Add(GetString(SI_FURYSHEALERTOOLSET_CARD_NO_PAGE_2), "sub")
+    end
 end
 
-local function TurnPage()
-    cardPage = cardPage == 2 and 1 or 2
-    Q.FillCard()
+local function ByPct(a, b)
+    if a.pct ~= b.pct then return a.pct > b.pct end
+    return a.name < b.name
+end
+
+-- What LibFury draws on the card (RoleCard.lua there): three numbers, then what you kept up, best first.
+local function Spec(card)
+    local list, rows, adv, exp = {}, {}, 0, 0
+    for i, e in ipairs(card.effects) do
+        list[i] = e
+        if e.pct >= ADV_PCT then adv = adv + 1 end
+        if e.pct >= EXP_PCT then exp = exp + 1 end
+    end
+    table.sort(list, ByPct)
+    for i, e in ipairs(list) do rows[i] = { name = e.name, share = e.pct } end
+    local world = string.gsub(card.world or "", " Megaserver$", "")
+    return {
+        where = string.format("%s  ·  %s", world, HT.Theme.DateTime(card.time)),
+        tiles = {
+            { zo_strupper(GetString(SI_FURYSHEALERTOOLSET_R_CPM)), tostring(zo_round(card.cpm)),
+                string.format("%s %d - %d", GetString(SI_LIBFURY_H_AIM), AIM_LOW, AIM_HIGH) },
+            { zo_strupper(GetString(SI_FURYSHEALERTOOLSET_SETUP_HOT)), Pct(card.hotPct), card.hotName or "-" },
+            { zo_strupper(GetString(SI_LIBFURY_H_LOWEST)), Pct(card.low), GetString(SI_FURYSHEALERTOOLSET_TILE_DRY) },
+        },
+        rowsHead = string.format(GetString(SI_LIBFURY_CARD_KEPT_UP_AT), exp, adv), rows = rows,
+        rowsNote = GetString(SI_FURYSHEALERTOOLSET_CARD_NOTE),
+        why = WorkOn(card)[1],
+    }
 end
 
 Q = RoleTest.New(HT, {
@@ -228,9 +248,8 @@ Q = RoleTest.New(HT, {
             string.format(GetString(SI_FURYSHEALERTOOLSET_DISCORD_EFFECTS), count, tier == 3 and "80%" or "50%"),
             "", GetString(SI_FURYSHEALERTOOLSET_VERIFY_NOTE)
     end,
-    width = 700,
-    buttons = { { key = "Page", text = SI_FURYSHEALERTOOLSET_CARD_PAGE_2, width = 100, tip = SI_FURYSHEALERTOOLSET_CARD_PAGE_TIP,
-        click = TurnPage } },
+    width = 700, buttons = {},
+    drawn = { brand = "FURY'S HEALER TOOLSET", spec = Spec, tips = { page2 = SI_FURYSHEALERTOOLSET_CARD_PAGE_TIP } },
     result = function(card)
         return string.format(GetString(SI_FURYSHEALERTOOLSET_CPM_LINE), zo_round(card.cpm)) .. ", "
             .. string.format(GetString(SI_FURYSHEALERTOOLSET_DISCORD_EFFECTS), card.count, card.tier == 3 and "80%" or "50%")
@@ -241,10 +260,3 @@ Q = RoleTest.New(HT, {
 HT.Test = Q
 HT.ShowText = Q.ShowText
 Q.Fill = FillTest
-
--- A card opens on its first page.
-local ShowCard = Q.ShowCard
-function Q.ShowCard(index)
-    cardPage = 1
-    ShowCard(index)
-end

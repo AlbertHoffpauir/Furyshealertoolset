@@ -50,3 +50,5 @@ SI_FURYSHEALERTOOLSET_GOAL_11_WHERE	Learn tab, small line under a goal, after "S
 SI_FURYSHEALERTOOLSET_GOAL_12_WHERE	Learn tab, small line under a goal, after "Shown in:" | wraps | names of places in the window, as they are spelled there
 SI_FURYSHEALERTOOLSET_GOAL_13_WHERE	Learn tab, small line under a goal, after "Shown in:" | wraps | names of places in the window, as they are spelled there
 SI_FURYSHEALERTOOLSET_GOAL_14_WHERE	Learn tab, small line under a goal, after "Shown in:" | wraps | names of places in the window, as they are spelled there
+SI_FURYSHEALERTOOLSET_TILE_DRY	Qualification Card | 24 | small print under the Lowest number
+SI_FURYSHEALERTOOLSET_CARD_NOTE	Qualification Card | two lines | under the rows of what you kept up

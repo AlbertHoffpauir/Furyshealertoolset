@@ -249,9 +249,7 @@ SI_FURYSHEALERTOOLSET_WHY_RHYTHM = "毎分のスキル数はプレイの安定�
 SI_BINDING_NAME_FURYSHEALERTOOLSET_PAGE = "Healer Toolset のウィンドウを開く/閉じる",
 SI_BINDING_NAME_FURYSHEALERTOOLSET_MOVE = "ボックスを移動",
 SI_BINDING_NAME_FURYSHEALERTOOLSET_TEST = "ヒーラーテストを開く",
-SI_FURYSHEALERTOOLSET_CARD_PAGE_2 = "ページ2",
-SI_FURYSHEALERTOOLSET_CARD_PAGE_1 = "ページ1",
-SI_FURYSHEALERTOOLSET_CARD_PAGE_TIP = "ページ2: テストの戦闘が記録したすべて。スキルの使用、死亡、維持したもの、各スキル、各グループメンバー、リソース。もう一度押すとカードに戻ります。",
+SI_FURYSHEALERTOOLSET_CARD_PAGE_TIP = "ページ2: テストの戦闘が記録したすべて。スキルの使用、死亡、維持したもの、各スキル、各グループメンバー、リソース。",
 SI_FURYSHEALERTOOLSET_CARD_NO_PAGE_2 = "このカードはページ2ができる前に取得したため、戦闘の詳細がありません。",
 SI_BINDING_NAME_FURYSHEALERTOOLSET_GUIDE = "各部分の説明",
 SI_BINDING_NAME_FURYSHEALERTOOLSET_CLOSE = "戦闘後に残っているボックスをしまう",
@@ -288,5 +286,7 @@ SI_FURYSHEALERTOOLSET_H_REACHED = "付与人数",
 SI_FURYSHEALERTOOLSET_H_ABSORBED = "吸収量",
 SI_FURYSHEALERTOOLSET_AGO = "%s 前",
 SI_FURYSHEALERTOOLSET_REACHED_OF = "%s / %d",
+SI_FURYSHEALERTOOLSET_TILE_DRY = "枯渇なし",
+SI_FURYSHEALERTOOLSET_CARD_NOTE = "自分が使った効果だけを数えます: グループに届くバフ、敵へのデバフ、シナジー。",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

@@ -249,9 +249,7 @@ SI_FURYSHEALERTOOLSET_WHY_RHYTHM = "Fähigkeiten pro Minute zeigen, wie gleichm�
 SI_BINDING_NAME_FURYSHEALERTOOLSET_PAGE = "Fenster des Healer Toolset öffnen/schließen",
 SI_BINDING_NAME_FURYSHEALERTOOLSET_MOVE = "Meine Boxen verschieben",
 SI_BINDING_NAME_FURYSHEALERTOOLSET_TEST = "Heilertest öffnen",
-SI_FURYSHEALERTOOLSET_CARD_PAGE_2 = "Seite 2",
-SI_FURYSHEALERTOOLSET_CARD_PAGE_1 = "Seite 1",
-SI_FURYSHEALERTOOLSET_CARD_PAGE_TIP = "Seite 2: alles, was der Testkampf aufgezeichnet hat: dein Wirken, Tode, was du aufrechterhalten hast, jede Fähigkeit, jedes Gruppenmitglied und deine Ressourcen. Erneut drücken für die Karte.",
+SI_FURYSHEALERTOOLSET_CARD_PAGE_TIP = "Seite 2: alles, was der Testkampf aufgezeichnet hat: dein Wirken, Tode, was du aufrechterhalten hast, jede Fähigkeit, jedes Gruppenmitglied und deine Ressourcen.",
 SI_FURYSHEALERTOOLSET_CARD_NO_PAGE_2 = "Diese Karte wurde verdient, bevor es Seite 2 gab, daher hat sie keine Kampfdetails.",
 SI_BINDING_NAME_FURYSHEALERTOOLSET_GUIDE = "Was jeder Teil macht",
 SI_BINDING_NAME_FURYSHEALERTOOLSET_CLOSE = "Boxen wegräumen, die nach einem Kampf offen bleiben",
@@ -288,5 +286,7 @@ SI_FURYSHEALERTOOLSET_H_REACHED = "Erreicht",
 SI_FURYSHEALERTOOLSET_H_ABSORBED = "Absorbiert",
 SI_FURYSHEALERTOOLSET_AGO = "%s vorher",
 SI_FURYSHEALERTOOLSET_REACHED_OF = "%s von %d",
+SI_FURYSHEALERTOOLSET_TILE_DRY = "nie leer gelaufen",
+SI_FURYSHEALERTOOLSET_CARD_NOTE = "Nur Effekte, die du wirkst, zählen: Verbesserungen, die die Gruppe erreichen, Schwächungen auf dem Gegner und Synergien.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

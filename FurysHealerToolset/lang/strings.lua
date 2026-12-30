@@ -253,9 +253,7 @@ SI_FURYSHEALERTOOLSET_WHY_RHYTHM = "Skills per minute shows how steadily you pla
 SI_BINDING_NAME_FURYSHEALERTOOLSET_PAGE = "Open/close the Healer Toolset window",
 SI_BINDING_NAME_FURYSHEALERTOOLSET_MOVE = "Move my boxes",
 SI_BINDING_NAME_FURYSHEALERTOOLSET_TEST = "Open the Healer test",
-SI_FURYSHEALERTOOLSET_CARD_PAGE_2 = "Page 2",
-SI_FURYSHEALERTOOLSET_CARD_PAGE_1 = "Page 1",
-SI_FURYSHEALERTOOLSET_CARD_PAGE_TIP = "Page 2: everything the test fight recorded: your casting, deaths, what you kept up, each skill, each group member and your resources. Press again for the card.",
+SI_FURYSHEALERTOOLSET_CARD_PAGE_TIP = "Page 2: everything the test fight recorded: your casting, deaths, what you kept up, each skill, each group member and your resources.",
 SI_FURYSHEALERTOOLSET_CARD_NO_PAGE_2 = "This card was earned before page 2 existed, so it has no fight details.",
 SI_BINDING_NAME_FURYSHEALERTOOLSET_GUIDE = "What each part does",
 SI_BINDING_NAME_FURYSHEALERTOOLSET_CLOSE = "Put away the boxes that stay up after a fight",
@@ -292,5 +290,7 @@ SI_FURYSHEALERTOOLSET_H_REACHED = "Reached",
 SI_FURYSHEALERTOOLSET_H_ABSORBED = "Absorbed",
 SI_FURYSHEALERTOOLSET_AGO = "%s before",
 SI_FURYSHEALERTOOLSET_REACHED_OF = "%s of %d",
+SI_FURYSHEALERTOOLSET_TILE_DRY = "never ran dry",
+SI_FURYSHEALERTOOLSET_CARD_NOTE = "Only effects you cast count: buffs that reach the group, debuffs on the enemy and synergies.",
 }
 for id, text in pairs(strings) do ZO_CreateStringId(id, text) end
