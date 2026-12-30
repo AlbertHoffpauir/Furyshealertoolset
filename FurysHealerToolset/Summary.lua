@@ -11,7 +11,6 @@ end
 
 local WINDOW_SECONDS = 5   -- the graph's windows (Fight.lua WINDOW_MS)
 local EARLY_SHARE, KEPT_LOW, FAR = 0.1, 0.5, 0.2      -- What to fix: early recasts, uptime, out of your range
-local KEPT_GOOD = 0.8                                 -- an uptime from here on shows green
 
 local function Pct(share) return zo_round((share or 0) * 100) .. "%" end
 
@@ -90,7 +89,7 @@ end
 
 local function Say(id, ...) return string.format(GetString(id), ...) end
 local function Text(id) return GetString(id) end
-local function Up(share) return share >= KEPT_GOOD and "good" or (share < KEPT_LOW and "warn" or nil) end
+local Up = LibFury.Roles.UpKind      -- the color of an uptime, the same in every role toolset
 
 -- What your shields absorbed; fights of older versions don't know it. For the short version of a fight.
 local function Shielded(L, f)
@@ -249,69 +248,91 @@ local function Overheal(L, f)
     end
 end
 
+-- A row of More facts: its name, one number, and the whole sentence as its hover text.
+local function Fact(L, name, value, tip, kind) L.Row(name, { false, false, { value, kind } }, tip) end
+local NONE = "-"
+
 -- More facts about the enemy you fought: off balance, enchants, stacks and armor taken off.
 local function EnemyFacts(L, x, On)
     if On("xOffBalance") and x.obFirst then
-        L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_X_OB), Pct(x.ob), Pct(x.obMine), Seconds(x.obFirst)))
+        Fact(L, Text(SI_FURYSHEALERTOOLSET_XS_OB), Pct(x.ob), Say(SI_FURYSHEALERTOOLSET_X_OB, Pct(x.ob), Pct(x.obMine), Seconds(x.obFirst)))
     elseif On("xOffBalance") then
-        L.Add(GetString(SI_FURYSHEALERTOOLSET_X_OB_NONE))
+        Fact(L, Text(SI_FURYSHEALERTOOLSET_XS_OB), NONE, Text(SI_FURYSHEALERTOOLSET_X_OB_NONE), "muted")
     end
     if On("xEnchant") then
-        for _, e in ipairs(x.ench) do L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_X_ENCH), e.name, Pct(e.pct))) end
-        if #x.ench == 0 and x.hadEnchants then L.Add(GetString(SI_FURYSHEALERTOOLSET_X_ENCH_NONE)) end
+        for _, e in ipairs(x.ench) do Fact(L, e.name, Pct(e.pct), Say(SI_FURYSHEALERTOOLSET_X_ENCH, e.name, Pct(e.pct))) end
+        if #x.ench == 0 and x.hadEnchants then
+            Fact(L, Text(SI_FURYSHEALERTOOLSET_XS_ENCH), NONE, Text(SI_FURYSHEALERTOOLSET_X_ENCH_NONE), "muted")
+        end
     end
     local stacks = On("xStacks") and x.stacks
-    if stacks and #stacks == 0 then L.Add(GetString(SI_FURYSHEALERTOOLSET_X_STACKS_NONE)) end
+    if stacks and #stacks == 0 then
+        Fact(L, Text(SI_FURYSHEALERTOOLSET_XS_STACKS), NONE, Text(SI_FURYSHEALERTOOLSET_X_STACKS_NONE), "muted")
+    end
     for _, st in ipairs(stacks or {}) do
         local parts = {}
-        for _, part in ipairs(st.parts) do
-            parts[#parts + 1] = string.format(GetString(SI_FURYSHEALERTOOLSET_X_STACK_PART), part.n, Pct(part.pct))
-        end
-        L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_X_STACKS), st.name, table.concat(parts, ", ")))
+        for _, part in ipairs(st.parts) do parts[#parts + 1] = Say(SI_FURYSHEALERTOOLSET_X_STACK_PART, part.n, Pct(part.pct)) end
+        local all = table.concat(parts, ", ")
+        Fact(L, st.name, all, Say(SI_FURYSHEALERTOOLSET_X_STACKS, st.name, all))
     end
     if On("xArmor") and x.armorOf then
-        L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_X_ARMOR), HT.Theme.Num(zo_round(x.armorAvg)),
-            HT.Theme.Num(x.armorMax), HT.Theme.Num(x.armorOf)))
+        local Num = HT.Theme.Num
+        Fact(L, Text(SI_FURYSHEALERTOOLSET_XS_ARMOR), Num(zo_round(x.armorAvg)),
+            Say(SI_FURYSHEALERTOOLSET_X_ARMOR, Num(zo_round(x.armorAvg)), Num(x.armorMax), Num(x.armorOf)))
     end
 end
 
--- More facts (information only): each line only when its own switch was on for that fight.
+-- When each of your effects first went up after the pull.
+local function FirstUp(L, x)
+    L.Add(Text(SI_FURYSHEALERTOOLSET_X_FIRST), "head")
+    for _, r in ipairs(x.first) do
+        Fact(L, r.name, r.at and Seconds(r.at) or Text(SI_FURYSHEALERTOOLSET_X_NOT_UP), nil, r.at and "sub" or "warn")
+    end
+end
+
+-- Facts about your group: players reached, magicka at the bad moments, ultimate, your biggest heals.
+local function GroupFacts(L, x, On)
+    if On("xReach") and #x.reach == 0 then
+        Fact(L, Text(SI_FURYSHEALERTOOLSET_XS_REACH), NONE, Text(SI_FURYSHEALERTOOLSET_X_REACH_NONE), "muted")
+    end
+    for _, r in ipairs(On("xReach") and x.reach or {}) do
+        local reach = tostring(zo_round(r.avg * 10) / 10)
+        Fact(L, r.name, reach, Say(SI_FURYSHEALERTOOLSET_X_REACH, r.name, reach, r.casts))
+    end
+    if On("xSpike") and x.spikes > 0 then
+        Fact(L, Text(SI_FURYSHEALERTOOLSET_XS_SPIKE), Pct(x.spikeAvg),
+            Say(SI_FURYSHEALERTOOLSET_X_SPIKE, x.spikes, Pct(x.spikeAvg), Pct(x.spikeLow)))
+    elseif On("xSpike") then
+        Fact(L, Text(SI_FURYSHEALERTOOLSET_XS_SPIKE), NONE, Text(SI_FURYSHEALERTOOLSET_X_SPIKE_NONE), "muted")
+    end
+    if On("xUlt") then
+        Fact(L, Text(SI_FURYSHEALERTOOLSET_XS_ULT), tostring(zo_round(x.ultPm)),
+            Say(SI_FURYSHEALERTOOLSET_X_ULT, tostring(zo_round(x.ultPm)), x.ults))
+    end
+    for _, b in ipairs(On("xBig") and x.bigN > 0 and x.big or {}) do
+        Fact(L, b.name, Say(SI_LIBFURY_N_OF_N, b.n, x.bigN), Say(SI_FURYSHEALERTOOLSET_X_BIG, x.bigN, b.name, b.n))
+    end
+end
+
+-- More facts (information only): each row only when its own switch was on for that fight.
 local function MoreFacts(L, f)
     local x = f.extra
     if not x then return end
     local on = x.on or {}
     local function On(key) return x.on == nil or on[key] end
-    L.Add(GetString(SI_FURYSHEALERTOOLSET_X_TITLE), "title")
-    L.Add(GetString(SI_FURYSHEALERTOOLSET_X_NOTE), "sub")
-    if On("xBurst") then L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_X_BURST), Pct(x.burst))) end
-    if On("xFirst") and #x.first > 0 then
-        L.Add(GetString(SI_FURYSHEALERTOOLSET_X_FIRST))
-        for _, r in ipairs(x.first) do
-            L.Add(string.format(GetString(SI_LIBFURY_PAGE_LINE), r.name,
-                r.at and Seconds(r.at) or GetString(SI_FURYSHEALERTOOLSET_X_NOT_UP)), "sub", 2)
-        end
+    L.Add(Text(SI_FURYSHEALERTOOLSET_X_TITLE), "title")
+    L.Add(Text(SI_FURYSHEALERTOOLSET_X_NOTE), "sub")
+    if On("xBurst") then
+        Fact(L, Text(SI_FURYSHEALERTOOLSET_XS_BURST), Pct(x.burst), Say(SI_FURYSHEALERTOOLSET_X_BURST, Pct(x.burst)))
     end
     local onEnemy = On("xOffBalance") or On("xEnchant") or On("xStacks") or On("xArmor")
     if onEnemy and not x.target then
-        L.Add(GetString(SI_FURYSHEALERTOOLSET_X_NO_TARGET), "sub")
+        L.Add(Text(SI_FURYSHEALERTOOLSET_X_NO_TARGET), "sub")
     elseif onEnemy then
         EnemyFacts(L, x, On)
     end
-    if On("xReach") and #x.reach == 0 then L.Add(GetString(SI_FURYSHEALERTOOLSET_X_REACH_NONE)) end
-    for _, r in ipairs(On("xReach") and x.reach or {}) do
-        L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_X_REACH), r.name, tostring(zo_round(r.avg * 10) / 10), r.casts))
-    end
-    if On("xSpike") and x.spikes > 0 then
-        L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_X_SPIKE), x.spikes, Pct(x.spikeAvg), Pct(x.spikeLow)))
-    elseif On("xSpike") then
-        L.Add(GetString(SI_FURYSHEALERTOOLSET_X_SPIKE_NONE))
-    end
-    if On("xUlt") then
-        L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_X_ULT), tostring(zo_round(x.ultPm)), x.ults))
-    end
-    for _, b in ipairs(On("xBig") and x.bigN > 0 and x.big or {}) do
-        L.Add(string.format(GetString(SI_FURYSHEALERTOOLSET_X_BIG), x.bigN, b.name, b.n))
-    end
+    GroupFacts(L, x, On)
+    if On("xFirst") and #x.first > 0 then FirstUp(L, x) end
 end
 
 local function Resources(L, f)
