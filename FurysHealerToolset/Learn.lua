@@ -37,6 +37,6 @@ local GROWTH = {
 }
 
 function LE.Fill(lines)
-    HT.Check.Learn(lines, { title = SI_FURYSHEALERTOOLSET_GOALS_TITLE, intro = SI_FURYSHEALERTOOLSET_GOALS_INTRO, goals = GOALS, where = WHERE,
-        growth = GROWTH, why = CARDS })
+    HT.Check.Learn(lines, { title = SI_FURYSHEALERTOOLSET_GOALS_TITLE, intro = SI_FURYSHEALERTOOLSET_GOALS_INTRO, goals = GOALS,
+        where = WHERE, growth = GROWTH, why = CARDS })
 end

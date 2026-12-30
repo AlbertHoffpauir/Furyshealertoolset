@@ -53,22 +53,22 @@ HT.START_SECTIONS = {
     { title = GetString(SI_FURYSHEALERTOOLSET_GUIDE_1_TITLE), lines = {
         GetString(SI_FURYSHEALERTOOLSET_GUIDE_1_A), GetString(SI_FURYSHEALERTOOLSET_GUIDE_1_B),
             GetString(SI_FURYSHEALERTOOLSET_GUIDE_1_C) } },
-    { title = GetString(SI_FURYSHEALERTOOLSET_GUIDE_2_TITLE), lines = {
+    { title = GetString(SI_LIBFURY_ALERTS), lines = {
         GetString(SI_FURYSHEALERTOOLSET_GUIDE_2_A), GetString(SI_FURYSHEALERTOOLSET_GUIDE_2_B),
             GetString(SI_FURYSHEALERTOOLSET_GUIDE_2_C) } },
-    { title = GetString(SI_FURYSHEALERTOOLSET_GUIDE_3_TITLE), lines = {
+    { title = GetString(SI_LIBFURY_KEEP_TITLE), lines = {
         GetString(SI_FURYSHEALERTOOLSET_GUIDE_3_A), GetString(SI_FURYSHEALERTOOLSET_GUIDE_3_B),
             GetString(SI_FURYSHEALERTOOLSET_GUIDE_3_C) } },
-    { title = GetString(SI_FURYSHEALERTOOLSET_GUIDE_4_TITLE), lines = {
+    { title = GetString(SI_LIBFURY_GRID_TITLE), lines = {
         GetString(SI_FURYSHEALERTOOLSET_GUIDE_4_A), GetString(SI_FURYSHEALERTOOLSET_GUIDE_4_B) } },
-    { title = GetString(SI_FURYSHEALERTOOLSET_GUIDE_5_TITLE), lines = {
+    { title = GetString(SI_LIBFURY_HORN), lines = {
         GetString(SI_FURYSHEALERTOOLSET_GUIDE_5_A) } },
-    { title = GetString(SI_FURYSHEALERTOOLSET_GUIDE_6_TITLE), lines = {
+    { title = GetString(SI_LIBFURY_FIGHTS), lines = {
         GetString(SI_FURYSHEALERTOOLSET_GUIDE_6_A), GetString(SI_FURYSHEALERTOOLSET_GUIDE_6_B),
             GetString(SI_FURYSHEALERTOOLSET_GUIDE_6_C) } },
     { title = GetString(SI_FURYSHEALERTOOLSET_GUIDE_7_TITLE), lines = {
         GetString(SI_FURYSHEALERTOOLSET_GUIDE_7_A), GetString(SI_FURYSHEALERTOOLSET_GUIDE_7_B) } },
-    { title = GetString(SI_FURYSHEALERTOOLSET_GUIDE_8_TITLE), lines = {
+    { title = GetString(SI_LIBFURY_COMMANDS_AND_KEYS), lines = {
         GetString(SI_FURYSHEALERTOOLSET_GUIDE_8_A) } },
 }
 

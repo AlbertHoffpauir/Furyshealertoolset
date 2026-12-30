@@ -107,7 +107,7 @@ local function Numbers(L, f)
     L.Add(Text(SI_LIBFURY_YOUR_NUMBERS), "title")
     L.Heads("", Text(SI_LIBFURY_H_TOTAL), Text(SI_LIBFURY_H_PER_SECOND))
     One(SI_FURYSHEALERTOOLSET_R_CPM, tostring(zo_round(f.cpm)), Say(SI_FURYSHEALERTOOLSET_CPM_LINE, zo_round(f.cpm)))
-    One(SI_FURYSHEALERTOOLSET_R_EARLY, tostring(f.early), Say(SI_FURYSHEALERTOOLSET_EARLY_LINE, f.early))
+    One(SI_LIBFURY_EARLY_RECASTS, tostring(f.early), Say(SI_FURYSHEALERTOOLSET_EARLY_LINE, f.early))
     L.Row(Text(SI_LIBFURY_HEALING), { false, Short(f.healing), Short(f.hps) },
         Say(SI_FURYSHEALERTOOLSET_HEALING_LINE, Short(f.healing), Short(f.hps)))
     if (f.shielded or 0) > 0 then
@@ -118,7 +118,7 @@ local function Numbers(L, f)
     One(SI_LIBFURY_OVERHEAL, Pct(f.overPct), Say(SI_FURYSHEALERTOOLSET_OVERHEAL_LINE, Pct(f.overPct)))
     if not f.skills then return end        -- fights of older versions have no more than that
     One(SI_LIBFURY_LINE_RAW, Short(f.rawHps), Say(SI_FURYSHEALERTOOLSET_REP_RAW, Short(f.rawHps)))
-    One(SI_FURYSHEALERTOOLSET_R_ACTIVE, Pct(f.active), Say(SI_FURYSHEALERTOOLSET_REP_ACTIVE, Pct(f.active)))
+    One(SI_LIBFURY_ACTIVE_TIME, Pct(f.active), Say(SI_FURYSHEALERTOOLSET_REP_ACTIVE, Pct(f.active)))
     if f.dips > 0 then
         One(SI_FURYSHEALERTOOLSET_R_DIPS, tostring(f.dips), Say(SI_FURYSHEALERTOOLSET_REP_DIPS, f.dips, Seconds(f.dipMs)), "warn")
     end
