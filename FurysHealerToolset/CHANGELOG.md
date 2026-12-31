@@ -1,5 +1,10 @@
 # Fury's Healer Toolset changelog
 
+## 2026.12.30.07
+- **Start here: opening a fight by itself is no longer suggested**, and the Starting out kit no longer turns it on. The switch "Open the fight when it ends" is still there, and if you have it on it stays on.
+- **Start here: new step "Share with your group"**, with the reasons why sharing your fight numbers is good. The switch is suggested and stays off until you click it.
+- Needs LibFury 2026.12.30.10.
+
 ## 2026.12.30.06
 - **A drawn Qualification Card**, the same one the Tank Toolset has: the crest with your level, three big numbers (casts per minute, your heal over time, lowest resource), what you kept up with a bar for each, the ladder of levels and the verify code. It is made for a screenshot. Cards you already have show this way too.
 - **Page 2** holds what the old card listed (every line with its check mark, healing, early recasts, what to work on) and then the test fight in full. "Page 1" brings the card back.

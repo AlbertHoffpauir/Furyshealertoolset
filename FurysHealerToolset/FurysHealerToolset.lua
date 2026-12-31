@@ -6,7 +6,7 @@ local HT = FurysHealerToolset
 
 HT.name    = "FurysHealerToolset"
 HT.title   = "Fury's Healer Toolset"
-HT.version = "2026.12.30.06"
+HT.version = "2026.12.30.07"
 
 HT.defaults = {
     welcomed = false,
@@ -39,7 +39,7 @@ end
 local STEPS = {
     { key = "start",   name = GetString(SI_LIBFURY_STEP_STARTING_OUT),
       text = GetString(SI_FURYSHEALERTOOLSET_SH2_1_1),
-      on = { "alertsOn", "keepOn", "resOn", "fightsOn", "fightsOpen" } },
+      on = { "alertsOn", "keepOn", "resOn", "fightsOn" } },
     { key = "dungeon", name = GetString(SI_LIBFURY_STEP_DUNGEONS),
       text = GetString(SI_FURYSHEALERTOOLSET_SH2_1_2),
       on = { "gridOn", "debOn", "rhythmOn", "liveOn" } },
