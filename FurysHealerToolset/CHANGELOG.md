@@ -1,5 +1,9 @@
 # Fury's Healer Toolset changelog
 
+## 2027.01.01.01
+- **Restart the game once after this update** (a reload of the UI is not enough): the addon has new files, and the game only finds new files at a start.
+- Tidied up the code: long files and functions are split by job. Nothing you see or do changes.
+
 ## 2026.12.30.07
 - **Start here: opening a fight by itself is no longer suggested**, and the Starting out kit no longer turns it on. The switch "Open the fight when it ends" is still there, and if you have it on it stays on.
 - **Start here: new step "Share with your group"**, with the reasons why sharing your fight numbers is good. The switch is suggested and stays off until you click it.

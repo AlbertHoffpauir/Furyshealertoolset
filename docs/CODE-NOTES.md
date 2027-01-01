@@ -5,6 +5,8 @@ the code keeps a short line and the full text lives here. Grouped by file, in fi
 
 ## Fight.lua
 
+Two files: Fight.lua reads the fight while it runs, FightRecord.lua makes the finished fight into its saved record.
+
 Above `local HT = FurysHealerToolset`:
 
 ```text
