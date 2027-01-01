@@ -10,7 +10,6 @@ SI_FURYSHEALERTOOLSET_SH2_TITLE	Start here guide, step title | ~40 chars | plain
 SI_FURYSHEALERTOOLSET_SH2_1_1	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
 SI_FURYSHEALERTOOLSET_SH2_1_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
 SI_FURYSHEALERTOOLSET_SH2_1_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
-SI_FURYSHEALERTOOLSET_SH3_TITLE	Start here guide, step title | ~40 chars | plain words a child can read, short sentences
 SI_FURYSHEALERTOOLSET_SH6_TITLE	Start here guide, step title | ~40 chars | plain words a child can read, short sentences
 SI_FURYSHEALERTOOLSET_SH6_IDEA	Start here guide, big line under the step's title | wraps | plain words a child can read, short sentences
 SI_FURYSHEALERTOOLSET_SH6_1_1	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
@@ -22,7 +21,6 @@ SI_FURYSHEALERTOOLSET_SH5_4	Start here guide, plain line, or the small line unde
 SI_FURYSHEALERTOOLSET_SH7_OPEN	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
 SI_FURYSHEALERTOOLSET_SH7_AGAIN	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
 SI_FURYSHEALERTOOLSET_SH7_SETTINGS	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
-SI_FURYSHEALERTOOLSET_SH4_MORE	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
 SI_FURYSHEALERTOOLSET_R_CPM	Fights tab, name of a row of numbers | ~30 chars | no colon, no number
 SI_FURYSHEALERTOOLSET_R_DIPS	Fights tab, name of a row of numbers | ~30 chars | no colon, no number
 SI_FURYSHEALERTOOLSET_R_WOVEN	Fights tab, name of a row of numbers | ~30 chars | no colon, no number
@@ -49,6 +47,5 @@ SI_FURYSHEALERTOOLSET_GOAL_10_WHERE	Learn tab, small line under a goal, after "S
 SI_FURYSHEALERTOOLSET_GOAL_11_WHERE	Learn tab, small line under a goal, after "Shown in:" | wraps | names of places in the window, as they are spelled there
 SI_FURYSHEALERTOOLSET_GOAL_12_WHERE	Learn tab, small line under a goal, after "Shown in:" | wraps | names of places in the window, as they are spelled there
 SI_FURYSHEALERTOOLSET_GOAL_13_WHERE	Learn tab, small line under a goal, after "Shown in:" | wraps | names of places in the window, as they are spelled there
-SI_FURYSHEALERTOOLSET_GOAL_14_WHERE	Learn tab, small line under a goal, after "Shown in:" | wraps | names of places in the window, as they are spelled there
 SI_FURYSHEALERTOOLSET_TILE_DRY	Qualification Card | 24 | small print under the Lowest number
 SI_FURYSHEALERTOOLSET_CARD_NOTE	Qualification Card | two lines | under the rows of what you kept up

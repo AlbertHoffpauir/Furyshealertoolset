@@ -1,5 +1,10 @@
 # Fury's Healer Toolset changelog
 
+## 2027.01.01.02
+- "What each part does" and the Learn tab now send you to Battle HUD (/fheal hud) for the boxes, their lines and the Group buffs columns, and say that a step offers to turn its boxes on. They still described the old settings page.
+- The settings page's first line says that Battle HUD has every box.
+- Removed texts of two guide steps that are no longer shown. A reload of the UI is enough.
+
 ## 2027.01.01.01
 - **Restart the game once after this update** (a reload of the UI is not enough): the addon has new files, and the game only finds new files at a start.
 - Tidied up the code: long files and functions are split by job. Nothing you see or do changes.
