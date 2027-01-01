@@ -8,18 +8,24 @@
 
 [CENTER][COLOR="#FFB347"][B]Beta test:[/B][/COLOR] this addon is still under development. If something is wrong, missing or gets in your way, please tell me in the comments.[/CENTER]
 
-[CENTER][B]Needs:[/B] [URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (43) &#183; [URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.30.05) &#183; [URL="https://www.esoui.com/downloads/info2125-LibAsync.html"]LibAsync[/URL] (3.1.6). In Minion, search for each one.
+[CENTER][B]Needs:[/B] [URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (43) &#183; [URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.30.10) &#183; [URL="https://www.esoui.com/downloads/info2125-LibAsync.html"]LibAsync[/URL] (3.1.6). In Minion, search for each one.
 [SIZE="1"][COLOR="#B4B0D8"]Languages (follows your game client). README in each language: [URL="https://github.com/AlbertHoffpauir/Furyshealertoolset/blob/main/README.md"]English[/URL] | [URL="https://github.com/AlbertHoffpauir/Furyshealertoolset/blob/main/README.de.md"]Deutsch[/URL] | [URL="https://github.com/AlbertHoffpauir/Furyshealertoolset/blob/main/README.fr.md"]Fran&#231;ais[/URL] | [URL="https://github.com/AlbertHoffpauir/Furyshealertoolset/blob/main/README.es.md"]Espa&#241;ol[/URL] | [URL="https://github.com/AlbertHoffpauir/Furyshealertoolset/blob/main/README.ru.md"]&#1056;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;[/URL] | [URL="https://github.com/AlbertHoffpauir/Furyshealertoolset/blob/main/README.jp.md"]&#26085;&#26412;&#35486;[/URL] | [URL="https://github.com/AlbertHoffpauir/Furyshealertoolset/blob/main/README.zh.md"]&#31616;&#20307;&#20013;&#25991;[/URL][/COLOR][/SIZE][/CENTER]
 
-[CENTER][COLOR="#A08CFF"][B]Full guide:[/B][/COLOR] [URL="https://github.com/AlbertHoffpauir/Furyshealertoolset/blob/main/README.md#the-start-here-guide"]Start here[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/Furyshealertoolset/blob/main/README.md#the-healer-toolset-window"]The window[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/Furyshealertoolset/blob/main/README.md#the-boxes"]The boxes[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/Furyshealertoolset/blob/main/README.md#fights"]Fights[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/Furyshealertoolset/blob/main/README.md#the-healer-test"]Healer test[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/Furyshealertoolset/blob/main/README.md#commands-and-keys"]Commands[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/Furyshealertoolset/blob/main/README.md#good-to-know"]Good to know[/URL] [/CENTER]
+[CENTER][COLOR="#A08CFF"][B]Full guide:[/B][/COLOR] [URL="https://github.com/AlbertHoffpauir/Furyshealertoolset/blob/main/README.md#the-rotation-bar"]Rotation bar[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/Furyshealertoolset/blob/main/README.md#the-start-here-guide"]Start here[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/Furyshealertoolset/blob/main/README.md#the-healer-toolset-window"]The window[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/Furyshealertoolset/blob/main/README.md#the-boxes"]The boxes[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/Furyshealertoolset/blob/main/README.md#fights"]Fights[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/Furyshealertoolset/blob/main/README.md#the-healer-test"]Healer test[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/Furyshealertoolset/blob/main/README.md#commands-and-keys"]Commands[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/Furyshealertoolset/blob/main/README.md#good-to-know"]Good to know[/URL] [/CENTER]
 
-Healing in ESO means watching a lot of things at once. This addon puts what a healer watches into a few small boxes you can move, keeps your last fights with a death review, and has a 10 minute Healer test with a card you can share. It is made for healers who are starting out, and it keeps helping as you grow into dungeons and trials. Everything starts turned off, so you turn on only what you want.
+Healing in ESO means watching a lot of things at once. This addon helps a healer before, during and after the fight. Before: the Setup check shows what your bars, passives and gear give the group. During: a few small boxes you can move for what needs you now, what you keep up, who has your buffs and who is missing them, plus a rotation bar that shows which of your own skills is due. After: your last fights with a death review and what to fix, and a 10 minute Healer test with a card you can share. It is made for healers who are starting out, and it keeps helping as you grow into dungeons and trials. Everything starts turned off, and one window, Battle HUD, sets up every box.
 
 [CENTER][YOUTUBE]a_ZwAepCIMI[/YOUTUBE]
 [SIZE="1"][URL="https://youtube.com/live/a_ZwAepCIMI"]Watch it on YouTube[/URL][/SIZE][/CENTER]
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Why players use it[/B][/COLOR][/FONT][/SIZE]
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/divider.png[/IMG]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/icon-checklist.png[/IMG] [COLOR="#A08CFF"][B]Rotation bar.[/B][/COLOR] Your own skills on a bar that slides with the time, with the one that is due and its key. You say what each skill is for.
+
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/icon-checklist.png[/IMG] [COLOR="#A08CFF"][B]Battle HUD.[/B][/COLOR] One window for every box: turn it on, pick its lines, drag it on a picture of your screen.
+
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/icon-checklist.png[/IMG] [COLOR="#A08CFF"][B]Missing your buffs.[/B][/COLOR] The names of the group members who do not have a buff you give, read from your bars and gear.
+
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/icon-bell.png[/IMG] [COLOR="#A08CFF"][B]Alerts for what needs you now.[/B][/COLOR] In order: you, the tank, then the rest.
 
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/icon-eye.png[/IMG] [COLOR="#A08CFF"][B]Nothing to set up.[/B][/COLOR] The boxes are read from your own bars, passives and gear, in every game language.
@@ -32,6 +38,16 @@ Healing in ESO means watching a lot of things at once. This addon puts what a he
 
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/icon-star.png[/IMG] [COLOR="#A08CFF"][B]Healer Qualification Card.[/B][/COLOR] A 10 minute test, three levels, and a code others can verify.
 
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]The rotation bar, your rotation helper[/B][/COLOR][/FONT][/SIZE]
+It shows your own skills on a bar that slides with the time: what you just cast, what is due now with its key, and what comes next. A small mouse on a skill tells you when to light attack. You tell it once what each skill is for, and it works out the order from your timers. It never picks a skill for you.
+[LIST=1]
+[*]Type [FONT="Courier New"][B]/fheal hud[/B][/FONT] to open Battle HUD. Click [B]Rotation bar[/B], then the icon of your role.
+[*]Click [B]My skills[/B] on its card, or type [FONT="Courier New"][B]/fheal rotation[/B][/FONT]. Every skill on your bars already has a job, guessed from its own text. Change the ones that are wrong.
+[*]Click [B]Preview[/B] and close the window: the bar runs a made-up fight of a minute with your skills.
+[*]Go to a target dummy. Light attack when the mouse reaches the line, then press the key on the skill.
+[/LIST]
+The full guide is under [B]The rotation bar[/B] below.
+
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]See it in game[/B][/COLOR][/FONT][/SIZE]
 [CENTER][URL="https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/see-1.jpg"][IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/see-1-small.jpg[/IMG][/URL] [URL="https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/see-2.jpg"][IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/see-2-small.jpg[/IMG][/URL]
 [URL="https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/see-3.jpg"][IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/see-3-small.jpg[/IMG][/URL] [URL="https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/see-4.jpg"][IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/see-4-small.jpg[/IMG][/URL]
@@ -41,54 +57,119 @@ Healing in ESO means watching a lot of things at once. This addon puts what a he
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/divider.png[/IMG]
 [LIST=1]
 [*]Install the addon and the three libraries, then start the game.
-[*]Type [FONT="Courier New"][B]/fheal[/B][/FONT] in chat and press Enter. The Healer Toolset window opens. The first time, a short Beta test note comes first, then the [B]Start here[/B] guide opens.
-[*]On [B]Where are you as a healer?[/B], pick Starting out, Dungeons or Trials. Nothing turns on: the switches for your step say (suggested), and you click the ones you want.
-[*]On [B]Place your boxes[/B], click [B]Move my boxes[/B] and drag each box where you like it. Click [B]Done[/B] or press Esc.
+[*]Type [FONT="Courier New"][B]/fheal[/B][/FONT] in chat and press Enter. The Healer Toolset window opens. The first time, a short Beta test note comes first. The first time, the [B]Start here[/B] guide opens over it.
+[*]On [B]Where do you heal?[/B], pick Starting out, Dungeons or Trials. You see the list of boxes that fit, and they turn on when you say yes.
+[*]Click [B]Open Battle HUD[/B] and drag each box in the picture of your screen to where you like it.
+[*]On [B]Rotation bar[/B], open [B]My skills[/B] and check what each skill is for. Then go heal something.
 [/LIST]
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Everything else[/B][/COLOR][/FONT][/SIZE]
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/divider.png[/IMG]
 [B]The Start here guide[/B]
-[SPOILER]Start here is a short guide with the addon's real switches in it. What you set in the guide is really set. It has 7 steps and takes about 2 minutes.
+[SPOILER]Start here is a short guide with the addon's real switches in it. What you set in the guide is really set. It has 7 steps and takes a few minutes.
 [LIST]
 [*]It opens by itself the first time you open the Healer Toolset window.
-[*][B]Back[/B], [B]Next[/B] and [B]Skip[/B] are at the bottom. [B]Skip[/B] closes the guide for good, the X closes it for now. Click a dot to jump to any step.
-[*]Nothing turns on by itself. Some switches say [B](suggested)[/B], but each one stays off until you click it.
-[*]The last step shows what is on and what is off.
+[*][B]Back[/B], [B]Next[/B] and [B]Skip[/B] are at the bottom. [B]Skip[/B] ends the guide for good. The X or Esc closes it for now, and it goes on at the same step next time. Click a dot to jump to any step.
+[*]Nothing turns on behind your back. A starter kit shows you its list and asks first, and it never turns anything off.
 [*]The first and the last step have a button for the intro video.
-[*]Want it again? Click [B]Start here[/B] at the top of the Healer Toolset window, or type [FONT="Courier New"][B]/fheal start[/B][/FONT].
+[*]The last step shows what is on and what is off.
+[*]Want it again? Click [B]Start here[/B] at the top of the window, or type [FONT="Courier New"][B]/fheal start[/B][/FONT].
 [/LIST]
-The 7 steps. The pictures are examples, with the suggested switches clicked on.
-[B]1. Welcome to Fury's Healer Toolset[/B]
-[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/start-1.jpg[/IMG]
-[B]2. Where do you heal?[/B]
-[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/start-2.jpg[/IMG]
-[B]3. Keep your group going[/B]
-[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/start-3.jpg[/IMG]
-[B]4. Know your numbers[/B]
-[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/start-4.jpg[/IMG]
-[B]5. Look back at your fights[/B]
-[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/start-5.jpg[/IMG]
-[B]6. Take the healer test[/B]
-[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/start-6.jpg[/IMG]
-[B]7. You're set[/B]
-[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Furyshealertoolset/main/docs/images/start-7.jpg[/IMG]
 
-[COLOR="#A08CFF"][B]The three steps[/B][/COLOR]
+The 7 steps:
+[LIST=1]
+[*][B]Welcome to Fury's Healer Toolset[/B]: what the toolset is for, and what a box is: a small panel on your screen that shows one thing.
+[*][B]Where do you heal?[/B]: pick [B]Starting out[/B], [B]Dungeons[/B] or [B]Trials[/B]. The pick is a starter kit: it lists the boxes that fit, and turns them on when you say yes. [B]Open Battle HUD[/B] is here too.
+[*][B]Rotation bar[/B]: what the rotation bar is, and the way into [B]My skills[/B], where you set it up.
+[*][B]Look back at your fights[/B]: the switches that keep your fights, so you can open them later.
+[*][B]Share with your group[/B]: one switch, [B]Share my fight numbers[/B], with the reasons for it. It stays off until you click it.
+[*][B]Take the healer test[/B]: how the test works and where your cards are.
+[*][B]You're set[/B]: what you turned on, and the buttons for the window, the page on what each part does, and the settings.
+[/LIST]
+
+[B]The three starter kits.[/B] Each one has everything in the kit before it.
 [LIST]
-[*][B]Starting out[/B]: alerts, what you keep up, resources and horn, and your fights with the death review.
-[*][B]Dungeons[/B]: all of that, plus group buffs, enemy debuffs, your casting rhythm and the Battle Box.
-[*][B]Trials[/B]: all of that, plus set timers and your own trackers.
+[*][B]Starting out[/B]: alerts, what you keep up, resources and horn, and your fights kept, with the death review.
+[*][B]Dungeons[/B]: plus group buffs, enemy debuffs, your casting rhythm and the Battle Box.
+[*][B]Trials[/B]: plus set timers and your own trackers.
 [/LIST]
 
-Picking a step turns nothing on. It only marks that step's switches with [B](suggested)[/B] in Start here. Every switch is your own click, and what you already turned on stays as it is.[/SPOILER]
+You can pick a kit again later in Battle HUD, under [B]Starter kit[/B].[/SPOILER]
+[B]The rotation bar[/B]
+[SPOILER]The rotation bar is a rotation helper. It shows your own skills on a bar that slides with the time: what you just cast, what is due now with its key, and what comes next. You tell it once what each skill is for in [B]My skills[/B], and it works out the order from your timers.
+
+It never picks a skill or a set for you. It works with what is on your bars, in every role.
+
+[B]What you see[/B]
+[LIST]
+[*]A line stands for now. Left of the line is what you cast. At the line is the skill that is due, with its key on it. Right of the line is what comes next.
+[*][B]SWAP[/B] is a tile of its own: swap bars, then press the skill behind it.
+[*][B]A small mouse[/B] on the front edge of a skill is the light attack mark. When it reaches the line, light attack, then press the skill's key. An [B]X[/B] in the past marks a skill that had no light attack before it.
+[*][B]HEAVY ATTACK[/B] comes up when you have too little Magicka or Stamina for a skill.
+[*]A shield covers what comes next while the enemy can't be hurt. Your timers run on, and no time counts as lost.
+[*]You can add the words (the key and the name of the next skill), a thin countdown under the bar, a sound before each skill, the synergy you are offered, and your potion when you can drink it.
+[/LIST]
+
+[B]Set it up[/B]
+[LIST=1]
+[*]Type [FONT="Courier New"][B]/fheal hud[/B][/FONT] to open Battle HUD. Click [B]Rotation bar[/B], then the icon of your role. The bar is on.
+[*]Click [B]My skills[/B] on its card, or type [FONT="Courier New"][B]/fheal rotation[/B][/FONT]. Every skill on your bars is listed with a job. The first guess comes from the skill's own text, so most are right already.
+[*]Check the jobs, and change the ones that are wrong with the drop-down. The jobs are listed below.
+[*]Click [B]Preview[/B], then close the window. The bar runs a made-up fight of a minute with your skills and your setup, so you see what it will ask for before you try it.
+[*]Place the bar with [B]Move my boxes[/B]. While you move it, drag its left or right edge to show more or fewer seconds.
+[*]Go to a target dummy and follow it: light attack when the mouse reaches the line, then the key on the skill.
+[/LIST]
+
+[B]The jobs[/B]
+[LIST]
+[*][B]DoT to keep up[/B]: shown a second before it runs out.
+[*][B]Buff or debuff[/B]: kept up like a DoT, on you or on the enemy.
+[*][B]Spammable[/B]: fills the gaps. The top one is used.
+[*][B]Execute[/B]: once the execute starts, only this one is shown. You set the health it starts at, or leave it to the skill's text.
+[*][B]Charge builder[/B] and [B]Charge spender[/B]: the builder comes up until you have enough charges, the spender when you do.
+[*][B]Ultimate[/B]: as soon as it is ready, at a number of ultimate points you set, or not shown.
+[*][B]Heal when low[/B]: goes before everything when your health is under the share you set.
+[*][B]Resource builder[/B]: goes first when your Magicka or Stamina is low. Only a heal goes before it.
+[*][B]Toggle[/B]: comes up while it is switched off.
+[*][B]Never suggest[/B]: not on the bar. Its key always works.
+[/LIST]
+
+[B]More in My skills[/B]
+[LIST]
+[*][B]By group[/B] shows a box for each job. Drag a skill to another box, or in front of another skill.
+[*][B]My opener[/B]: the first skills of a fight, in your order, once. After them the bar goes on with what is due.
+[*][B]Sort by my damage[/B] puts skills with the same job in the order of your own damage per cast, from the fights you kept.
+[*]A skill whose timer the game gets wrong can have your own seconds.
+[*][B]Keep my setup for[/B]: all your characters, this character, or the skills on your bars now, if you use one skill in two ways.
+[*]When you change skills, a small pop-up names the new ones and the job they got for now.
+[/LIST]
+
+[B]Options worth knowing[/B] (Battle HUD > Rotation bar > More options)
+[LIST]
+[*][B]Press early (ms)[/B]: the bar brings a skill to the line a little before you can cast it. The game holds a press that comes a little early and casts the skill the moment it can, so no time is lost between two skills. A light attack pressed more than about 0.1 seconds early goes missing, so 50 fits when you light attack before every skill.
+[*][B]Refresh before a swap[/B]: before it asks for a bar swap, the bar first shows a timed skill on the bar you are on that runs out soon. You swap less often.
+[*][B]When several are due[/B]: least time left, DoTs first, or buffs and debuffs first.
+[*][B]Show buffs before the pull[/B]: outside a fight the bar shows the buffs that don't run.
+[*][B]Hide it against players[/B]: no bar in Cyrodiil, the Imperial City and battlegrounds.
+[*][B]Holding keys back[/B]: three switches, all off at first. They drop a key press of yours: a skill key until your light attack is out, a ground skill you just placed, or a skill that is not due. Two quick presses cast a skill anyway, except for the ground skill. They work only in a fight, while the bar shows, and never against players. Attacks, block, dodge, bar swap, synergies, potions, your ultimate and your heal always work.
+[/LIST]
+
+[B]Getting good with it[/B]
+[LIST]
+[*]Learn the bar first and leave [B]Holding keys back[/B] off. Turn one switch on later if you keep making the same slip.
+[*]Watch two things only: the mouse (light attack now) and the key at the line (press it next). The rest of the bar is there so you can look ahead.
+[*]Don't chase the bar in a real fight. It knows your timers, not the boss. When you have to move, block or dodge, do that, and the bar picks up where you are.
+[*]Practice on a dummy until your hands know the order, then take it into a dungeon.
+[*]An X left of the line is a light attack you lost. Many of them in a row mean you press the skill before the light attack is out.
+[*]It helps most while you learn a rotation, and on a build you don't play every day.
+[/LIST][/SPOILER]
 [B]Every feature[/B]
 [SPOILER]Short version. The full text is in the [URL="https://github.com/AlbertHoffpauir/Furyshealertoolset/blob/main/README.md"]guide on GitHub[/URL].
 
 [COLOR="#A08CFF"][B]The Healer Toolset window[/B][/COLOR]
 Type [FONT="Courier New"][B]/fheal[/B][/FONT]. It works right away, with nothing turned on. Six tabs. Nothing in them tells you which skill, set or champion star to use: they show what your own setup does, and how you get there is your call.
 [LIST]
-[*][B]Overview[/B]: your role and stats, what your bars, class passives and gear give, which parts are on, your last fight and your last Healer card.
+[*][B]Overview[/B]: your role and stats, what your bars, class passives and gear give, which parts are on, your last fight and your last Healer card. [B]Open Battle HUD[/B] is here.
 [*][B]Setup check[/B]: the kinds of healing on your bars (burst, over time, ground, damage shield, more than one player, single target), what your setup gives the group, the buffs in your Group buffs box that nothing of yours gives, your numbers, what your slotted champion stars do for the heals on your bars (checked and shown, never recommended, as in Tank Toolset), whether you are ready (food, mundus, gear, weapon charge, empty slots, unspent points), and set bonuses or effects that only work from one bar. [B]Look it up[/B] (English game): click a slotted skill or worn set to open its page on ESO-Skillbook or ESO-Sets, after the game asks. [B]Copy as text[/B] for asking advice.
 [*][B]Your gear[/B] (in Setup check), in general terms only: how many pieces can still be upgraded to gold, are under your level, or have no enchant or no trait. It never names a set.
 [*][B]Fights[/B]: your kept fights, picked from a list. At the top, a [B]healing graph[/B]: one bar per 5 seconds of raw healing, dips under half your average in gold, deaths as red lines. Point at a bar for its time and the skill that healed most.
@@ -102,33 +183,53 @@ Type [FONT="Courier New"][B]/fheal[/B][/FONT]. It works right away, with nothing
 [B]Compare gear[/B] on the Setup check tab saves your numbers, then shows what went up or down after you change gear.
 
 [COLOR="#A08CFF"][B]The boxes[/B][/COLOR]
-Every box is off until you turn it on. The same 13 boxes are in Fury's Tank, Healer and DPS Toolset, and all of them work in every role, also when you have only one of the three.
+A box is a small panel on your screen that shows one thing. Every box is off until you turn it on. The same 15 boxes are in Fury's Tank, Healer and DPS Toolset, and all of them work in every role, also when you have only one of the three.
+
+[B]Battle HUD[/B] is the one place where you set them up. Click [B]Open Battle HUD[/B] on the Overview tab, or type [FONT="Courier New"][B]/fheal hud[/B][/FONT].
 [LIST]
-[*][B]Battle Box[/B]: your numbers for the fight you are in. For a tank: fight time, taunt and block uptime, damage taken, biggest hit, healing in, shields, hits blocked, missed blocks, your average health, stamina and magicka, [B]If base only[/B] (the damage with only your resistances), and Breach, Minor Vulnerability and Off Balance on your target. For a healer: healing per second, the same with overheal, and the overheal share. For a damage dealer: DPS and boss DPS.
-[*][B]Alerts[/B]: short lines that come up when something needs you and go away by themselves: low health, a dead group member, a buff about to drop, an effect that is off, ultimate ready, running dry, potion ready, heavy hits on you or your group, a target nobody has taunted, your taunt running out, something to cleanse, who is out of your heal range, and your finisher.
-[*][B]Target warning[/B]: an icon by the crosshair while one of the alerts you pick is true. For a tank that is an enemy nobody has taunted. An enemy another tank has taunted shows nothing.
+[*][B]On the left[/B], the boxes, sorted by what they are for. Beside each box is an icon for every role you have a toolset for. A lit icon means the box is on in that role. Click it to turn the box on or off there.
+[*][B]In the middle[/B], a small picture of your screen with the boxes that are on. Drag a box in the picture and it moves on your screen.
+[*][B]On the right[/B], the card of the box you clicked: the lines it can show, each with the same role icons, its size, and [B]More options[/B] for sounds, colors and when it shows.
+[*][B]On top[/B]: [B]Starter kit[/B] turns on the boxes that fit where you play, after it showed you the list. [B]Rules for every box[/B] sets once, for all boxes, when they show and how they look. [B]Find a box or a line[/B] takes a word, such as horn or taunt.
+[/LIST]
+
+[B]Tells you what to do now.[/B] Look at these during the fight.
+[LIST]
+[*][B]Alerts[/B]: short lines that come up when something needs you and go away by themselves: low health, a dead group member, a buff about to drop, an effect that is off, ultimate ready, running dry, potion ready, heavy hits on you or your group, a target nobody has taunted, your taunt running out, something to cleanse, who is out of your heal range, your finisher, a burst window, and a boss that lost Major Breach. An alert can reach you three ways, and each way is a box of its own: the [B]Alerts[/B] list, the [B]Combat warning[/B] and the [B]Target warning[/B].
 [*][B]Combat warning[/B]: a big word in the middle of the screen: the game's own combat tips (Block, Dodge, Interrupt, Break free) or any of the alerts. The tips need the game's own setting: Settings > Combat > [B]Active Combat Tips[/B] on [B]Always[/B].
+[*][B]Target warning[/B]: an icon by the crosshair while one of the alerts you pick is true. For a tank that is an enemy nobody has taunted. An enemy another tank has taunted shows nothing.
+[*][B]Rotation bar[/B]: your own skills on a bar that slides with the time: what you cast, what is due now with its key, and what comes next. It has its own section below.
+[*][B]Missing your buffs[/B]: one row for each buff you give the group, with the names of the group members who don't have it right now. It reads your skills, ultimates, sets and class passives, so there is nothing to set up. A buff from someone else counts too: that player has it. It shows only in a group, for living players in your heal range. [B]Only buffs someone is missing[/B] hides a buff while everyone has it.
+[/LIST]
+
+[B]Timers to watch.[/B] What is up and what ran out.
+[LIST]
 [*][B]What you keep up[/B]: one row for everything on your bars that lasts, with the seconds left. Heals over time, group buffs, debuffs on the boss, set effects, the synergies you give and the ones you take, and four overheal trackers (Ink-Scribe's Verve, Spell Power Cure, Maligalig's Maelstrom, Enlivening Overflow).
 [*][B]Enemy debuffs[/B]: the boss and your current target, with the seconds left on each Major and Minor debuff and on yours. A red "off" is a debuff of yours that is not on it. The game hides some effects other players apply, so a few rows may show only your own.
-[*][B]Set timers[/B]: a line for each set you wear whose bonus has a cooldown: ready, or the seconds until it can fire again. Outside the English game the cooldown can't be read, so the line shows how long ago the set last fired.
 [*][B]Group buffs[/B]: one row per group member, one column per buff. A green number is from you, blue is from someone else, a red x is missing, a grey - is out of your heal range. [B]Only who is missing something[/B] hides everyone who is covered.
-[*][B]Meter[/B]: your resistances against the cap, max health, critical resistance, block mitigation and cost, how much of a hit you stop, what a 100,000 hit becomes, and your regen. Green is at the cap, yellow and red are wasted points.
-[*][B]Resources and horn[/B]: magicka, stamina, ultimate, whether your War Horn is ready, and Major Force on you.
-[*][B]Rhythm[/B]: skills a minute, how many had a light attack before them, and the share of the time you were casting, each with its aim.
+[*][B]Set timers[/B]: a line for each set you wear whose bonus has a cooldown: ready, or the seconds until it can fire again. Outside the English game the cooldown can't be read, so the line shows how long ago the set last fired.
 [*][B]Taunt list[/B]: one row per enemy with the time left on its taunt, the taunt counter and immunity. It flashes red when your taunt is lost and orange when your taunt did not land. It can also flash blue when another tank took it, show the taunts of other tanks, how many enemies an area taunt would take now, and play a sound when a taunt has 5 seconds left.
 [*][B]Your trackers[/B]: the effects you picked on the Trackers tab, with the seconds left.
 [/LIST]
 
-[B]Pick what a box shows.[/B] In the settings of a box, [B]Lines for Healer[/B] is a list you tick. The lines made for your role come first, then the ones of the other roles. So a healer who also does damage can put DPS in the Battle Box, and a damage dealer who holds adds can have the taunt list.
+[B]Your numbers.[/B] For a quick look, in the fight and after.
+[LIST]
+[*][B]Battle Box[/B]: your numbers for the fight you are in. For a tank: fight time, taunt and block uptime, damage taken, biggest hit, healing in, shields, hits blocked, missed blocks, your average health, stamina and magicka, [B]If base only[/B] (the damage with only your resistances), and Breach, Minor Vulnerability and Off Balance on your target. For a healer: healing per second, the same with overheal, the overheal share and group deaths. For a damage dealer: DPS, boss DPS, the share of your damage that went into bosses, critical hits and your biggest hit.
+[*][B]Meter[/B]: your own numbers right now. For a tank: your resistances against the cap, max health, critical resistance, block mitigation and cost, how much of a hit you stop and what a 100,000 hit becomes. For a damage dealer: penetration, also against your target's armor, critical chance, critical damage against the cap, and weapon or spell damage. For a healer: healing done, critical healing and healing taken. Regen and the costs of a roll dodge and a break free are there for everyone. Green is at the cap, yellow and red are wasted points.
+[*][B]Resources and horn[/B]: your health, magicka, stamina and ultimate, how long until your ultimate is ready, when you can drink your potion, whether your War Horn is ready, and Major Force on you.
+[*][B]Rhythm[/B]: skills a minute, how many had a light attack before them, and the share of the time you were casting, each with its aim. A bash does not count as a light or heavy attack. It can also show inside the Battle Box instead of in a box of its own.
+[/LIST]
 
-[B]When a box shows.[/B] Every box has the same choices: [B]Only in combat[/B], only when your group role is Healer, and [B]After a fight[/B]: hide right away, stay up 1 to 10 minutes, or stay until you close it with the small X above it (or [FONT="Courier New"][B]/fheal close[/B][/FONT]).
+[B]Pick what a box shows.[/B] On the card of a box, each line has an icon for each role. The lines made for your role come first, then the ones of the other roles. So a healer who also does damage can put DPS in the Battle Box, and a damage dealer who holds adds can have the taunt list.
 
-[B]Moving and sizing.[/B] Click [B]Move my boxes[/B] (or type [FONT="Courier New"][B]/fheal move[/B][/FONT]), drag a box to move it, and drag its corner to size it. Click [B]Done[/B] or press Esc. [B]Reset places[/B] puts them all back.
+[B]When a box shows.[/B] [B]Rules for every box[/B] has the same choices for all of them: [B]Only in combat[/B], [B]Follow my group role[/B], and [B]After a fight[/B]: hide right away, stay up 1 to 10 minutes, or stay until you close it with the small X above it (or [FONT="Courier New"][B]/fheal close[/B][/FONT]). A box that should differ has its own switches under [B]More options[/B].
+
+[B]Moving and sizing.[/B] Drag a box in the picture of Battle HUD. Or click [B]Move my boxes[/B] (or type [FONT="Courier New"][B]/fheal move[/B][/FONT]), drag a box on the real screen, and drag its corner to size it. Click [B]Done[/B] or press Esc. [B]Reset places[/B] puts them all back.
 
 [B]Outline in your role's color.[/B] A soft glow around your boxes: blue for Tank, green for Healer, red for DPS. You can change each color. It is off until you turn it on.
 
 [COLOR="#A08CFF"][B]Fights[/B][/COLOR]
-Click the [B]Fights[/B] tab, or type [FONT="Courier New"][B]/fheal fights[/B][/FONT]. Turn on [B]Keep fights[/B] first (Healer Toolset settings > Fights, or the Fights step of Start here). Your last 10 fights, and up to 50 more that you mark with [B]Keep[/B]. [B]Name[/B] gives a fight a name, [B]Post[/B] puts a short summary in your chat box, [B]Delete[/B] removes it. What a fight shows: casts per minute, early recasts, healing done and overheal, raw healing per second (overheal included), active time, dips under half your average, how many skills had a light attack before them, time on your back bar, healing by skill with each skill's longest gap, what your shields absorbed and who each shield missed most, your group buffs on each player during the boss, what you kept up, the synergies you gave, and your resources (lowest, time dry, time full). Every number depends on the fight: none of them is a pass mark.
+Click the [B]Fights[/B] tab, or type [FONT="Courier New"][B]/fheal fights[/B][/FONT]. Turn on [B]Keep fights[/B] first (Healer Toolset settings > Fights, or the Fights step of Start here). Your last 10 fights, and up to 50 more that you mark with [B]Keep[/B]. A fight comes in the same order as in the Tank and DPS Toolset: What to fix, Your numbers, What you kept up, the graph, Deaths, Resources, Your skills, then the healer's own parts. Rows have columns; point at a row for the full sentence. For how long something was up, green is 90% of the time or more, yellow from 70%, red under that. [B]Name[/B] gives a fight a name, [B]Post[/B] puts a short summary in your chat box, [B]Delete[/B] removes it. What a fight shows: casts per minute, early recasts, healing done and overheal, raw healing per second (overheal included), active time, dips under half your average, how many skills had a light attack before them, time on your back bar, healing by skill with each skill's longest gap, what your shields absorbed and who each shield missed most, your group buffs on each player during the boss, what you kept up, the synergies you gave, and your resources (lowest, time dry, time full). Every number depends on the fight: none of them is a pass mark.
 
 [B]More facts (information only)[/B]: one switch per line, for players who want them: burst heal share, first up after the pull, Off Balance on the enemy, your weapon enchants on the enemy, stacks of your stacking debuffs, enemy armor taken off by the group's debuffs and enchants (an instanced enemy has 18,200), players reached per cast for your group buffs, your magicka when group health dropped fast, ultimate gained and cast, the healing-done effects on you at your biggest heals, and (in Setup check) your mundus stone's number with your Divines pieces. None of it is judged or counted in the Healer test.
 
@@ -137,6 +238,8 @@ Click the [B]Fights[/B] tab, or type [FONT="Courier New"][B]/fheal fights[/B][/F
 The death review shows, for each death, the last 5 seconds of that player's health and your heals on them, and whether they were in your heal range.
 
 Healing done is shown so you can compare your own fights. It is never graded.
+
+[B]Your group[/B] shows the totals of the players who share their fight numbers, next to yours.
 
 [B]Parts of a fight[/B] turns each part on or off, and adds the parts of the other roles when their toolset is installed. Other switches: [B]Boss fights only[/B], the shortest fight to keep, [B]Open the fight when it ends[/B], and [B]Only when my group role is Healer[/B].
 
@@ -152,24 +255,43 @@ Click the [B]Test[/B] tab, or type [FONT="Courier New"][B]/fheal test[/B][/FONT]
 [*][B]Expert[/B]: Basic, and 5 of them up 80% or more.
 [/LIST]
 
-Pass and you get a Healer Qualification Card with a code anyone with the addon can check ([FONT="Courier New"][B]/fheal verify CODE @account[/B][/FONT]), and a [B]Copy for Discord[/B] button.
+[B]Stopped early?[/B] Press [B]Stop the test[/B], or fail it, and the Test tab shows your results so far and the level they would give. A test that ends early gives no card.
+
+Pass and you get a Healer Qualification Card: a drawn card with the crest and your level, three big numbers (casts per minute, your heal over time, lowest resource), what you kept up with a bar for each, the ladder of levels and a verify code. It is made for a screenshot. Anyone with the addon can check the code ([FONT="Courier New"][B]/fheal verify CODE @account[/B][/FONT]), and there is a [B]Copy for Discord[/B] button.
+
+Only buffs that reach the group count. A buff that only you get does not.
 
 Your 10 newest cards are kept under [B]My cards[/B]. The code catches an edited card. The encounter log of that fight is the real proof.
 
-[B]Page 2 and Keep.[/B] [B]Page 2[/B] on a card shows everything the test fight recorded: casting, deaths, what you kept up, each skill, each group member and resources. Cards earned before 2026.12.21.13 have no page 2. [B]Keep[/B] holds a card: up to 5 kept cards stay on top of the 10 newest. A card also shows the Armory Toolset build it was earned with.
+[B]Page 2 and Keep.[/B] [B]Page 2[/B] on a card shows every line with its check mark, healing, early recasts and what to work on, and then everything the test fight recorded: casting, deaths, what you kept up, each skill, each group member and resources. Cards earned before 2026.12.21.13 have no page 2. [B]Keep[/B] holds a card: up to 5 kept cards stay on top of the 10 newest. A card also shows the Armory Toolset build it was earned with.
 
 [B]Your cards in every role.[/B] With another of Fury's role toolsets installed, the Test tab lists the newest card of each role with its level, date and check command.
 
+[COLOR="#A08CFF"][B]Share with your group[/B][/COLOR]
+[B]Share my fight numbers[/B] is one switch for all your role toolsets. With it on, the players in your group who share too see your totals of a fight, and you see theirs, on the Fights tab under [B]Your group[/B].
+[LIST]
+[*]Sent every 5 seconds in a fight and once at its end: a tank's damage taken and how long the taunts held, a healer's healing, shields and overheal, a damage dealer's damage and damage on bosses.
+[*]Only totals are sent, and nobody is ranked. Nothing is sent while it is off. It is off until you turn it on.
+[*]After a wipe, the group can look at what was missing instead of guessing. Each player who shares fills in one more row, for everyone.
+[*]It needs the free library LibGroupBroadcast. In Minion, search for LibGroupBroadcast.
+[*]With LibGroupCombatStats you also see the healing and damage that players share from other addons. In Minion, search for LibGroupCombatStats.
+[/LIST]
+
 [COLOR="#A08CFF"][B]The same in every role[/B][/COLOR]
-Fury's Tank, Healer and DPS Toolset have the same window, the same tabs, the same boxes, the same names, the same settings and the same five keys, so you know where to look whatever you play.
+Fury's Tank, Healer and DPS Toolset have the same window, the same tabs, the same boxes, the same rotation bar, the same Qualification Card, the same names and the same five keys, so you know where to look whatever you play.
+[LIST]
+[*][B]One Battle HUD[/B] for every role you have a toolset for. The role icons beside each box and each line turn it on or off in that role, and [B]Looking at[/B] picks the role whose screen you see.
+[*][B]One color rule[/B] for how long something was up, on every page: green from 90% of the time, yellow from 70%, red under that.
+[*][B]One card[/B]: the drawn Qualification Card with your level, three big numbers, the ladder of levels and the verify code. [B]Page 2[/B] has the details. A test that ends early shows your results so far.
+[*]A fight comes in the same order on every Fights tab: What to fix, Your numbers, What you kept up, the graph, then the parts of that role.
+[/LIST]
 
 With two or more of the three installed:
 [LIST]
 [*]Each toolset shows its boxes only while you play its role. [B]Follow my group role[/B] turns that off.
 [*]A row of role tabs (Tank, Healer, DPS) sits above the window and switches between them.
 [*][FONT="Courier New"][B]/frole[/B][/FONT] opens the toolset of the role you have selected. The other words work too: [FONT="Courier New"][B]/frole fights[/B][/FONT], [FONT="Courier New"][B]/frole setup[/B][/FONT] and so on.
-[*]In the settings of a box, [B]Show it in[/B] picks the roles it is on in, and there is a [B]Lines for[/B] list for each role.
-[*][B]All role toolsets[/B] is the first box on the settings page. It has every shared box and switch in one place.
+[*][B]All role toolsets[/B] is the first box on the settings page. It shows what is on in each of them, in one place.
 [*][B]Same places in these roles[/B]: a box sits in the same place and size in the roles you tick. Move one and it moves in the others.
 [*]Each [B]Fights[/B] tab also shows what the others saved about the same fight. With [B]Parts of a fight[/B] you can add the parts of the other roles to yours, such as the DPS sheets on a healer.
 [*]Trackers can be copied from another role. Cards earned in more than one role share one check code.
@@ -180,14 +302,16 @@ With two or more of the three installed:
 [*]The game doesn't tell addons who took your synergies, so the summary counts the synergies you gave, not who took them.
 [*]Skills, buffs and sets are read in your game client's own language. Outside English this is new, so if a skill of yours is missing from What you keep up, please say so in the comments.
 [*]If you have an addon that does the same job as one of these boxes, turn one of them off so they don't conflict.
-[*]The settings page also has [B]Theme[/B] (Fury's look or the game's own look) and [B]Chat messages[/B].
+[*][FONT="Courier New"][B]/fheal settings[/B][/FONT] opens the settings window: one short row for each feature. The boxes on your screen are set up in Battle HUD. The settings also have [B]Theme[/B] (Fury's look or the game's own look) and [B]Chat messages[/B].
 [/LIST]
 
 [B]Characters.[/B] Healer Toolset settings have a [B]Characters[/B] box: All characters or This character only, plus Copy to all characters. Healer cards stay shared by all your characters.[/SPOILER]
 [B]Commands and keys[/B]
 [SPOILER][LIST]
-[*][FONT="Courier New"][B]/fheal[/B][/FONT] opens the Healer Toolset window: your role and stats, what your bars, class passives and gear give, which parts are on, your last fight and your last Healer card.
+[*][FONT="Courier New"][B]/fheal[/B][/FONT] opens the Healer Toolset window.
 [*][FONT="Courier New"][B]/fheal start[/B][/FONT] opens Start here.
+[*][FONT="Courier New"][B]/fheal hud[/B][/FONT] opens Battle HUD: every box, for every role.
+[*][FONT="Courier New"][B]/fheal rotation[/B][/FONT] opens My skills, the setup of the rotation bar.
 [*][FONT="Courier New"][B]/fheal guide[/B][/FONT] opens one page on what each part does.
 [*][FONT="Courier New"][B]/fheal close[/B][/FONT] puts away the boxes that stay up after a fight.
 [*][FONT="Courier New"][B]/fheal fights[/B][/FONT] opens the Fights tab. [FONT="Courier New"][B]/fheal test[/B][/FONT] opens the Test tab. [FONT="Courier New"][B]/fheal card[/B][/FONT] shows your last card, [FONT="Courier New"][B]/fheal cards[/B][/FONT] lists your cards.
@@ -208,7 +332,7 @@ With two or more of the three installed:
 No. It shows what your own setup does. Which skill, set or champion star you use is your call.
 
 [B]Does picking Starting out, Dungeons or Trials turn things on?[/B]
-No. It only marks that step's switches as (suggested) in Start here. Every switch is your own click.
+Only after you say yes. It shows the list of boxes that fit and asks first. It turns nothing off, and you can change every box afterwards in Battle HUD.
 
 [B]Is my healing done graded?[/B]
 No. Healing done is shown so you can compare your own fights. Every number depends on the fight: none of them is a pass mark.
@@ -227,7 +351,7 @@ It is made for keyboard and mouse. It is not built or tested for gamepad mode.[/
 [B]Works with Fury's Command Center[/B]
 [SPOILER]With [URL="https://www.esoui.com/downloads/info5131.html"]Fury's Command Center[/URL] installed, the Healer Toolset gets an icon there that opens its window, and a [B]Before the pull[/B] tile: food or drink, mundus, and empty skill and champion slots, only while you queue or are grouped in a dungeon or trial.[/SPOILER]
 [B]Saved data[/B]
-[SPOILER][FONT="Courier New"][B]SavedVariables\FurysHealerToolset_SV.lua[/B][/FONT]. Nothing leaves your PC.[/SPOILER]
+[SPOILER][FONT="Courier New"][B]SavedVariables\FurysHealerToolset_SV.lua[/B][/FONT]. Nothing leaves your PC, unless you turn on [B]Share my fight numbers[/B]: then the totals of your fights go to the players in your group.[/SPOILER]
 [B]More from Fury[/B]
 [SPOILER][LIST]
 [*][URL="https://www.esoui.com/downloads/info5106.html"]Fury's Account Sync[/URL]: make your other accounts on this PC match your main one: settings, keybinds, addon settings and builds.
