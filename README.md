@@ -150,7 +150,7 @@ It never picks a skill or a set for you. It works with what is on your bars, in 
 - A line stands for now. Left of the line is what you cast. At the line is the skill that is due, with its key on it. Right of the line is what comes next.
 - **SWAP** is a tile of its own: swap bars, then press the skill behind it.
 - **A small mouse** on the front edge of a skill is the light attack mark. When it reaches the line, light attack, then press the skill's key. An **X** in the past marks a skill that had no light attack before it.
-- **HEAVY ATTACK** comes up when you have too little Magicka or Stamina for a skill.
+- **HEAVY** comes up when you have too little Magicka or Stamina for a skill.
 - A shield covers what comes next while the enemy can't be hurt. Your timers run on, and no time counts as lost.
 - You can add the words (the key and the name of the next skill), a thin countdown under the bar, a sound before each skill, the synergy you are offered, and your potion when you can drink it.
 
