@@ -6,8 +6,6 @@
 
 **Website:** guides, videos and what's new. [toolset.furyous.me](https://toolset.furyous.me/addons/healer.html)
 
-**AI disclosure:** This addon's code was written with the assistance of AI, working from my designs and direction. I test every release in game in my own guilds before it goes up, and I maintain it.
-
 **What needs you, what you keep up, who is missing your buffs, which skill is due, and how your fights went. In one place.**
 
 > **Beta test.** This addon is still under development. It needs real feedback from healers to firm it up. If something is wrong, missing or gets in your way, please tell me in the [comments](https://www.esoui.com/downloads/info5265-FurysHealerToolset.html#comments).

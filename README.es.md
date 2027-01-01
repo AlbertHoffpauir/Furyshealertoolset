@@ -8,8 +8,6 @@
 
 *Traducción automática del README en inglés. Si hay diferencias, vale el original en inglés. El addon muestra sus textos en el idioma de tu cliente del juego.*
 
-**Aviso sobre IA:** El código de este addon se escribió con la ayuda de IA, a partir de mis diseños e indicaciones. Pruebo cada versión en el juego, en mis propios gremios, antes de publicarla, y me encargo de mantenerlo.
-
 **Lo que te necesita, lo que mantienes, a quién le faltan tus ventajas, qué habilidad toca, y cómo fueron tus combates. En un solo lugar.**
 
 > **Prueba beta.** Este addon aún está en desarrollo. Necesita opiniones reales de sanadores para afinarse. Si algo está mal, falta o te estorba, dímelo en los [comentarios](https://www.esoui.com/downloads/info5265-FurysHealerToolset.html#comments).
